@@ -2,15 +2,15 @@
   "host": "java.testcontainers.org",
   "doc_version": "unversioned",
   "upstream_version": "2.0.5",
-  "translation_version": 1,
-  "updated_at": "2026-11-13T12:18:06+08:00",
+  "translation_version": 2,
+  "updated_at": "2026-11-15T10:21:05+08:00",
   "source": "https://java.testcontainers.org/sitemap.xml",
   "counts": {
     "total": 102,
     "translated": 102,
     "failed": 0
   },
-  "updated_this_run": 102,
+  "updated_this_run": 1,
   "pages": [
     {
       "url": "https://java.testcontainers.org/",
@@ -401,8 +401,8 @@
       "url": "https://java.testcontainers.org/modules/gcloud/",
       "local_path": "modules/gcloud/index.md",
       "status": "translated",
-      "source_hash": "sha256:1f40e4f48d358a86b0bec99a764eefe2c956c94e21f6c79aebef3a608e6adc87",
-      "translation_version": 1
+      "source_hash": "sha256:87a360d3d527d5c83bdf0a7c132a94083ce68635eb0420ecc6ebb4f853bfaa18",
+      "translation_version": 2
     },
     {
       "url": "https://java.testcontainers.org/modules/grafana/",

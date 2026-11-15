@@ -1,8 +1,8 @@
 {
   "host": "opencode.ai",
   "doc_version": "v2",
-  "translation_version": 1,
-  "updated_at": "2026-11-13T21:30:00+08:00",
+  "translation_version": 2,
+  "updated_at": "2026-11-15T10:07:18+08:00",
   "counts": {
     "total": 69,
     "translated": 68,
@@ -350,7 +350,7 @@
       "url": "https://opencode.ai/docs/network/",
       "local_path": "network/index.md",
       "status": "ok",
-      "source_hash": "sha256:3d83e9802831cea6b2456a61db2b020b90493688886c517f5dca40d4478c9730"
+      "source_hash": "sha256:b2e359359258290e5bfab5da70a32996c15ff19f27cdb434cc6b284acb68200e"
     },
     {
       "url": "https://opencode.ai/docs/permissions/",
