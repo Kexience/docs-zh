@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/network/
-source_hash: sha256:3d83e9802831cea6b2456a61db2b020b90493688886c517f5dca40d4478c9730
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:b2e359359258290e5bfab5da70a32996c15ff19f27cdb434cc6b284acb68200e
+translated_at: 2026-11-15T10:07:18+08:00
+translation_version: 2
 ---
 # 网络
 
@@ -82,6 +82,35 @@ CERT_SIGNATURE_FAILURE
 
 - 在杀毒软件设置中将 `opencode.ai` 和 `*.opencode.ai` 排除在 HTTPS 扫描之外。如果你直接连接某个 provider，也请把它的 API 主机加进去，例如 `api.anthropic.com`。
 - 将检查用的证书颁发机构导出为 PEM 文件，并通过 `NODE_EXTRA_CA_CERTS` 信任它，方法见[证书](#证书)。
+
+## 客户端证书
+
+在网关要求双向 TLS 的 provider 上设置 `settings.tls`。该 provider 的模型请求会出示该证书，而 TLS 握手只在服务器主动索要证书时才发送它。
+
+```jsonc title="opencode.jsonc"
+{
+  "providers": {
+    "company": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://llm.company.example/v1",
+        "tls": {
+          "cert": "{file:/etc/company/client.pem}",
+          "key": "{file:/etc/company/client.key}",
+          "passphrase": "{env:CLIENT_KEY_PASSPHRASE}",
+        },
+      },
+    },
+  },
+}
+```
+
+- `cert` 和 `key` 是 PEM 文本。用 `{file:...}` 从文件读取；文件读不到时 `tls` 会保持未设置状态。
+- 只有加密的私钥才需要 `passphrase`。
+- 在 Bun 和 Node 构建版本上可用。运行在 Cloudflare Workers 上的服务器无法通过 `fetch` 出示客户端证书。
+- 携带客户端证书的请求不跟随重定向，因此证书不会被出示给其他主机。
+
+该 provider 的每次模型请求都会出示这张证书：对话、压缩、图像和决策模型。配置了 `tls` 的 provider 改用 HTTP 而不是 WebSockets。webfetch、远程 MCP 服务器和插件安装这类工具不会出示它。
 
 ## 前台运行
 

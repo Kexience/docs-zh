@@ -1,8 +1,8 @@
 ---
 source_url: https://java.testcontainers.org/modules/gcloud/
-source_hash: sha256:1f40e4f48d358a86b0bec99a764eefe2c956c94e21f6c79aebef3a608e6adc87
-translated_at: 2026-11-13T12:18:06+08:00
-translation_version: 1
+source_hash: sha256:87a360d3d527d5c83bdf0a7c132a94083ce68635eb0420ecc6ebb4f853bfaa18
+translated_at: 2026-11-15T10:21:05+08:00
+translation_version: 2
 ---
 
 # Google Cloud
@@ -34,6 +34,11 @@ Google Cloud Platform [Cloud SDK](https://cloud.google.com/sdk/) 的 Testcontain
 
 ```java
 BigQueryEmulatorContainer container = new BigQueryEmulatorContainer("ghcr.io/goccy/bigquery-emulator:0.4.3")
+
+⋯
+
+BigQueryEmulatorContainer container = new BigQueryEmulatorContainer("ghcr.io/goccy/bigquery-emulator:0.6.5")
+    .withProjectId("my_project")
 ```
 
 **创建 BigQuery 客户端**
@@ -48,6 +53,15 @@ BigQueryOptions options = BigQueryOptions
     .setCredentials(NoCredentials.getInstance())
     .build();
 BigQuery bigQuery = options.getService();
+```
+
+默认使用 `test-project` 作为项目 ID 启动模拟器。要用其他项目 ID 启动，请使用 `withProjectId`：
+
+**使用自定义项目 ID 启动 BigQuery Emulator 容器**
+
+```java
+BigQueryEmulatorContainer container = new BigQueryEmulatorContainer("ghcr.io/goccy/bigquery-emulator:0.6.5")
+    .withProjectId("my_project")
 ```
 
 ### Bigtable
