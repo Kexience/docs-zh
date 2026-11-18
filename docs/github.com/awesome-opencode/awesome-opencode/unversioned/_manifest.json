@@ -1,0 +1,38 @@
+{
+  "host": "github.com",
+  "doc_version": "unversioned",
+  "upstream_version": "c125252 (main, 2026-11-13T11:55:28Z)",
+  "translation_version": 1,
+  "updated_at": "2026-11-18T14:23:00+08:00",
+  "source": "https://github.com/awesome-opencode/awesome-opencode",
+  "path_note": "路径镜像仓库地址 github.com/awesome-opencode/awesome-opencode，版本目录 unversioned 置于其下",
+  "counts": {
+    "total": 3,
+    "translated": 3,
+    "failed": 0
+  },
+  "updated_this_run": 3,
+  "pages": [
+    {
+      "url": "https://github.com/awesome-opencode/awesome-opencode/blob/main/README.md",
+      "local_path": "docs/github.com/awesome-opencode/awesome-opencode/unversioned/index.md",
+      "status": "translated",
+      "source_hash": "sha256:40e540ad17f0a2158d45d59f032e31fb78c4cd03c2c7586dd6fa14480ff70f25",
+      "translation_version": 1
+    },
+    {
+      "url": "https://github.com/awesome-opencode/awesome-opencode/blob/main/contributing.md",
+      "local_path": "docs/github.com/awesome-opencode/awesome-opencode/unversioned/contributing.md",
+      "status": "translated",
+      "source_hash": "sha256:0ff8594d5c87efcdcd6679def5f6b42cc673eace287041b9df8d5455f72b237a",
+      "translation_version": 1
+    },
+    {
+      "url": "https://github.com/awesome-opencode/awesome-opencode/blob/main/code-of-conduct.md",
+      "local_path": "docs/github.com/awesome-opencode/awesome-opencode/unversioned/code-of-conduct.md",
+      "status": "translated",
+      "source_hash": "sha256:68767cc18479dc70d9143d82e3f877994f91646ba07265b4a9f5a50bdd1ba663",
+      "translation_version": 1
+    }
+  ]
+}
