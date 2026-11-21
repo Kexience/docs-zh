@@ -1,0 +1,29 @@
+{
+  "host": "orca.dev",
+  "doc_version": "unversioned",
+  "translation_version": 1,
+  "updated_at": "2026-11-18T17:27:00+08:00",
+  "source": "https://orca.dev/docs/",
+  "counts": {
+    "total": 2,
+    "translated": 2,
+    "failed": 0
+  },
+  "updated_this_run": 1,
+  "pages": [
+    {
+      "url": "https://orca.dev/docs/settings",
+      "local_path": "settings.md",
+      "status": "translated",
+      "source_hash": "sha256:c4e2fe7f80febd9e978690f1b0a24e9158fb95f1c93c5c0c231a177fd5252525",
+      "translation_version": 1
+    },
+    {
+      "url": "https://orca.dev/docs/ways-to-run",
+      "local_path": "ways-to-run.md",
+      "status": "translated",
+      "source_hash": "sha256:1949b5924a516e791e88f84015dd92a9af530dbb744dbe13df7c664501c024d2",
+      "translation_version": 1
+    }
+  ]
+}
