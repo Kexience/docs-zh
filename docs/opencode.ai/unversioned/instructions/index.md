@@ -1,13 +1,13 @@
 ---
 source_url: https://opencode.ai/docs/instructions/
-source_hash: sha256:48f7b9812fc57a166b305d5a9c64febd78f2446b403cc1d6b9cd6da1d63ef46a
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:f2524d7f67d9f13898cbbb45a8a2bfa53902f3c9b82d2b341728844be343bbb3
+translated_at: 2026-11-22T10:22:17+08:00
+translation_version: 2
 ---
 
-# 指令（Instructions）
+# 说明
 
-添加一个 `AGENTS.md` 文件，为 OpenCode 提供持续生效的项目指引。可以用它记录构建命令、架构说明、代码规范和验证要求。
+添加一个 `AGENTS.md` 文件，为 OpenCode 提供持久的项目指导。可将它用于记录构建命令、架构说明、代码约定和验证要求。
 
 ```md title="AGENTS.md"
 # Project instructions
@@ -17,11 +17,11 @@ translation_version: 1
 - Do not edit generated files directly.
 ```
 
-将项目指令文件提交到仓库，这样在该仓库中工作的每个人都能得到相同的指引。
+提交项目指导文件，让仓库中的每位成员都获得相同的指导。
 
 ## 作用范围
 
-把 `AGENTS.md` 放在希望其指引生效的目录中。OpenCode 会加载全局文件，以及从当前工作区目录向上至家目录之间的每一个 `AGENTS.md`。对于位于家目录之外的工作区，它会停在项目根目录。
+将 `AGENTS.md` 放在其指导应生效的目录中。OpenCode 会先加载全局文件，然后从当前工作区目录开始，沿着朝向主目录的路径加载每个 `AGENTS.md`。对于主目录之外的工作区，加载会停在项目根目录。
 
 ```text
 ~/.config/opencode/AGENTS.md
@@ -30,7 +30,7 @@ translation_version: 1
 ~/code/my-project/packages/web/AGENTS.md  ← current workspace
 ```
 
-在这个示例中，四个文件都会被加载，并按以下顺序组合：
+在此示例中，四个文件都会被加载。它们按以下顺序合并：
 
 ```text
 ~/.config/opencode/AGENTS.md
@@ -39,17 +39,23 @@ packages/AGENTS.md
 AGENTS.md
 ```
 
-适用于所有地方的指引放在全局文件中。仓库级的指引放在项目根目录，更具体的指引放在更靠近它所覆盖代码的位置。OpenCode 只组合这些文件，不会解决它们之间的冲突。
+将适用于所有地方的指导放在全局文件中。把仓库范围的指导放在项目根目录，把更具体的指导放在离其所覆盖代码更近的位置。OpenCode 会合并这些文件，但不会解决它们之间的冲突。
 
-如果工作区在项目根目录之外，则只加载全局文件。设置 `OPENCODE_DISABLE_PROJECT_CONFIG=1` 可以跳过项目 `AGENTS.md` 的发现，同时不禁用全局文件。
+如果工作区位于项目根目录之外，则只加载全局文件。设置 `OPENCODE_DISABLE_PROJECT_CONFIG=1` 可跳过对项目 `AGENTS.md` 的发现，同时不禁用全局文件。
 
-<Callout type="note">
-  OpenCode V2 只识别 `AGENTS.md`。它不会使用 `CLAUDE.md` 作为回退。
-</Callout>
+### CLAUDE.md 回退
+
+在任何没有 `AGENTS.md` 的目录中，OpenCode 会改为读取 `CLAUDE.md`。如果没有全局
+`~/.config/opencode/AGENTS.md`，则读取 `~/.claude/CLAUDE.md`。目录中的 `AGENTS.md` 始终优先于其
+`CLAUDE.md`，因此在这两者之间建立符号链接时只会加载一次。
+
+设置 `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1` 可跳过所有 `CLAUDE.md`；设置 `OPENCODE_DISABLE_CLAUDE_CODE=1` 还会额外跳过
+`.claude` 技能。服务器启动时会读取这两个变量。对于后台服务，请使用
+`opencode service set env` 持久化这些变量，并运行 `opencode service restart`。
 
 ## 发现
 
-工作区以下的指令文件会随着 agent 探索项目而被发现。读取某个文件或列出某个目录时，会加载该目标与工作区之间的所有 `AGENTS.md` 文件。
+当 agent 探索项目时，会发现工作区下的指导文件。读取文件或列出目录时，会加载该目标与工作区之间的所有 `AGENTS.md` 文件。
 
 ```text
 my-project/                         ← current workspace
@@ -61,13 +67,13 @@ my-project/                         ← current workspace
             └── app.ts              read target
 ```
 
-嵌套文件按由近到远的顺序加载，并在其指令条目仍保留在模型可见历史中时进行去重。再次读取同一区域通常不会重复注入。如果压缩或回退移除了该条目，之后的读取可能会再次加载该文件。
+嵌套文件按最近优先加载，并且在其指导条目仍保留于模型可见历史中时去重。再次读取同一区域通常不会再次注入它们。如果压缩或回退移除了该条目，之后的读取可以再次加载该文件。
 
-嵌套文件加载后，对其的编辑不会被自动检测。当更新后的文本需要立即生效时，请新建一个会话。
+嵌套文件加载后，对其编辑不会被自动检测。如果更新后的文本必须立即生效，请启动新会话。
 
 ## 顺序
 
-选中的 agent 或 provider 的系统提示词最先发送。随后 OpenCode 按以下顺序组装初始指令：
+所选 agent 或 provider 的系统提示词会首先发送。随后 OpenCode 按以下顺序组装初始指导：
 
 ```text
 1. Agent or provider system prompt
@@ -78,17 +84,17 @@ my-project/                         ← current workspace
 6. Session-specific instruction entries supplied through the API
 ```
 
-这些来源是组合关系，而不是相互覆盖。之后发现的嵌套 `AGENTS.md` 文件会按发现顺序加入会话历史。
+这些来源会被合并，而不是作为覆盖项使用。之后发现的嵌套 `AGENTS.md` 文件会按发现顺序添加到会话历史中。
 
 ## 更新
 
-在会话运行期间编辑全局或向上发现的 `AGENTS.md`，即可更新其指引。
+在会话运行期间编辑全局或向上发现的 `AGENTS.md`，即可更新其指导。
 
 ```bash
 $ printf '\n- Run the integration suite before committing.\n' >> AGENTS.md
 ```
 
-在下一个模型请求之前，OpenCode 会检测到变化，并在送达待处理的输入之前加入一条指令更新：
+在下一次模型请求之前，OpenCode 会检测到更改，并在传递待处理输入之前添加一条指导更新：
 
 ```text
 AGENTS.md changes
@@ -96,16 +102,16 @@ AGENTS.md changes
 → next prompt
 ```
 
-- 移除所有环境 `AGENTS.md` 会告诉会话，先前的环境指令不再适用。
-- 临时的读取失败会保留最后已知的指令，而不是将其视为已删除。
-- 移动会话会保留其指令状态，因此目标位置的指引会以更新的形式引入。
-- 提交一次会话回退会清除其指令状态，并在下一个提示词之前重新加载指令。
+- 移除所有环境中的 `AGENTS.md` 会告知会话，之前的环境指导不再适用。
+- 临时读取失败会保留最后已知的指导，而不是将其视为已删除。
+- 移动会话会保留其指导状态，因此目标位置的指导会作为更新引入。
+- 提交会话回退会清除其指导状态，并在下一次提示词之前重新加载指导。
 
-指令内容保持特权状态。客户端可以看到哪些来源发生了变化，但看不到其内容。
+指导值仍保持特权状态。客户端可以看到哪些来源发生了变化，但看不到其内容。
 
 ## 配置
 
-使用 `instructions` 数组，可以在发现的 `AGENTS.md` 文件之外添加文件、glob 模式或 HTTP(S) URL：
+使用 `instructions` 数组在已发现的 `AGENTS.md` 文件之外添加文件、glob 模式或 HTTP(S) URL：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -119,19 +125,19 @@ AGENTS.md changes
 }
 ```
 
-配置的指令在 `AGENTS.md` 文件之后按列出顺序加载。所有配置文档中的条目都会被合并。
+配置的指导会在 `AGENTS.md` 文件之后加载，顺序与列出的顺序一致。来自每个配置文档的条目会被合并。
 
-| 条目                    | 解析方式                                                               |
-| ----------------------- | ---------------------------------------------------------------------- |
-| 相对路径或 glob         | 在从工作区到项目根目录之间的每个目录中搜索                             |
-| `~/` 路径               | 从你的家目录解析                                                       |
-| 绝对路径                | 按原样使用；文件名可以是 glob                                          |
-| `http://` 或 `https://` | 配置加载时获取，超时时间为五秒                                         |
+| 条目                   | 解析方式                                                           |
+| ----------------------- | -------------------------------------------------------------------- |
+| 相对路径或 glob   | 从工作区向上到项目根目录，在每个目录中搜索 |
+| `~/` 路径               | 从主目录解析                                    |
+| 绝对路径           | 按原样使用；文件名可以是 glob                         |
+| `http://` 或 `https://` | 配置加载时获取，超时时间为五秒                |
 
-- 本地文件在发生变化时与 `AGENTS.md` 一样更新。匹配某个 glob 的新文件会在下一次配置变更时加载。
-- 缺失的文件会被跳过。无法获取的 URL 也会被跳过，或者保留其上次获取的内容。
-- 在 `OPENCODE_DISABLE_PROJECT_CONFIG=1` 下，或当工作区位于项目之外时，相对条目会相对于全局配置目录解析。
+- 本地文件在更改时会像 `AGENTS.md` 一样更新。匹配 glob 的新文件会在下一次配置更改时加载。
+- 缺失的文件会被跳过。无法获取的 URL 会被跳过，或保留其最后获取的内容。
+- 使用 `OPENCODE_DISABLE_PROJECT_CONFIG=1` 时，或工作区位于项目之外时，相对条目会相对于全局配置目录解析。
 
-已连接的 [OpenCode Console](../console/index.md) 工作区也可以共享指令。
+已连接的 [OpenCode Console](../console/index.md) 工作区也可以共享指导。
 
-关于配置位置和优先级，请参阅[配置](../config/index.md)。
+有关配置位置和优先级，请参见 [Config](../config/index.md)。

@@ -1,17 +1,17 @@
 ---
 source_url: https://opencode.ai/docs/cli/commands/
-source_hash: sha256:cdc54954aa6cd48a86fabce48209c6836dbf8f242111bd012348df26a236a6c8
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:1380735816dfb290cc01fc2eedaf204dabbce774131c6f7de60e3201bb05e589
+translated_at: 2026-11-22T10:22:17+08:00
+translation_version: 2
 ---
 
-# 命令
+# CLI 命令
 
-每个命令都支持 `--help` 查看完整的标志列表，例如 `opencode run --help`。一些依赖服务器的命令支持 `--standalone` 来运行私有服务器，或 `--server <url>` 来指定目标服务器；具体支持的标志请查看命令的帮助。
+每个命令都接受 `--help` 来查看完整的标志列表，例如 `opencode run --help`。部分由服务器支持的命令接受 `--standalone` 以运行私有服务器，或接受 `--server <url>` 以指定特定的服务器；请查看命令的帮助以了解其支持的标志。
 
 ## run
 
-发送一条消息并打印回复，不打开交互界面。
+发送一条消息并打印回复，而不打开交互式界面。
 
 ```bash
 $ opencode run "Explain this repository"
@@ -19,7 +19,7 @@ $ opencode run "Explain this repository"
 
 ### CI
 
-在 CI 中，把 provider 的 API key 作为 secret 传入，并使用 standalone 模式，让私有服务器收到它。例如，下面这个 GitHub Actions job 会审查检出的仓库：
+在 CI 中，将 provider API key 作为 secret 传入，并使用 standalone 模式，以便私有服务器能够接收到它。例如，以下 GitHub Actions job 会审查已检出的仓库：
 
 ```yaml
 name: OpenCode review
@@ -36,13 +36,13 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-选择一个模型。
+选择模型。
 
 ```bash
 $ opencode run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
 ```
 
-继续上一次会话。
+继续上一个会话。
 
 ```bash
 $ opencode run --continue "Now handle the expired case"
@@ -54,31 +54,31 @@ $ opencode run --continue "Now handle the expired case"
 $ opencode run --format json "List the TODO comments"
 ```
 
-把文件附加到消息上。
+将文件附加到消息中。
 
 ```bash
 $ opencode run --file src/server.ts --file src/client.ts "Review these for bugs"
 ```
 
-用指定的 agent 运行。
+使用特定的 agent 运行。
 
 ```bash
 $ opencode run --agent build "Fix the failing test"
 ```
 
-继续指定的会话。
+继续特定的会话。
 
 ```bash
 $ opencode run --session ses_4f2a1c "Check edge cases"
 ```
 
-自动批准未被显式拒绝的权限。
+自动批准未被明确拒绝的权限。
 
 ```bash
 $ opencode run --auto "Fix the failing test"
 ```
 
-创建会话时直接设为归档，让脚本或 CI 运行不出现在会话列表和收件箱中。会话仍然存在：`opencode session list` 会包含它，你也可以按 ID 打开。
+以已归档状态创建会话，使脚本化或 CI 运行不出现在会话列表和收件箱中。会话仍然存在：`opencode session list` 会包含它，你可以通过 ID 打开它。
 
 ```bash
 $ opencode run --archived "Review this diff"
@@ -92,25 +92,25 @@ $ opencode run --help
 
 ## mini
 
-启动精简的交互界面，而不是全屏 TUI。
+启动最小化的交互式界面，而非全屏 TUI。
 
 ```bash
 $ opencode mini
 ```
 
-继续上一次会话。
+继续上一个会话。
 
 ```bash
 $ opencode mini --continue
 ```
 
-以指定的模型和初始提示启动。
+使用模型和初始提示词启动。
 
 ```bash
 $ opencode mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
 ```
 
-继续指定的会话。
+继续特定的会话。
 
 ```bash
 $ opencode mini --session ses_4f2a1c
@@ -130,7 +130,7 @@ $ opencode mini --help
 $ opencode session list
 ```
 
-限制列表条数并以 JSON 输出。
+限制列表数量并打印 JSON。
 
 ```bash
 $ opencode session list --max-count 20 --format json
@@ -148,7 +148,7 @@ $ opencode session delete ses_9c1b08
 $ opencode session export ses_4f2a1c
 ```
 
-导出时对敏感的对话记录和文件数据做脱敏。
+导出时对敏感的对话记录和文件数据进行脱敏。
 
 ```bash
 $ opencode session export ses_4f2a1c --sanitize
@@ -174,43 +174,43 @@ $ opencode session --help
 
 ## auth
 
-管理 AI provider 和凭证。
+管理 AI provider 和凭据。
 
 ```bash
 $ opencode auth list
 ```
 
-以 JSON 形式列出。
+以 JSON 列出它们。
 
 ```bash
 $ opencode auth list --format json
 ```
 
-登录一个 provider。
+登录到一个 provider。
 
 ```bash
 $ opencode auth login anthropic
 ```
 
-用指定的认证方式登录。
+使用特定的认证方式登录。
 
 ```bash
 $ opencode auth login anthropic --method key
 ```
 
-登出一个已保存的账号。
+登出已保存的账户。
 
 ```bash
 $ opencode auth logout anthropic work
 ```
 
-切换某个集成的活动账号。
+切换某个集成的活动账户。
 
 ```bash
 $ opencode auth switch anthropic work
 ```
 
-导出已保存的凭证，并在另一台机器上导入。该文件包含密钥。
+导出已保存的凭据，并在另一台机器上导入它们。该文件包含机密信息。
 
 ```bash
 $ opencode auth export anthropic > credentials.json
@@ -225,7 +225,7 @@ $ opencode auth --help
 
 ## models
 
-列出所有可用模型。
+列出所有可用的模型。
 
 ```bash
 $ opencode models
@@ -251,31 +251,31 @@ $ opencode mcp list
 $ opencode mcp add context7 --url https://mcp.context7.com/mcp
 ```
 
-向全局配置添加一个本地服务器。
+将本地服务器添加到全局配置。
 
 ```bash
 $ opencode mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
 ```
 
-添加一个带环境变量的本地服务器。
+添加带有环境变量的本地服务器。
 
 ```bash
 $ opencode mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
 ```
 
-添加一个带请求头的远程服务器。
+添加带有 header 的远程服务器。
 
 ```bash
 $ opencode mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
 ```
 
-对支持 OAuth 的远程服务器进行认证。
+使用支持 OAuth 的远程服务器进行认证。
 
 ```bash
 $ opencode mcp auth sentry
 ```
 
-移除某个服务器已存储的 OAuth 凭证。
+移除服务器已存储的 OAuth 凭据。
 
 ```bash
 $ opencode mcp logout sentry
@@ -301,7 +301,7 @@ $ opencode plugin list
 $ opencode plugin list --builtin
 ```
 
-安装一个插件并添加到全局配置。
+安装插件并将其添加到全局配置。
 
 ```bash
 $ opencode plugin add @example/opencode-tui
@@ -319,7 +319,7 @@ $ opencode plugin check
 $ opencode plugin update
 ```
 
-从全局配置移除一个插件。
+从全局配置中移除插件。
 
 ```bash
 $ opencode plugin remove @example/opencode-tui
@@ -333,7 +333,7 @@ $ opencode plugin --help
 
 ## stats
 
-显示可分享的使用统计。
+显示可分享的使用统计信息。
 
 ```bash
 $ opencode stats
@@ -351,19 +351,19 @@ $ opencode stats --days 7
 $ opencode stats --models
 ```
 
-显示费用和 token 明细。
+显示成本和 token 详情。
 
 ```bash
 $ opencode stats --cost
 ```
 
-输出 JSON 而不是报告。
+打印 JSON 而非报告。
 
 ```bash
 $ opencode stats --json
 ```
 
-只显示当前项目。
+仅显示当前项目。
 
 ```bash
 $ opencode stats --project .
@@ -383,13 +383,13 @@ $ opencode stats --help
 $ opencode serve
 ```
 
-绑定到所有网络接口上的固定端口。
+绑定到固定端口上的所有接口。
 
 ```bash
 $ opencode serve --hostname 0.0.0.0 --port 4096
 ```
 
-允许来自其他源（origin）的浏览器客户端。
+允许来自其他源的浏览器客户端。
 
 ```bash
 $ opencode serve --cors https://app.example.com
@@ -403,7 +403,7 @@ $ opencode serve --help
 
 ## pair
 
-输出一次性链接（以及第一个链接的二维码），用于把浏览器或应用登录到服务器。链接 5 分钟后过期，且只能使用一次。
+打印一次性链接，以及第一个链接的二维码，用于将浏览器或应用登录到服务器。链接在 5 分钟后过期且仅可使用一次。
 
 ```bash
 $ opencode pair
@@ -415,13 +415,13 @@ $ opencode pair
 $ opencode pair --url https://dev.example.com
 ```
 
-通过 OpenTunnel 远程地址从任何地方配对。这会把服务器暴露到互联网上，因此第一次启用远程访问时它会说明这一点并请你确认。参见[远程访问](../web/index.md#remote-access)。
+通过 OpenTunnel 远程地址从任意位置进行配对。这会将服务器暴露到互联网，因此首次启用远程访问时，它会说明这一点并要求你接受。参见 [远程访问](../web/index.md#remote-access)。
 
 ```bash
 $ opencode pair --remote
 ```
 
-不经提示直接接受，例如在没有终端的脚本中。
+无需提示即接受，例如在没有终端的脚本中。
 
 ```bash
 $ opencode pair --remote --yes
@@ -447,7 +447,7 @@ $ opencode service start
 $ opencode service restart
 ```
 
-查看它的状态。
+显示其状态。
 
 ```bash
 $ opencode service status
@@ -459,13 +459,13 @@ $ opencode service status
 $ opencode service stop
 ```
 
-读取一个设置。
+读取一项设置。
 
 ```bash
 $ opencode service get hostname
 ```
 
-设置一个设置项。
+设置一项设置。
 
 ```bash
 $ opencode service set hostname 0.0.0.0
@@ -477,13 +477,13 @@ $ opencode service set hostname 0.0.0.0
 $ opencode service set cors https://app.example.com
 ```
 
-给服务器进程传入一个环境变量。
+向服务器进程传递环境变量。
 
 ```bash
 $ opencode service set env OPENCODE_LOG_LEVEL DEBUG
 ```
 
-把设置重置为默认值。
+将设置重置为默认值。
 
 ```bash
 $ opencode service unset hostname
@@ -497,7 +497,7 @@ $ opencode service --help
 
 ## reload
 
-在不重启服务器的情况下重新加载配置。正在运行的会话会在下一个步骤边界用新的服务继续。
+在不重启服务器的情况下重新加载配置。运行中的会话会在下一个步骤边界使用新的服务继续。
 
 ```bash
 $ opencode reload
@@ -505,13 +505,13 @@ $ opencode reload
 
 ## api
 
-向运行中的服务器发起请求。
+向正在运行的服务器发起请求。
 
 ```bash
 $ opencode api GET /api/session
 ```
 
-用查询参数调用一个操作 ID。
+使用查询参数调用操作 ID。
 
 ```bash
 $ opencode api session.list --param limit=10
@@ -523,7 +523,7 @@ $ opencode api session.list --param limit=10
 $ opencode api session.create --data '{"title": "New session"}'
 ```
 
-添加一个请求头。
+添加请求 header。
 
 ```bash
 $ opencode api GET /api/session -H "accept: application/json"
@@ -537,7 +537,7 @@ $ opencode api --help
 
 ## acp
 
-通过 stdin 和 stdout 启动一个 Agent Client Protocol 服务器，供编辑器集成使用。它会一直运行，直到客户端关闭连接。
+通过 stdin 和 stdout 启动用于编辑器集成的 Agent Client Protocol 服务器。它会一直运行，直到客户端关闭连接。
 
 ```bash
 $ opencode acp
@@ -551,7 +551,7 @@ $ opencode acp --help
 
 ## debug
 
-提供调试和排障工具。
+提供调试和故障排查工具。
 
 ```bash
 $ opencode debug agents
@@ -563,13 +563,13 @@ $ opencode debug agents
 $ opencode debug config
 ```
 
-为运行中的后台服务器写一份堆快照并打印其路径。
+写入运行中的后台服务器的堆快照并打印其路径。
 
 ```bash
 $ opencode debug heap-dump
 ```
 
-把快照写入你指定的目录。
+将快照写入你选择的目录。
 
 ```bash
 $ opencode debug heap-dump --directory ./snapshots
@@ -595,13 +595,13 @@ $ opencode debug --help
 
 ## upgrade
 
-把 OpenCode 升级到最新版本或指定版本。别名：`update`。
+将 OpenCode 升级到最新版本或指定版本。别名：`update`。
 
 ```bash
 $ opencode upgrade
 ```
 
-用指定的包管理器升级到指定版本。
+使用指定的包管理器升级到指定版本。
 
 ```bash
 $ opencode upgrade 2.0.21 --method bun
@@ -615,13 +615,13 @@ $ opencode upgrade --help
 
 ## uninstall
 
-停止后台服务、移除全局缓存并卸载 OpenCode。会话数据、配置和状态不会被移除。
+停止后台服务，移除全局缓存，并卸载 OpenCode。会话数据、配置和状态不会被移除。
 
 ```bash
 $ opencode uninstall
 ```
 
-预览将被移除的内容。
+预览将会被移除的内容。
 
 ```bash
 $ opencode uninstall --dry-run

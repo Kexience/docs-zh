@@ -1,13 +1,13 @@
 ---
 source_url: https://opencode.ai/docs/console/api/inference/
-source_hash: sha256:3e4f439887e0433c5178ef86563a788948b885119638b05260c003618358165d
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:a901d4b3e7d50b59736c3f2b3170a36a694dbe8692ad97521d41fb5e38ea45b8
+translated_at: 2026-11-22T10:22:17+08:00
+translation_version: 2
 ---
 
-# 推理 API
+# Inference API
 
-Console 推理服务在 `https://opencode.ai/inference` 提供 OpenAI、Anthropic 和 Gemini 兼容的 API。向与模型 API 家族匹配的端点发送 JSON `POST` 请求。
+Console 推理服务从 `https://opencode.ai/inference` 提供兼容 OpenAI、Anthropic 和 Gemini 的 API。向与模型所属 API 系列匹配的端点发送 JSON `POST` 请求。
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
@@ -21,7 +21,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 
 ## 身份验证
 
-把 `<token>` 替换为在 [Console](https://opencode.ai/console) 中创建的[个人 API 密钥](../index.md#个人-api-密钥)或[服务账户密钥](../index.md#服务账户)。付费模型需要该请求头。免费层级的对话模型只能在 OpenCode 内部使用；其他客户端会收到 HTTP `403`，即使带有 API 密钥也一样。其他客户端请使用付费模型或 [Go](../../go/index.md) 订阅。
+将 `<token>` 替换为在 [Console](../../index.md) 中创建的[个人 API 密钥](../index.md#personal-api-keys)或[服务账号密钥](../index.md#service-accounts)。付费模型需要该请求头。免费层聊天模型仅在 OpenCode 内部可用；其他客户端即使携带 API 密钥也会收到 HTTP `403`。在其他客户端中请使用付费模型或 [Go](../../go/index.md) 订阅。
 
 ```text
 Authorization: Bearer <token>
@@ -36,15 +36,17 @@ Authorization: Bearer <token>
 | Anthropic Messages      | `/inference/anthropic/v1/messages`                        |
 | Gemini                  | `/inference/google/v1beta/models/<model>:generateContent` |
 
-每个模型只由一个 API 家族提供服务。参见[模型端点](../../models/index.md#endpoints)表，或获取实时列表：
+每个模型由一个 API 系列提供服务。请参阅[模型端点](../../models/index.md#endpoints)表，或获取实时列表：
 
 ```bash
 curl https://opencode.ai/inference/v1/models
 ```
 
+[模型列表 API](https://opencode.ai/console/api/models) 解释了响应中的每个字段，以及包含你已连接 provider 的 Console 列表。
+
 ### OpenAI Chat Completions
 
-`kimi-k3`、`glm-5.3`、`minimax-m3` 等开放模型以及免费模型使用 Chat Completions API。
+开放模型（如 `kimi-k3`、`glm-5.3`、`minimax-m3`）以及免费模型使用 Chat Completions API。
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
@@ -72,7 +74,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/responses" \
 
 ### Anthropic Messages
 
-Claude 和 Qwen 模型使用 Messages API。必须提供 `max_tokens`。
+Claude 和 Qwen 模型使用 Messages API。`max_tokens` 为必填项。
 
 ```bash
 curl -X POST "https://opencode.ai/inference/anthropic/v1/messages" \
@@ -87,7 +89,7 @@ curl -X POST "https://opencode.ai/inference/anthropic/v1/messages" \
 
 ### Gemini
 
-Gemini 模型把模型和方法放在路径中。把 `:generateContent` 替换为 `:streamGenerateContent` 即可流式获取响应。
+Gemini 模型在路径中接收模型和方法。将 `:generateContent` 替换为 `:streamGenerateContent` 以流式传输响应。
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:generateContent" \
@@ -100,7 +102,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:
 
 ## 费用
 
-每个响应都会在相应 API 本就返回的用量旁边报告这次请求花费了多少钱：OpenAI 和 Anthropic 在 `usage` 中，Gemini 在 `usageMetadata` 中。流式响应在携带最终用量的事件上报告它：带 `stream_options.include_usage` 的 Chat Completions 的最终用量块、Responses 的 `response.completed`、Messages 的 `message_delta`，以及 Gemini 的最后一个块。
+每个响应都会在 API 已返回的用量信息旁报告本次请求的费用：OpenAI 和 Anthropic 在 `usage` 中，Gemini 在 `usageMetadata` 中。流式响应会在携带最终用量的事件中报告该费用：对于启用了 `stream_options.include_usage` 的 Chat Completions，是最终用量块；对于 Responses，是 `response.completed`；对于 Messages，是 `message_delta`；对于 Gemini，是最后一个块。
 
 ```json
 "usage": {
@@ -115,13 +117,13 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:
 }
 ```
 
-| 字段                      | 含义                                                                                                                         |
+| 字段                     | 含义                                                                                                                      |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `cost`                    | 从你的余额中扣除的美元金额。免费模型以及 [Go](../../go/index.md) 限额内的用量为 `0`。使用你自己的 provider 密钥时，是按你的 provider 收费估算的金额（除非它自己报告）；模型没有定价时则没有该字段。 |
-| `opencode.billing_source` | `free`、`balance`、`go`、`go-plus` 或 `byok`（你自己的 provider 密钥）。                                                      |
-| `opencode.list_cost`      | 按模型定价计算的美元金额，包含高峰时段和长上下文定价。                                                                        |
-| `opencode.estimated`      | 当 `cost` 是按模型定价估算的金额，而不是 OpenCode 实际扣收的金额时为 `true`。仅在使用你自己的 provider 密钥时设置。            |
-| `opencode.allowance`      | 仅限 Go：这次请求计入你的[用量限制](../../go/index.md#usage-limits)的份额，以套餐月度限额的美元数计。                         |
-| `opencode.tokens`         | 向你计费的 token。`input` 不含缓存读写；`output` 包含 `reasoning`。                                                           |
+| `cost`                    | 从你的余额中扣除的美元金额。免费模型以及在限额内使用 [Go](../../go/index.md) 时为 `0`。使用你自己的 provider 密钥时，为你的 provider 收费的估算值，除非该 provider 自行报告；当模型没有价格时缺失。 |
+| `opencode.billing_source` | `free`、`balance`、`go`、`go-plus` 或 `byok`（你自己的 provider 密钥）。                                                       |
+| `opencode.list_cost`      | 按模型价格计算的美元金额，包含高峰时段和长上下文定价。                                              |
+| `opencode.estimated`      | 当 `cost` 是按模型价格估算的金额而非 OpenCode 实际收取的金额时为 `true`。仅在使用你自己的 provider 密钥时设置。 |
+| `opencode.allowance`      | 仅 Go：该请求计入你的[用量限额](../../go/index.md#usage-limits)的金额，以套餐月度限额的美元数表示。 |
+| `opencode.tokens`         | 向你计费的 token。`input` 不包含缓存读取和写入；`output` 包含 `reasoning`。                      |
 
-图片生成会在响应上报告同样的字段；对于流式响应，也会在每张完成的图片上报告累计费用。费用在响应结束时即已确定，先于你的余额或 Go 用量更新。如果你的余额或 Go 限额在请求中途耗尽，实际扣收金额可能低于报告值，但绝不会更高。
+图像生成会在响应上报告相同字段，并在流式响应中每张完成的图像上报告截至当时的费用。费用在响应结束时确定，早于你的余额或 Go 用量更新。如果请求期间你的余额或 Go 限额耗尽，实际扣费可能少于报告金额，但绝不会更多。

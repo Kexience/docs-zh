@@ -1,13 +1,13 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/
-source_hash: sha256:681ef8c90bae67c43b00d13d840588fbb7e9226128e3e85fb098838342893f28
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:94b48bc0f9dfe28833883964edb06f4e5d9d272f3e2757d261c9a599df38c766
+translated_at: 2026-11-22T10:22:17+08:00
+translation_version: 2
 ---
 
-# 概览
+# 构建插件
 
-插件可以修改 OpenCode 的行为并添加新功能。一个插件就是一个包，可以包含 server 部分、TUI 部分、GUI 部分，或任意组合。
+插件修改 OpenCode 的行为并添加新功能。插件是一个包，包含服务端部分、TUI 部分、GUI 部分，或它们的任意组合。
 
 ```ts title=".opencode/plugins/example/index.ts"
 import { Plugin } from "@opencode/plugin"
@@ -20,11 +20,11 @@ export default Plugin.define({
 })
 ```
 
-要迁移现有的 OpenCode 1 插件？请遵循 [V1 插件迁移指南](migrate-v1/index.md)。
+正在迁移现有的 OpenCode 1 插件？请遵循 [V1 插件迁移指南](migrate-v1/index.md)。
 
-## 组成部分
+## 部分
 
-每个部分都是包的一个导出。所有部分的 SDK 都来自唯一的 `@opencode/plugin` 依赖。
+每个部分都是该包的一个导出。每个部分的 SDK 都来自同一个 `@opencode/plugin` 依赖。
 
 ```json title="package.json"
 {
@@ -44,16 +44,16 @@ export default Plugin.define({
 }
 ```
 
-- **Server**（`.` 或 `./server`）借助 `@opencode/plugin` 运行在 OpenCode 服务器中。它添加工具、钩子、集成、命令和 agent。参见 [Server](server/index.md)；Effect API 见 [Effect 插件](effect/index.md)。
-- **TUI**（`./tui`）借助 `@opencode/plugin/tui` 运行在终端 UI 中。参见 [TUI](cli/index.md)。
-- **GUI**（`./gui-experimental`）借助 `@opencode/plugin/gui`，在每个 OpenCode Desktop 窗口中运行其 `setup`，并在桌面应用的主进程中运行其 `main`。参见 [GUI](gui/index.md)。
-- **RPC**（`./rpc`）是一个类型化契约，由 server 部分实现，供其他部分和客户端调用。参见 [RPC](rpc/index.md)。
+- **服务端**（`.` 或 `./server`）使用 `@opencode/plugin` 在 OpenCode 服务端中运行。它添加工具、hooks、集成、命令和 agent。参见[服务端](server/index.md)，或查看 [Effect 插件](effect/index.md)了解 Effect API。
+- **TUI**（`./tui`）使用 `@opencode/plugin/tui` 在终端 UI 中运行。参见 [TUI](cli/index.md)。
+- **GUI**（`./gui-experimental`）使用 `@opencode/plugin/gui`，在每个 OpenCode Desktop 窗口中运行其 `setup`，并在桌面应用的主进程中运行其 `main`。参见 [GUI](gui/index.md)。
+- **RPC**（`./rpc`）是一种类型化契约，由服务端部分实现，供其他部分和客户端调用。参见 [RPC](rpc/index.md)。
 
-插件的 `id` 来自其 server 部分的 `Plugin.define`。只有 GUI 部分而没有 server 部分的包，以包名（或本地目录名）作为 `id`。TUI 部分声明自己的 `id`；GUI 部分不声明，直接沿用插件的。
+插件的 `id` 来自其服务端部分的 `Plugin.define`。包含 GUI 部分但没有服务端部分的包，会以其包名（或本地目录名）作为其 `id`。TUI 部分声明自己的 `id`；GUI 部分不声明，并使用插件的 `id`。
 
 ## 加载
 
-`.opencode/plugins/` 下的插件会自动加载，就像上面的本地示例一样。要加载已发布的包或其他位置的插件目录，请把它们添加到 `opencode.json(c)` 的 `plugins` 中：
+`.opencode/plugins/` 下的插件会自动加载，就像上面的本地示例一样。要从其他位置加载已发布的包或插件目录，请将它们添加到 `opencode.json(c)` 中的 `plugins`：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -77,34 +77,34 @@ export default Plugin.define({
 }
 ```
 
-- 一个条目会加载所有部分。TUI 加载其 server 所加载插件的 TUI 部分，OpenCode Desktop 则加载全局 `opencode.json(c)` 中插件的 GUI 部分。
-- 只含 TUI 部分的包应放入 [`cli.json`](../../cli/plugins/index.md)。
-- 带有 `package.json` 的 `name` 和 `exports` 的本地插件目录，会像已发布的包一样通过它们加载各部分。如果没有这些字段，则按根目录下的文件名加载：`server`（否则用 `index`）、`tui` 和 `rpc`，扩展名为 `.ts`、`.tsx` 或 `.js`；GUI 部分为 `gui-experimental.cjs`（或 `.js`）。
-- 更多加载和配置选项见[配置插件](../../plugins/index.md)。
+- 一个条目会加载所有部分。TUI 会加载其服务端所加载的插件的 TUI 部分，而 OpenCode Desktop 会加载全局 `opencode.json(c)` 中插件的 GUI 部分。
+- 仅包含 TUI 部分的包则应放入 [`cli.json`](../../cli/plugins/index.md)。
+- 对于其 `package.json` 包含 `name` 和 `exports` 的本地插件目录，会像已发布的包一样通过这些字段加载其各部分。如果没有这些字段，则使用其根目录下的文件名：`server`（否则 `index`）、`tui` 和 `rpc`，扩展名为 `.ts`、`.tsx` 或 `.js`，以及 `gui-experimental.cjs`（或 `.js`）。
+- 有关更多加载和配置选项，请参见[配置插件](../../plugins/index.md)。
 
 ## 发布
 
-已发布的插件就是一个 npm 包，带有上面的 `package.json`。它的各部分使用与本地插件相同的默认导出。
+已发布的插件是一个 npm 包，带有上面的 `package.json`。其各部分使用与本地插件相同的默认导出。
 
 ```bash
 npm publish
 ```
 
-- 当其他插件和客户端需要导入你的 [RPC 契约](rpc/index.md)而不加载你的实现时，请导出 `./rpc`。
-- 发布前先构建 GUI bundle，并通过 `files` 把它包含进来。参见[构建 bundle](gui/index.md#build-the-bundle)。
-- 使用与你目标 OpenCode 版本兼容的版本号，并测试已安装的包，而不只是 workspace 链接的副本。当你采用更新的 API 契约时，发布一次兼容的插件更新。
+- 如果其他插件和客户端需要在不加载你的实现的情况下导入你的 [RPC 契约](rpc/index.md)，请导出 `./rpc`。
+- 在发布前构建 GUI 打包产物，并通过 `files` 将其包含进去。参见[构建打包产物](gui/index.md#build-the-bundle)。
+- 使用与你所面向的 OpenCode 发行版兼容的版本，并测试已安装的包，而不只是工作区中链接的副本。当你采用更新的 API 契约时，发布兼容的插件更新。
 
 <CardGroup cols={2}>
-  <Card title="Server" href="/build/plugins/server">
-    在 OpenCode 服务器中添加工具、钩子、集成、命令和 agent。
+  <Card title="Server" href="server/index.md">
+    在 OpenCode 服务端中添加工具、hooks、集成、命令和 agent。
   </Card>
-  <Card title="TUI" href="/build/plugins/cli">
+  <Card title="TUI" href="cli/index.md">
     向终端 UI 添加命令、路由、插槽和 Markdown 渲染器。
   </Card>
-  <Card title="GUI" href="/build/plugins/gui">
+  <Card title="GUI" href="gui/index.md">
     向 OpenCode Desktop 添加面板、命令、设置页面和原生集成。
   </Card>
-  <Card title="RPC" href="/build/plugins/rpc">
-    从 server 部分向其他部分和客户端暴露类型化的方法和事件。
+  <Card title="RPC" href="rpc/index.md">
+    从服务端部分向其他部分和客户端暴露类型化方法和事件。
   </Card>
 </CardGroup>

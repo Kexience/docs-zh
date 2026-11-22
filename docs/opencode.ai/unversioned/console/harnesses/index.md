@@ -1,58 +1,86 @@
 ---
 source_url: https://opencode.ai/docs/console/harnesses/
-source_hash: sha256:11e10188ae973e804c40dfe98e8a4b0e2c8ef89ee6546ce8d2ab82d06948725d
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:6d21c609d537f3e5e82ab22eaa230a2cc70e3346d7bbd49a8db109e73edd6ce9
+translated_at: 2026-11-22T10:22:17+08:00
+translation_version: 2
 ---
 
-# Harnesses
+# 运行框架
 
-Console 可以与 OpenCode 之外的编码 agent 配合使用。把一个 harness 通过 API key 指向 Console 网关，即可使用任何付费模型或 Go 模型，用量会像其他请求一样计入你的工作区。
+Console 可与 OpenCode 之外的其他编码 agent 配合使用。使用 API 密钥将运行框架指向 Console 网关，即可使用任何付费模型或 Go 模型，用量会像其他请求一样计入你的工作区账单。
 
-| Harness | 按量付费 | Go | MCP |
+| Harness                                       | Pay-as-you-go | Go        | MCP |
 | --------------------------------------------- | ------------- | --------- | --- |
-| [Claude Code](claude-code/index.md) | 是 | 是 | 是 |
-| [Codex](codex/index.md) | 是 | 是 | 是 |
-| [Hermes](hermes/index.md) | 内置 | 内置 | 是 |
-| [Pi](pi/index.md) | 内置 | 内置 | 是 |
-| [Raycast](raycast/index.md) | 扩展 | 扩展 | 是 |
+| [Claude Code](claude-code/index.md) | 是            | 是        | 是  |
+| [Codex](codex/index.md)             | 是            | 是        | 是  |
+| [Hermes](hermes/index.md)           | 内置          | 内置      | 是  |
+| [Pi](pi/index.md)                   | 内置          | 内置      | 是  |
+| [Raycast](raycast/index.md)         | 扩展          | 扩展      | 是  |
 
-免费档的聊天模型只能在 OpenCode 内部使用。其他 harness 对这些模型会收到 HTTP `403`，即使持有 Console API key 也一样。请使用付费模型或 Go 订阅。
+免费套餐的聊天模型只能在 OpenCode 内使用。其他运行框架即使持有 Console API 密钥，访问这些模型也会收到 HTTP `403`。请使用付费模型或 Go 订阅。
 
-## 获取 API key
+## Console CLI
 
-harness 使用 Console API key 进行认证。最快的选择是[个人 API key](../api/index.md#personal-api-keys)，它会以你的身份调用模型。
+[Console CLI](https://github.com/anomalyco/opencode-console-cli) 可通过一条命令将运行框架连接到你的工作区。它需要 Node.js 22 或更高版本。
 
-1. 在 [Console](https://opencode.ai/console) 的账号菜单中打开 **Account**。
+| Harness          | Command                                        |
+| ---------------- | ---------------------------------------------- |
+| Claude Code      | `npx @opencode/console setup claude-code`      |
+| Codex            | `npx @opencode/console setup codex`            |
+| Hermes           | `npx @opencode/console setup hermes`           |
+| Pi               | `npx @opencode/console setup pi`               |
+| DeepSeek Harness | `npx @opencode/console setup deepseek-harness` |
+
+浏览器会打开 Console，你可在其中批准登录并选择工作区。随后，运行框架会获得
+
+- 工作区的模型，通过 Console 提供
+- 工作区的策略，在每次工具调用前检查
+- 工作区的 MCP 服务器、技能和指令
+
+CLI 会让运行框架与工作区保持同步，并会自我更新。
+
+如需保留运行框架自身的登录和模型（例如 Claude 或 ChatGPT 订阅），请添加 `--keep-provider`。该运行框架仍会获得工作区的策略、MCP 服务器、技能和指令。此功能适用于 Claude Code、Codex 和 Hermes。
+
+```bash
+npx @opencode/console setup codex --keep-provider
+```
+
+如需手动设置运行框架，或设置 CLI 未覆盖的运行框架，请使用 API 密钥和下面的基础 URL。
+
+## 获取 API 密钥
+
+运行框架使用 Console API 密钥进行身份验证。最快的方式是使用[个人 API 密钥](../api/index.md#personal-api-keys)，它会以你的身份调用模型。
+
+1. 在 [Console](../index.md) 的账户菜单中打开 **Account**。
 2. 在 **Personal API keys** 下，点击 **Add API key**。
 3. 选择工作区，为密钥命名，然后点击 **Create**。
-4. 复制该密钥。它只显示一次。
+4. 复制密钥。它只显示一次。
 
 ```text
 oc_sk_1a2b3c4d5e6f_...
 ```
 
-用量会计入你的[成员预算](../budgets/index.md#member-budgets)。按量付费请使用有额度的工作区的密钥；使用 Go 请使用订阅了 [Go](../go/index.md) 的工作区的密钥。
+用量会计入你的[成员预算](../budgets/index.md#member-budgets)。按量付费请使用来自有额度工作区的密钥；使用 Go 时，请使用来自已订阅 [Go](../go/index.md) 的工作区的密钥。
 
-对于共享机器或 CI，所有者和管理员可以改为创建[服务账号](../api/index.md#service-accounts)密钥，这样用量就不会绑定到某个人。
+对于共享机器或 CI，所有者和管理员可以改为创建[服务账户](../api/index.md#service-accounts)密钥，这样用量就不会与某个人绑定。
 
-## Base URL
+## 基础 URL
 
-按量付费和 Go 由不同的 base URL 提供。请使用与你的方案匹配的那一个。
+按量付费和 Go 使用不同的基础 URL 提供服务。请使用与你的套餐相匹配的那个。
 
-| 方案 | Base URL |
+| Plan          | Base URL                           |
 | ------------- | ---------------------------------- |
-| 按量付费 | `https://opencode.ai/inference` |
-| Go | `https://opencode.ai/inference/go` |
+| Pay-as-you-go | `https://opencode.ai/inference`    |
+| Go            | `https://opencode.ai/inference/go` |
 
-在其后追加你的 harness 所讲 API 的路径。每个 API 都提供所有付费模型和 Go 文本模型：当模型本身讲某个 API 时，Console 会把请求发送到该模型自己的端点，否则进行翻译。
+在基础 URL 后追加运行框架所用 API 的路径。每个 API 都可为所有付费和 Go 文本模型提供服务：当模型支持该 API 时，Console 会将请求发送到模型自己的端点，否则会进行转换。
 
-| API | 路径 |
+| API                     | Path                                            |
 | ----------------------- | ----------------------------------------------- |
-| OpenAI Responses | `/openai/v1/responses` |
-| OpenAI Chat Completions | `/openai/v1/chat/completions` |
-| Anthropic Messages | `/anthropic/v1/messages` |
-| Gemini | `/google/v1beta/models/<model>:generateContent` |
+| OpenAI Responses        | `/openai/v1/responses`                          |
+| OpenAI Chat Completions | `/openai/v1/chat/completions`                   |
+| Anthropic Messages      | `/anthropic/v1/messages`                        |
+| Gemini                  | `/google/v1beta/models/<model>:generateContent` |
 
 ```text
 https://opencode.ai/inference/go/openai/v1/chat/completions
@@ -60,20 +88,20 @@ https://opencode.ai/inference/go/openai/v1/chat/completions
 
 ## 会话
 
-在每次请求中发送一个稳定的会话 ID，这样 Console 可以一致地路由一段对话并复用其提示缓存。Go [要求](../go/index.md#where-can-i-use-it)这样做。
+每次请求都发送稳定的会话 ID，以便 Console 一致地路由对话并复用其提示词缓存。Go [要求提供它](../go/index.md#where-can-i-use-it)。
 
 ```text
 x-opencode-session: ses_...
 ```
 
-Console 也识别 Claude Code、Codex、Hermes 和 Pi 发送的原生会话请求头，因此它们无需额外配置。
+Console 也可识别 Claude Code、Codex、Hermes 和 Pi 发送的原生会话标头，因此这些运行框架无需额外配置。
 
 ## Console MCP
 
-支持 MCP 的 harness 可以通过 Console MCP 服务器管理工作区。它使用带动态客户端注册的 OAuth，因此你从浏览器登录，而不是粘贴密钥。
+支持 MCP 的运行框架可以通过 Console MCP 服务器管理你的工作区。它使用带动态客户端注册的 OAuth，因此你只需在浏览器中登录，而无需粘贴密钥。
 
 ```text
 https://opencode.ai/console/mcp
 ```
 
-每个 harness 页面都说明了如何添加它。当你的工作区启用该服务器时，OpenCode 会自动把它添加为 `opencode_console`，并在首次使用时要求你从浏览器登录。
+每个运行框架页面都会说明如何添加它。当你的工作区启用该服务器时，OpenCode 会自动将其添加为 `opencode_console`，并在首次使用时要求你从浏览器登录。

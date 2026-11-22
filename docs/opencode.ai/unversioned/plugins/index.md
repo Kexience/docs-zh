@@ -1,13 +1,13 @@
 ---
 source_url: https://opencode.ai/docs/plugins/
-source_hash: sha256:7083383f1a149f4887a8cbaa806ae849910391f634368822344315279cd557af
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:e8244263e1f08b84f78a28f6729e9d87751d5b3e360c5027adf0c61b0bb8860a
+translated_at: 2026-11-22T10:22:17+08:00
+translation_version: 2
 ---
 
 # 插件
 
-在 `opencode.json(c)` 中添加已发布的包、带版本号的包、带作用域的包或本地插件目录。
+将已发布的包、带版本的包、作用域包或本地插件目录添加到 `opencode.json(c)`。
 
 ## 配置
 
@@ -33,11 +33,11 @@ translation_version: 1
 }
 ```
 
-相对路径会相对于包含该条目的配置文件进行解析。
+相对路径从包含该条目的配置文件所在位置解析。
 
-配置的本地路径必须是目录。指向单个文件的路径会被跳过。关于 OpenCode 如何在目录中定位各个部分，参见[加载](../build/plugins/index.md#load)。
+配置的本地路径必须是目录。指向单个文件的路径会被跳过。有关 OpenCode 如何在目录中查找各个部分，请参阅[加载](../build/plugins/index.md#load)。
 
-来自各个适用配置文件的插件数组会按优先级从低到高依次合并生效，而不是互相替换。
+来自适用配置文件的插件数组按优先级从低到高应用，而不是相互替换。
 
 ```text
 ~/.config/opencode/opencode.jsonc
@@ -47,7 +47,7 @@ translation_version: 1
 
 ## 发现
 
-OpenCode 还会从每一个已发现的 `.opencode/plugins/` 目录中加载直接的 `.ts` 和 `.js` 文件，以及紧邻的插件包目录。
+OpenCode 还会从每个已发现的 `.opencode/plugins/` 目录中加载直接的 `.ts` 和 `.js` 文件以及直接子级插件包目录。
 
 ```text
 .opencode/
@@ -63,7 +63,7 @@ OpenCode 还会从每一个已发现的 `.opencode/plugins/` 目录中加载直�
 ~/.config/opencode/plugins/
 ```
 
-位于项目根目录 `opencode.json(c)` 旁边的 `plugins/` 目录不会被自动发现；需要显式配置其插件目录，或将其移动到 `.opencode/` 之下。
+项目根目录 `opencode.json(c)` 旁的 `plugins/` 目录不会被自动发现；请显式配置其插件目录，或将其移到 `.opencode/` 下。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -73,7 +73,7 @@ OpenCode 还会从每一个已发现的 `.opencode/plugins/` 目录中加载直�
 
 ## 控制
 
-插件条目按顺序处理。在 ID 或通配符前加 `-` 前缀可将其禁用，使用 `*` 表示所有插件，使用 `.*` 匹配 ID 前缀。后面的 ID 可以重新启用某个插件。
+插件条目按顺序处理。在 ID 或通配符前加 `-` 可禁用它，使用 `*` 表示所有插件，使用 `.*` 匹配某个 ID 前缀。后面的 ID 会重新启用插件。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -81,9 +81,9 @@ OpenCode 还会从每一个已发现的 `.opencode/plugins/` 目录中加载直�
 }
 ```
 
-要禁用添加到新 fork 的提示，请在 `plugins` 中添加 `"-opencode.fork-notice"`。
+要禁用添加到新 fork 的提示，请将 `"-opencode.fork-notice"` 添加到 `plugins`。
 
-有两个内置插件会忽略移除操作，以防止仓库关闭[策略](../policies/index.md)的强制执行：`opencode.config.policy` 和 `opencode.provider.opencode`，后者是用于下发组织策略的 Console 连接。
+两个内置插件会忽略移除操作，以便仓库无法关闭[策略](../policies/index.md)强制执行：`opencode.config.policy` 和 `opencode.provider.opencode`，后者是传递组织策略的 Console 连接。
 
 ## 管理
 
@@ -99,9 +99,13 @@ opencode plugin update opencode-acme-plugin
 opencode plugin remove opencode-acme-plugin@1.2.0
 ```
 
-`plugin check` 会检查服务器端、仅 GUI 和仅 TUI 的包插件是否有更新。`plugin update` 会更新所有过期的包；传入一个已配置的包目标则只检查或更新该包。本地插件和锁定到精确版本的包会被跳过。
+`plugin check` 检查服务端、仅 GUI 和仅 TUI 的包插件是否有更新。`plugin update` 更新所有过时的包；传入已配置的包目标可仅检查或更新该包。本地插件和精确的包修订版本会被跳过。
 
-包安装接受带版本、标签或范围的 npm 名称，以及兼容 npm 的 Git 包规范。Git 仓库可以使用托管快捷方式、HTTPS 或 SSH，包括通过你现有的 Git 凭据可访问的私有仓库。
+当包声明了要跟随的目标时，它会自行更新：`name@latest`、版本范围（如 `name@^1.2.0`、`name@~1.2.0`、`name@1.x` 或 `name@>=1.2.0 <2`）、Git 分支（如 `github:acme/plugin#main`）或 Git `semver:` 范围。OpenCode 会在启动时以及每 24 小时检查一次，安装较新版本并重新加载它。版本范围只会移动到该范围内的版本。如果新版本加载失败，旧版本会继续运行并保持安装状态。
+
+裸名称（`name`）或仓库（`github:acme/plugin`）会停留在其安装的版本上。其他 npm 标签（如 `name@next`）和 Git 标签也是如此。`plugin check` 仍会报告它们的更新，`plugin update` 会安装这些更新。精确版本和提交哈希会被固定。
+
+包安装接受带版本、标签或范围的 npm 名称，以及兼容 npm 的 Git 包规范。Git 仓库可以使用托管平台快捷写法、HTTPS 或 SSH，包括可通过现有 Git 凭据访问的私有仓库。
 
 ```sh
 opencode plugin add @acme/opencode-plugin@latest
@@ -110,11 +114,11 @@ opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
 opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 ```
 
-支持分支、标签、完整的提交哈希以及 npm 的 `::path:` 仓库子目录选择器。本地路径可以直接配置；`plugin add` 不接受 tarball 和 npm 别名目标。
+支持分支、标签、完整提交哈希，以及 npm 的 `::path:` 仓库子目录选择器。请直接配置本地路径；`plugin add` 不接受 tarball 和 npm 别名目标。
 
-## 重载
+## 重新加载
 
-被监视的配置目录下的更改会自动重载。服务器启动时会立即加载已缓存的包插件，在后台安装缺失的包，并检查未锁定版本的 npm 和 Git 插件是否有更新，且不改动已安装的包。精确的 npm 版本和完整的 Git 提交哈希会保持锁定。对未受监视的本地依赖所做的更改可能仍需要重启 OpenCode。
+受监视配置目录下的更改会自动重新加载。服务端启动时会立即加载缓存的包插件，在后台安装缺失的包，并检查未固定的 npm 和 Git 插件是否有更新。精确的 npm 版本和完整的 Git 提交哈希会保持固定。对未监视的本地依赖项的更改可能仍需要重启 OpenCode。
 
 ```sh
 touch .opencode/plugins/concise/index.ts
@@ -123,7 +127,7 @@ opencode service restart
 
 ## 桌面端
 
-导出 `./gui-experimental` 的插件还会为 OpenCode Desktop 添加面板、命令或设置。应用从它运行的服务器加载插件，因此要在每个窗口中使用该插件，请在你的全局 `opencode.json(c)` 中进行配置。
+导出 `./gui-experimental` 的插件还会向 OpenCode Desktop 添加面板、命令或设置。该应用会从自身运行的服务端加载插件，因此请在全局 `opencode.json(c)` 中配置该插件，以便在每个窗口中使用它。
 
 ```jsonc title="~/.config/opencode/opencode.jsonc"
 {
@@ -131,11 +135,11 @@ opencode service restart
 }
 ```
 
-当选择应用自身的服务器时，它们会显示在**设置 > 扩展 > 插件**中。插件的开关只关闭其桌面 UI，**重新加载**会在失败后重新加载它。要关闭整个插件，请在 `plugins` 中添加 `-` 及其 ID，例如 `"-acme"`。
+当选择应用自身的服务端时，**Settings > Extensions > Plugins** 会列出它们。插件的开关只会关闭其桌面端 UI，**Reload** 会在失败后再次加载它。要关闭整个插件，请将 `-` 及其 ID 添加到 `plugins`，例如 `"-acme"`。
 
 ## 终端
 
-仅 TUI 的插件需要单独配置，并且在连接到远程服务器时保持启用。
+仅 TUI 插件单独配置，并在连接到远程服务端时保持活动。
 
 ```json title="cli.json"
 {
@@ -143,6 +147,6 @@ opencode service restart
 }
 ```
 
-<Card title="构建插件" href="/build/plugins">
-  创建插件来添加工具、钩子、集成、命令、agent 以及其他行为。
+<Card title="Build a plugin" href="../build/plugins/index.md">
+  创建可添加工具、hooks、集成、命令、agent 及其他行为的插件。
 </Card>
