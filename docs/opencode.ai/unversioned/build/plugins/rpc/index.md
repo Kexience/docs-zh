@@ -1,12 +1,13 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/rpc/
-source_hash: sha256:dab4e31acc16ea76081ba5c1ad3a6356e861062b5952c6f4f13d2244ac4ba5a5
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:4c0a34f1bc8a97be69f08d2595b4ef1b3909be247732c85bd79c7abc20b5fe90
+translated_at: 2026-11-22T10:22:17+08:00
+translation_version: 2
 ---
-# RPC
 
-插件可以暴露自定义方法和事件，它们在服务器上运行，并可以被其他插件或客户端调用。
+# 插件 RPC
+
+插件可以暴露在服务器上运行的自定义方法和事件，其他插件或客户端可以调用它们。
 
 ## 定义
 
@@ -57,19 +58,19 @@ export const Acme = Rpc.define({
 })
 ```
 
-### 校验
+### 验证
 
-RPC 定义描述了方法、事件和错误的输入与输出形状。它支持两种 schema 格式：
+RPC 定义描述方法、事件和错误的输入输出形状。它支持两种 schema 格式：
 
-- JSON Schema，简单且无需额外依赖。
-- 任何符合 Standard Schema 的校验器
+- JSON Schema，简单且无需依赖。
+- 任何符合 Standard Schema 的验证器
   - Zod
   - Valibot
   - ArkType
 
-### 输入与输出
+### 输入和输出
 
-每个方法都可以为其参数定义一个 `input` schema，为其返回值定义一个 `output` schema。如果方法不接受或不返回值，则可以省略其中之一。
+每个方法可以为其参数定义 `input` schema，为其返回值定义 `output` schema。如果方法不接受或不返回值，可以省略其中任意一个。
 
 ```ts
 search: {
@@ -86,11 +87,11 @@ search: {
 }
 ```
 
-JSON Schema 的值在 TypeScript 中是 `unknown`，因此使用前需要先收窄类型。Standard Schema 则可以推断输入和输出类型。
+在 TypeScript 中，JSON Schema 的值是 `unknown`，因此在使用前需要收窄类型。Standard Schema 会推断输入和输出类型。
 
 ### 错误
 
-在方法上添加 `errors` 映射来声明预期的失败。每个键都会成为错误的 `type`，其 schema 定义该错误的 `data`。
+为方法添加 `errors` 映射来表示预期失败。每个键成为错误的 `type`，其 schema 定义错误的 `data`。
 
 ```ts
 errors: {
@@ -103,13 +104,13 @@ errors: {
 }
 ```
 
-以 `rpc.` 开头的错误名被 OpenCode 保留。
+以 `rpc.` 开头的错误名称由 OpenCode 保留。
 
 ### 事件
 
-把事件添加到顶层的 `events` 映射中。每个事件都有一个 schema，用于描述发送给订阅者的数据。
+将事件添加到顶层 `events` 映射。每个事件都有一个 schema，用于描述发送给订阅者的数据。
 
-事件数据必须是一个对象。没有数据时，请使用空对象 schema：
+事件数据必须是对象。没有数据时使用空对象 schema：
 
 ```ts
 events: {
@@ -123,7 +124,7 @@ events: {
 
 ## 实现
 
-在 `setup` 中注册实现：
+在 `setup` 内注册实现：
 
 ```ts title="src/index.ts"
 import { Plugin } from "@opencode/plugin"
@@ -149,19 +150,19 @@ export default Plugin.define({
 })
 ```
 
-注册 RPC 之后，同一个插件可以通过 `ctx.rpc(Acme)` 调用它。
+注册 RPC 后，同一插件可以通过 `ctx.rpc(Acme)` 调用它。
 
-第二个参数包含用于取消的 `signal`，以及用于声明错误的 `context.error(...)`。你可以返回错误，也可以抛出错误。
+第二个参数包含用于取消的 `signal`，以及用于声明错误的 `context.error(...)`。你可以返回或抛出该错误。
 
-一个插件可以注册多个 RPC。释放（dispose）注册即可将其移除。
+一个插件可以注册多个 RPC。释放注册项会将其移除。
 
 ## 调用
 
-RPC 注册之后，可以通过 HTTP 调用，也可以从其他插件调用。
+RPC 注册后，可以通过 HTTP 或从其他插件调用。
 
 ### HTTP
 
-创建一个 OpenCode 客户端，然后用 `client.rpc` 为该 RPC 创建一个子客户端：
+创建一个 OpenCode 客户端，然后使用 `client.rpc` 为 RPC 创建子客户端：
 
 ```ts
 import { OpenCode } from "@opencode/client"
@@ -177,7 +178,7 @@ const result = await acme.search({ query: "hello" })
 
 ### 插件
 
-插件本身已经有 OpenCode 客户端。例如，TUI 插件可以从 `context.client` 创建同样的 RPC 子客户端：
+插件已经拥有 OpenCode 客户端。例如，TUI 插件可以从 `context.client` 创建相同的 RPC 子客户端：
 
 ```ts title="src/tui.ts"
 import { Plugin } from "@opencode/plugin/tui"
@@ -193,7 +194,7 @@ export default Plugin.define({
 })
 ```
 
-[GUI 插件](../gui/index.md)从 `ctx.client` 读取桌面应用自身服务器的客户端：
+[GUI 插件](../gui/index.md) 从 `ctx.client` 读取桌面应用自身服务器的客户端：
 
 ```tsx title="src/gui.tsx"
 import { Command, Plugin } from "@opencode/plugin/gui"
@@ -213,11 +214,11 @@ export default Plugin.define({
 })
 ```
 
-在调用处读取 `ctx.client`：服务器重启后它会变化。服务器不可达时，每次调用都会拒绝。
+在调用处读取 `ctx.client`：它在服务器重启后会变化。当服务器不可达时，每次调用都会被拒绝。
 
 ### 订阅
 
-用 `events.on` 注册回调，并在不再需要监听时取消订阅：
+使用 `events.on` 注册回调，并在不再需要监听器时取消订阅：
 
 ```ts
 const unsubscribe = acme.events.on("updated", (event) => {
@@ -227,7 +228,7 @@ const unsubscribe = acme.events.on("updated", (event) => {
 unsubscribe()
 ```
 
-要使用异步可迭代对象，请使用 `events.subscribe("updated")`：
+对于异步可迭代对象，使用 `events.subscribe("updated")`：
 
 ```ts
 for await (const event of acme.events.subscribe("updated")) {
@@ -235,11 +236,11 @@ for await (const event of acme.events.subscribe("updated")) {
 }
 ```
 
-事件订阅只在线时有效，断开连接的订阅者会错过事件。
+事件订阅仅限实时，因此断开的订阅者会错过事件。
 
-- 订阅时使用本地名称，例如 `updated`。
-- 接收到的事件类型带有前缀，例如 `rpc.acme.updated`。
-- 每个事件都包含 `data` 和 `location`。
-- 插件卸载会关闭其订阅。
+- 使用本地名称订阅，例如 `updated`。
+- 接收到的类型带有前缀，例如 `rpc.acme.updated`。
+- 每个事件包含 `data` 和 `location`。
+- 插件卸载时会关闭其订阅。
 
-外部客户端会接收到来自所有位置的事件，因此必要时请检查 `event.location`。服务器插件仍然需要被配置并处于运行状态。
+外部客户端会接收来自每个位置的事件，因此需要时请检查 `event.location`。服务器插件仍然需要配置并运行。

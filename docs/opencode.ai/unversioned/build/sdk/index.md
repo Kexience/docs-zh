@@ -1,15 +1,15 @@
 ---
 source_url: https://opencode.ai/docs/build/sdk/
-source_hash: sha256:f07ef149e9fbe8571544d6761aa15581e208e44c8c082b2596cb51d9043194fc
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:cebfd544a5fa8d071060569dc9ffa1577b35ac97d4ccb5b8d2475a92f87c1ba6
+translated_at: 2026-11-22T10:22:17+08:00
+translation_version: 2
 ---
 
-# 概览
+# SDK 概览
 
-`@opencode/sdk` 把 OpenCode 直接托管在你的应用内。与[网络客户端](../client/index.md)不同，它会组装 OpenCode 服务器，并通过内存中的 HTTP 路由器转发 API 调用。它不打开任何 HTTP 监听器，也不在客户端与服务器之间增加网络跳数。
+`@opencode/sdk` 将 OpenCode 直接托管在你的应用内。与[网络客户端](../client/index.md)不同，它会组装 OpenCode 服务端，并通过内存中的 HTTP 路由器路由 API 调用。它不开启任何 HTTP 监听器，也不会在客户端与服务端之间增加网络跳转。
 
-关于 Cloudflare Durable Objects，请参阅 [Cloudflare 指南](cloudflare/index.md)。
+如需用于 Cloudflare Durable Objects，请参阅 [Cloudflare 指南](cloudflare/index.md)。
 
 安装 SDK：
 
@@ -19,7 +19,7 @@ bun add @opencode/sdk
 
 ## 创建宿主
 
-`OpenCode.create()` 返回一个显式持有的宿主。使用 `await using` 来释放它的路由器、Location 服务、fiber 和作用域化的插件注册：
+`OpenCode.create()` 返回一个所有权明确的宿主。使用 `await using` 释放其路由器、Location 服务、纤程以及作用域内的插件注册：
 
 ```ts
 import { OpenCode } from "@opencode/sdk"
@@ -35,13 +35,13 @@ await opencode.sessions.prompt({
 })
 ```
 
-当显式资源管理不可用时，可以显式调用 `await opencode.close()`。
+当显式资源管理不可用时，请显式调用 `await opencode.close()`。
 
-内嵌宿主使用与 `@opencode/client` 相同的 Promise 值、声明的错误、请求选项和 `AsyncIterable` 流。它暴露完整的生成客户端，并为会话组和事件组额外提供 `sessions` 和 `events` 便捷别名。
+嵌入式宿主使用与 `@opencode/client` 相同的 Promise 值、声明错误、请求选项和 `AsyncIterable` 流。它暴露完整的生成客户端，并新增便捷别名 `sessions` 和 `events`，分别对应会话组和事件组。
 
 ## Worktree
 
-Worktree 操作需要 `projectID`。create 和 refresh 会从项目保存的规范检出（canonical checkout）中加载配置和插件。list 只读取保存的清单；remove 会激活规范插件并使用记录的策略，若该策略不可用则失败。
+Worktree 操作需要 `projectID`。创建和刷新会从项目保存的规范检出加载配置和插件。列表只读取已保存的清单；移除会激活规范插件并使用记录的策略，若该策略不可用则失败。
 
 ```ts
 const projectID = session.projectID
@@ -50,7 +50,7 @@ await opencode.worktree.refresh({ projectID })
 await opencode.worktree.remove({ projectID, directory: worktree.directory, force: false })
 ```
 
-refresh 会使用所有可用的策略在已知的检出根目录中发现 worktree。通过[插件的 worktree transform](../plugins/server/index.md#worktrees) 注册自定义策略。
+刷新会使用所有可用策略，在已知检出根目录中发现 worktree。通过[插件的 worktree 转换](../plugins/server/index.md#worktrees)注册自定义策略。
 
 ## 流式事件
 
@@ -60,11 +60,11 @@ for await (const event of opencode.events.subscribe()) {
 }
 ```
 
-通过生成的请求选项传入 `AbortSignal`，或者结束迭代即可取消其响应体。
+通过生成的请求选项传入 `AbortSignal`，或退出迭代以取消其响应体。
 
 ## 自定义
 
-通过注册插件来定制你的 OpenCode 实例。把插件传给 `OpenCode.create()`，在内嵌宿主启动时定制 agent、模型、工具和其他行为：
+通过注册插件来自定义你的 OpenCode 实例。将插件传给 `OpenCode.create()`，以便在嵌入式宿主启动时自定义 agent、模型、工具及其他行为：
 
 ```ts
 import { Plugin } from "@opencode/plugin"
@@ -84,6 +84,6 @@ const plugin = Plugin.define({
 await using opencode = await OpenCode.create({ plugins: [plugin] })
 ```
 
-启动后调用 `await opencode.plugin(plugin)` 可以再注册一个插件。
+调用 `await opencode.plugin(plugin)` 可在启动后注册其他插件。
 
-插件钩子、transform、工具和完整的插件上下文，参见[完整的插件文档](../plugins/server/index.md)。
+有关插件 hooks、转换、工具以及完整的插件上下文，请参阅[完整插件文档](../plugins/server/index.md)。

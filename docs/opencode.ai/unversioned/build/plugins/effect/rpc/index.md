@@ -1,17 +1,17 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/effect/rpc/
-source_hash: sha256:cdd01d7ddc952f3e9391920c53458601ab33850001123f39ce7132c2b3d7974f
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:c6e21e48a9cab2d6fa9077572b11208a803d07e498d35f35decb31565cc8ad38
+translated_at: 2026-11-22T10:22:17+08:00
+translation_version: 2
 ---
 
-# RPC
+# Effect 插件 RPC
 
 Effect 插件可以暴露返回类型化 Effect 和 Stream 的方法与事件。
 
 ## 定义
 
-配合 Effect Schema 使用 `Rpc.define` 来定义 RPC。
+使用 `Rpc.define` 配合 Effect Schema 定义 RPC。
 
 ```ts title="src/rpc.ts"
 import { Rpc } from "@opencode/plugin/rpc"
@@ -38,17 +38,17 @@ export const Acme = Rpc.define({
 
 ### 校验
 
-Effect Schema 会校验值并推断它们的 TypeScript 类型。
+Effect Schema 会校验值并推断其 TypeScript 类型。
 
 ```ts
 input: Schema.Struct({ query: Schema.String })
 ```
 
-同时也支持 JSON Schema 和 Standard Schema。
+也支持 JSON Schema 和 Standard Schema。
 
 ### 输入与输出
 
-`input` 用于方法参数，`output` 用于其返回值。没有值时，两者都可以省略。
+使用 `input` 表示方法参数，使用 `output` 表示其返回值。没有值时，可省略其中任意一个。
 
 ```ts
 search: {
@@ -59,7 +59,7 @@ search: {
 
 ### 错误
 
-把预期的失败添加到 `errors` 中。每个键会成为该错误的 `type`。
+将预期失败添加到 `errors`。每个键都会成为错误的 `type`。
 
 ```ts
 errors: {
@@ -69,7 +69,7 @@ errors: {
 
 ### 事件
 
-把事件添加到顶层的 `events` 映射中。事件数据必须是一个对象。
+将事件添加到顶层 `events` 映射。事件数据必须是对象。
 
 ```ts
 events: {
@@ -111,15 +111,15 @@ export default Plugin.define({
 })
 ```
 
-错误映射会成为每个方法 Effect 的错误类型。使用 `context.error(...)` 创建已声明的错误。
+错误映射会成为每个方法 Effect 的错误类型。使用 `context.error(...)` 创建声明过的错误。
 
 ## 调用
 
-RPC 注册之后，就可以通过 HTTP 或从另一个插件调用它。
+RPC 注册后，即可通过 HTTP 或从另一个插件中调用。
 
 ### HTTP
 
-先创建 Effect 客户端，再创建 RPC 子客户端：
+创建 Effect 客户端，然后创建 RPC 子客户端：
 
 ```ts
 import { OpenCode } from "@opencode/client/effect"
@@ -138,7 +138,7 @@ const result = await Effect.runPromise(program.pipe(Effect.provide(FetchHttpClie
 
 ### 插件
 
-另一个 Effect 插件可以从它的上下文创建本地子客户端：
+另一个 Effect 插件可以从其上下文创建本地子客户端：
 
 ```ts
 import { Effect } from "effect"
@@ -153,7 +153,7 @@ effect: (ctx) =>
 
 ### 订阅
 
-RPC 事件是 Stream。按事件名称订阅，并在一个带作用域的 fiber 中运行 Stream：
+RPC 事件是 Stream。按事件名称订阅，并在作用域 fiber 中运行该 Stream：
 
 {/* prettier-ignore */}
 ```ts
@@ -167,4 +167,4 @@ yield* acme.events.subscribe("updated").pipe(
 )
 ```
 
-订阅是实时的，当 Stream 消费停止时随之关闭。
+订阅仅实时有效，并在 Stream 消费停止时关闭。
