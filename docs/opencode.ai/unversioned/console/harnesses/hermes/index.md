@@ -38,7 +38,7 @@ model:
 
 ## 模型
 
-使用 [Console](../../models/index.md#endpoints) 或 [Go](../../go/index.md#endpoints) 表格中的模型 ID，无需添加前缀。可在会话中用 `/model` 切换模型，或为单次运行指定模型。
+使用 [Console](../../models/index.md#端点) 或 [Go](../../go/index.md#端点) 表格中的模型 ID，无需添加前缀。可在会话中用 `/model` 切换模型，或为单次运行指定模型。
 
 ```bash
 hermes chat --provider opencode-zen --model claude-sonnet-5-5

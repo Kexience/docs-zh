@@ -43,7 +43,7 @@ pi --model opencode-go/kimi-k3
 
 ## 模型
 
-按 `<provider>/<model-id>` 的形式选择模型，ID 取自 [Console](../../models/index.md#endpoints) 或 [Go](../../go/index.md#endpoints) 表格。用 `--list-models` 列出 Pi 已知的模型。
+按 `<provider>/<model-id>` 的形式选择模型，ID 取自 [Console](../../models/index.md#端点) 或 [Go](../../go/index.md#端点) 表格。用 `--list-models` 列出 Pi 已知的模型。
 
 ```bash
 pi --list-models opencode-go

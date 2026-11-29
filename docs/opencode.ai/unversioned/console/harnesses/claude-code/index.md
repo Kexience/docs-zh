@@ -60,7 +60,7 @@ Claude Code 会在 base URL 后面追加 `/v1/messages`，因此不要写这个�
 
 ## 模型
 
-使用 [Console](../../models/index.md#endpoints) 或 [Go](../../go/index.md#endpoints) 表格中的任意模型 ID。在会话中用 `/model` 切换模型，或为单次运行指定一个模型。
+使用 [Console](../../models/index.md#端点) 或 [Go](../../go/index.md#端点) 表格中的任意模型 ID。在会话中用 `/model` 切换模型，或为单次运行指定一个模型。
 
 ```bash
 claude --model gpt-6.1-sol

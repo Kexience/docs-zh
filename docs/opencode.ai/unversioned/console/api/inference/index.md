@@ -39,7 +39,7 @@ Authorization: Bearer <token>
 | OpenAI Decisions        | `/inference/openai/v1/decisions`                          |
 | OpenAI Embeddings       | `/inference/openai/v1/embeddings`                         |
 
-每个模型由一个 API 系列提供服务。请参阅[模型端点](../../models/index.md#endpoints)表，或获取实时列表：
+每个模型由一个 API 系列提供服务。请参阅[模型端点](../../models/index.md#端点)表，或获取实时列表：
 
 ```bash
 curl https://opencode.ai/inference/v1/models
@@ -134,7 +134,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
   }'
 ```
 
-[Go](../go/index.md#endpoints)会在它包含的决策模型和嵌入模型上以 `/inference/go` 下的相同路径提供这些模型。
+[Go](../../go/index.md#端点)会在它包含的决策模型和嵌入模型上以 `/inference/go` 下的相同路径提供这些模型。
 
 ## 费用
 

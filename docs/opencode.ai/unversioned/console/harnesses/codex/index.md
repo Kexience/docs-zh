@@ -56,7 +56,7 @@ wire_api = "responses"
 
 ## 模型
 
-将 `model` 设置为 [Console](../../models/index.md#endpoints) 或 [Go](../../go/index.md#endpoints) 表格中的任意模型 ID。可使用 `--model` 在单次运行中覆盖它。
+将 `model` 设置为 [Console](../../models/index.md#端点) 或 [Go](../../go/index.md#端点) 表格中的任意模型 ID。可使用 `--model` 在单次运行中覆盖它。
 
 ```bash
 codex --model claude-sonnet-5-5

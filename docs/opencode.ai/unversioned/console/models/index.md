@@ -273,7 +273,7 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 - 每个输入都必须符合模型的上下文窗口限制。
 - 与任何推理请求一样，响应会报告 `usage.cost`。请参阅 [Cost](../api/inference/index.md#cost)。
 
-来自不同模型的向量不可比较，因此请使用同一个模型嵌入文档和查询。一个 [connected provider](../api/providers/index.md#endpoints) 会在 `/embeddings` 提供其自己的嵌入模型。
+来自不同模型的向量不可比较，因此请使用同一个模型嵌入文档和查询。一个 [connected provider](../api/providers/index.md#端点) 会在 `/embeddings` 提供其自己的嵌入模型。
 ## 定价
 
 Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 万 tokens** 的价格，图像模型在注明处按每张图片计价。

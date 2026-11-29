@@ -164,7 +164,14 @@ def main():
             changed_any = True
 
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
-    json.dump(snap, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    # 抓取失败的站点（snap 为空）不要覆盖已有基线，否则下次会把整站当成新增/删除
+    merged = {}
+    if not first_run:
+        merged.update(prev)
+    for host, cur in snap.items():
+        if cur or not merged.get(host):
+            merged[host] = cur
+    json.dump(merged, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
     if as_json:
         print(json.dumps(report, ensure_ascii=False, indent=1))

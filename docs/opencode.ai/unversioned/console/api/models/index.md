@@ -122,10 +122,10 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
 | 字段             | 含义                                                                                                                                                                                                                                                |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base_url`       | 为该模型发送请求的位置。OpenCode Models 使用 `https://opencode.ai/inference/...`，Go 使用 `https://opencode.ai/inference/go/...`，连接使用其 Console API URL，即 `https://opencode.ai/inference/custom/<connection_id>`。                          |
-| `sdk.aisdk`      | 该协议的 AI SDK 包，与[模型端点](../../models/index.md#endpoints)表中的相同。                                                                                                                                                                      |
+| `sdk.aisdk`      | 该协议的 AI SDK 包，与[模型端点](../../models/index.md#端点)表中的相同。                                                                                                                                                                      |
 | `sdk.opencodeai` | OpenCode 加载的对应 provider 模块。                                                                                                                                                                                                                 |
 
-你添加的连接上的模型看起来像这样。按 [Providers API](../providers/index.md#endpoints)中所述，追加该协议的路由，例如 `/chat/completions` 或 `/responses`。
+你添加的连接上的模型看起来像这样。按 [Providers API](../providers/index.md#端点)中所述，追加该协议的路由，例如 `/chat/completions` 或 `/responses`。
 
 ```json
 "api": {

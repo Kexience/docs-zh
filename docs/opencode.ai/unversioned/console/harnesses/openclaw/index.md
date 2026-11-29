@@ -61,7 +61,7 @@ openclaw onboard --opencode-go-api-key "$OPENCODE_API_KEY"
 
 ## 模型
 
-用 `<provider>/<model-id>` 选择模型，ID 来自 [Console](../../models/index.md#endpoints)或 [Go](../../go/index.md#endpoints)表。OpenClaw 从 Console 读取模型列表，因此新模型无需更新即可出现。
+用 `<provider>/<model-id>` 选择模型，ID 来自 [Console](../../models/index.md#端点)或 [Go](../../go/index.md#端点)表。OpenClaw 从 Console 读取模型列表，因此新模型无需更新即可出现。
 
 ```bash
 openclaw models list --provider opencode-go
