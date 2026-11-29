@@ -1,8 +1,8 @@
 ---
 source_url: https://openspec.dev/docs/configuration/config-yaml
-source_hash: sha256:6c8ae1caa6e56e609be968f60cc7cb6b653c11bcaa92f8e2b4e277d1c2f63e23
-translated_at: 2026-11-13T09:48:42+08:00
-translation_version: 1
+source_hash: sha256:3f0dccc994bcfb3d918292cecef976323389ccc0e25263c1b1b4edaa45476543
+translated_at: 2026-11-29T10:26:37+08:00
+translation_version: 2
 ---
 
 # 项目配置（config.yaml）
@@ -21,6 +21,7 @@ translation_version: 1
 | `operations` | 映射：操作 → 指引列表 | 否 | 针对 apply 和 archive 工作的建议性指引 |
 | `store` | 字符串 | 否 | 当此 openspec/ 只有配置时使用的兜底 OpenSpec 根目录 |
 | `references` | 列表 | 否 | 其规格会被索引进指令输出的存储库 |
+| `skillsScope` | 字符串：`project` | 否 | 团队把 OpenSpec 的技能保留在此仓库 |
 
 无效字段从不会让命令失败。每个字段单独校验，坏值会被丢弃并给出警告。无法读取或不是合法 YAML 的文件会被忽略并给出警告，但 `openspec validate` 除外——它的退出码为 1，好让 CI 抓到问题。
 
@@ -73,6 +74,10 @@ references:
   - id: billing-specs
     remote: git@github.com:acme/billing-specs.git
 ```
+
+### skillsScope [#skillsscope]
+
+`skillsScope: project` 记录你的团队把 OpenSpec 的技能保存在此仓库。当你在 `openspec update` 中选择 **Keep in this project** 时，它会写入这一行；一旦该文件被提交并拉取，它就不再询问。以后要把该仓库转为[全局技能](../setup.md#move-an-existing-project-to-the-global-skills)，运行 `openspec init --scope global`，它也会移除这一行。手工删除这一行不会移动任何东西：`update` 会再次询问。
 
 ## 示例 [#example]
 

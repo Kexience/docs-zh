@@ -1,8 +1,8 @@
 ---
 source_url: https://openspec.dev/docs/configuration/config-json
-source_hash: sha256:8ac3f6a76640019e10263ebb63d2feba045fb5157f9994ea45eb8406cd739695
-translated_at: 2026-11-13T09:48:42+08:00
-translation_version: 1
+source_hash: sha256:013c4e3ffaabbb3e9931de519749dd9648a18e89ab4f85cebf9fe545e0f3e784
+translated_at: 2026-11-29T10:26:37+08:00
+translation_version: 2
 ---
 
 # CLI 设置（config.json）
@@ -20,6 +20,7 @@ CLI 在 macOS 和 Linux 上把机器级设置保存在 `~/.config/openspec/confi
 | `workflows` | 字符串列表 | 否 | `custom` 配置档安装的工作流列表 |
 | `featureFlags` | 映射：标志 → 布尔值 | 否 | 布尔型功能开关 |
 | `defaultStore` | 字符串 | 否 | 根目录解析时使用的机器级兜底存储库 |
+| `skillsScope` | 字符串：`global` 或 `project` | 否 | `openspec init` 在尚无技能的项目的放置位置 |
 | `openers` | 映射：工具 id → 设置 | 否 | 工作集可在其中打开的工具，以及各工具的启动方式 |
 | `telemetry` | 映射 | 否 | 遥测退出状态、匿名 id，以及首次提示是否已显示 |
 
@@ -42,6 +43,10 @@ CLI 在 macOS 和 Linux 上把机器级设置保存在 `~/.config/openspec/confi
 ### defaultStore [#defaultstore]
 
 根目录解析时使用的机器级兜底存储库 id，只有当 `--store` 参数、本地 `openspec/` 目录和项目的 `store:` 指针都无法确定时才会用到。完整的解析顺序见[根目录解析](../stores.md#where-artifacts-get-created-when-using-stores)。
+
+### skillsScope [#skillsscope]
+
+设置 `openspec config set skillsScope project`，可让本机器上新建的仓库把技能保存在项目内。默认值为 `global`。已带技能的项目会保留原有位置。要切换某个仓库，参见 [setup](../setup.md#install-the-skills-once-for-every-project)。
 
 ### openers [#openers]
 

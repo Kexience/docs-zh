@@ -1,8 +1,8 @@
 ---
 source_url: https://openspec.dev/docs/upgrade-to-2
-source_hash: sha256:9a7c9ae016673344279ac09d44a69729fe01001be3bc2dd392723df73694cd58
-translated_at: 2026-11-13T09:48:42+08:00
-translation_version: 1
+source_hash: sha256:c510b65bb6950450dec702d499adc74eb1d2bf4bf073dfa88970f1c655a294af
+translated_at: 2026-11-29T10:26:37+08:00
+translation_version: 2
 ---
 
 # 升级到 2.0
@@ -124,6 +124,16 @@ git config --global core.symlinks true
 ## 链接 OpenSpec 未支持的工具 [#link-a-tool-that-openspec-doesnt]
 
 大多数工具直接读取 `.agents/skills/`。如果你的工具只读取自己的文件夹，[链接另一个工具](./supported-tools.md#link-another-tool)展示了让它指向共享副本的那一条命令。
+
+## 版本混用的团队 [#teams-on-mixed-versions]
+
+在把某个仓库切换到全局技能之前，先升级团队的 CLI。较早的 CLI 只理解项目技能。如果队友用不同版本面对同一套已安装的技能，每次 update 都会按该 CLI 自己的版本恢复指令。
+
+## 已经全局安装的技能 [#skills-you-already-installed-globally]
+
+**用 `npx skills add` 装过官方技能？** 保留那份安装并运行 `openspec update`。它会按你的配置档刷新内置工作流。
+
+**手工设置过全局技能？** 保存所有修改，并把自定义技能移到各自的名字下。切换前先移除你从仓库指向主文件夹的任何链接。用 `openspec init --scope global --tools <id>` 来设置该工具支持的路径。
 
 ## 继续使用 1.x [#stay-on-1x]
 

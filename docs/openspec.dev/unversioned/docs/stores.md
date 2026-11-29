@@ -1,8 +1,8 @@
 ---
 source_url: https://openspec.dev/docs/stores
-source_hash: sha256:372b7ce0044778e483449a353260aba0a916b834e07e36e1724ae0cc5079e12a
-translated_at: 2026-11-13T09:48:42+08:00
-translation_version: 1
+source_hash: sha256:c9c341374b69d626110911958be11b05734e133b7054a6f97dc2f0c87f639c89
+translated_at: 2026-11-29T10:26:37+08:00
+translation_version: 2
 ---
 
 # 存储库（beta）
@@ -236,10 +236,10 @@ No active changes. Create one with: openspec new change <name> --store team-plan
 
 ```bash
 # inside web-app, at the repository root
-openspec init --tools claude
+openspec init --scope project --tools claude
 ```
 
-- **集成文件**：写入代码仓库。
+- **集成文件**：写入代码仓库。不带 `--scope project` 时，新的设置会把技能装到你的本机，仓库里不会得到任何文件。
 - **`openspec/config.yaml`**：逐字节保留，包括 `store:` 行。
 - **`openspec/specs/` 和 `openspec/changes/`**：不在代码仓库中创建。
 

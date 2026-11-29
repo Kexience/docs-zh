@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|
 | github.com/awesome-opencode/awesome-opencode | unversioned | 1 | 2026-11-18T14:23+08:00 | 2026-11-18T14:23+08:00 | 3 | 已同步 | docs/github.com/awesome-opencode/awesome-opencode/unversioned/index.md |
 | java.testcontainers.org | unversioned | 2 | 2026-11-15T10:21+08:00 | 2026-11-15T10:21+08:00 | 102 | 已同步 | docs/java.testcontainers.org/unversioned/README.md |
-| openspec.dev | unversioned | 1 | 2026-11-13T10:12+08:00 | 2026-11-13T10:01+08:00 | 21 | 已同步 | docs/openspec.dev/unversioned/index.md |
+| openspec.dev | unversioned | 2 | 2026-11-29T10:30+08:00 | 2026-11-29T10:30+08:00 | 22 | 已同步 | docs/openspec.dev/unversioned/index.md |
 | opencode.ai | v2 | 4 | 2026-11-29T10:25+08:00 | 2026-11-29T10:25+08:00 | 74 | 已同步 | docs/opencode.ai/unversioned/README.md |
 | orca.dev | unversioned | 1 | 2026-11-18T17:27+08:00 | 2026-11-18T17:27+08:00 | 2 | 已同步 | docs/orca.dev/unversioned/ways-to-run.md |
 

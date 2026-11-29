@@ -1,8 +1,8 @@
 ---
 source_url: https://openspec.dev/docs/setup
-source_hash: sha256:c86caf9e4413e9b107b24d44242f7544e7f3727917f5688f3fcfb6c0745300ea
-translated_at: 2026-11-13T09:48:42+08:00
-translation_version: 1
+source_hash: sha256:39c5bd94d2cbbdafb18d430f3943753807c1c686bd272b166bb1b01e765a08ad
+translated_at: 2026-11-29T10:26:37+08:00
+translation_version: 2
 ---
 
 # 配置你的项目
@@ -21,13 +21,27 @@ cd <your-project>
 openspec init
 ```
 
-init 会问你在用哪些 AI 工具，为你选中的工具写入工作流文件，并报告结果：
+选择你使用的工具。在新建的项目中，技能会安装到本机全局。要改为保存在项目仓库内，运行 `openspec init --scope project`。
+
+**对安装脚本的破坏性变更。** 在 2.0 中，`openspec init --tools claude` 会把技能文件写入新建的仓库。现在它默认安装到本机。如果你的脚本要为队友或 CI 提交技能，请使用 `openspec init --scope project --tools claude`。
+
+技能安装在本机（默认做法）时：
 
 ```
 OpenSpec Setup Complete
 
 Created: Claude Code
-6 skills in .agents/skills/ (linked from .claude/skills/)
+6 skills in ~/.agents/skills/ for every project on this machine
+Config: openspec/config.yaml (schema: spec-driven)
+```
+
+技能安装在本项目时：
+
+```
+OpenSpec Setup Complete
+
+Created: Claude Code
+6 skills in .agents/skills/ (also in .claude/skills/)
 Config: openspec/config.yaml (schema: spec-driven)
 ```
 
@@ -35,7 +49,7 @@ Config: openspec/config.yaml (schema: spec-driven)
 
 重复运行 init 是安全的：
 
-- 你已设置好的工具会打印 `Refreshed` 而不是 `Created`。
+- 技能保存在项目内时，你已设置好的工具会打印 `Refreshed` 而不是 `Created`。
 - 再次运行 init 并选中新工具，就会添加该工具。
 - `--tools` 参数会跳过选择器（[CLI 参考](./cli.md)）。
 
@@ -123,5 +137,23 @@ openspec update
 ```
 
 重启 Claude Code，然后在其对话中运行 `/openspec-propose`。如果只缺少部分工作流，[更改你的配置档](./profiles.md#expanding-the-set-optional-workflows)。
+
+### 为所有项目安装一次技能 [#install-the-skills-once-for-every-project]
+
+新项目使用本机上的技能。以后要添加工具，运行：
+
+```bash
+openspec init --scope global --tools claude
+```
+
+运行 `openspec update` 可按你的[工作流配置档](./profiles.md)刷新技能。如果你降级了 CLI，update 会安装该版本的指令。
+
+#### 把已有项目迁移到全局技能 [#move-an-existing-project-to-the-global-skills]
+
+1. 保存你对内置技能做的任何修改，并把添加在内置技能文件夹里的文件移出去：update 会整体替换这些文件夹。团队指引请写在 `openspec/config.yaml` 的 `rules` 或 `context` 下，或给自定义技能单独起个名字。
+2. 在终端运行 `openspec update`。选择 **Switch to global**，把技能安装到本机并移除仓库里的副本。若要把技能保留在项目仓库中，就在 **Keep in this project** 上按回车，并提交更新后的 `openspec/config.yaml`，OpenSpec 会把该选择保存为 `skillsScope: project`。其他检出随后会记住这个选择。以后可以用 `openspec init --scope global` 切换。
+3. 如果你切换到了全局，请提交这些删除。队友拉取该提交后，各自在终端运行 `openspec update`，对本机安装技能回答 **Yes**，并选择自己的工具。在脚本或智能体中，他们改为运行 `openspec init --tools <ids>`。
+
+GitHub 托管的 Copilot agent 请保留项目技能：它能读取已提交的文件，但读不到你的主文件夹。只运行 `openspec validate` 的 CI 任务不需要技能。需要安装技能的任务请参见 [OPENSPEC_SKILLS_SCOPE](https://github.com/Fission-AI/OpenSpec/blob/main/docs-lab/reference/configuration/environment-variables.md#openspec_skills_scope)。
 
 设置完成。[快速上手](./quickstart.md)会从这里带你完成第一个变更。

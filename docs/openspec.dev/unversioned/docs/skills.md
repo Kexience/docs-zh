@@ -1,16 +1,20 @@
 ---
 source_url: https://openspec.dev/docs/skills
-source_hash: sha256:ff2d31affad698cd6196725328fb001f7679f5138527c0f7b5864f4bd80fc898
-translated_at: 2026-11-13T09:48:42+08:00
-translation_version: 1
+source_hash: sha256:bb8e8917456eb90d57795c49bb09af8c2ba15cad1afffbaea8af611d3834bb98
+translated_at: 2026-11-29T10:26:37+08:00
+translation_version: 2
 ---
 
 # 技能
+
+每个技能都是一个文件夹。你的智能体先读取其中的 `SKILL.md`。有些技能还有 `references/` 文件夹存放额外细节。只有任务需要时，智能体才会打开引用文件，因此技能可以写得更详细，而不会挤占智能体的上下文。`openspec update` 会让文件夹中的每个文件保持最新。
 
 技能分为两组：
 
 - **Core**：默认安装，是主要的规划循环。
 - **Optional**：只有你通过[配置档](./profiles.md)主动添加时才安装。
+
+`openspec` 路由器不属于这两组。它随每个配置档一起提供。
 
 每个技能都要求项目已经在使用 OpenSpec。在它第一个会写入任何内容的步骤之前，技能会检查是否存在已解析的根目录。不存在时的行为取决于技能是如何被触达的：
 
@@ -21,6 +25,7 @@ translation_version: 1
 
 | 技能 | 职责 | 类型 |
 |---|---|---|
+| [openspec](#openspec) | 路由器。向它提出任何请求，它会回答，或把请求交给合适的技能 | 始终安装 |
 | [openspec-explore](#openspec-explore) | 在想法变成变更提案之前把它想清楚 | Core |
 | [openspec-propose](#openspec-propose) | 一步创建变更提案及其全部规划产物 | Core |
 | [openspec-apply-change](#openspec-apply-change) | 实施变更提案里的任务 | Core |
@@ -35,6 +40,16 @@ translation_version: 1
 | [openspec-onboard](#openspec-onboard) | 通过端到端做一份真实变更提案来学习工作流 | Optional |
 
 下面每个条目都会点名负责下一步的技能。当你的配置档未包含该技能时，安装的文件绝不会提到它：交接会变成等效的 `openspec` 命令，或对你的一句普通请求，而仅为指向缺失技能而存在的那一行根本不会写入。因此你拥有的技能始终交接到你拥有的技能。你得到哪一组由[配置档](./profiles.md)决定。
+
+## openspec [#openspec]
+
+路由器，是 OpenSpec 任何功能的单一入口。当你不知道需要哪个技能时，从这里开始。向它提出任何请求：它会检查你项目的状态，然后回答，或把请求交给负责该事的技能。否则，模型只能靠猜 OpenSpec 的文件夹和命令；路由器把这张地图交给它。
+
+| 契约 | 说明 |
+|---|---|
+| **参数** | 任意内容。一个问题（“add-auth 进展到哪了？”“我该怎么加一个 schema？”）、一个步骤，或按顺序的多个步骤（“验证 add-auth，然后归档它”）。 |
+| **创建** | 它自己不创建任何东西。每个请求都会交给负责的技能（见上表），适用该技能的契约。如果该技能未安装，路由器会用 CLI 完成这一步，并告诉你怎么加装该技能。 |
+| **响应** | 问题会得到现状、下一步，以及你确认后由它运行的提议。工作请求会得到该技能报告的内容。多个步骤会一次运行一个技能，遇到需要你确认的地方就停下。 |
 
 ## openspec-explore [#openspec-explore]
 

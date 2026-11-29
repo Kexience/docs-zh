@@ -1,8 +1,8 @@
 ---
 source_url: https://openspec.dev/docs/cli
-source_hash: sha256:9852474beab52bac9b6afbd29fca866b718fa415b85d7b5e80afcdd39653ac13
-translated_at: 2026-11-13T09:48:42+08:00
-translation_version: 1
+source_hash: sha256:c33e19a8101746b3be611815cb71923355b451417ab8df9999c82638fb6cc276
+translated_at: 2026-11-29T10:26:37+08:00
+translation_version: 2
 ---
 
 # CLI
@@ -112,10 +112,14 @@ openspec init --tools claude
 | `--force` | 不经询问即删除旧版 OpenSpec 布局中的文件。否则交互式运行会先确认清理。 |
 | `--profile <profile>` | 为本次运行覆盖全局配置中的配置档：`core`（标准工作流集合）或 `custom`（保存在全局配置中的工作流）。 |
 | `--no-animation` | 显示静态欢迎界面，而非动画界面。 |
+| `--copilot-cloud`、`--no-copilot-cloud` | 写入（或不写入）GitHub 托管 Copilot agent 所需的文件。它们需要项目内的技能。参见 [GitHub Copilot](./supported-tools.md#github-copilot)。 |
+| `--scope <scope>` | 把技能安装到本机（`global`），或随仓库一起提交（`project`）。 |
+
+不带 `--scope` 时，仓库中已有的技能会保留在项目内。在此类仓库中使用 `--scope global`，会把技能安装到本机，并在不询问的情况下移除仓库副本。对于新安装，`--scope` 优先于 `OPENSPEC_SKILLS_SCOPE`，其次是本机的 `skillsScope` 设置。除非所请求的工具需要项目范围，或你要求托管 Copilot，否则默认是全局。
 
 **输出**
 
-OpenSpec 只写一次技能，写到 `.agents/skills/`。需要这些技能的工具会在自己的文件夹中获得链接。MiniMax Code 则得到自己的副本，位于 `~/.minimax/skills/`：
+技能放在项目内（`--scope project`）时，OpenSpec 只写一次，写到 `.agents/skills/`。需要这些技能的工具会在自己的文件夹中获得链接。Windows 上使用副本。
 
 ```
 ▌ OpenSpec structure created
@@ -124,19 +128,21 @@ OpenSpec 只写一次技能，写到 `.agents/skills/`。需要这些技能的�
 OpenSpec Setup Complete
 
 Created: Claude Code
-6 skills in .agents/skills/ (linked from .claude/skills/)
+6 skills in .agents/skills/ (also in .claude/skills/)
 Config: openspec/config.yaml (schema: spec-driven)
 
 Getting started:
   Start your first change: /openspec-propose "your idea"
 ```
 
-`--tools none` 只创建 `openspec/config.yaml`。在已初始化的项目上，init 会就地重写已安装的文件，摘要显示 `Refreshed: Claude Code` 和 `Config: openspec/config.yaml (exists)`。
+技能安装在本机时，摘要行显示 `6 skills in ~/.agents/skills/ for every project on this machine`，项目中只有 `openspec/`。
+
+`--tools none` 只创建 `openspec/` 文件夹，不设置任何工具。在已初始化的项目上，init 会就地重写已安装的文件，摘要显示 `Refreshed: Claude Code` 和 `Config: openspec/config.yaml (exists)`。
 
 **退出码**
 
 - `0`：设置完成。
-- `1`：`--tools` 或 `--profile` 值无效、非交互式运行未检测到工具且没有 `--tools`，或仅存储库的调用无效。
+- `1`：`--tools`、`--profile` 或 `--scope` 值无效（或 `OPENSPEC_SKILLS_SCOPE` 无效）、非交互式运行未检测到工具且没有 `--tools`、全局安装失败或所选工具都无法使用它，或仅存储库的调用无效。
 
 ## openspec update [#openspec-update]
 
@@ -148,7 +154,9 @@ openspec update --force     # rewrite files even when they're current
 openspec update --dry-run   # list what an update would change, and change nothing
 ```
 
-update 会找出 init 配置过的工具，并将其生成的文件与 CLI 的版本比对。若存在更新的 OpenSpec 版本，它会先提出升级 CLI，然后用升级后的版本重新运行。设置 `OPENSPEC_NO_UPDATE_CHECK=1` 可跳过该检查。
+在终端中运行 update，可把已有项目切换到全局技能。直接回车则保留项目技能。维护者提交删除后，队友在各自的检出中运行 update 来设置自己的工具。没有终端时运行会保持当前范围。
+
+update 会用正在运行的 CLI 刷新已安装的指令，降级后同样如此。待执行的全局刷新会作为一条说明出现在 dry-run 计划中。设置 `OPENSPEC_NO_UPDATE_CHECK=1` 可跳过 CLI 升级提议。
 
 **参数**
 

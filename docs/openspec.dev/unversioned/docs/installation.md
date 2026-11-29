@@ -1,8 +1,8 @@
 ---
 source_url: https://openspec.dev/docs/installation
-source_hash: sha256:f792fd750d39ee14054ffa045f1b847da81f4abed9f72a989e94a9c4a4eabe46
-translated_at: 2026-11-13T09:48:42+08:00
-translation_version: 1
+source_hash: sha256:b6809525c67f22e783ed6ee36ee94a77e5c6b3ca15cdf8a99b263503ef9bc4e7
+translated_at: 2026-11-29T10:26:37+08:00
+translation_version: 2
 ---
 
 # 安装
@@ -57,7 +57,7 @@ curl -fsSL https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/install.md
 node --version
 ```
 
-如果输出 `v22.12.0` 或更高版本，用 npm 安装：
+如果输出 `v22.20.0` 或更高版本，用 npm 安装：
 
 ```npm
 npm install -g @fission-ai/openspec@latest
@@ -216,7 +216,7 @@ openspec version
 openspec update
 ```
 
-当有更新的 CLI 时，[`openspec update`](./cli.md#openspec-update) 会提示，并可以为你安装；该升级每台机器一次。每次运行都会刷新项目生成的技能，这些技能从不自行更新。已是最新的项目会打印 `✓ All 2 tool(s) up to date (v1.7.0)`。
+当有更新的 CLI 时，[`openspec update`](./cli.md#openspec-update) 会提示，并可以为你安装；该升级每台机器一次。每次运行都会刷新技能，这些技能从不自行更新。使用全局技能时，从任意文件夹运行一次即可，它会打印 `✓ The 7 skills for this machine are up to date (v2.1.0)`。技能保存在项目内时，需在每个项目中运行；已是最新的会打印 `✓ All 2 tool(s) up to date (v2.1.0)`。
 
 > [!WARNING]
 > 使用独立安装时，运行 `openspec install` 就地替换你的副本；`openspec update` 会在有更新版本时告诉你。使用 Homebrew 时，运行 `brew upgrade openspec`。使用 Deno 时，带 `-f` 重新运行 [Deno 安装](#deno)；不带它则不会覆盖已安装的命令。使用 Nix 时，用 `nix profile upgrade openspec`。
@@ -244,6 +244,7 @@ npm uninstall -g @fission-ai/openspec
 
 **3. 删除剩余内容，或保留它们。**
 
+- 安装在本机的技能：用 `npx skills remove --global` 移除，选择 `openspec-` 开头的那些；或删除 `~/.agents/skills/` 中的 `openspec-*` 文件夹，以及 `~/.claude/skills/` 这类工具文件夹中的 `openspec-*` 链接。
 - 每个项目生成的智能体文件：`.agents/skills/` 中的 `openspec-*` 技能和 `.openspec-target`，以及 `.claude/skills/` 这类工具文件夹中的 `openspec-*` 链接。[支持的工具](./supported-tools.md)列出了哪些工具会获得链接；MiniMax Code 把技能放在 `~/.minimax/skills`。
 - 更早版本的残留：`CLAUDE.md` 或 `AGENTS.md` 中的标记块（删除该块，保留文件），以及 `~/.codex/prompts` 中的 `opsx-*.md` 提示词。
 - `openspec/` 文件夹：先停一下。`specs/` 和 `changes/archive/` 是你对系统的记录，是纯 Markdown，没有 OpenSpec 也能正常阅读。
