@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/permissions/
-source_hash: sha256:ceb578f112d84ce0d8f9d25775cbb5893db5cfc9ceb3ca9620bf20abb1f0e79b
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:e94f0c1c41e4c0879d9beae9b10931503ce2808418e2eccb488ad78adbe302d9
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # 权限
@@ -115,9 +115,9 @@ V2 的 action 名称是字符串，因此插件可以定义更多 action。内�
 | `question`                    | `*`                                                                             |
 | `webfetch`                    | 请求的 URL                                                                      |
 | `websearch`                   | 搜索查询                                                                        |
-| `experimental_image_generate` | 所选图像模型，形如 `providerID/modelID`，若设置了变体则追加 `#variant`          |
+| `generate_image`              | 所选图像模型，形如 `providerID/modelID`，若设置了变体则追加 `#variant`          |
 | `external_directory`          | 规范化的外部目录边界，通常以 `/*` 结尾                                          |
-| `<server>_<tool>`             | 对于 MCP 工具为 `*`；两个名称中不受支持的字符会被替换为 `_`                     |
+| `<server>_<tool>`             | 对于 MCP 工具为 `*`；两个名称都保留字母、数字、`_` 和 `-`，其他字符替换为 `_`   |
 | `opencode_list_mcp_resources` | MCP 服务器名称                                                                  |
 | `opencode_read_mcp_resource`  | `<server>:<uri>`                                                                |
 | `execute`                     | `*`；一条 deny 规则会移除 Code Mode 并直接列出其工具，同时嵌套工具会执行各自的规则 |
@@ -266,13 +266,15 @@ Agent 规则会追加在全局规则之后，而不是替换全局数组。自�
 shell: git status * → allow
 ```
 
-已保存的批准是持久的、项目范围的 `allow` 规则。它们永远不会覆盖已配置的 `deny`。保存模式由工具自行提议：有的工具提议 `*`，shell 提议命令前缀，skill 和子 agent 提议各自的 ID。请定期审查宽泛的批准项，并移除不再需要的条目。
+已保存的批准是持久的、项目范围的 `allow` 规则。它们永远不会覆盖已配置的 `deny`。保存模式由工具自行提议：有的工具提议 `*`，shell 提议命令前缀，web 抓取提议 URL 的站点（例如 `https://opencode.ai/*`），skill 和子 agent 提议各自的 ID。请定期审查宽泛的批准项，并移除不再需要的条目。
 
 客户端在拒绝时可以附带反馈。非交互式客户端必须自行决定如何处理批准请求；已配置的 `deny` 规则始终强制生效。
 
 ## 策略（Policies）
 
 在这些规则和已保存的批准执行完毕之后，[策略](../policies/index.md)可以对权限检查进行硬性否决。它会把 `allow` 或 `ask` 变成 `deny`，绝不会授予访问权限。
+
+MCP 动作保留连字符，因此名为 `mcp-atlassian` 的服务器提供的工具匹配 `mcp-atlassian_*`，而不是 `mcp_atlassian_*`。
 
 ```jsonc
 {

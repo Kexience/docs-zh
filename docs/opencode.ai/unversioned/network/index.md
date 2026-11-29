@@ -1,22 +1,28 @@
 ---
 source_url: https://opencode.ai/docs/network/
+source_hash: sha256:d768a27a42d716f03caf1f5bc13ed8bbfef8d55afa4bb734cb539a76731f7343
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 1
+---
+
+---
+source_url: https://opencode.ai/docs/network/
 source_hash: sha256:b2e359359258290e5bfab5da70a32996c15ff19f27cdb434cc6b284acb68200e
 translated_at: 2026-11-15T10:07:18+08:00
 translation_version: 2
 ---
 # 网络
 
-设置标准的代理环境变量，并排除回环地址。OpenCode 在 CLI 与其后台服务之间使用本地 HTTP 连接，因此在 CLI 环境中配置了代理时，必须排除回环地址。
+设置标准的代理环境变量即可。OpenCode 在 CLI 与其后台服务之间使用本地 HTTP 连接，CLI 会自动把回环地址排除在代理之外。
 
 ```bash
 export HTTP_PROXY=http://proxy.example.com:8080
 export HTTPS_PROXY=http://proxy.example.com:8080
-export NO_PROXY=localhost,127.0.0.1,::1
 
 opencode
 ```
 
-`HTTP_PROXY` 处理 HTTP 目标，`HTTPS_PROXY` 处理 HTTPS 目标。这两个变量的代理 URL 本身都可以使用 `http://`。`NO_PROXY` 是一个以逗号分隔的主机和地址列表，这些目标会直接连接而不走代理。
+`HTTP_PROXY` 处理 HTTP 目标，`HTTPS_PROXY` 处理 HTTPS 目标。这两个变量的代理 URL 本身都可以使用 `http://`。CLI 在启动时会把 `127.0.0.1`、`localhost` 和 `::1` 加入 `NO_PROXY` 与 `no_proxy`。对其他必须直连的主机，请用 `NO_PROXY` 提供以逗号分隔的列表。
 
 ## 后台服务
 
@@ -25,11 +31,11 @@ opencode
 ```bash
 opencode service set env HTTP_PROXY http://proxy.example.com:8080
 opencode service set env HTTPS_PROXY http://proxy.example.com:8080
-opencode service set env NO_PROXY localhost,127.0.0.1,::1
+opencode service set env NO_PROXY llm.company.example
 opencode service start
 ```
 
-修改受管环境变量会停止正在运行的服务。`service start` 会以新的环境重新启动服务。当 shell 设置了代理时，也要在这个 shell 中保留 `NO_PROXY`，因为受管服务的变量只作用于服务器进程，不作用于 CLI 进程。
+修改受管环境变量会停止正在运行的服务。`service start` 会以新的环境重新启动服务。CLI 所在的 shell 需要自己设置代理变量，因为受管服务的变量只作用于服务器进程，不作用于 CLI 进程。两侧的回环排除都会自动添加。
 
 使用 `service unset env` 移除已持久化的变量：
 
@@ -119,7 +125,6 @@ CERT_SIGNATURE_FAILURE
 ```bash
 HTTP_PROXY=http://proxy.example.com:8080 \
 HTTPS_PROXY=http://proxy.example.com:8080 \
-NO_PROXY=localhost,127.0.0.1,::1 \
 opencode --standalone
 ```
 
@@ -127,7 +132,6 @@ opencode --standalone
 
 ```bash
 HTTPS_PROXY=http://proxy.example.com:8080 \
-NO_PROXY=localhost,127.0.0.1,::1 \
 opencode serve
 ```
 

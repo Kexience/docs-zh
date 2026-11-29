@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/agents/
-source_hash: sha256:51dd27e610b4155b9c6a5bdca11e6e7e481e36e87dccfa05f0714f5d598ae3fe
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:da7e62bc95935069d1deaa14cf882486115590c799a32855cc667683b02b5439
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # Agent
@@ -43,7 +43,7 @@ Use the reviewer subagent to review my current changes.
 .opencode/agents/<name>.md
 ```
 
-OpenCode 会从当前目录向上直到项目根目录发现项目中的 `.opencode` 目录。嵌套路径会成为 agent ID 的一部分：
+OpenCode 会从当前目录一直向上到文件系统根目录发现项目中的 `.opencode` 目录。嵌套路径会成为 agent ID 的一部分：
 
 ```text
 .opencode/agents/team/reviewer.md  →  team/reviewer

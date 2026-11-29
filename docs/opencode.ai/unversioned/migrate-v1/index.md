@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/migrate-v1/
-source_hash: sha256:10ed592e420c62f3686ae455ce54353076cf540e841d539682c24569bd23a727
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:596b0046466b8d70ad8a3a1c300f3137f6a018032a652c6aa6235655c6a795fb
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 从 V1 迁移
@@ -530,6 +530,8 @@ V2 用一个全局终端客户端配置文件取代分层的 V1 `tui.json(c)` �
 终端客户端拥有此文件；后台服务不会加载它。当 `cli.json` 不存在时，首次 V2
 终端客户端启动会迁移受支持的全局 `tui.json` 设置和持久化偏好，同时保持 V1 文件不变。项目本地客户端配置不会迁移，因为 V2 客户端配置是全局的。当前客户端设置参考见
 [CLI 设置](../cli/config/index.md)。
+
+在 `cli.json` 存在之后，对 `tui.json` 的编辑会被忽略。参见[旧版 `tui.json`](../cli/config/index.md#legacy-tuijson)。
 
 ## 插件
 

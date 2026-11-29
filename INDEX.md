@@ -7,7 +7,7 @@
 | github.com/awesome-opencode/awesome-opencode | unversioned | 1 | 2026-11-18T14:23+08:00 | 2026-11-18T14:23+08:00 | 3 | 已同步 | docs/github.com/awesome-opencode/awesome-opencode/unversioned/index.md |
 | java.testcontainers.org | unversioned | 2 | 2026-11-15T10:21+08:00 | 2026-11-15T10:21+08:00 | 102 | 已同步 | docs/java.testcontainers.org/unversioned/README.md |
 | openspec.dev | unversioned | 1 | 2026-11-13T10:12+08:00 | 2026-11-13T10:01+08:00 | 21 | 已同步 | docs/openspec.dev/unversioned/index.md |
-| opencode.ai | v2 | 3 | 2026-11-22T10:24:04+08:00 | 2026-11-22T10:24:04+08:00 | 69 | 已同步 | docs/opencode.ai/unversioned/README.md |
+| opencode.ai | v2 | 4 | 2026-11-29T10:25+08:00 | 2026-11-29T10:25+08:00 | 74 | 已同步 | docs/opencode.ai/unversioned/README.md |
 | orca.dev | unversioned | 1 | 2026-11-18T17:27+08:00 | 2026-11-18T17:27+08:00 | 2 | 已同步 | docs/orca.dev/unversioned/ways-to-run.md |
 
 > `github.com/awesome-opencode/awesome-opencode` 是精选清单仓库（README 由 `data/*.yaml` 自动生成，199 个条目），收录其中三页：`README.md` → `index.md`、`contributing.md`、`code-of-conduct.md`。路径镜像仓库地址，版本目录 `unversioned` 置于其下；上游按 commit `c125252`（2026-11-13）抓取。

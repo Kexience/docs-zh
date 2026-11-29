@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/keybinds/
-source_hash: sha256:42fc2caa8b88bbae905e6d222c75dcfa67db1ffc0d5af6e7467f3612437f728e
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:8970b19885570d7a9897de5eb0b09080802f5470f688330cc78c0d09929c0b77
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # 按键绑定
@@ -197,6 +197,7 @@ translation_version: 1
 | `session.tab.previous_unread`         | `alt+shift+up`          | 切换到上一个未读会话标签页         |
 | `session.tab.close`                   | `<leader>w`             | 关闭当前会话标签页                 |
 | `session.tab.reopen`                  | `ctrl+shift+t`          | 重新打开最近关闭的会话标签页       |
+| `session.find`                        | `<leader>f,super+f`     | 在会话中查找                       |
 | `session.timeline`                    | `<leader>g`             | 显示会话时间线                     |
 | `session.fork`                        | `none`                  | 从消息分叉会话                     |
 | `session.rename`                      | `ctrl+r`                | 重命名会话                         |
@@ -256,6 +257,8 @@ translation_version: 1
 | `agent.cycle`                  | `shift+tab` | 下一个 agent                |
 | `agent.cycle.reverse`          | `none`      | 上一个 agent                |
 | `variant.cycle`                | `ctrl+t`    | 循环切换模型变体            |
+| `speed.cycle`                  | `none`      | 循环切换模型速度            |
+| `speed.list`                   | `none`      | 列出模型速度                |
 | `variant.list`                 | `none`      | 列出模型变体                |
 
 ## 会话导航

@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/effect/
-source_hash: sha256:3bbf226838690f196f54013420baf50a59c2927fa369e8f1d7d7f4cbc7b0534b
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:1917baba7610e48a8bdea685a833ae652255e0c2711b25ea641fb0dd888782fc
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # Effect 插件
@@ -1008,7 +1008,7 @@ effect: (ctx) =>
 
 Effect 工具接受与 Promise 工具相同的 [自由格式输入声明](../server/index.md#freeform-tool-input)。如果模型未声明支持该格式，工具会保留其常规对象输入。
 
-工具有一个包含其有效名称的 `id`；当该 ID 不存在时，`get()` 返回 `undefined`。使用 `update` 和 `remove` 时传入有效工具名称，包括其命名空间（上文的 `acme_greeting`）。命名空间中的点以及工具名称中的不支持字符会变为 `_`。缺失的名称会被忽略；创建工具需要使用 `add` 并提供完整定义。更新会保留名称和命名空间。若要替换 schema 或 options，请赋予新值，而不是修改嵌套值。无效更新会被记录日志，并保留先前的定义不变。
+工具有一个包含其有效名称的 `id`；当该 ID 不存在时，`get()` 返回 `undefined`。使用 `update` 和 `remove` 时传入有效工具名称，包括其命名空间（上文的 `acme_greeting`）。命名空间中的点会变为 `_`，工具名称中除字母、数字、`_` 和 `-` 以外的字符也会变为 `_`。缺失的名称会被忽略；创建工具需要使用 `add` 并提供完整定义。更新会保留名称和命名空间。若要替换 schema 或 options，请赋予新值，而不是修改嵌套值。无效更新会被记录日志，并保留先前的定义不变。
 
 {/* prettier-ignore */}
 ```ts

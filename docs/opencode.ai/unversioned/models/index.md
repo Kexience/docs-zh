@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/models/
-source_hash: sha256:432d25ae6ccf99bab1f3e5dd500a3a28953767016b6911bddceef4f470788c0a
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:cf3627891951113b9854f9ce89b095f7bd7f13afdb5be954180e835779ccd54d
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 模型
@@ -233,7 +233,7 @@ OpenCode 首先应用 provider 值，其次应用模型值，最后应用所选 
 
 OpenCode 识别 `text`、`regex` 和 `lark`。来自 models.dev 的其他格式名称会被忽略，但不会丢弃模型或其工具。如果位于目录模型前面的代理拒绝自由格式工具，请将该模型的 `capabilities.freeform` 设置为 `[]`。
 
-这些是回退假设，而非检测到的能力。已知时请设置准确的 `capabilities` 和 `limit` 值；显式值会替换回退值。添加 `disabled: true` 可将模型从可用目录中隐藏：
+这些是回退假设，而非检测到的能力。已知时请设置准确的 `capabilities` 和 `limit` 值；显式值会替换回退值。自动压缩使用 `limit.input`，并以 `limit.context` 为界；参见[窗口](../compaction/index.md#窗口)。添加 `disabled: true` 可将模型从可用目录中隐藏：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -345,7 +345,7 @@ OpenCode 默认不发送缓存生命周期，因此每个 provider 使用自己�
 }
 ```
 
-Provider 的 `compatibility` 适用于该 provider 的所有模型。模型自身的 `compatibility` 会逐字段覆盖它：OpenCode 从 [models.dev](https://models.dev) 为该模型的 API 发布的值（`reasoningField`、`maxTokensField` 和 `mediaInput`）开始，然后应用模型的配置。未设置的字段保留 provider 包的内置默认值或检测结果。`supportsThinkingBlockBinding` 和 `supportsEffortUpdates` 仅适用于模型级别。
+Provider 的 `compatibility` 适用于该 provider 的所有模型。模型自身的 `compatibility` 会逐字段覆盖它：OpenCode 从 [models.dev](https://models.dev) 为该模型的 API 发布的值（`reasoningField`、`maxTokensField` 和 `mediaInput`，以及当 models.dev 将该 API 标记为支持时的 `supportsEffortUpdates` 和 `supportsSystemUpdates`）开始，然后应用模型的配置。未设置的字段保留 provider 包的内置默认值或检测结果。`supportsThinkingBlockBinding`、`supportsEffortUpdates` 和 `supportsSystemUpdates` 仅适用于模型级别。
 
 | 字段 | 作用 | 读取方 | 取值与默认值 |
 | --- | --- | --- | --- |
@@ -359,6 +359,7 @@ Provider 的 `compatibility` 适用于该 provider 的所有模型。模型自�
 | `cacheFormat` | 端点接受的提示词缓存标记语法。覆盖 provider 的自动断点放置。`alibaba` 会跳过工具定义。 | 所有带提示词缓存标记的 API，包括 OpenAI Chat、Anthropic Messages 和 Bedrock Converse | `anthropic` 或 `alibaba`。未设置时使用 provider 默认值。参见 [提示词缓存](../README.md#prompt-caching)。 |
 | `supportsThinkingBlockBinding` | 要求 API 丢弃先前上下文已发生变化的思考块，而不是拒绝请求。 | Anthropic Messages、Bedrock Converse | `true` 或 `false`。未设置时检测 Claude 5.1 及更高版本。 |
 | `supportsEffortUpdates` | 将推理力度变化作为逐消息更新发送，从而保留提示词缓存。否则，该力度变化会对整个请求生效。 | Anthropic Messages、OpenAI Responses | `true` 或 `false`。未设置时检测 Claude Opus 5、Claude 5.1 及更高版本，以及 GPT-6 及更高版本。 |
+| `supportsSystemUpdates` | 把对话中途添加的 system 消息作为原生 system 消息发送。否则它们会被包装成下一轮用户消息中的文本。 | Anthropic Messages | `true` 或 `false`。未设置时检测 Claude Opus 4.8 以及 Claude 5 及更高版本。 |
 | `mediaInput` | 图片和其他媒体在决策请求中的位置。 | System One | `assets`（从状态引用的图片）、`state`（内联在状态中）或 `root`（顶层的 `images`、`audio` 和 `videos` 列表）。未设置时使用 provider 默认值。 |
 
 ## 本地

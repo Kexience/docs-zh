@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/mcp-servers/
-source_hash: sha256:f2b5da3576afa5fd764a979bc8ce8bafbe39252775f0836af8906f315360d495
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:45bfae5d8a64d138c8b093061c2ce49fa53b92269dc426227dd60fba7755089e
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # MCP 服务器
@@ -123,7 +123,7 @@ opencode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol
 | `disabled` | 否 | 为 `true` 时阻止连接。默认为 `false`。 |
 | `codemode` | 否 | 设为 `false` 可直接暴露工具，而不是通过 Code Mode。默认为 `true`。 |
 | `timeout` | 否 | 每个服务器的超时覆盖。 |
-| `protocol` | 否 | `legacy`（默认）、`auto` 或 `2026-07-28`。参见[协议版本](#协议版本)。 |
+| `protocol` | 否 | `auto`（默认）、`legacy` 或 `2026-07-28`。参见[协议版本](#协议版本)。 |
 | `pool` | 否 | 跨目录共享一条连接。默认为 `false`。参见[共享连接](#共享连接)。 |
 
 用 `{env:NAME}` 做环境变量替换。`$NAME` 之类的 shell 表达式在 JSON 字符串中不会被展开：
@@ -179,7 +179,7 @@ opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_
 | `disabled` | 否 | 为 `true` 时阻止连接。默认为 `false`。 |
 | `codemode` | 否 | 设为 `false` 可直接暴露工具，而不是通过 Code Mode。默认为 `true`。 |
 | `timeout` | 否 | 每个服务器的超时覆盖。 |
-| `protocol` | 否 | `legacy`（默认）、`auto` 或 `2026-07-28`。参见[协议版本](#协议版本)。 |
+| `protocol` | 否 | `auto`（默认）、`legacy` 或 `2026-07-28`。参见[协议版本](#协议版本)。 |
 | `pool` | 否 | 跨目录共享一条连接。默认为 `false`。参见[共享连接](#共享连接)。 |
 
 只有当服务器完全使用 API key 或其他头凭证时才使用 `oauth: false`：
@@ -237,7 +237,7 @@ OpenCode 按以下顺序使用第一个适用的方式向授权服务器表明�
 | --- | --- |
 | 预注册客户端 | 配置了 `oauth.client_id`。 |
 | [Client ID Metadata Document](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#client-id-metadata-documents)（CIMD） | 授权服务器支持 CIMD 和公共客户端，且未设置 `oauth.redirect_uri`。 |
-| [动态客户端注册](https://datatracker.ietf.org/doc/html/rfc7591)（DCR） | 以上都不适用。OpenCode 注册一个客户端，并在之后的登录中复用。 |
+| [动态客户端注册](https://datatracker.ietf.org/doc/html/rfc7591)（DCR） | 以上都不适用。OpenCode 注册一个客户端，并在之后的登录中复用它，监听在注册时所用的端口上。如果该端口已被占用，OpenCode 会重新注册。 |
 
 授权服务器通过其元数据声明支持 CIMD：
 
@@ -294,8 +294,8 @@ https://opencode.ai/oauth/opencode/client.json
 | --- | --- |
 | `client_id` | 预注册的客户端 ID。优先于 CIMD 和 DCR。 |
 | `client_secret` | 机密客户端（confidential client）的密钥，随 token 请求体发送。公共客户端可省略。 |
-| `scope` | 以空格分隔的请求范围。默认为服务器拒绝未认证请求时给出的 scope。 |
-| `callback_port` | 本地回调端口，取值 1 到 65535。默认取 `redirect_uri` 的端口，否则使用一个可用的临时端口。 |
+| `scope` | 以空格分隔的请求范围。默认为服务器拒绝未认证请求时给出的 scope。刷新 token 时，OpenCode 会再次发送已授予的 scope。 |
+| `callback_port` | 本地回调端口，取值 1 到 65535。默认取 `redirect_uri` 的端口，其次是先前登录时注册的客户端的端口，最后使用一个可用的临时端口。 |
 | `redirect_uri` | 预注册的回环 URI，其路径和端口要能到达本地回调监听器。设置它会禁用 CIMD。 |
 | `auth_server_metadata_url` | 授权服务器的 OAuth 或 OpenID Connect 元数据文档 URL。当 MCP 服务器没有发布指明其授权服务器的受保护资源元数据时设置它。 |
 
@@ -339,17 +339,17 @@ opencode mcp logout sentry
 
 ## 协议版本
 
-默认情况下，OpenCode 以经典的 MCP `initialize` 握手打开每个服务器。将某个服务器的 `protocol` 设置好，即可与基于 2026-07-28 修订版构建的服务器通信：
+默认情况下，OpenCode 会为每个服务器探测 2026-07-28 修订版，服务器不支持时回退到经典的 MCP `initialize` 握手。把服务器的 `protocol` 设为 `legacy` 可以跳过探测：
 
 ```jsonc title="opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "servers": {
-      "modern": {
+      "older": {
         "type": "remote",
         "url": "https://mcp.example.com/mcp",
-        "protocol": "auto",
+        "protocol": "legacy",
       },
     },
   },
@@ -358,11 +358,11 @@ opencode mcp logout sentry
 
 | 取值 | 行为 |
 | --- | --- |
-| `legacy` | 默认。发送 `initialize`，支持到 2025-11-25 为止的协议修订版。 |
-| `auto` | 用 `server/discover` 探测 2026-07-28 修订版，服务器不支持时回退到 `legacy`。 |
+| `auto` | 默认。用 `server/discover` 探测 2026-07-28 修订版，服务器不支持时回退到 `legacy`，包括远程服务器以 HTTP 5xx 错误应答探测的情况。 |
+| `legacy` | 发送 `initialize`，支持到 2025-11-25 为止的协议修订版。 |
 | `2026-07-28` | 要求 2026-07-28 修订版。对较旧的服务器连接会失败。 |
 
-探测本地 `legacy` 服务器会额外产生一个短生命周期的进程，并且当服务器忽略未知请求时可能等待整个启动超时，因此请把 `auto` 限定在确实需要的服务器上。
+探测较旧的本地服务器会额外产生一个短生命周期的进程，并且当服务器忽略未知请求时可能等待整个启动超时，因此请对已知早于 2026-07-28 修订版的服务器设置 `legacy`。
 
 ## 共享连接
 
@@ -383,7 +383,7 @@ opencode mcp logout sentry
 }
 ```
 
-- 只有 2026-07-28 修订版上的连接才会被共享。设置了 `pool` 后，未设置的 `protocol` 意味着 `auto`。以更旧修订版应答的服务器，或设置为 `legacy` 的服务器，会保持每个目录一条连接。
+- 只有 2026-07-28 修订版上的连接才会被共享。以更旧修订版应答的服务器，或设置为 `legacy` 的服务器，会保持每个目录一条连接。
 - 只有影响连接的一切因素都匹配时，目录之间才会共享连接：远程服务器的 URL、请求头、OAuth 设置和已登录账号，本地服务器的命令、工作目录和环境变量。超时和 `protocol` 也必须一致。服务器名称不必一致，但登录凭证按名称存储，因此 OAuth 服务器只有在同名下才会共享。
 - 本地服务器只在本机的目录之间共享，不与工作区中的目录共享。跨项目共享需要固定的 `cwd`，例如 `"~"`。没有它就会在每个项目的文件夹中运行，于是每个项目各有一条，OpenCode 会记录警告。
 - 共享连接没有 roots。当工具要求输入时，请求会出现在调用它的那个目录中。

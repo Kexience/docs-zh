@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/server/
-source_hash: sha256:0750ebdab9ad876774096c1d637366b6cf7c90cfebdc2b7df0a10021d42577a4
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:fda3a48e96d6f093fbbd833be9f52ba9633abde2ada953edc0d7e18e2c93b816
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # 服务器端
@@ -177,7 +177,7 @@ const agents = await ctx.agent.list()
 const build = await ctx.agent.get({ agentID: "build" })
 ```
 
-注册一个变换来检查、更新、移除或选择默认 agent。
+注册一个变换来检查、创建、更新、移除或选择默认 agent。
 
 ```ts
 await ctx.agent.transform((editor) => {
@@ -189,6 +189,18 @@ await ctx.agent.transform((editor) => {
     agent.description = "Builds features and fixes bugs"
   })
   editor.remove("legacy")
+})
+```
+
+用 `editor.update` 注册新的 agent。如果该 ID 已存在，则编辑该 agent；否则，OpenCode 会先用 `Agent.Info.default(id)` 创建一个，再运行回调。
+
+```ts
+await ctx.agent.transform((editor) => {
+  editor.update("reviewer", (agent) => {
+    agent.description = "Reviews code for correctness and maintainability"
+    agent.mode = "subagent"
+    agent.system = "Review the proposed changes and report actionable findings."
+  })
 })
 ```
 
@@ -996,7 +1008,7 @@ editor.add({
 await ctx.tool.reload()
 ```
 
-使用 `list()` 和 `get()` 检查编辑器中当前的工具。工具有一个包含其生效名称的 `id`，当该 ID 不存在时 `get()` 返回 `undefined`。使用 `update` 和 `remove` 时要传入生效的工具名称，包括其命名空间（即上面的 `acme_greeting`）。命名空间中的点号和工具名称中不受支持的字符会变成 `_`。缺失的名称会被忽略；创建工具需要通过 `add` 传入完整的定义。更新会保留名称和命名空间。要替换 schema 或选项，请直接赋新的值，而不是修改嵌套值。无效的更新会被记录日志，并保持原有定义不变。
+使用 `list()` 和 `get()` 检查编辑器中当前的工具。工具有一个包含其生效名称的 `id`，当该 ID 不存在时 `get()` 返回 `undefined`。使用 `update` 和 `remove` 时要传入生效的工具名称，包括其命名空间（即上面的 `acme_greeting`）。命名空间中的点号会变成 `_`，工具名称中除字母、数字、`_` 和 `-` 以外的字符也会变成 `_`。缺失的名称会被忽略；创建工具需要通过 `add` 传入完整的定义。更新会保留名称和命名空间。要替换 schema 或选项，请直接赋新的值，而不是修改嵌套值。无效的更新会被记录日志，并保持原有定义不变。
 
 ```ts
 await ctx.tool.transform((editor) => {

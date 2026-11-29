@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/acp/
-source_hash: sha256:698af6b5ba3dad2df3d6bd94478504450b69e3962558ee4c5a84ae95ecd49429
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:ee2fc305158e5978c53a8a4fafe5794f5af59e0357da8dfb99795a2bf5114602
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # ACP
@@ -112,11 +112,13 @@ OpenCode 读取以下客户端能力：
 
 - `cwd` 必须是绝对路径。OpenCode 会以参数无效错误拒绝相对的 `cwd`。
 - `session/load` 会重放已保存的消息。`session/resume` 和 `session/fork` 不会重放。
-- 要加载、恢复或分叉会话，客户端必须把该会话所在目录作为 `cwd` 传入。OpenCode 会以参数无效错误拒绝不同的 `cwd`。
-- `session/list` 每页最多返回 100 个会话。它接受 `cwd` 过滤器和 `cursor`。
+- 要加载、恢复或分叉会话，客户端必须把该会话所在目录作为 `cwd` 传入，或传入同一项目的其他目录，例如某个会话移入 worktree 后它在主检出中的目录。OpenCode 会以参数无效错误拒绝其他 `cwd`，错误的 `data.directory` 为该会话所在目录。
+- `session/list` 每页最多返回 100 个会话。它接受 `cwd` 过滤器和 `cursor`。每个子会话都在 `_meta["opencode/child-session"]` 中带有其 `id`、`parentID` 和 `title`。
+- 当 OpenCode 重命名会话时，例如生成标题之后，它会发送带有新 `title` 的 `session_info_update`。
 - `session/close` 会中断进行中的工作，并将会话与 ACP 进程分离。OpenCode 保留已保存的会话。
 - `session/delete` 会像 `session/cancel` 一样结束进行中的提示，然后移除会话。删除不存在的会话也会成功。
 - 一个会话一次只运行一个提示。当第一个提示仍在进行时，OpenCode 会为第二个 `session/prompt` 返回错误。
+- 如果某个提示失败，错误的 `data` 中带有该失败的 `errorName`。若 provider 发送了 `status` 和 `retryAfterMs`，也会一并带上。
 
 ### 取消
 
@@ -167,8 +169,8 @@ OpenCode 读取以下客户端能力：
 | `image` 带 `data`                                      | 附加到提示。                                                                           |
 | `image` 仅有 `uri`                                     | 作为资源链接处理。                                                                     |
 | `resource` 带 `text`                                   | 在资源的路径或 URI 之后内联该文本。                                                    |
-| `resource` 带 `blob`                                   | 如果有 `mimeType` 则附加，否则丢弃。                                                   |
-| `resource_link` 指向 `file://` URI                     | 附加该文件。如果文件缺失或不可读，则改为发送 Markdown 链接。                           |
+| `resource` 带 `blob`                                   | 附加该资源。没有 `mimeType` 时，从 URI 的文件名推断。                                  |
+| `resource_link` 指向 `file:` URI                       | 附加该文件。如果文件缺失或不可读，则改为发送 Markdown 链接。                           |
 | `resource_link` 指向带 `path` 查询参数的 `zed://` URI  | 附加 `path` 处的文件。                                                                 |
 | `resource_link` 指向其他 URI                           | 发送 Markdown 链接，例如 `[spec](https://example.com/spec.md)`。                       |
 
@@ -180,7 +182,7 @@ audience 来自块的 `annotations`。OpenCode 会拒绝既没有 `data` 也没�
 
 ### 命令
 
-在 `session/new`、`session/load`、`session/resume` 或 `session/fork` 之后，OpenCode 会发送 `available_commands_update`，内容包括该目录的命令和内置的 `compact` 命令。当命令发生变化时，它会再发送一次更新。
+在 `session/new`、`session/load`、`session/resume` 或 `session/fork` 之后，OpenCode 会发送 `available_commands_update`，内容包括该目录的命令、内置的 `compact` 命令以及该目录的技能。当命令或技能发生变化时，它会再发送一次更新。
 
 ```json
 {
@@ -189,11 +191,13 @@ audience 来自块的 `annotations`。OpenCode 会拒绝既没有 `data` 也没�
 }
 ```
 
-如果提示以 `/` 加某个可用命令的名称开头，OpenCode 会运行该命令，其余文本作为参数。以 `/` 开头的其他文本会作为普通提示发送。`/compact` 会运行[压缩](../../compaction/index.md)。
+如果提示以 `/` 加某个可用命令的名称开头，OpenCode 会运行该命令，其余文本作为参数。如果它以 `/` 加某个技能的 ID 开头，OpenCode 会附带该技能发送提示。以 `/` 开头的其他文本会作为普通提示发送。`/compact` 会运行[压缩](../../compaction/index.md)。与命令 ID 相同的技能不会被列出。
+
+如果命令失败，提示会以该命令自身的消息失败，例如它的用法说明，并将 `data.service` 设为 `command`。
 
 ### MCP 服务器
 
-客户端可以在 `session/new`、`session/load`、`session/resume` 和 `session/fork` 上传入 stdio 和 HTTP MCP 服务器。OpenCode 会把它们添加到会话所在目录，有效期是 `opencode acp` 进程的生命周期，因此该目录中的其他会话也能使用它们。OpenCode 会透传 HTTP 头，并且不对这些服务器使用 OAuth。它不宣传基于 SSE 的 MCP，也不支持基于 ACP 的 MCP。
+客户端可以在 `session/new`、`session/load`、`session/resume` 和 `session/fork` 上传入 stdio 和 HTTP MCP 服务器。OpenCode 会把它们添加到会话所在目录，有效期是 `opencode acp` 进程的生命周期，因此该目录中的其他会话也能使用它们。如果 OpenCode 卸载了某个空闲目录，它会在该会话的下一次提示前重新添加这些服务器。OpenCode 会透传 HTTP 头，并且不对这些服务器使用 OAuth。它不宣传基于 SSE 的 MCP，也不支持基于 ACP 的 MCP。
 
 | 情况                             | 行为                                                     |
 | -------------------------------- | -------------------------------------------------------- |
@@ -236,7 +240,7 @@ audience 来自块的 `annotations`。OpenCode 会拒绝既没有 `data` 也没�
 }
 ```
 
-- OpenCode 绝不会发送可能收集机密信息的表单。
+- OpenCode 绝不会发送可能收集机密信息的表单。措辞看似如此的选项，例如“我应该用哪个 API token？”，仍会发送，但不带手填的答案。
 - 如果某个字段除了选项之外还接受手填答案，schema 会增加一个可选的 `<key>_custom` 字符串属性。对于单选，非空的自定义答案会替换所选选项；对于多选，OpenCode 会把它添加到已选项中。
 - 如果用户拒绝或取消表单，OpenCode 会取消该问题。
 
@@ -265,7 +269,7 @@ audience 来自块的 `annotations`。OpenCode 会拒绝既没有 `data` 也没�
 { "stopReason": "end_turn", "usage": { "inputTokens": 1200, "outputTokens": 340, "totalTokens": 1540 }, "_meta": {} }
 ```
 
-在响应之前，OpenCode 会发送来自 [session usage](https://agentclientprotocol.com/rfds/session-usage) RFD 的 `usage_update`。只有当该提示消耗了 token 且 OpenCode 知道模型上下文大小时才会发送。`cost` 是会话的总花费，单位为美元。
+在响应之前，OpenCode 会发送来自 [session usage](https://agentclientprotocol.com/rfds/session-usage) RFD 的 `usage_update`。只有当该提示消耗了 token 且 OpenCode 知道模型上下文大小时才会发送。`cost` 是该会话及其子会话的总花费，单位为美元。
 
 ```json
 { "sessionUpdate": "usage_update", "used": 1540, "size": 200000, "cost": { "amount": 0.012, "currency": "USD" } }

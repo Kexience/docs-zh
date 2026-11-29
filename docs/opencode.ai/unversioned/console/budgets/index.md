@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/budgets/
-source_hash: sha256:c33889512a91d2a2c66ffca5f140e6f1a2e6b73cbe835496278220ae629a87a3
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:e7272e1ac1ccd1e7ca324b9934f0266ca551e29c860ea8afad2e8fddca2c5c91
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # 预算
@@ -80,4 +80,4 @@ Upstream request failed: Policy budget exceeded
 
 每位成员都可以在 **Activity** 中看到自己的支出和限额。打开 **My usage** 查看 **Activity › Overview**，其中包含预算明细和重置日期。
 
-所有者和管理员可以从支出图表打开 **Activity › Usage**。它按天、模型和人员细分费用，**Export usage** 按钮可以把最近 7、30 或 90 天的每日总计下载为 CSV。
+所有者和管理员可以从支出图表打开 **Activity › Usage**。它按天、模型和人员细分费用，**Export usage** 按钮可以把最近 7、30 或 90 天的每日总计下载为 CSV。要从脚本下载同一个文件，请使用 [Usage export API](../api/usage-export/index.md)。

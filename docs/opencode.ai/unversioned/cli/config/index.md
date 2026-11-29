@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/config/
-source_hash: sha256:ee88e96eeb554c139efcf6aa3af589e6fa6706046d409dbe694e62c8370486ef
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:ca36b3918c6c5a3cc45d8dc7dbea69a6aa374c842dc140aa112a9a1b54851cf6
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # 设置
@@ -38,6 +38,16 @@ CLI 设置没有项目级配置文件。添加官方发布的 JSON Schema 以获
 OpenCode 在创建或迁移该文件时会自动加上 `$schema`。TUI 运行期间，合法的编辑会即时生效并重新加载。
 
 未知的设置会被忽略。请保留 `$schema`，这样编辑器才能标出无效的值。
+
+### 旧版 `tui.json`
+
+V1 把终端客户端设置保存在 `tui.json` 中。V2 只在迁移时读取它一次，绝不会把它叠加到 `cli.json` 之上：
+
+- 当 `cli.json` 不存在时，CLI 会用同级全局 `tui.json` 中受支持的设置，以及状态目录中 `kv.json` 里已保存的偏好来创建它。
+- 一旦 `cli.json` 存在，`tui.json` 就会被忽略。之后对它所做的编辑不再生效，你可以保留或删除它。
+- 删除 `cli.json` 后，下次启动会重新执行迁移。
+- 旧版文件永远不会被修改或删除。
+- 只读取全局 `tui.json`。项目本地的 `tui.json` 文件和 `tui.jsonc` 不会被迁移。
 
 ## 内联配置
 

@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/providers/
-source_hash: sha256:b3b18400a1f4f320785fac00adc41dfb03469ac1ab92ac361f08945f17c3ab29
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:c8c59dfd86952c12286ad7b254d0668c0742e63f039d24f4322bf18a51782736
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # Provider
@@ -281,9 +281,9 @@ HTTP 请求最多等待 5 分钟来获取响应 header，流式响应块之间�
 | `modelID` | 发送给 provider 的模型或部署 ID。 |
 | `name` | 显示名称。 |
 | `family` | 用于对相关模型分组的模型族。 |
-| `type` | 模型产出物的类型，如 `chat`、`image` 或 `decision`。默认为 `chat`；只有 chat 模型可用于会话。 |
+| `type` | 模型产出物的类型：`chat`、`decision`、`image`、`video`、`realtime`、`embedding` 或 `transcription`。默认为 `chat`；只有 chat 模型可用于会话。以语音回答的实时模型可用于语音，设为 `disabled: true` 后则不可用。 |
 | `releaseDate` | 发布日期，格式为 `YYYY-MM-DD` 或 `YYYY-MM`。 |
-| `package` | 该模型的运行时覆盖。 |
+| `package` | 该模型的运行时覆盖。转写模型在此声明其转写协议，例如 `@opencode/ai/protocols/openai-transcription`；实时模型不设置，因为语音会话通过其 API 启动。 |
 | `settings` | 模型级的 OpenCode 控制项和包特定的 JSON 设置。 |
 | `headers` | 额外的字符串型请求 header。 |
 | `body` | 额外的 JSON 请求体字段。 |

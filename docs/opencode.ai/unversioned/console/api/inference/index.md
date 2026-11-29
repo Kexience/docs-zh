@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/api/inference/
-source_hash: sha256:a901d4b3e7d50b59736c3f2b3170a36a694dbe8692ad97521d41fb5e38ea45b8
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:a255d939dca5e80c812b19afa046fa9e641ac3bce2e9691c375df60a0587c532
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # Inference API
@@ -35,6 +35,9 @@ Authorization: Bearer <token>
 | OpenAI Responses        | `/inference/openai/v1/responses`                          |
 | Anthropic Messages      | `/inference/anthropic/v1/messages`                        |
 | Gemini                  | `/inference/google/v1beta/models/<model>:generateContent` |
+| System One (decisions)  | `/inference/systemone/v1/systemone`                       |
+| OpenAI Decisions        | `/inference/openai/v1/decisions`                          |
+| OpenAI Embeddings       | `/inference/openai/v1/embeddings`                         |
 
 每个模型由一个 API 系列提供服务。请参阅[模型端点](../../models/index.md#endpoints)表，或获取实时列表：
 
@@ -99,6 +102,39 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-4-argon:
     "contents": [{ "parts": [{ "text": "Say hi" }] }]
   }'
 ```
+
+### System One
+
+`jev-1.14`、`gemini-decision-1` 和 `gpt-6-luna-decision` 等决策模型不生成文本，而是回答关于 `state` 的类型化问题。问题类型和媒体输入参见[决策模型](../../models/index.md#jev)。
+
+```bash
+curl -X POST "https://opencode.ai/inference/systemone/v1/systemone" \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "jev-1.14",
+    "state": "My card was charged twice and I need a refund today",
+    "questions": { "urgent": { "type": "noul", "instructions": "Is this request urgent?" } }
+  }'
+```
+
+这些模型也接受 OpenAI 的 Decisions 格式，端点为 `/inference/openai/v1/decisions`。
+
+### OpenAI Embeddings
+
+`text-embedding-3-small`、`qwen3-embedding-8b` 等嵌入模型使用 Embeddings API。全部模型和选项参见[嵌入模型](../../models/index.md#embedding-models)。
+
+```bash
+curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen3-embedding-8b",
+    "input": "How do I reset my password?"
+  }'
+```
+
+[Go](../go/index.md#endpoints)会在它包含的决策模型和嵌入模型上以 `/inference/go` 下的相同路径提供这些模型。
 
 ## 费用
 

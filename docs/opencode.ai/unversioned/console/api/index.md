@@ -1,13 +1,13 @@
 ---
 source_url: https://opencode.ai/docs/console/api/
-source_hash: sha256:2d82ab1259400011aec1b24a0198fc36e72d435e9f3db04c2b956252ea902178
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:ee07c43af99ea5d689460f0f9b887a88876ddd83591e0e9c81bb5e517340e5c4
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # API 概览
 
-Console API 让你的脚本和集成能够调用模型。每个请求都通过 API key 进行身份认证。
+Console API 让你的脚本和集成能够调用模型并导出用量。每个请求都通过 API key 进行身份认证。
 
 ```bash
 curl --fail-with-body "https://opencode.ai/inference/v1/models" \
@@ -16,9 +16,10 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 
 | API                                 | Endpoints                                   |
 | ----------------------------------- | ------------------------------------------- |
-| [Models](https://opencode.ai/console/api/models)       | `https://opencode.ai/console/api/v1/models` |
-| [Inference](inference/index.md) | `https://opencode.ai/inference/...`         |
-| [Providers](providers/index.md) | `https://opencode.ai/inference/custom/...`  |
+| [Models](models/index.md)       | `https://opencode.ai/console/api/v1/models`       |
+| [Inference](inference/index.md) | `https://opencode.ai/inference/...`               |
+| [Providers](providers/index.md) | `https://opencode.ai/inference/custom/...`        |
+| [Usage export](usage-export/index.md) | `https://opencode.ai/console/api/v2/usage/export` |
 
 ## API keys
 

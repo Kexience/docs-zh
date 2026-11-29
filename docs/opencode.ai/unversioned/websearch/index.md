@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/websearch/
-source_hash: sha256:8dc1098d92e3c09942568d3899551f22674725ae3c98accab4d8328828773470
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:12d929658be8c78db225de0c353b78e71086f4fc264c686f859b99d9ced5270a
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # 网页搜索
@@ -32,6 +32,23 @@ OpenCode 内置五个搜索 provider：
 ```bash
 $ TAVILY_API_KEY=your-key opencode
 ```
+
+### Claude Agent
+
+连接 [Claude Agent](https://opencode.ai/claude-agent) 后，它还会提供一个 ID 为 `claude-agent` 的搜索 provider。它运行 Claude Code 的 WebSearch，因此搜索会算在你的 Claude 套餐内，不需要搜索 API key。所有模型都能使用它，不只是 Claude。
+
+Claude Agent 永远不会被自动选中。请在 `opencode.jsonc` 中选择它：
+
+```jsonc title="opencode.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "websearch": {
+    "provider": "claude-agent",
+  },
+}
+```
+
+WebSearch 返回的页面内容是加密的，因此每次搜索都必须由 Claude 模型执行。Haiku 会执行它，先给出它对结果的简短摘要，随后是链接。搜索使用 Claude Agent provider 的连接设置，以及你的对话上次使用的账号。
 
 ## 选择
 

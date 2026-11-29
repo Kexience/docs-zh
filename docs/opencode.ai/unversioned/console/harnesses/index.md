@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/harnesses/
-source_hash: sha256:6d21c609d537f3e5e82ab22eaa230a2cc70e3346d7bbd49a8db109e73edd6ce9
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:56af2f4a8dc31b0465156d8d7eb94cf2fe14347e5669ed71622e731fbc913654
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 运行框架
@@ -14,6 +14,7 @@ Console 可与 OpenCode 之外的其他编码 agent 配合使用。使用 API �
 | [Claude Code](claude-code/index.md) | 是            | 是        | 是  |
 | [Codex](codex/index.md)             | 是            | 是        | 是  |
 | [Hermes](hermes/index.md)           | 内置          | 内置      | 是  |
+| [OpenClaw](openclaw/index.md)       | 插件          | 内置      | 是  |
 | [Pi](pi/index.md)                   | 内置          | 内置      | 是  |
 | [Raycast](raycast/index.md)         | 扩展          | 扩展      | 是  |
 
@@ -28,6 +29,7 @@ Console 可与 OpenCode 之外的其他编码 agent 配合使用。使用 API �
 | Claude Code      | `npx @opencode/console setup claude-code`      |
 | Codex            | `npx @opencode/console setup codex`            |
 | Hermes           | `npx @opencode/console setup hermes`           |
+| OpenClaw         | `npx @opencode/console setup openclaw`         |
 | Pi               | `npx @opencode/console setup pi`               |
 | DeepSeek Harness | `npx @opencode/console setup deepseek-harness` |
 
@@ -39,7 +41,7 @@ Console 可与 OpenCode 之外的其他编码 agent 配合使用。使用 API �
 
 CLI 会让运行框架与工作区保持同步，并会自我更新。
 
-如需保留运行框架自身的登录和模型（例如 Claude 或 ChatGPT 订阅），请添加 `--keep-provider`。该运行框架仍会获得工作区的策略、MCP 服务器、技能和指令。此功能适用于 Claude Code、Codex 和 Hermes。
+如需保留运行框架自身的登录和模型（例如 Claude 或 ChatGPT 订阅），请添加 `--keep-provider`。该运行框架仍会获得工作区的策略、MCP 服务器、技能和指令。此功能适用于 Claude Code、Codex、Hermes 和 OpenClaw。
 
 ```bash
 npx @opencode/console setup codex --keep-provider
@@ -94,7 +96,7 @@ https://opencode.ai/inference/go/openai/v1/chat/completions
 x-opencode-session: ses_...
 ```
 
-Console 也可识别 Claude Code、Codex、Hermes 和 Pi 发送的原生会话标头，因此这些运行框架无需额外配置。
+Console 也可识别 Claude Code、Codex、Hermes 和 Pi 发送的原生会话标头，而 OpenClaw 自己就会发送 `x-opencode-session`，因此它们都无需额外配置。
 
 ## Console MCP
 

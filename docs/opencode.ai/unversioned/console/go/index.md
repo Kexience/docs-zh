@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/go/
-source_hash: sha256:d8b947e2258ae7b4f49db39bee0c9c4ac3aeba7e7078063a31f0fdddb45e8b3b
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:2cfaf6faa0017f0c5e9c4533963c9a150a0e9ddf87eb2c1f89af548e793d31ad
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # Go
@@ -52,7 +52,7 @@ Go 的运作方式与 OpenCode 中的任何其他 provider 相同。你订阅 Op
 在 **Settings › Privacy** 中，所有者或管理员可以启用：
 
 - **DeepSeek V4.1 Flash 和 V4 Pro：**在 **Regions** 下选择 **Global**。
-- **LongCat 2.5 Free：**在 **Regions** 下选择 **Global**。
+- **LongCat 2.5：**在 **Regions** 下选择 **Global**。
 - **Muse Spark 1.3 Contributor 和 Muse Spark 1.2 Contributor：**打开 **Allow paid endpoints that train on request data**。
 
 各模型的训练和保留条款参见[隐私](../../README.md#privacy)。
@@ -82,7 +82,9 @@ OpenCode Go 专为 [OpenCode](../../README.md) 和其他会产生类似类型请
 3. 为每个对话在 `x-opencode-session` 中发送稳定的 session ID，以便我们优化路由和
    提示词缓存。
 
-参见 [Harnesses](../harnesses/index.md) 了解如何在 Claude Code、Codex、Hermes、Pi 和 Raycast 中设置 Go。
+[决策](#决策模型)和[嵌入](#嵌入模型)请求不需要 `x-opencode-session`，因此任何客户端，例如 RAG 库、记忆 provider 或脚本，都可以用你的 Go key 调用它们。
+
+参见 [Harnesses](../harnesses/index.md) 了解如何在 Claude Code、Codex、Hermes、OpenClaw、Pi 和 Raycast 中设置 Go。
 
 ### 已验证的客户端
 
@@ -97,7 +99,9 @@ OpenCode Go 专为 [OpenCode](../../README.md) 和其他会产生类似类型请
 | **ZCode**         | Go 识别其原生 session header。我们关于 [`x-opencode-session` 的请求](https://github.com/zai-org/feedback/issues/492)仍然开放，但已不再需要发送该特定 header。                                   |
 | **Pi**            | 当前构建会为 OpenCode 发送 session 信息。请更新较旧的安装。                                                                                                                                                           |
 | **jcode**         | 更新到 **v0.81.6 或更高版本**，其中包含[session header 修复](https://github.com/1jehuang/jcode/issues/1167)。                                                                                                                     |
+| **OpenClaw**      | 当前构建会在 Go 请求中发送 `x-opencode-session`。浏览器登录需要 **2026.11.7 或更高版本**。                                                                                                                                  |
 | **Kilo Code CLI** | 包含 [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) 的构建恢复了 OpenCode session headers。此修复覆盖 CLI，而非 VS Code 扩展。参见 [issue #13723](https://github.com/Kilo-Org/kilocode/issues/13723)。 |
+| **MiMo Code**     | 更新到 **v0.1.16 或更高版本**，它会在 Go 请求中发送 `x-opencode-session`（[PR #2655](https://github.com/XiaomiMiMo/MiMo-Code/pull/2655)）。                                                                                  |
 
 ### 已知有问题的客户端
 
@@ -108,7 +112,6 @@ OpenCode Go 专为 [OpenCode](../../README.md) 和其他会产生类似类型请
 | **DeepSeek Harness**    | 某些模型路径上会到达 session 信息，但其他路径上缺失。我们识别其原生 header；剩余工作是在所有适配器上发送它。[Discussion #5495](https://github.com/deepseek-ai/deepseek-harness/discussions/5495)。 |
 | **GitHub Copilot Chat** | 自动 session header 支持已在 [VS Code issue #334186](https://github.com/microsoft/vscode/issues/334186) 中请求。                                                                                                                           |
 | **Kimi Code**           | [issue #3506](https://github.com/MoonshotAI/kimi-code/issues/3506) 中的 session header 请求已关闭，原因是未计划。                                                                                                                            |
-| **MiMo Code**           | [Issue #2317](https://github.com/XiaomiMiMo/MiMo-Code/issues/2317) 已关闭，且 [PR #2327](https://github.com/XiaomiMiMo/MiMo-Code/pull/2327) 已关闭且未合并。                                                                            |
 
 ## 使用限额
 
@@ -131,7 +134,7 @@ Go 响应会报告每个请求在 [`opencode.allowance`](../api/inference/index.
 
 **Gemini 4 Argon：**50% 折扣适用于截至 2026 年 11 月 30 日。
 
-**GLM-5.3：**更高的使用限额适用于截至 2026 年 11 月 22 日。
+**HungerG Free：**限时免费。
 
 ### 预估请求数
 
@@ -189,7 +192,62 @@ Go Teams 默认开启 **Extra Usage**，你可以在 **Go** 页面关闭或重�
 curl https://opencode.ai/inference/go/v1/models
 ```
 
-参见[模型列表 API](https://opencode.ai/console/api/models)了解响应中的每个字段，包括 Go 的月度使用限额。
+参见[模型列表 API](../api/models/index.md)了解响应中的每个字段，包括 Go 的月度使用限额。
+
+### 决策模型
+
+决策模型不生成文本，而是回答关于 `state` 的类型化问题。用你的 Go key 把与 [Console 模型](../models/index.md#jev)相同的 System One 请求发到 `https://opencode.ai/inference/go/systemone/v1/systemone`：
+
+```bash
+curl https://opencode.ai/inference/go/systemone/v1/systemone \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "jev-1.14",
+    "state": "My payments have failed for three days and I am losing sales.",
+    "questions": {
+      "is_urgent": {
+        "type": "noul",
+        "instructions": "Does this request require urgent attention?"
+      }
+    }
+  }'
+```
+
+| 模型 | 模型 ID | 输入 | 输出 | 缓存读取 | 缓存写入 |
+| --- | --- | --- | --- | --- | --- |
+| Jev 1.14 | jev-1.14 | $0.042 | 免费 | - | - |
+| Gemini Decision 1 | gemini-decision-1 | $0.10 | 免费 | - | - |
+| GPT 6 Luna Decision（≤ 272K tokens） | gpt-6-luna-decision | $0.10 | 免费 | $0.01 | $0.125 |
+| GPT 6 Luna Decision（> 272K tokens） | gpt-6-luna-decision | $0.20 | 免费 | $0.02 | $0.25 |
+
+- 价格按每 1M tokens 计。
+- OpenAI 的 Decisions 格式请求可在 `https://opencode.ai/inference/go/openai/v1/decisions` 使用。
+- 问题类型见 [Jev](../models/index.md#jev)，`state` 中的图像、音频、视频和 PDF 见 [GPT 6 Luna Decision 与 Gemini Decision 1](../models/index.md#gpt-6-luna-decision-与-gemini-decision-1)。
+
+### 嵌入模型
+
+嵌入模型把文本转换为向量。用你的 Go key 在 OpenAI 的 Embeddings API 上调用它们：`https://opencode.ai/inference/go/openai/v1/embeddings`：
+
+```bash
+curl https://opencode.ai/inference/go/openai/v1/embeddings \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "text-embedding-3-small",
+    "input": ["hello world", "goodbye"]
+  }'
+```
+
+| 模型 | 模型 ID | 输入 |
+| --- | --- | --- |
+| text-embedding-3-small | text-embedding-3-small | $0.02 |
+| Qwen3 Embedding 8B | qwen3-embedding-8b | $0.01 |
+| Gemini Embedding 2 | gemini-embedding-2 | $0.20 |
+
+- 价格按每 1M 输入 tokens 计。
+- 请求还接受 `dimensions` 和 `encoding_format`。参见[嵌入模型](../models/index.md#embedding-models)。
+
 ### 用法
 
 查看你的[用量限制](../../README.md#usage-limits)已使用了多少，例如在你自己的客户端中展示它们：
@@ -241,7 +299,7 @@ curl https://opencode.ai/inference/go/v1/usage \
 | Kimi K3.1 Pro              | 0 天           |
 | Kimi K3                    | 0 天           |
 | Kimi K2.7 Code             | 0 天           |
-| LongCat-2.0                | 0 天           |
+| LongCat 2.5                | 0 天           |
 | MiMo-V2.6-Pro              | 0 天           |
 | MiMo-V2.6-Flash            | 0 天           |
 | Qwen4 Max                  | 0 天           |
@@ -260,7 +318,6 @@ curl https://opencode.ai/inference/go/v1/usage \
 | Step 5 Preview             | 0 天           |
 | Beam Free                  | 30 天          |
 | Iceman Contributor Free    | 非 ZDR         |
-| LongCat 2.5 Free           | 0 天           |
 | Hy4 flash Free             | 0 天           |
 
 - **Grok 4.7：** ZDR 会禁用依赖存储数据的重要 API 功能，包括有状态的 Responses API、Files and Collections，以及 Batch API。[了解更多](https://docs.x.ai/developers/faq/security#what-is-zero-data-retention-zdr)。
@@ -270,8 +327,9 @@ curl https://opencode.ai/inference/go/v1/usage \
 - **Muse Spark 1.3 Contributor：** 大幅折扣的 token 定价，以换取使用你的提示词和补全内容来训练未来的 Meta 模型。可用性仅限于 Meta [地理使用政策](https://ai.developer.meta.com/legal/geographic-use-policy)允许的地区。[了解更多](https://dev.meta.ai/docs/pricing-rate-limits#contributor-tier)。
 - **Muse Spark 1.2 Contributor：** 大幅折扣的 token 定价，以换取使用你的提示词和补全内容来训练未来的 Meta 模型。可用性仅限于 Meta [地理使用政策](https://ai.developer.meta.com/legal/geographic-use-policy)允许的地区。[了解更多](https://dev.meta.ai/docs/pricing-rate-limits#contributor-tier)。
 - **Iceman Contributor Free：** 限时免费，以换取使用你的提示词和补全内容来改进模型。
-- **LongCat 2.5 Free：** 托管在中国。需要在工作区隐私设置中选择 **Global** 区域。
-- **DeepSeek：** ZDR 协议每月续签。当前协议有效期至 2026 年 11 月 30 日。
+- **HungerG Free：** 限时免费。不进行数据训练：你的提示词和补全内容不会被用于训练模型。
+- **LongCat 2.5：** 托管在中国。需要在工作区隐私设置中选择 **Global** 区域。
+- **DeepSeek：** ZDR 协议每月续签。当前协议有效期至 2026 年 12 月 31 日。
 
 ## 背景
 

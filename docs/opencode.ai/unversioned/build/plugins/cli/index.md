@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/cli/
-source_hash: sha256:fdb6719fb7d2906dc587811e01d13d4c40de1dbac559b91e1092b42eef032174
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:d1ee73203bbc7ec4c2a03dc1cb13443ad13830587a850772c204dafea2639088
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 构建 TUI 插件
@@ -411,10 +411,9 @@ await context.ui.dialog.select({
 - 按 Escape、调用 `clear()` 或显示另一个对话框会将 promise resolve 为 `undefined`。
 - 不要绑定 `ctrl+n` 或 `ctrl+p`。对话框将它们保留用于导航，并且其自身的绑定优先。
 
-自定义 JSX 对话框可以设置自身尺寸并自行关闭。
+自定义 JSX 对话框可以设置自身尺寸并自行关闭。要在 `show` 之后调用 `set`：显示对话框会把它重置为 `medium` 且不居中。`medium`、`large` 和 `xlarge` 分别宽 60、88 和 116 列。
 
 ```tsx
-context.ui.dialog.set({ size: "large", centered: true })
 context.ui.dialog.show(
   () => (
     <box>
@@ -423,6 +422,7 @@ context.ui.dialog.show(
   ),
   () => console.log("closed"),
 )
+context.ui.dialog.set({ size: "large", centered: true })
 context.ui.dialog.clear()
 ```
 
@@ -621,8 +621,8 @@ const displayPath = context.ui.format.path(context.location?.directory ?? "/home
     "@opencode/plugin": "latest"
   },
   "peerDependencies": {
-    "@opentui/core": ">=0.6.6",
-    "@opentui/solid": ">=0.6.6",
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
     "solid-js": ">=1.9.0"
   }
 }

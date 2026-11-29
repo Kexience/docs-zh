@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/web/
-source_hash: sha256:1a9489fc02d9c4df30dfabfa6e4c652917422d7db916b407aeb33de2a5b124e5
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:0420564ccf7e9c38f9ae4817284d1a7eceb985a7a176bfe863365f126e0250f6
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # Web
@@ -132,3 +132,23 @@ $ OPENCODE_PASSWORD="a-long-secret" opencode --server http://127.0.0.1:4096
 ```bash
 $ curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info
 ```
+
+`opencode service set password` 只作用于被管理的后台服务。`opencode serve` 会读取 `OPENCODE_PASSWORD`，否则每次启动都会生成新密码。
+
+### Docker
+
+每次发布都会向 `ghcr.io/anomalyco/opencode` 推送镜像，并以版本号打标签。镜像的入口点是 `opencode`，它会启动 TUI，因此要传入 `serve`。请绑定到 `0.0.0.0`：默认的 `127.0.0.1` 只能在容器内部访问。
+
+```bash
+$ docker run -d --name opencode -p 4096:4096 \
+    -e OPENCODE_PASSWORD="a-long-secret" \
+    -e ANTHROPIC_API_KEY \
+    -v opencode-data:/root/.local/share/opencode \
+    -v opencode-config:/root/.config/opencode \
+    -v "$PWD":/workspace -w /workspace \
+    ghcr.io/anomalyco/opencode:<version> serve --hostname 0.0.0.0 --port 4096
+```
+
+- 设置 `OPENCODE_PASSWORD`，让密码在重启后保持不变。
+- 挂载数据目录 `/root/.local/share/opencode`。它保存着包含你会话的数据库，否则它们会随容器一起丢失。挂载配置目录 `/root/.config/opencode` 以保留全局配置。
+- 用 `curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info` 检查是否就绪。

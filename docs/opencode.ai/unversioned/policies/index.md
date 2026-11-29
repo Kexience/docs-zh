@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/policies/
-source_hash: sha256:2449b81f437023120037eea09cbc51ebe14bed5228b484f066d97028cd0a4fcc
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:18f0dd8752b4fbb2f2b7ad0f8039a6b01f95c44030b28512282a00ae88501a31
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 策略
@@ -262,7 +262,7 @@ Blocked by Acme's policy
 
 | 事件                        | 结果                                               |
 | --------------------------- | -------------------------------------------------- |
-| Console 策略变更            | 在下次获取时应用，大约每分钟一次                   |
+| Console 策略变更            | 在下次获取时应用，大约每五分钟一次                 |
 | 切换到另一个工作区          | 语句替换为该工作区的语句                           |
 | 断开连接                    | 语句被清除                                         |
 | Console 无法访问            | 该连接的最后一批语句继续保持生效                   |

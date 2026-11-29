@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/themes/
-source_hash: sha256:2f32104e63edf4fa6160d2719842078f89596678e3de922b158828cdac1abc7f
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:87458758d73aa7ea7b8b41f2a2c6b9f38d4e0cb4fa15f8cf268651f5ca4b8115
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 主题
@@ -215,8 +215,8 @@ OpenCode 仅读取 `.json` 文件。距离当前目录更近的主题会替换�
 
 | 组           | 用途                                                          |
 | ------------ | ------------------------------------------------------------- |
-| `text`       | 基础、弱化、淡化、操作、表单字段和反馈文本                    |
-| `background` | 基础、表面、操作、表单字段和反馈填充                          |
+| `text`       | 基础、弱化、淡化、选中、操作、表单字段和反馈文本              |
+| `background` | 基础、选中、表面、操作、表单字段和反馈填充                    |
 | `border`     | 边框                                                          |
 | `scrollbar`  | 滚动条                                                        |
 | `diff`       | 新增、删除、上下文、高亮和行号颜色                            |

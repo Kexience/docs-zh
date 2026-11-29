@@ -1,5 +1,12 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/migrate-v1/
+source_hash: sha256:cf59c0ce11aa5162751f9eecb150b3bc27decbd3e2a6024eccf8518de3bd477c
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 1
+---
+
+---
+source_url: https://opencode.ai/docs/build/plugins/migrate-v1/
 source_hash: sha256:4f91d15e16a0372843c1ea0d814081546ddee9e1f02611c97517e8d82a279756
 translated_at: 2026-11-13T21:30:00+08:00
 translation_version: 1
@@ -88,7 +95,31 @@ V2 上下文既是 OpenCode 客户端，也是插件 API。大多数操作按领
 
 `ctx.location` 描述的是该插件实例加载时所在的位置，而不是该插件可能观察到的每个会话或事件的位置。当这个区别很重要时，请直接读取会话或事件数据。
 
-上下文暴露的领域远多于表中列出的这些，还包括目录（catalogs）、命令、集成、MCP 服务器、references、技能、存储、VCS、worktree 和 web 搜索。请参阅[完整的插件上下文](../server/index.md#api)。
+上下文暴露的领域远多于表中列出的这些，还包括命令、集成、MCP 服务器、references、技能、存储、VCS、worktree 和 web 搜索。请参阅[完整的插件上下文](../server/index.md#api)。
+
+### 迁移 catalog 领域
+
+较早的插件构建通过 `ctx.catalog` 发布 provider 和模型。OpenCode 现在把 `ctx.provider` 和 `ctx.model` 作为独立领域暴露，因此调用 `ctx.catalog.transform` 的插件会加载失败。
+
+| 旧的 catalog API | 当前对应写法 |
+| --- | --- |
+| `ctx.catalog.transform(draft => …)` | `ctx.provider.transform(editor => …)` 与 `ctx.model.transform(editor => …)` |
+| `draft.provider.update(id, fn)` | `ctx.provider` 上的 `editor.update(id, fn)` |
+| `draft.model.update(providerID, modelID, fn)` | `ctx.model` 上的 `editor.update(providerID, modelID, fn)` |
+| `ctx.catalog.reload()` | `ctx.provider.reload()` 与 `ctx.model.reload()` |
+
+```ts
+await ctx.provider.transform((editor) => {
+  editor.update("acme", (provider) => {
+    provider.headers = { ...provider.headers, "x-company": "engineering" }
+  })
+  editor.models.update("acme", "reasoner", (model) => {
+    model.name = "Acme Reasoner"
+  })
+})
+```
+
+完整的编辑器 API 见 [Providers](../server/index.md#providers) 与 [Models](../server/index.md#models)。
 
 ## 在 `setup` 中注册钩子
 

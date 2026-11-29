@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/rpc/
-source_hash: sha256:4c0a34f1bc8a97be69f08d2595b4ef1b3909be247732c85bd79c7abc20b5fe90
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:7eb60871ba217929f31e8e7cd4446452e336f42de6bd471ab9b8db3cffa62efb
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 插件 RPC
@@ -70,7 +70,16 @@ RPC 定义描述方法、事件和错误的输入输出形状。它支持两种 
 
 ### 输入和输出
 
-每个方法可以为其参数定义 `input` schema，为其返回值定义 `output` schema。如果方法不接受或不返回值，可以省略其中任意一个。
+每个方法都需要为其参数提供 `input` schema，为其返回值提供 `output` schema。当方法不接受或返回任何值时，使用空对象 schema，以 `{}` 调用并返回 `{}`：
+
+```ts
+refresh: {
+  input: { type: "object", additionalProperties: false },
+  output: { type: "object", additionalProperties: false },
+}
+```
+
+返回 `undefined` 的方法会以 `rpc.invalid_output` 失败。
 
 ```ts
 search: {
@@ -108,7 +117,7 @@ errors: {
 
 ### 事件
 
-将事件添加到顶层 `events` 映射。每个事件都有一个 schema，用于描述发送给订阅者的数据。
+将事件添加到顶层 `events` 映射。每个事件都有一个 schema，用于描述发送给订阅者的数据。该映射是必需的；RPC 没有事件时使用 `events: {}`。
 
 事件数据必须是对象。没有数据时使用空对象 schema：
 

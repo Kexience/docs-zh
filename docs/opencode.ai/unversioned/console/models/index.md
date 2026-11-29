@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/models/
-source_hash: sha256:91b521bd87abf400ea8f54c22d5ac6f2ea25a574d451a0d941500dd43d472dc6
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:f638f613219e5a2e1a383919f9448f3b9617e021a39c595369d9e04c66ef763a
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # Console 模型
@@ -110,9 +110,11 @@ Console 的用法与 OpenCode 中的其他 provider 相同。它**完全可选**
 | Kimi K2.6                   | kimi-k2.6                   | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Kimi K2.7 Code              | kimi-k2.7-code              | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Kimi K3                     | kimi-k3                     | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
+| Kimi K3.1 Pro               | kimi-k3.1-pro               | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Mistral Large 4             | mistral-large-4             | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | GPT 6 Luna Decision         | gpt-6-luna-decision         | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
 | Gemini Decision 1           | gemini-decision-1           | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
+| Jev 1.14                    | jev-1.14                    | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
 | Jev 1.13                    | jev-1.13                    | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
 | Jev 1.13 Free               | jev-1.13-free               | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
 | GPT Image 2.5 Sunburst      | gpt-image-2.5-sunburst      | `https://opencode.ai/inference/openai/v1/images/generations`                                | `@ai-sdk/openai`            |
@@ -132,11 +134,11 @@ Console 的用法与 OpenCode 中的其他 provider 相同。它**完全可选**
 | BGE M3                      | bge-m3                      | `https://opencode.ai/inference/openai/v1/embeddings`                                        | `@ai-sdk/openai-compatible` |
 | Big Pickle                  | big-pickle                  | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Tidepool Alpha Free         | tidepool-alpha-free         | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
+| Seaglass Alpha Free         | seaglass-alpha-free         | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Iceman Free                 | iceman-free                 | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | DeepSeek V4.1 Flash Free    | deepseek-v4.1-flash-free    | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Beam Free                   | beam-free                   | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Flint 40B Free              | flint-40b-free              | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
-| LongCat 2.5 Free            | longcat-2.5-free            | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Hy4 flash Free              | hy4-flash-free              | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | MiMo-V2.6-Flash Free        | mimo-v2.6-flash-free        | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Nemotron 3.5 Lightning Free | nemotron-3.5-lightning-free | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
@@ -173,7 +175,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
   -H "Authorization: Bearer $OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "jev-1.13",
+    "model": "jev-1.14",
     "state": "My payments have failed for three days and I am losing sales. Please help now.",
     "questions": {
       "is_urgent": {
@@ -191,7 +193,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
   -H "Authorization: Bearer $OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "jev-1.13",
+    "model": "jev-1.14",
     "state": "My order arrived late and the item is damaged. I want a refund.",
     "questions": {
       "department": {
@@ -212,7 +214,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
   }'
 ```
 
-使用 `jev-1.13-free` 替代 `jev-1.13` 即可使用限时免费模型。有关问题类型和响应字段的详细信息，请参阅 [TypeSafe AI documentation](https://docs.typesafe.ai/)。
+使用 `jev-1.13-free` 可使用限时免费模型，它运行的是 Jev 1.13。有关问题类型和响应字段的详细信息，请参阅 [TypeSafe AI documentation](https://docs.typesafe.ai/)。
 
 ### GPT 6 Luna Decision 与 Gemini Decision 1
 
@@ -236,7 +238,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ### 图像模型
 
-`gpt-image-2.5-sunburst`、`gemini-nano-banana-2.1` 和 `grok-imagine-image-2.0` 用于生成和编辑图像。它们不是聊天模型，因此永远不会出现在 `/models` 或 models 端点中，`opencode/<model-id>` 也无法选择它们。使用 Console key 在它们的原生 API 上调用它们，或者通过设置 `experimental.image_generate.model`（例如 `opencode/gpt-image-2.5-sunburst`），让 OpenCode 的 [`experimental_image_generate`](../../tools/index.md#image-generate) 工具使用图像模型。
+`gpt-image-2.5-sunburst`、`gemini-nano-banana-2.1` 和 `grok-imagine-image-2.0` 用于生成和编辑图像。它们不是聊天模型，因此永远不会出现在 `/models` 或 models 端点中，`opencode/<model-id>` 也无法选择它们。使用 Console key 在它们的原生 API 上调用它们，或者通过设置 `experimental.image_generate.model`（例如 `opencode/gpt-image-2.5-sunburst`），让 OpenCode 的 [`generate_image`](../../tools/index.md#image-generate) 工具使用图像模型。
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
@@ -253,7 +255,7 @@ Google 使用其原生的 `contents` 和 `generationConfig`，xAI 使用其原�
 
 ### 嵌入模型
 
-`text-embedding-3-small`、`qwen3-embedding-8b` 以及上表中的其他嵌入模型会将文本转换为向量。OpenCode 不会将它们用于聊天，因此它们永远不会出现在 `/models` 中，并且 Go 和免费套餐不包含它们。使用 Console key 在 OpenAI 的 Embeddings API 上调用它们。
+`text-embedding-3-small`、`qwen3-embedding-8b` 以及上表中的其他嵌入模型会将文本转换为向量。OpenCode 不会将它们用于聊天，因此它们永远不会出现在 `/models` 中，免费套餐也不包含它们。[Go](../go/index.md#embedding-models) 包含其中一部分。使用 Console key 在 OpenAI 的 Embeddings API 上调用它们。
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/embeddings \
@@ -282,16 +284,17 @@ Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 �
 | ----------------------------------- | --------------- | ----------------- | ------------------ | ------------ |
 | Big Pickle                          | Free            | Free              | Free               | -            |
 | Tidepool Alpha Free                 | Free            | Free              | Free               | -            |
+| Seaglass Alpha Free                 | Free            | Free              | Free               | -            |
 | Iceman Free                         | Free            | Free              | Free               | -            |
 | DeepSeek V4.1 Flash Free            | Free            | Free              | Free               | -            |
 | Beam Free                           | Free            | Free              | Free               | -            |
 | Flint 40B Free                      | Free            | Free              | Free               | -            |
-| LongCat 2.5 Free                    | Free            | Free              | Free               | -            |
 | Hy4 flash Free                      | Free            | Free              | Free               | -            |
 | MiMo-V2.6-Flash Free                | Free            | Free              | Free               | -            |
 | Nemotron 3.5 Lightning Free         | Free            | Free              | Free               | -            |
 | Nemotron 3.5 Super VL Free          | Free            | Free              | Free               | -            |
 | Jev 1.13 Free                       | Free            | Free              | -                  | -            |
+| Jev 1.14                            | $0.042          | Free              | -                  | -            |
 | Jev 1.13                            | $0.042          | Free              | -                  | -            |
 | Gemini Decision 1                   | $0.10           | Free              | -                  | -            |
 | GPT 6 Luna Decision (≤ 272K tokens) | $0.10           | Free              | $0.01              | $0.125       |
@@ -302,6 +305,7 @@ Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 �
 | GLM 5.3 Flash                       | $0.15           | $0.50             | $0.03              | -            |
 | GLM 5.3 (60% off)                   | ~~$1.40~~ $0.56 | ~~$4.40~~ $1.76   | ~~$0.26~~ $0.104   | -            |
 | Kimi K2.7 Code                      | $0.95           | $4.00             | $0.19              | -            |
+| Kimi K3.1 Pro                       | $2.00           | $10.00            | $0.20              | $2.00        |
 | Kimi K3                             | $3.00           | $15.00            | $0.30              | $3.00        |
 | Kimi K2.6                           | $0.95           | $4.00             | $0.16              | -            |
 | Kimi K2.5                           | $0.60           | $3.00             | $0.10              | -            |
@@ -434,10 +438,10 @@ Embedding 模型仅对输入 token 计费。价格单位为**每 1M token**。
 - Nemotron 3.5 Super VL Free 在 OpenCode 上限时可用。团队正利用这段时间收集反馈并改进模型。
 - Big Pickle 是一款隐身模型，在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
 - Tidepool Alpha Free 是一款隐身模型，在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
+- Seaglass Alpha Free 是一款隐身模型，在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
 - Iceman Free 是一款隐身模型，在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
 - Beam Free 在 OpenCode 上限时免费。其 provider 不会将你的数据用于模型训练，并出于安全原因保留 30 天。该模型在安哥拉、白俄罗斯、柬埔寨、中国（包括香港和澳门）、古巴、刚果民主共和国、赤道几内亚、伊朗、伊拉克、老挝、利比亚、尼日利亚、朝鲜、俄罗斯、叙利亚、土库曼斯坦、乌兹别克斯坦、委内瑞拉，以及乌克兰的克里米亚、顿涅茨克和卢甘斯克地区不可用。
 - Flint 40B Free 在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
-- LongCat 2.5 Free 在 OpenCode 上限时免费，每天限 100 次请求。其 provider 遵循零保留政策，不会将你的数据用于模型训练。该模型托管在中国。
 - Hy4 flash Free 在 OpenCode 上限时免费。其 provider 遵循零保留政策，不会将你的数据用于模型训练。
 - Jev 1.13 Free 在 OpenCode 上限时可用。
 
@@ -453,15 +457,11 @@ Embedding 模型仅对输入 token 计费。价格单位为**每 1M token**。
 
 | Model                   | Deprecation date  |
 | ----------------------- | ----------------- |
-| Inkling 2 Small Free    | November 19, 2026 |
+| LongCat-2.0             | November 22, 2026 |
 | GLM 5.2                 | November 19, 2026 |
 | GLM 5.1                 | November 19, 2026 |
-| GLM-5.3-Flash Free      | November 18, 2026 |
 | Gemini 3.1 Pro          | November 17, 2026 |
 | Gemini 3 Flash          | November 17, 2026 |
-| MiniMax M3.1 Flash Free | November 17, 2026 |
-| Crouton Alpha Free      | November 9, 2026  |
-| Pulse Alpha Free        | November 6, 2026  |
 | DeepSeek V4 Flash       | October 26, 2026  |
 | GPT 5.2 Codex           | July 23, 2026     |
 | GPT 5.1 Codex           | July 23, 2026     |
@@ -488,6 +488,7 @@ Embedding 模型仅对输入 token 计费。价格单位为**每 1M token**。
 
 - Big Pickle：在免费期内，收集的数据可能用于改进模型。
 - Tidepool Alpha Free：在免费期内，收集的数据会被保留并用于改进模型。
+- Seaglass Alpha Free：在免费期内，收集的数据会被保留并用于改进模型。
 - Iceman Free：在免费期内，收集的数据会被保留并用于改进模型。
 - Flint 40B Free：在免费期内，收集的数据可能用于改进模型。数据保留 30 天。
 - Nemotron 3.5 Lightning Free（NVIDIA 免费端点）：仅供试用，请勿提交个人或机密数据。你的使用情况会出于安全目的以及改进 NVIDIA 产品和服务的目的被记录。用于改进目的的会话日志数据不会与你的身份或任何持久标识符关联。有关我们数据处理实践的更多信息，请参阅我们的[隐私政策](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf)。与此端点交互，即表示你同意我们收集、记录和使用此类信息，并同意 [NVIDIA API 试用服务条款](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf)。
@@ -498,7 +499,6 @@ Embedding 模型仅对输入 token 计费。价格单位为**每 1M token**。
 - Google API：请求会按照 [Google 的 Gemini API 条款](https://ai.google.dev/gemini-api/terms)保留最多 55 天，用于滥用监控。
 - xAI API：请求会按照 [xAI 的隐私政策](https://x.ai/legal/privacy-policy)保留 30 天。
 - Beam Free：提示词及其他输入不会用于训练。出于安全原因，数据会保留 30 天。
-- LongCat 2.5 Free：托管在中国。提示词及其他输入不会用于训练，也不会被保留。
 
 关于订阅模型，请参见 [Go 隐私](../go/index.md#privacy)。
 

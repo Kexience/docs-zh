@@ -1,17 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/skills/
-source_hash: sha256:6b9ac051468fe13624fc377b70e5f17bd959e957d82110fdcaeffc585e149439
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
----
-# 技能
-
-创建一个技能，为 agent 提供针对某个特定任务的可复用指令。把一个 `SKILL.md` 文件放在 `.opencode/skills/<skill-id>` 中，并在 `description` 里描述何时使用它。
-
-```markdown title=".opencode/skills/git-release/SKILL.md"
----
-name: Git Release
-description: Prepare release notes, version bumps, and GitHub releases
+source_hash: sha256:b3d4b2743be3e469cc8ab55c38841b5350dd718dd32f346cb84955560692b34d
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 ## Workflow
@@ -51,7 +42,7 @@ OpenCode 会自动搜索以下位置：
 | 项目 | `.opencode/skills` |
 | 项目兼容 | `.claude/skills`、`.agents/skills` |
 
-对于项目来源，OpenCode 会从当前目录向上搜索到项目根目录，并包含每一层中匹配的目录。
+对于项目来源，OpenCode 会从当前目录一直向上搜索到文件系统根目录，并包含每一层中匹配的目录。
 
 每个来源可以包含以下任一形式：
 
@@ -180,7 +171,7 @@ V2 目前不强制执行该模式、1–64 字符的建议、`name` 与目录名
 2. `.claude/skills`，先全局，然后从最远的祖先目录向当前目录
 3. `.agents/skills`，先全局，然后从最远的祖先目录向当前目录
 4. `~/.config/opencode/skills`
-5. 项目的 `.opencode/skills`，从项目根目录向当前目录
+5. 项目的 `.opencode/skills`，从最远的祖先目录向当前目录
 6. 显式的 `skills` 配置条目，按配置优先级和数组顺序
 
 除非有意覆盖较早的技能，否则请避免使用重复的 ID。

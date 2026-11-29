@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/tools/
-source_hash: sha256:ee3e7487d36141a60f04f193a9e6e15482163b871545f56c4660dd56ab2be050
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:dfed28ef662766bd85d4f23db51bdbdfb97bbf9a5e0d9ffe309352329fb2cdab
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 工具
@@ -130,7 +130,7 @@ Search the web for the latest Bun release notes.
 
 ### 图像生成
 
-`experimental_image_generate` 根据提示词创建新图像，或编辑现有图像。它属于实验性功能，仅在已连接的 provider 具有图像模型时出现。要选择其默认模型，请参见 [`experimental.image_generate`](../config/index.md#image-generation)。
+`generate_image` 根据提示词创建新图像，或编辑现有图像。它属于实验性功能，仅在已连接的 provider 具有图像模型时出现。要选择其默认模型，请参见 [`experimental.image_generate`](../config/index.md#image-generation)。
 
 ```text
 Generate a flat app icon of a paper plane on a blue background and save it to assets/icon.png.
@@ -138,7 +138,7 @@ Generate a flat app icon of a paper plane on a blue background and save it to as
 
 为其提供 `prompt`，并可选择提供要编辑或用作参考的 `images`、特定的 `model`，或用于保存的 `path`。它在后台运行，并在图像就绪时通过保存路径通知会话。
 
-权限：`experimental_image_generate`，其资源为选定的模型。
+权限：`generate_image`，其资源为选定的模型。
 
 ## 交互
 

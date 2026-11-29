@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/theme/
-source_hash: sha256:5248be6a785ec79f680d47fce2d041d39b0161df2e584faaececb84b2b74a3f8
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:bb46a7a93e8a7d0cd0eb11403a4dc3bbdf7f5b7a78a40d8e6e217f79b2a6dabb
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # CLI 主题
@@ -179,8 +179,8 @@ function Status() {
 
 | 分组 | 用途 |
 | --- | --- |
-| `text` | 基础、弱化、淡化、操作、表单字段和反馈文本。`faint` 默认为 `muted`。 |
-| `background` | 基础、抬升表面、操作、表单字段和反馈填充。 |
+| `text` | 基础、弱化、淡化、选中、操作、表单字段和反馈文本。`faint` 默认为 `muted`。 |
+| `background` | 基础、选中、抬升表面、操作、表单字段和反馈填充。 |
 | `border`, `scrollbar` | 边框和滚动条颜色。 |
 | `diff` | 新增、删除、上下文、高亮和行号颜色。 |
 | `syntax` | 源代码高亮。 |
@@ -204,6 +204,8 @@ function Status() {
   }
 }
 ```
+
+`text.selection` 和 `background.selection` 为你用鼠标或键盘选中的文本着色。它们默认取聚焦的主操作，即 `background.action.primary.$focused` 上的 `text.action.primary.$focused`。
 
 语法键为 `comment`、`keyword`、`function`、`variable`、`string`、`number`、`type`、`operator` 和 `punctuation`。
 

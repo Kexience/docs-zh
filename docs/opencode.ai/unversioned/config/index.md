@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/config/
-source_hash: sha256:5f3a47e9cb8dee707065a44d6df580fe0c027dfab0679116c38971f3f63b294d
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:6100670da87f1fc6d7024a1b06cf84249761657080443a622488af52485319d2
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 配置
@@ -594,7 +594,7 @@ Provider 的 `settings.transport: "websocket"` 会选择其会话 WebSocket。
 
 ### 图像生成
 
-`image_generate` 为 [`experimental_image_generate`](../tools/index.md#image-generate) 工具设置默认模型，格式为
+`image_generate` 为 [`generate_image`](../tools/index.md#image-generate) 工具设置默认模型，格式为
 `providerID/modelID`，可选带 `#variant`。当该模型不可用或无法处理请求时，OpenCode
 会自动选择另一个图像模型。
 

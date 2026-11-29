@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/compaction/
-source_hash: sha256:a91e21e532df312afdbc2fd841c6e41b549ca9c0d36c9bfd7b7355e85f538622
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:8e019b37a53c05db5ce1907d5d0ef8aee0da701a571e0b8cd6960866ab76b1b3
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # 压缩
@@ -96,6 +96,26 @@ opencode api post /api/session/ses_example/compact --data '{"id":"msg_compact_on
 - 接受 `"1%"` 到 `"99%"`，包括 `"12.5%"` 这样的小数。
 - 像 `20000` 这样的 token 数量也可以。相同的数量在小窗口中占比很大，在大窗口中占比很小。
 - 大于或等于模型窗口的 token 数量会被忽略，并应用默认值。
+
+### 窗口
+
+窗口是模型的输入上限（`limit.input`），并以它的上下文上限（`limit.context`）为界。只有其中一个的模型使用那一个。两个都没有的模型没有自动压缩；当 provider 以请求过长拒绝时，OpenCode 会压缩一次。
+
+配置中的上限覆盖每次只替换一个字段。当目录同时设置两个上限时，只提高 `limit.context` 会让窗口仍停在目录的输入上限，因此也要一并设置 `limit.input`：
+
+```jsonc title="opencode.jsonc"
+{
+  "providers": {
+    "openai": {
+      "models": {
+        "gpt-6.1-sol": {
+          "limit": { "context": 1050000, "input": 1000000 },
+        },
+      },
+    },
+  },
+}
+```
 
 ## 模型
 

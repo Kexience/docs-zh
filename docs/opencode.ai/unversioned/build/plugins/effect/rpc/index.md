@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/effect/rpc/
-source_hash: sha256:c6e21e48a9cab2d6fa9077572b11208a803d07e498d35f35decb31565cc8ad38
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:3da69989153f34971c3ac0ee234a862679f6f8152521b03794a36a4074e8d0c0
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 3
 ---
 
 # Effect 插件 RPC
@@ -48,7 +48,7 @@ input: Schema.Struct({ query: Schema.String })
 
 ### 输入与输出
 
-使用 `input` 表示方法参数，使用 `output` 表示其返回值。没有值时，可省略其中任意一个。
+使用 `input` 表示方法参数，使用 `output` 表示其返回值。两者都是必需的。当方法不接受或返回任何值时，使用 `Schema.Struct({})`，以 `{}` 调用并返回 `{}`。
 
 ```ts
 search: {
@@ -69,7 +69,7 @@ errors: {
 
 ### 事件
 
-将事件添加到顶层 `events` 映射。事件数据必须是对象。
+将事件添加到顶层 `events` 映射。事件数据必须是对象。该映射是必需的；RPC 没有事件时使用 `events: {}`。
 
 ```ts
 events: {

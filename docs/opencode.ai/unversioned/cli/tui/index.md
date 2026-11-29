@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/tui/
-source_hash: sha256:a1fa60f217f4077a9cb7820d3feb0e40350160790c6027039c1a4c6039155207
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:9dc955d14370cd914dd3e6a112c28367e62a49e48f5134fdb0095629113dd521
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # TUI
@@ -19,6 +19,18 @@ Explain how authentication works in this project
 ```
 
 按 **Shift+Enter**、**Ctrl+Enter**、**Alt+Enter** 或 **Ctrl+J** 可以换行。当 OpenCode 正在工作时，**Enter** 用于干预当前会话；按 **Ctrl+X** 再按 **Enter** 可以把提示词排入队列稍后执行。
+
+## 项目与目录
+
+你启动 OpenCode 的目录就是它搜索文件和运行 shell 命令的位置。同一 Git 仓库中的目录（包括其 worktree）属于同一个项目。没有版本控制的目录各自是独立项目。
+
+传入一个目录即可在另一个项目中启动：
+
+```bash
+opencode ~/code/another-project
+```
+
+按 **Ctrl+O** 打开最近的会话和项目。在项目上按 **右方向键** 列出它的 worktree，在那里按 **Ctrl+N** 可以新建一个。
 
 ## 上下文
 
@@ -72,7 +84,9 @@ Shell 命令在会话的工作目录中运行，其输出会保留在会话中�
 
 ## 会话
 
-按 **Ctrl+X** 再按 **N** 新建会话。按 **Ctrl+X** 再按 **L**，或运行 `/sessions`，可以回到已有的会话；**Ctrl+O** 同时打开最近的会话和项目。
+每个会话都是独立的对话，有自己的历史和目录。运行 `/new` 或按 **Ctrl+X** 再按 **N** 可以为一个独立的任务新建会话；先前的会话仍然可用。新会话在你启动 OpenCode 的目录中开始；当 [`session.new_location`](../config/index.md#sessions) 设为 `inherit` 时，则在当前会话的目录中开始。
+
+按 **Ctrl+X** 再按 **L**，或运行 `/sessions`，可以回到已有的会话。在该列表中，**Ctrl+A** 在当前目录的会话和所有项目的会话之间切换。**Ctrl+O** 同时打开最近的会话和项目。
 
 标签页默认启用。使用 **Ctrl+Tab** 和 **Ctrl+Shift+Tab** 在标签页之间切换，按 **Ctrl+X** 再按 **W** 关闭一个标签页，按 **Ctrl+Shift+T** 重新打开最近关闭的标签页。
 

@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/troubleshooting/
-source_hash: sha256:754f9485e251b2ebb3b54e60c274a668dd9e03d53fc27dbab7ae13845586dd65
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:002bbfa5e233847bf5540ccadb117cf4f3859bc66b9bf47743c00905aae495f9
+translated_at: 2026-11-29T10:21:28+08:00
+translation_version: 2
 ---
 
 # 故障排查
@@ -106,6 +106,33 @@ tail -f ~/.local/share/opencode/log/opencode.log
 ```bash
 grep 'role=server' ~/.local/share/opencode/log/opencode.log
 grep 'run=8fc3b1d5' ~/.local/share/opencode/log/opencode.log
+```
+
+## 导出遥测数据
+
+OpenCode 可以把日志和 trace 发送到 OpenTelemetry collector，或任何接受 OTLP over HTTP 的 APM 后端。设置 collector 的基础 URL，不要带路径：
+
+```bash
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+export OTEL_EXPORTER_OTLP_HEADERS="authorization=Bearer example-token"
+export OTEL_RESOURCE_ATTRIBUTES="team=platform,host.name=dev-laptop"
+opencode
+```
+
+| 变量 | 行为 |
+| --- | --- |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | 基础 URL。日志发往 `<endpoint>/v1/logs`，trace 发往 `<endpoint>/v1/traces`。未设置则关闭导出。 |
+| `OTEL_EXPORTER_OTLP_HEADERS` | 以逗号分隔的 `key=value` 请求头，随每次导出发送，例如 API key。 |
+| `OTEL_RESOURCE_ATTRIBUTES` | 以逗号分隔、URL 编码的 `key=value` 属性，会加到每条记录上。只要有一项格式错误，全部都会被丢弃。 |
+
+每条记录还会携带 `service.name`（`opencode`）、`service.version`、`deployment.environment.name`（发布渠道）、`opencode.client` 和 `opencode.run`，其中 run ID 与日志文件中的相同。
+
+后台服务是独立进程，不会继承你的 shell。请也在它上面设置这些变量，这样模型调用和工具运行才会被追踪：
+
+```bash
+opencode service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
+opencode service set env OTEL_EXPORTER_OTLP_HEADERS "authorization=Bearer example-token"
+opencode service start
 ```
 
 ## 捕获堆快照
