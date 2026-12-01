@@ -1,0 +1,1051 @@
+{
+  "host": "odoo.com",
+  "doc_version": "19.0",
+  "upstream_version": "19.0",
+  "translation_version": 1,
+  "updated_at": "2026-12-01T11:02:00+08:00",
+  "source": "https://www.odoo.com/documentation/19.0/developer.html",
+  "counts": {
+    "total": 148,
+    "translated": 148,
+    "failed": 0
+  },
+  "pages": [
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer.html",
+      "local_path": "index.md",
+      "status": "translated",
+      "source_hash": "sha256:developer-index-19.0",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/glossary.html",
+      "local_path": "developer/glossary.md",
+      "status": "translated",
+      "source_hash": "sha256:53c37b33fc3f710bf99aeed80f7be24c6e73379a1d041ae1aea49248a0b7dbc8",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos.html",
+      "local_path": "developer/howtos.md",
+      "status": "translated",
+      "source_hash": "sha256:c3a8dfdc9279ebd91fac7e6921ad88caf2dc9ac893ce9385652011a1b9ed3754",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/accounting_localization.html",
+      "local_path": "developer/howtos/accounting_localization.md",
+      "status": "translated",
+      "source_hash": "sha256:501520133dae08a387f4c0bfc841f5dbf7a521a141715057e203a004fb98f327",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/company.html",
+      "local_path": "developer/howtos/company.md",
+      "status": "translated",
+      "source_hash": "sha256:5068bcd7ad13f7d4e8593f3924fb1246c02ee799cda1a86e640b67f9fde4c502",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/connect_device.html",
+      "local_path": "developer/howtos/connect_device.md",
+      "status": "translated",
+      "source_hash": "sha256:e35de391aba1d63a9853874c80d471e124576ee4e1684aabf06854087b241e18",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/create_reports.html",
+      "local_path": "developer/howtos/create_reports.md",
+      "status": "translated",
+      "source_hash": "sha256:e84218d396c925dc0c41180af89cd2b4fa952f2caeb2cf84db6c137a3a44b843",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/frontend_owl_components.html",
+      "local_path": "developer/howtos/frontend_owl_components.md",
+      "status": "translated",
+      "source_hash": "sha256:e8d9306ef8ca3653eeca57733bd0e8d8343fbb0296ebbd6bf78e041e9f632e05",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/javascript_client_action.html",
+      "local_path": "developer/howtos/javascript_client_action.md",
+      "status": "translated",
+      "source_hash": "sha256:1a3d1c085684b7db4565648f8a77d107b5e4674208194550c8d262d3334fb3d6",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/javascript_field.html",
+      "local_path": "developer/howtos/javascript_field.md",
+      "status": "translated",
+      "source_hash": "sha256:e4e163a80fce7fff1d9b604412a39749731d4430ee782449012e7509558b3c3a",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/javascript_view.html",
+      "local_path": "developer/howtos/javascript_view.md",
+      "status": "translated",
+      "source_hash": "sha256:060210569863b2e0dbc20d0412fb22b8a211d51760ae2c3384232f6a8331044a",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/scss_tips.html",
+      "local_path": "developer/howtos/scss_tips.md",
+      "status": "translated",
+      "source_hash": "sha256:a90429060f4af1f17175e94371f25bf10db34f1e26dcff4e39716ea50e813ca4",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/standalone_owl_application.html",
+      "local_path": "developer/howtos/standalone_owl_application.md",
+      "status": "translated",
+      "source_hash": "sha256:f7827294822a69b9f551bbd52e3b4f7ce91b7614e6141516587487c1b5711aae",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/translations.html",
+      "local_path": "developer/howtos/translations.md",
+      "status": "translated",
+      "source_hash": "sha256:515df7376f4630ac806d6364a7145aac65dbdb1bfa261aec08876615685f62df",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/upgrade_custom_db.html",
+      "local_path": "developer/howtos/upgrade_custom_db.md",
+      "status": "translated",
+      "source_hash": "sha256:c945649678ce32d6d1ffcf26f86a4e9763731cf4d8d25133c2c46dbc3db0b3e8",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes.html",
+      "local_path": "developer/howtos/website_themes.md",
+      "status": "translated",
+      "source_hash": "sha256:47cb7b043b53f0ac1f68aa86e99b09b42baaf70da77903a8f67e2616c72a3a39",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/animations.html",
+      "local_path": "developer/howtos/website_themes/animations.md",
+      "status": "translated",
+      "source_hash": "sha256:325e3ffbd725e429fe02a7086d75e6f8d53ed6c42e5a875ab537d68ca687182e",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/building_blocks.html",
+      "local_path": "developer/howtos/website_themes/building_blocks.md",
+      "status": "translated",
+      "source_hash": "sha256:d4c9744afc6761695f0ef02ca3d0b073a480cfaa86ee703431a7ea3b9e290690",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/forms.html",
+      "local_path": "developer/howtos/website_themes/forms.md",
+      "status": "translated",
+      "source_hash": "sha256:51b915ac0ad6069b1cb11f28159c45b8d816c1050347676c19dea137609011ca",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/going_live.html",
+      "local_path": "developer/howtos/website_themes/going_live.md",
+      "status": "translated",
+      "source_hash": "sha256:81a925960aaa8eb955e3292e72d5d3b20ef2a7fccefbdb7feec23560e9d02252",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/gradients.html",
+      "local_path": "developer/howtos/website_themes/gradients.md",
+      "status": "translated",
+      "source_hash": "sha256:f0677be2fe3d821d7825ed1407af7f807e134214aef166c432fd3087d495f18c",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/layout.html",
+      "local_path": "developer/howtos/website_themes/layout.md",
+      "status": "translated",
+      "source_hash": "sha256:224a03a30113e6c6954f54cae6b5bbc93cf8fdd675b214ed7a1f450a03efd277",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/media.html",
+      "local_path": "developer/howtos/website_themes/media.md",
+      "status": "translated",
+      "source_hash": "sha256:89117963abb8f46455bd019ad515afb53de736d036061b8db64dbb1325025d94",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/navigation.html",
+      "local_path": "developer/howtos/website_themes/navigation.md",
+      "status": "translated",
+      "source_hash": "sha256:9edca96798865412e2c6383bbac9579fc3c27365426aa6a01f58519c85c7bb86",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/pages.html",
+      "local_path": "developer/howtos/website_themes/pages.md",
+      "status": "translated",
+      "source_hash": "sha256:21a9d4b53d5b35bed01bb10013df52b23fc0c696e5f39ffe18fa1c8cddc78882",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/setup.html",
+      "local_path": "developer/howtos/website_themes/setup.md",
+      "status": "translated",
+      "source_hash": "sha256:6824387f3b2627f7c0e391289e87b743b9e134b92de585e80c042ab15b003598",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/shapes.html",
+      "local_path": "developer/howtos/website_themes/shapes.md",
+      "status": "translated",
+      "source_hash": "sha256:3d194cc3e93513c753669f0d4cbe41545c142eaa5afb3c5836ee828338d87457",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/theming.html",
+      "local_path": "developer/howtos/website_themes/theming.md",
+      "status": "translated",
+      "source_hash": "sha256:bc408dbf8775a17d7aed07217a4324c8ff77c0c75f92523db6f121c206ba83eb",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/howtos/website_themes/translations.html",
+      "local_path": "developer/howtos/website_themes/translations.md",
+      "status": "translated",
+      "source_hash": "sha256:c7307385b3e8c853dc7b8c13cc260bb0b7720557478eccd3a6f726df758d59b5",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference.html",
+      "local_path": "developer/reference.md",
+      "status": "translated",
+      "source_hash": "sha256:61b88ab05ae047d8f305aa44ee5193417c8f94e5bed5db53d811083d35af0448",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend.html",
+      "local_path": "developer/reference/backend.md",
+      "status": "translated",
+      "source_hash": "sha256:3e5872e641e78968725f02dc6730bd7fa4c8adde286c94580aa29bf5cb37babd",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/actions.html",
+      "local_path": "developer/reference/backend/actions.md",
+      "status": "translated",
+      "source_hash": "sha256:5042d787062f8489d77cee1f151173da2a6d25e3a6a093bad9cba0e5df555db6",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/data.html",
+      "local_path": "developer/reference/backend/data.md",
+      "status": "translated",
+      "source_hash": "sha256:e2a1f6e20f4edbfeb5ec2662ab552969a1c32086c3ee07cf66b5a539ad516eef",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/http.html",
+      "local_path": "developer/reference/backend/http.md",
+      "status": "translated",
+      "source_hash": "sha256:acd57287fb7e4153db1b267d218f0d72cc6f06f74222de6f07d457a35649817d",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/mixins.html",
+      "local_path": "developer/reference/backend/mixins.md",
+      "status": "translated",
+      "source_hash": "sha256:a254560401abf9f07f0dd35ad2f13809b0e72bd52fd23bbb2a636b9d902e91fa",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/module.html",
+      "local_path": "developer/reference/backend/module.md",
+      "status": "translated",
+      "source_hash": "sha256:c8c572c5e4e5617de2f6ab3888b91791cbd2d667fad9c3109b98fe262d833a8e",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.html",
+      "local_path": "developer/reference/backend/orm.md",
+      "status": "translated",
+      "source_hash": "sha256:4bed21ddf378621f2204b7080c51071655782190de58a753a15bd0529387ec79",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/orm/changelog.html",
+      "local_path": "developer/reference/backend/orm/changelog.md",
+      "status": "translated",
+      "source_hash": "sha256:cb83d7da3f5537742950cc087555a5da5e25356c791e9d76d06fdc5dcd7abffa",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/performance.html",
+      "local_path": "developer/reference/backend/performance.md",
+      "status": "translated",
+      "source_hash": "sha256:8a64c34274fd4db1ccd21786b737cb6e8320ff52b86717c2ba144b349ca4d4c7",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/reports.html",
+      "local_path": "developer/reference/backend/reports.md",
+      "status": "translated",
+      "source_hash": "sha256:415861e5e3118e7a978c699eb82ee06d0162f1a6fd518a2b00b2826d0d042e19",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/security.html",
+      "local_path": "developer/reference/backend/security.md",
+      "status": "translated",
+      "source_hash": "sha256:a2cc6a03fab600645676bab091907b381c68b206ddfca7026a2866605bb3bc39",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/backend/testing.html",
+      "local_path": "developer/reference/backend/testing.md",
+      "status": "translated",
+      "source_hash": "sha256:937689fd793485e840481df370675f7fdbe612804d5b4261e8f668449e068cfe",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/cli.html",
+      "local_path": "developer/reference/cli.md",
+      "status": "translated",
+      "source_hash": "sha256:ed12f756b3a924621a1a6a472b221e15efe110ee799ba4eb59c8efafa921f2a4",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/external_api.html",
+      "local_path": "developer/reference/external_api.md",
+      "status": "translated",
+      "source_hash": "sha256:e01ad98038cc39915bbf67ab5041538ab50cd1c25b1900e3dd38739191dceead",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/external_rpc_api.html",
+      "local_path": "developer/reference/external_rpc_api.md",
+      "status": "translated",
+      "source_hash": "sha256:cd73c3ed328f0df1c0f1b157219268289f8c2742f664a5f25228c841d23aad1c",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/extract_api.html",
+      "local_path": "developer/reference/extract_api.md",
+      "status": "translated",
+      "source_hash": "sha256:bb3aae2be39facca7dd935d26643c8cd7f4cc28020ad78c2ce0d795de49f0134",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend.html",
+      "local_path": "developer/reference/frontend.md",
+      "status": "translated",
+      "source_hash": "sha256:94bd3cc64e0a7db51d57a89433aff1c3d4b6fc0f3952fe4c2f7470db35e80fa6",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/assets.html",
+      "local_path": "developer/reference/frontend/assets.md",
+      "status": "translated",
+      "source_hash": "sha256:86958a2eceb1b92f2c6a7ad6bda0cb6b25aa8f769704c61794907c56f582291c",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/error_handling.html",
+      "local_path": "developer/reference/frontend/error_handling.md",
+      "status": "translated",
+      "source_hash": "sha256:1501b68f493602b0084b65a11e421d34246c0a92d40f6131c34c05e958199ed1",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/framework_overview.html",
+      "local_path": "developer/reference/frontend/framework_overview.md",
+      "status": "translated",
+      "source_hash": "sha256:0d7a5574b53d3fa4e4b5196f55df799e42fe85493a413a943ccf61d688193357",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/hooks.html",
+      "local_path": "developer/reference/frontend/hooks.md",
+      "status": "translated",
+      "source_hash": "sha256:468dbe4dea2072e45efc3e47999df3d1da1b2712ef2b4fce657b6bf85444ac85",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/javascript_modules.html",
+      "local_path": "developer/reference/frontend/javascript_modules.md",
+      "status": "translated",
+      "source_hash": "sha256:ece703cef7f94eb796da754b389867fc0cff1536bc25350ca70325a4f0a9a726",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/javascript_reference.html",
+      "local_path": "developer/reference/frontend/javascript_reference.md",
+      "status": "translated",
+      "source_hash": "sha256:9c1de86c66e0fb686ce7d85c997c97dedcf44b00478cbd0cba034d92f03d699d",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/mobile.html",
+      "local_path": "developer/reference/frontend/mobile.md",
+      "status": "translated",
+      "source_hash": "sha256:a265b17358a4bf1813984e72085f0ca41d7b817f5f9753746c3e5dec6c0db356",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/odoo_editor.html",
+      "local_path": "developer/reference/frontend/odoo_editor.md",
+      "status": "translated",
+      "source_hash": "sha256:4d18e9b747dfe2ed716cbe172b1b26b7483bc58cc0a0a57c0045f87f42ca0952",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/owl_components.html",
+      "local_path": "developer/reference/frontend/owl_components.md",
+      "status": "translated",
+      "source_hash": "sha256:cd36e9a964b10d88f136d375017c4adf710c582f9be35ccee27848aea6c9afcf",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/patching_code.html",
+      "local_path": "developer/reference/frontend/patching_code.md",
+      "status": "translated",
+      "source_hash": "sha256:99be407fca3757a8f566b6eec7ebcd9d2ae01c52416c4ffba86658ef167c7e13",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/qweb.html",
+      "local_path": "developer/reference/frontend/qweb.md",
+      "status": "translated",
+      "source_hash": "sha256:32c90446d8ffa78c6bb52d776b11f7290c540f92c78f8cc9c39e0eaaa1fe6081",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/registries.html",
+      "local_path": "developer/reference/frontend/registries.md",
+      "status": "translated",
+      "source_hash": "sha256:518f081c43c67a2c5fb3ae183537f3c3226c287b0f1d29cebda4f9be78933dc9",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/services.html",
+      "local_path": "developer/reference/frontend/services.md",
+      "status": "translated",
+      "source_hash": "sha256:cb88c5c00a9680b52ad38e9089786a97d9ed1dfea522245492058df33291acd3",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/unit_testing.html",
+      "local_path": "developer/reference/frontend/unit_testing.md",
+      "status": "translated",
+      "source_hash": "sha256:76a331db1d1212dcafdd66c31488f94adc7908f2d032fef1e989b9fd966693eb",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/unit_testing/hoot.html",
+      "local_path": "developer/reference/frontend/unit_testing/hoot.md",
+      "status": "translated",
+      "source_hash": "sha256:a6431a450996b577d616363270254e7987e1364f4b8f5301a42ad93eb8683c10",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/unit_testing/mock_server.html",
+      "local_path": "developer/reference/frontend/unit_testing/mock_server.md",
+      "status": "translated",
+      "source_hash": "sha256:303c9bf09e2d81b0046d351bd0c1d686e7f503f59f54d2c5d00b2c23e2082706",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/frontend/unit_testing/web_helpers.html",
+      "local_path": "developer/reference/frontend/unit_testing/web_helpers.md",
+      "status": "translated",
+      "source_hash": "sha256:44802d97e188538430ed335c9b3d676a4bbec88329e9e4734c1e83f27910a948",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules.html",
+      "local_path": "developer/reference/standard_modules.md",
+      "status": "translated",
+      "source_hash": "sha256:238e112aabe6c71d98018beecba7766a14f91247e62e75a541c83c00ee9575cc",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/account.html",
+      "local_path": "developer/reference/standard_modules/account.md",
+      "status": "translated",
+      "source_hash": "sha256:d365835975cd2e9fd4732acb547cafdff9a8b2545dbd091eb82a73c92735161a",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/account/account_account.html",
+      "local_path": "developer/reference/standard_modules/account/account_account.md",
+      "status": "translated",
+      "source_hash": "sha256:4fbe2aed0439121a3059f543d80718409be213695e060620ff9e442665c9c6bd",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/account/account_account_tag.html",
+      "local_path": "developer/reference/standard_modules/account/account_account_tag.md",
+      "status": "translated",
+      "source_hash": "sha256:beb35159dee3e53009e600fe2df733a7c3e051a789e6962afc9364e846b543fc",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/account/account_fiscal_position.html",
+      "local_path": "developer/reference/standard_modules/account/account_fiscal_position.md",
+      "status": "translated",
+      "source_hash": "sha256:433c962419aedd5459c4f41138f702b9264f6e491bf54abc4786f22214c104d5",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/account/account_group.html",
+      "local_path": "developer/reference/standard_modules/account/account_group.md",
+      "status": "translated",
+      "source_hash": "sha256:3b468505f836bc721051fd08e2590fb9f200604b14097b31678f6c9e3b631965",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/account/account_report.html",
+      "local_path": "developer/reference/standard_modules/account/account_report.md",
+      "status": "translated",
+      "source_hash": "sha256:74e2ae2e22cc8c3cdc58abc1dde01d23f1cb2bf183ef0c0e687f9dd79cdb9d1d",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/account/account_report_line.html",
+      "local_path": "developer/reference/standard_modules/account/account_report_line.md",
+      "status": "translated",
+      "source_hash": "sha256:e1ed6d97038833f1ac8d2df565b12a2dcb1a37aeb0c6a927dd14a258334ecdd4",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/account/account_tax.html",
+      "local_path": "developer/reference/standard_modules/account/account_tax.md",
+      "status": "translated",
+      "source_hash": "sha256:9cd3916b01d96dc6917c30c55f15665a2033ca25257249546d6b67a047e961a8",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/account/account_tax_repartition.html",
+      "local_path": "developer/reference/standard_modules/account/account_tax_repartition.md",
+      "status": "translated",
+      "source_hash": "sha256:29e9eee4596ec3fcb8d8bbb718770e40b7f5cfff7cf70332967c05e05061bb45",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/payment.html",
+      "local_path": "developer/reference/standard_modules/payment.md",
+      "status": "translated",
+      "source_hash": "sha256:961109897f4d981bac61d7483965d5dcbf250043af806b1709ee8e5e114a5250",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/payment/payment_method.html",
+      "local_path": "developer/reference/standard_modules/payment/payment_method.md",
+      "status": "translated",
+      "source_hash": "sha256:78847a357f9b915dd852c33dd8c3658f93043187851efc6ed6348e97ab633a46",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/payment/payment_provider.html",
+      "local_path": "developer/reference/standard_modules/payment/payment_provider.md",
+      "status": "translated",
+      "source_hash": "sha256:1a31b14d940e64481d7ccd5a113d6d8d1db1d6289520c65a42d4c79a5fc65570",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/payment/payment_token.html",
+      "local_path": "developer/reference/standard_modules/payment/payment_token.md",
+      "status": "translated",
+      "source_hash": "sha256:409761eecd35316c1aa9d511bdb8630608fce1114f55a123d9a358a64ee0be8d",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/standard_modules/payment/payment_transaction.html",
+      "local_path": "developer/reference/standard_modules/payment/payment_transaction.md",
+      "status": "translated",
+      "source_hash": "sha256:14e07e95fe9ed307a63255722ee79b485cfe5d2053c3fe28db18b7558c6c1a83",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/upgrades.html",
+      "local_path": "developer/reference/upgrades.md",
+      "status": "translated",
+      "source_hash": "sha256:22a4406ed88c4c6c076ec1cfe1542c698f412eb2c13691d883c501de5478583a",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/upgrades/upgrade_scripts.html",
+      "local_path": "developer/reference/upgrades/upgrade_scripts.md",
+      "status": "translated",
+      "source_hash": "sha256:990bd4c4387038b0307991aa9dfdc1c6b31844f113862404225be27e51bae32e",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/upgrades/upgrade_utils.html",
+      "local_path": "developer/reference/upgrades/upgrade_utils.md",
+      "status": "translated",
+      "source_hash": "sha256:d6cf932a68f1d1242a85277394659c4790c03663277109b9c42c4f8de15c5948",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface.html",
+      "local_path": "developer/reference/user_interface.md",
+      "status": "translated",
+      "source_hash": "sha256:dbc1ece3a9cc21fbcb68956efbb14080e7522d934c178d0fa487bb0f77ede466",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/icons.html",
+      "local_path": "developer/reference/user_interface/icons.md",
+      "status": "translated",
+      "source_hash": "sha256:21f4720f9021970ed4e98574c0b400a6b2b6fcb4d6494590234598c3582fdff6",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/scss_inheritance.html",
+      "local_path": "developer/reference/user_interface/scss_inheritance.md",
+      "status": "translated",
+      "source_hash": "sha256:bfdbc54081e155ef1e4ac752a405a973d4f6f53e8844c18676978164d4863d8a",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures.html",
+      "local_path": "developer/reference/user_interface/view_architectures.md",
+      "status": "translated",
+      "source_hash": "sha256:640fdc3831f1fab8691045afe4d0f600580b955c5caccc3d1d34482a923cebda",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/button_attribute_context.html",
+      "local_path": "developer/reference/user_interface/view_architectures/button_attribute_context.md",
+      "status": "translated",
+      "source_hash": "sha256:969dbe8566a5f8a31ebcc2e8fb5615675a2dbd0e838bf7a4683dbda8b00a77e2",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/button_attribute_help.html",
+      "local_path": "developer/reference/user_interface/view_architectures/button_attribute_help.md",
+      "status": "translated",
+      "source_hash": "sha256:aafab18e7d8783c85366081daa9cf7f25f62d83c0e6ef8063e30b9cf363bdd7d",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/button_attribute_icon.html",
+      "local_path": "developer/reference/user_interface/view_architectures/button_attribute_icon.md",
+      "status": "translated",
+      "source_hash": "sha256:9c1a724f8134792526068e49bc2a5f323c546e7c1ee57231275aa508b236475a",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/button_attribute_name.html",
+      "local_path": "developer/reference/user_interface/view_architectures/button_attribute_name.md",
+      "status": "translated",
+      "source_hash": "sha256:e80f703f5945654cb79a5a809fc40d4400c5acd1a71fcddc6a757020ee68d01a",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/button_attribute_string.html",
+      "local_path": "developer/reference/user_interface/view_architectures/button_attribute_string.md",
+      "status": "translated",
+      "source_hash": "sha256:b8ecc281bd8782b6b98952fe592ff4ac561dd17687af53c9f316e9a953462398",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/button_attribute_type.html",
+      "local_path": "developer/reference/user_interface/view_architectures/button_attribute_type.md",
+      "status": "translated",
+      "source_hash": "sha256:d3cf8ff77578456b4a8edcaa03748e9f2eb94e33142d36f442c4b4185a3e988c",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/field_attribute_name.html",
+      "local_path": "developer/reference/user_interface/view_architectures/field_attribute_name.md",
+      "status": "translated",
+      "source_hash": "sha256:e46e0ffa82db71091acc5f9a108cd9407af47c98a56fdbd9df22e449aa79bb5c",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/field_attribute_readonly.html",
+      "local_path": "developer/reference/user_interface/view_architectures/field_attribute_readonly.md",
+      "status": "translated",
+      "source_hash": "sha256:6bfeaf5d1dc1b883d09f1e88e79ce0fdf5e2ce5888894308c24a5a6f8ee528e7",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/field_attribute_required.html",
+      "local_path": "developer/reference/user_interface/view_architectures/field_attribute_required.md",
+      "status": "translated",
+      "source_hash": "sha256:f747ed0c3c52377c24e9abda2e0d1933925b36038e7505719666096d6a74adbb",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/field_attribute_string.html",
+      "local_path": "developer/reference/user_interface/view_architectures/field_attribute_string.md",
+      "status": "translated",
+      "source_hash": "sha256:e8817b84c52daf32c1c6cb4b124472a404de331b2b60f6ea45b57201dc28c630",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/generic_attribute_class.html",
+      "local_path": "developer/reference/user_interface/view_architectures/generic_attribute_class.md",
+      "status": "translated",
+      "source_hash": "sha256:4365919953c195d12602c29e56f8a1966cb08f0b04c5f7a5b4a5354a2bed7cd9",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/generic_attribute_column_invisible.html",
+      "local_path": "developer/reference/user_interface/view_architectures/generic_attribute_column_invisible.md",
+      "status": "translated",
+      "source_hash": "sha256:434a228e52f1cd233a6071b5c7edb9f98d5bbe1fbcb01b47a4569cc9fcb9b260",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/generic_attribute_groups.html",
+      "local_path": "developer/reference/user_interface/view_architectures/generic_attribute_groups.md",
+      "status": "translated",
+      "source_hash": "sha256:58cf1bafa14b4713ebc6e91cc4e067e898b263099f9a8e849ec2f684e74e9503",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/generic_attribute_invisible.html",
+      "local_path": "developer/reference/user_interface/view_architectures/generic_attribute_invisible.md",
+      "status": "translated",
+      "source_hash": "sha256:be313f13b3190d1d7c0f34d1e3bc4c31ec04555da71675779f81412c743ac255",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/root_attribute_create.html",
+      "local_path": "developer/reference/user_interface/view_architectures/root_attribute_create.md",
+      "status": "translated",
+      "source_hash": "sha256:454220f01ccf6cafaa9f8c284aed4ef078290970e0fd4b20048d9d3aadbe9f31",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/root_attribute_default_group_by.html",
+      "local_path": "developer/reference/user_interface/view_architectures/root_attribute_default_group_by.md",
+      "status": "translated",
+      "source_hash": "sha256:1725e3cfc1cfb1b71de1992291beb4410372bc8292daf20a50093ed922dcb5e9",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/root_attribute_default_order.html",
+      "local_path": "developer/reference/user_interface/view_architectures/root_attribute_default_order.md",
+      "status": "translated",
+      "source_hash": "sha256:e03290aaa1ee0454ea0a921bdea840e02ca903156255b0a8ae7740026599303b",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/root_attribute_delete.html",
+      "local_path": "developer/reference/user_interface/view_architectures/root_attribute_delete.md",
+      "status": "translated",
+      "source_hash": "sha256:44c174e968cd5ca944f8c793ea22f1a29bdeae1bdba8114a6da1dfb7686914cb",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/root_attribute_edit.html",
+      "local_path": "developer/reference/user_interface/view_architectures/root_attribute_edit.md",
+      "status": "translated",
+      "source_hash": "sha256:2311668aaba89bcfd8f96cf0df546903cdae526efd6d9d2cf52d811a945509d9",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/root_attribute_sample.html",
+      "local_path": "developer/reference/user_interface/view_architectures/root_attribute_sample.md",
+      "status": "translated",
+      "source_hash": "sha256:c216808499f1173a6f320484d5b847f0f36822bffb333b206df4a7b07195003e",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_architectures/root_attribute_string.html",
+      "local_path": "developer/reference/user_interface/view_architectures/root_attribute_string.md",
+      "status": "translated",
+      "source_hash": "sha256:2fba7a0b652a16cff0d48dfdd4837213f33d9b33734fd01138df8623933eb3ac",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/reference/user_interface/view_records.html",
+      "local_path": "developer/reference/user_interface/view_records.md",
+      "status": "translated",
+      "source_hash": "sha256:c14e0af5f47a2b9598d9daa13616c5d1d1a9e27d7b985dbc25665313f2e25926",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials.html",
+      "local_path": "developer/tutorials.md",
+      "status": "translated",
+      "source_hash": "sha256:410386d6c7c6d52d2880491992b4f4fb1958c7fa7158f02564cb16cc29bd03e0",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/backend.html",
+      "local_path": "developer/tutorials/backend.md",
+      "status": "translated",
+      "source_hash": "sha256:b7fa48cb6d4f3aba9a36142e8ff9125a2603422f5e083404ac49b688aaa92733",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/define_module_data.html",
+      "local_path": "developer/tutorials/define_module_data.md",
+      "status": "translated",
+      "source_hash": "sha256:5a1ea021bf2621f3431c4a5abd78f113a0a2b785879ed8893d90e4365728b1a2",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/discover_js_framework.html",
+      "local_path": "developer/tutorials/discover_js_framework.md",
+      "status": "translated",
+      "source_hash": "sha256:afc8f7fa467b739243bf4b955f44defed42042c41af1988ad9682be113c9cc8f",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/discover_js_framework/01_owl_components.html",
+      "local_path": "developer/tutorials/discover_js_framework/01_owl_components.md",
+      "status": "translated",
+      "source_hash": "sha256:a65ca87e3ce43b88a5b76ca9fb252e3c9a8a8eaa75ea3562c599c7fb2c1fd7f0",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/discover_js_framework/02_build_a_dashboard.html",
+      "local_path": "developer/tutorials/discover_js_framework/02_build_a_dashboard.md",
+      "status": "translated",
+      "source_hash": "sha256:c1a121612729e0bfcc00bd5c4d8fa1a3025bae6c4bc2a88c9d407272e63fe090",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/importable_modules.html",
+      "local_path": "developer/tutorials/importable_modules.md",
+      "status": "translated",
+      "source_hash": "sha256:f927a1db97facf58ba1350e62e27a9b114f7eeee081c126fd45069a0a1d6ebf6",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/master_odoo_web_framework.html",
+      "local_path": "developer/tutorials/master_odoo_web_framework.md",
+      "status": "translated",
+      "source_hash": "sha256:d05ddc0a8d81759bad0964679e3e62fe764762cf6bfab0dfe14ef359e58f509c",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/master_odoo_web_framework/01_build_clicker_game.html",
+      "local_path": "developer/tutorials/master_odoo_web_framework/01_build_clicker_game.md",
+      "status": "translated",
+      "source_hash": "sha256:b36a1d61bb13becb440b50f42e156104a216cd69ab1b99a85261eaacbb1a4d2d",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/master_odoo_web_framework/02_create_gallery_view.html",
+      "local_path": "developer/tutorials/master_odoo_web_framework/02_create_gallery_view.md",
+      "status": "translated",
+      "source_hash": "sha256:fb49eb8d6b575dac3514e9a2be2b05f391737ecede95efccf48466229d47f53b",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/master_odoo_web_framework/03_customize_kanban_view.html",
+      "local_path": "developer/tutorials/master_odoo_web_framework/03_customize_kanban_view.md",
+      "status": "translated",
+      "source_hash": "sha256:21833afd70167cfaf6e900a7eeb87cf609f03e79a03f145f9692804d72bd3493",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/mixins.html",
+      "local_path": "developer/tutorials/mixins.md",
+      "status": "translated",
+      "source_hash": "sha256:64114d70b85f389bea2d951d34c383257a97c66e2419ee3cdadfdeb4a38fcf33",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/pdf_reports.html",
+      "local_path": "developer/tutorials/pdf_reports.md",
+      "status": "translated",
+      "source_hash": "sha256:65af112c1892ae9e0ed8da0483696c5cd89d3f5c846222bed52ec54db714a474",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/restrict_data_access.html",
+      "local_path": "developer/tutorials/restrict_data_access.md",
+      "status": "translated",
+      "source_hash": "sha256:693dd3bf6b35fe80385f76bad6e4d1ceb370d4fca91c86bc705c284d5d056d53",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101.html",
+      "local_path": "developer/tutorials/server_framework_101.md",
+      "status": "translated",
+      "source_hash": "sha256:79300babe2655b62b1f161dbe89a3b089a484959c99cc44d5f7b9c6e0cc3b449",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/01_architecture.html",
+      "local_path": "developer/tutorials/server_framework_101/01_architecture.md",
+      "status": "translated",
+      "source_hash": "sha256:01fafc0305c3196dd18549cbb0e4c3e043971ccb4dacf810aa9f98b55edc9bda",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/02_newapp.html",
+      "local_path": "developer/tutorials/server_framework_101/02_newapp.md",
+      "status": "translated",
+      "source_hash": "sha256:7152f913555acb9260b037e436256e57da1d9b2a0319f1d45306e9c914eb620b",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/03_basicmodel.html",
+      "local_path": "developer/tutorials/server_framework_101/03_basicmodel.md",
+      "status": "translated",
+      "source_hash": "sha256:22a11061af327bd0943040681d5ea176b1b78d3d02bd6a29177d15b70dbdebaf",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/04_securityintro.html",
+      "local_path": "developer/tutorials/server_framework_101/04_securityintro.md",
+      "status": "translated",
+      "source_hash": "sha256:2a386d91d2afd727ed20e4af78aa8d76a2508d5abf04a864034f70301762dbbc",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/05_firstui.html",
+      "local_path": "developer/tutorials/server_framework_101/05_firstui.md",
+      "status": "translated",
+      "source_hash": "sha256:4f24416e814f13ea264326e4f81f3e551740c52be40d1d71fbaecd1e3bcc8adb",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/06_basicviews.html",
+      "local_path": "developer/tutorials/server_framework_101/06_basicviews.md",
+      "status": "translated",
+      "source_hash": "sha256:6cf94efc57b31a3ba281f895dd8f4d77016fe583b72ff2383827396630e7b4c1",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/07_relations.html",
+      "local_path": "developer/tutorials/server_framework_101/07_relations.md",
+      "status": "translated",
+      "source_hash": "sha256:c6efe27c4ed50f82b6a60be2cde91738a354a440d0d8b6abec89bdb505ec020f",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/08_compute_onchange.html",
+      "local_path": "developer/tutorials/server_framework_101/08_compute_onchange.md",
+      "status": "translated",
+      "source_hash": "sha256:555b77bc97fc40a953d50c5bb49380d3a84518f0b9407fd13b7e9f8bcd6d04fe",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/09_actions.html",
+      "local_path": "developer/tutorials/server_framework_101/09_actions.md",
+      "status": "translated",
+      "source_hash": "sha256:9bb2a53b5bba60515136c3ef0c41fcad49c4c02f1160454828997d77fbca924d",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/10_constraints.html",
+      "local_path": "developer/tutorials/server_framework_101/10_constraints.md",
+      "status": "translated",
+      "source_hash": "sha256:40034261738ff3b562b2a820f38635a91ac4b0db67923c62c825f80522d9b790",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/11_sprinkles.html",
+      "local_path": "developer/tutorials/server_framework_101/11_sprinkles.md",
+      "status": "translated",
+      "source_hash": "sha256:9c961c9bc0ccdc43c51fb0a4cc2364729b96e7b55c066418a0ed535f43688681",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/12_inheritance.html",
+      "local_path": "developer/tutorials/server_framework_101/12_inheritance.md",
+      "status": "translated",
+      "source_hash": "sha256:8124d6bfbd1df8a81303c25e7c33a9977749b4b458cf485a69ca23696aadb75e",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/13_other_module.html",
+      "local_path": "developer/tutorials/server_framework_101/13_other_module.md",
+      "status": "translated",
+      "source_hash": "sha256:c3f0c102abc643459028d48da0daf8efe4890f7a57ced46af4cccb46a3248657",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/14_qwebintro.html",
+      "local_path": "developer/tutorials/server_framework_101/14_qwebintro.md",
+      "status": "translated",
+      "source_hash": "sha256:c4979a008bf7733f6e0fa20493cc7a72182080a1c4d0c1e4d0fe88e937672687",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/15_final_word.html",
+      "local_path": "developer/tutorials/server_framework_101/15_final_word.md",
+      "status": "translated",
+      "source_hash": "sha256:411fbf0d4c3d1aa21aba145fbbabd758c7f05b32f486b5ef09af8107e4f4478c",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/setup_guide.html",
+      "local_path": "developer/tutorials/setup_guide.md",
+      "status": "translated",
+      "source_hash": "sha256:101022a2e4cfb7c22d4a0bf5e273248d55ad04ebc164ef394d534e7b8300df0d",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/unit_tests.html",
+      "local_path": "developer/tutorials/unit_tests.md",
+      "status": "translated",
+      "source_hash": "sha256:f66fccdbf7079bf6f18009a3c3fe2deef9bc744fe0d84d700e23b0b0f2f65bba",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/web.html",
+      "local_path": "developer/tutorials/web.md",
+      "status": "translated",
+      "source_hash": "sha256:175a71773a601e9dd223c93984cd7ac2354faa82211f56c9824bfe42662cc75e",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/website_theme.html",
+      "local_path": "developer/tutorials/website_theme.md",
+      "status": "translated",
+      "source_hash": "sha256:506ad1fc30f877d6764ca9a19c91c3b0707e4b0ec16a0f81d596cb320230d1da",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/website_theme/01_theming.html",
+      "local_path": "developer/tutorials/website_theme/01_theming.md",
+      "status": "translated",
+      "source_hash": "sha256:abdd89ccdf034c27eef52ef74583c2482f0c207ad46f11727440e11543ada06a",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/website_theme/02_build_website.html",
+      "local_path": "developer/tutorials/website_theme/02_build_website.md",
+      "status": "translated",
+      "source_hash": "sha256:53f993a952ce3ab5ac79559fd9601dc3e02eb2d03ddd6d0e69c7dd3bcb76e9ca",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/website_theme/03_customisation_part1.html",
+      "local_path": "developer/tutorials/website_theme/03_customisation_part1.md",
+      "status": "translated",
+      "source_hash": "sha256:693dbeb800bcfccc5049e6b065c10bc0c20b8402949c28ac7dcaddec03876802",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/website_theme/04_customisation_part2.html",
+      "local_path": "developer/tutorials/website_theme/04_customisation_part2.md",
+      "status": "translated",
+      "source_hash": "sha256:1ab932b4f9bf853c0b43326ae4fdf43eb502a428ad4b849801765f52db3d8260",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/website_theme/05_dynamic_templates.html",
+      "local_path": "developer/tutorials/website_theme/05_dynamic_templates.md",
+      "status": "translated",
+      "source_hash": "sha256:6f3fede39ec5568a4a7177d8e1c52b9ad83024bb5e13d57f78f4e96829a9c5e8",
+      "translation_version": 1
+    },
+    {
+      "url": "https://www.odoo.com/documentation/19.0/developer/tutorials/website_theme/06_going_live.html",
+      "local_path": "developer/tutorials/website_theme/06_going_live.md",
+      "status": "translated",
+      "source_hash": "sha256:2e06d4b255940a941a08f43f666beab61efa6d2eb0e1510d9eb8415f028edec6",
+      "translation_version": 1
+    }
+  ]
+}

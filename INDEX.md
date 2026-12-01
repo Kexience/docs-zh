@@ -9,6 +9,7 @@
 | openspec.dev | unversioned | 2 | 2026-11-29T10:30+08:00 | 2026-11-29T10:30+08:00 | 22 | 已同步 | docs/openspec.dev/unversioned/index.md |
 | opencode.ai | v2 | 4 | 2026-11-29T10:25+08:00 | 2026-11-29T10:25+08:00 | 74 | 已同步 | docs/opencode.ai/unversioned/README.md |
 | orca.dev | unversioned | 1 | 2026-11-18T17:27+08:00 | 2026-11-18T17:27+08:00 | 2 | 已同步 | docs/orca.dev/unversioned/ways-to-run.md |
+| odoo.com | 19.0 | 1 | 2026-12-01T11:02+08:00 | 2026-12-01T11:02+08:00 | 148 | 已同步 | docs/odoo.com/19.0/index.md |
 
 > `github.com/awesome-opencode/awesome-opencode` 是精选清单仓库（README 由 `data/*.yaml` 自动生成，199 个条目），收录其中三页：`README.md` → `index.md`、`contributing.md`、`code-of-conduct.md`。路径镜像仓库地址，版本目录 `unversioned` 置于其下；上游按 commit `c125252`（2026-11-13）抓取。
 
