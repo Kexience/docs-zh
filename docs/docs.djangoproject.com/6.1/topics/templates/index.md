@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/templates/
 source_hash: sha256:9662354bedd20e15c20f9639fbd91fc5d43533c34eebf88d35e659de7465aad6
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -9,7 +9,7 @@ translation_version: 1
 
 作为一个 Web 框架，Django 需要一种便捷的方式来动态生成 HTML。最常见的方法依赖模板。模板既包含所需 HTML 输出中的静态部分，也包含一些描述动态内容如何插入的特殊语法。关于用模板创建 HTML 页面的动手示例，参见 [教程第 3 部分](../../intro/tutorial03/index.md)。
 
-Django 项目可以配置一个或多个模板引擎（如果你不使用模板，甚至可以配置零个）。Django 为其自有的模板系统提供了内置后端，这个系统被富有创意地命名为 Django 模板语言（DTL）；同时也为流行的替代方案 [Jinja2](https://jinja.palletsprojects.com/) 提供了内置后端。其他模板语言的后端可能由第三方提供。你也可以编写自己的自定义后端，参见 [自定义模板后端](https://docs.djangoproject.com/en/6.1/howto/custom-template-backend/)
+Django 项目可以配置一个或多个模板引擎（如果你不使用模板，甚至可以配置零个）。Django 为其自有的模板系统提供了内置后端，这个系统被富有创意地命名为 Django 模板语言（DTL）；同时也为流行的替代方案 [Jinja2](https://jinja.palletsprojects.com/) 提供了内置后端。其他模板语言的后端可能由第三方提供。你也可以编写自己的自定义后端，参见 [自定义模板后端](../../howto/custom-template-backend/index.md)
 
 无论使用哪个后端，Django 都为加载和渲染模板定义了标准 API。加载是指为给定的标识符找到模板并对其进行预处理，通常编译为内存中的表示形式。渲染是指用上下文数据对模板进行插值，并返回结果字符串。
 
@@ -85,7 +85,7 @@ My first name is John. My last name is Doe.
 {% if user.is_authenticated %}Hello, {{ user.username }}.{% endif %}
 ```
 
-另外还提供了 [内置标签参考](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#ref-templates-builtins-tags)，以及 [编写自定义标签的说明](https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/#howto-writing-custom-template-tags)。
+另外还提供了 [内置标签参考](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#ref-templates-builtins-tags)，以及 [编写自定义标签的说明](../../howto/custom-template-tags/index.md#howto-writing-custom-template-tags)。
 
 #### 过滤器
 
@@ -110,7 +110,7 @@ The Web Framework For Perfectionists With Deadlines
 {{ my_date|date:"Y-m-d" }}
 ```
 
-另外还提供了 [内置过滤器参考](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#ref-templates-builtins-filters)，以及 [编写自定义过滤器的说明](https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/#howto-writing-custom-template-filters)。
+另外还提供了 [内置过滤器参考](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#ref-templates-builtins-filters)，以及 [编写自定义过滤器的说明](../../howto/custom-template-tags/index.md#howto-writing-custom-template-filters)。
 
 #### 注释
 
@@ -238,7 +238,7 @@ Django 6.0 中的变化：
 
 **exception TemplateDoesNotExist(*msg*, *tried=None*, *backend=None*, *chain=None*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/template/exceptions.py#L9)**
 
-当找不到模板时引发此异常。它接受以下可选参数，用于填充调试页面上的 [模板事后分析](https://docs.djangoproject.com/en/6.1/howto/custom-template-backend/#template-postmortem) 信息：
+当找不到模板时引发此异常。它接受以下可选参数，用于填充调试页面上的 [模板事后分析](../../howto/custom-template-backend/index.md#template-postmortem) 信息：
 
 **`backend`**
 
@@ -246,7 +246,7 @@ Django 6.0 中的变化：
 
 **`tried`**
 
-查找模板时尝试过的来源列表。它的格式是由 `(origin, status)` 组成的元组列表，其中 `origin` 是一个 [类源对象](https://docs.djangoproject.com/en/6.1/howto/custom-template-backend/#template-origin-api)，`status` 是一个说明模板为何未被找到的字符串。
+查找模板时尝试过的来源列表。它的格式是由 `(origin, status)` 组成的元组列表，其中 `origin` 是一个 [类源对象](../../howto/custom-template-backend/index.md#template-origin-api)，`status` 是一个说明模板为何未被找到的字符串。
 
 **`chain`**
 

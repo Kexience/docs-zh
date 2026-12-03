@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/pagination/
 source_hash: sha256:6f502d8ae7f34bd3726a9e016cc123c43c9921cd0b9dc96e9c37d80372633e53
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -73,7 +73,7 @@ EmptyPage: That page contains no results
 
 ## 对 `ListView` 进行分页
 
-[`django.views.generic.list.ListView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.list.ListView) 提供了一种内置方式来对展示的列表进行分页。你可以在视图类中添加一个 [`paginate_by`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-multiple-object/#django.views.generic.list.MultipleObjectMixin.paginate_by) 属性来实现，例如：
+[`django.views.generic.list.ListView`](../../ref/class-based-views/generic-display/index.md#django.views.generic.list.ListView) 提供了一种内置方式来对展示的列表进行分页。你可以在视图类中添加一个 [`paginate_by`](../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin.paginate_by) 属性来实现，例如：
 
 ```python
 from django.views.generic import ListView

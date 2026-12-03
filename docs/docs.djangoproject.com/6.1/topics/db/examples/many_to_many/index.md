@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/examples/many_to_many/
 source_hash: sha256:83b63c71b63bab05fa158925ecad50e8fa51821a70251b91494de0426b36f8ff
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

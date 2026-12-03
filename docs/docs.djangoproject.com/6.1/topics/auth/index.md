@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/auth/
 source_hash: sha256:d7d689376284cd97b94b71b867c3616b560d8fead08f017ba2c0944f0a5bf664
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -35,7 +35,7 @@ Django 中的认证系统力求非常通用，因此并不提供 Web 认证系�
 startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 生成的 `settings.py` 已包含所需配置，其中包括 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置里的两项：
 
 1. `'django.contrib.auth'` 包含认证框架的核心及其默认模型。
-2. `'django.contrib.contenttypes'` 是 Django 的[内容类型系统](https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/)，它让权限能够与你创建的模型关联。
+2. `'django.contrib.contenttypes'` 是 Django 的[内容类型系统](../../ref/contrib/contenttypes/index.md)，它让权限能够与你创建的模型关联。
 
 以及 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置里的这些项：
 

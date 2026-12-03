@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/index/
 source_hash: sha256:fd61d9911ee36d342ad842b25bc867d2149eaa86b1ee375b644fd849d517d950
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -32,7 +32,7 @@ Django 的文档很多。了解它的组织方式，能帮你快速判断该去�
 
 - [教程](intro/index.md)会手把手带你一步步创建一个 Web 应用。如果你是 Django 或 Web 应用开发新手，从这里开始。也可以看看上面的“[第一步](#index-first-steps)”。
 - [专题指南](topics/index.md)在较高的层次上讨论关键主题与概念，提供有用的背景信息和解释。
-- [参考指南](https://docs.djangoproject.com/en/6.1/ref/)包含 API 以及 Django 其他机制的技术参考。它们说明这些机制如何工作、如何使用，并假定你已经理解了核心概念。
+- [参考指南](ref/index.md)包含 API 以及 Django 其他机制的技术参考。它们说明这些机制如何工作、如何使用，并假定你已经理解了核心概念。
 - [操作指南](howto/index.md)是“菜谱”。它们带你走完解决关键问题与典型用例的步骤。它们比教程更进阶，并假定你对 Django 的工作原理已有一定了解。
 
 ## 模型层
@@ -42,9 +42,9 @@ Django 提供了一个抽象层（“模型”），用于组织和操作 Web �
 - **模型：** [模型介绍](topics/db/models/index.md) | [字段类型](https://docs.djangoproject.com/en/6.1/ref/models/fields/) | [索引](https://docs.djangoproject.com/en/6.1/ref/models/indexes/) | [Meta 选项](https://docs.djangoproject.com/en/6.1/ref/models/options/) | [模型类](https://docs.djangoproject.com/en/6.1/ref/models/class/)
 - **QuerySet：** [执行查询](topics/db/queries/index.md) | [QuerySet 方法参考](https://docs.djangoproject.com/en/6.1/ref/models/querysets/) | [查找表达式](https://docs.djangoproject.com/en/6.1/ref/models/lookups/)
 - **模型实例：** [实例方法](https://docs.djangoproject.com/en/6.1/ref/models/instances/) | [访问关联对象](https://docs.djangoproject.com/en/6.1/ref/models/relations/)
-- **迁移：** [迁移介绍](topics/migrations/index.md) | [操作参考](https://docs.djangoproject.com/en/6.1/ref/migration-operations/) | [SchemaEditor](https://docs.djangoproject.com/en/6.1/ref/schema-editor/) | [编写迁移](https://docs.djangoproject.com/en/6.1/howto/writing-migrations/)
-- **进阶：** [管理器](topics/db/managers/index.md) | [原生 SQL](topics/db/sql/index.md) | [事务](topics/db/transactions/index.md) | [聚合](topics/db/aggregation/index.md) | [搜索](topics/db/search/index.md) | [自定义字段](https://docs.djangoproject.com/en/6.1/howto/custom-model-fields/) | [多数据库](topics/db/multi-db/index.md) | [自定义查找](https://docs.djangoproject.com/en/6.1/howto/custom-lookups/) | [查询表达式](https://docs.djangoproject.com/en/6.1/ref/models/expressions/) | [条件表达式](https://docs.djangoproject.com/en/6.1/ref/models/conditional-expressions/) | [数据库函数](https://docs.djangoproject.com/en/6.1/ref/models/database-functions/)
-- **其他：** [支持的数据库](https://docs.djangoproject.com/en/6.1/ref/databases/) | [遗留数据库](https://docs.djangoproject.com/en/6.1/howto/legacy-databases/) | [提供初始数据](https://docs.djangoproject.com/en/6.1/howto/initial-data/) | [优化数据库访问](topics/db/optimization/index.md) | [PostgreSQL 特有功能](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/)
+- **迁移：** [迁移介绍](topics/migrations/index.md) | [操作参考](https://docs.djangoproject.com/en/6.1/ref/migration-operations/) | [SchemaEditor](https://docs.djangoproject.com/en/6.1/ref/schema-editor/) | [编写迁移](howto/writing-migrations/index.md)
+- **进阶：** [管理器](topics/db/managers/index.md) | [原生 SQL](topics/db/sql/index.md) | [事务](topics/db/transactions/index.md) | [聚合](topics/db/aggregation/index.md) | [搜索](topics/db/search/index.md) | [自定义字段](howto/custom-model-fields/index.md) | [多数据库](topics/db/multi-db/index.md) | [自定义查找](howto/custom-lookups/index.md) | [查询表达式](https://docs.djangoproject.com/en/6.1/ref/models/expressions/) | [条件表达式](https://docs.djangoproject.com/en/6.1/ref/models/conditional-expressions/) | [数据库函数](https://docs.djangoproject.com/en/6.1/ref/models/database-functions/)
+- **其他：** [支持的数据库](https://docs.djangoproject.com/en/6.1/ref/databases/) | [遗留数据库](howto/legacy-databases/index.md) | [提供初始数据](howto/initial-data/index.md) | [优化数据库访问](topics/db/optimization/index.md) | [PostgreSQL 特有功能](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/)
 
 ## 视图层
 
@@ -52,9 +52,9 @@ Django 用“视图”这一概念封装处理用户请求并返回响应的逻�
 
 - **基础：** [URLconf](topics/http/urls/index.md) | [视图函数](topics/http/views/index.md) | [快捷函数](topics/http/shortcuts/index.md) | [装饰器](topics/http/decorators/index.md) | [异步支持](topics/async/index.md)
 - **参考：** [内置视图](https://docs.djangoproject.com/en/6.1/ref/views/) | [请求/响应对象](https://docs.djangoproject.com/en/6.1/ref/request-response/) | [TemplateResponse 对象](https://docs.djangoproject.com/en/6.1/ref/template-response/)
-- **文件上传：** [概览](topics/http/file-uploads/index.md) | [文件对象](https://docs.djangoproject.com/en/6.1/ref/files/file/) | [存储 API](https://docs.djangoproject.com/en/6.1/ref/files/storage/) | [管理文件](topics/files/index.md) | [自定义存储](https://docs.djangoproject.com/en/6.1/howto/custom-file-storage/)
-- **基于类的视图：** [概览](topics/class-based-views/index.md) | [内置展示视图](topics/class-based-views/generic-display/index.md) | [内置编辑视图](topics/class-based-views/generic-editing/index.md) | [使用 mixin](topics/class-based-views/mixins/index.md) | [API 参考](https://docs.djangoproject.com/en/6.1/ref/class-based-views/) | [平铺索引](https://docs.djangoproject.com/en/6.1/ref/class-based-views/flattened-index/)
-- **进阶：** [生成 CSV](https://docs.djangoproject.com/en/6.1/howto/outputting-csv/) | [生成 PDF](https://docs.djangoproject.com/en/6.1/howto/outputting-pdf/)
+- **文件上传：** [概览](topics/http/file-uploads/index.md) | [文件对象](https://docs.djangoproject.com/en/6.1/ref/files/file/) | [存储 API](https://docs.djangoproject.com/en/6.1/ref/files/storage/) | [管理文件](topics/files/index.md) | [自定义存储](howto/custom-file-storage/index.md)
+- **基于类的视图：** [概览](topics/class-based-views/index.md) | [内置展示视图](topics/class-based-views/generic-display/index.md) | [内置编辑视图](topics/class-based-views/generic-editing/index.md) | [使用 mixin](topics/class-based-views/mixins/index.md) | [API 参考](ref/class-based-views/index.md) | [平铺索引](ref/class-based-views/flattened-index/index.md)
+- **进阶：** [生成 CSV](howto/outputting-csv/index.md) | [生成 PDF](howto/outputting-pdf/index.md)
 - **中间件：** [概览](topics/http/middleware/index.md) | [内置中间件类](https://docs.djangoproject.com/en/6.1/ref/middleware/)
 
 ## 模板层
@@ -63,7 +63,7 @@ Django 用“视图”这一概念封装处理用户请求并返回响应的逻�
 
 - **基础：** [概览](topics/templates/index.md)
 - **面向设计者：** [语言概览](https://docs.djangoproject.com/en/6.1/ref/templates/language/) | [内置标签与过滤器](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/) | [人性化显示](https://docs.djangoproject.com/en/6.1/ref/contrib/humanize/)
-- **面向程序员：** [模板 API](https://docs.djangoproject.com/en/6.1/ref/templates/api/) | [自定义标签与过滤器](https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/) | [自定义模板后端](https://docs.djangoproject.com/en/6.1/howto/custom-template-backend/)
+- **面向程序员：** [模板 API](https://docs.djangoproject.com/en/6.1/ref/templates/api/) | [自定义标签与过滤器](howto/custom-template-tags/index.md) | [自定义模板后端](howto/custom-template-backend/index.md)
 
 ## 表单
 
@@ -77,19 +77,19 @@ Django 提供了一套丰富的框架，便于创建表单和处理表单数据�
 了解在开发与测试 Django 应用时会用到的各种组件和工具：
 
 - **配置：** [概览](topics/settings/index.md) | [全部配置项](https://docs.djangoproject.com/en/6.1/ref/settings/)
-- **应用：** [概览](https://docs.djangoproject.com/en/6.1/ref/applications/)
+- **应用：** [概览](ref/applications/index.md)
 - **异常：** [概览](https://docs.djangoproject.com/en/6.1/ref/exceptions/)
-- **django-admin 与 manage.py：** [概览](https://docs.djangoproject.com/en/6.1/ref/django-admin/) | [添加自定义命令](https://docs.djangoproject.com/en/6.1/howto/custom-management-commands/)
+- **django-admin 与 manage.py：** [概览](https://docs.djangoproject.com/en/6.1/ref/django-admin/) | [添加自定义命令](howto/custom-management-commands/index.md)
 - **测试：** [介绍](topics/testing/index.md) | [编写并运行测试](topics/testing/overview/index.md) | [内置测试工具](topics/testing/tools/index.md) | [进阶主题](topics/testing/advanced/index.md)
-- **部署：** [概览](https://docs.djangoproject.com/en/6.1/howto/deployment/) | [WSGI 服务器](https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/) | [ASGI 服务器](https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/) | [部署静态文件](https://docs.djangoproject.com/en/6.1/howto/static-files/deployment/) | [通过邮件跟踪代码错误](https://docs.djangoproject.com/en/6.1/howto/error-reporting/) | [部署检查清单](https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/)
+- **部署：** [概览](howto/deployment/index.md) | [WSGI 服务器](howto/deployment/wsgi/index.md) | [ASGI 服务器](howto/deployment/asgi/index.md) | [部署静态文件](howto/static-files/deployment/index.md) | [通过邮件跟踪代码错误](howto/error-reporting/index.md) | [部署检查清单](howto/deployment/checklist/index.md)
 
 ## 管理后台
 
 了解自动生成的管理界面——Django 最受欢迎的功能之一：
 
 - [管理站点](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/)
-- [管理操作](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/actions/)
-- [管理文档生成器](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/admindocs/)
+- [管理操作](ref/contrib/admin/actions/index.md)
+- [管理文档生成器](ref/contrib/admin/admindocs/index.md)
 
 ## 安全
 
@@ -97,7 +97,7 @@ Django 提供了一套丰富的框架，便于创建表单和处理表单数据�
 
 - [安全概览](topics/security/index.md)
 - [Django 已披露的安全问题](https://docs.djangoproject.com/en/6.1/releases/security/)
-- [点击劫持防护](https://docs.djangoproject.com/en/6.1/ref/clickjacking/)
+- [点击劫持防护](ref/clickjacking/index.md)
 - [跨站请求伪造防护](https://docs.djangoproject.com/en/6.1/ref/csrf/)
 - [加密签名](topics/signing/index.md)
 - [安全中间件](https://docs.djangoproject.com/en/6.1/ref/middleware/#security-middleware)
@@ -118,7 +118,7 @@ Django 提供了一套健壮的国际化与本地化框架，帮助你开发面�
 
 ## 地理框架
 
-[GeoDjango](https://docs.djangoproject.com/en/6.1/ref/contrib/gis/) 旨在成为一个世界级的地理 Web 框架。它的目标是让你尽可能轻松地构建 GIS Web 应用，并充分利用空间数据的威力。
+[GeoDjango](ref/contrib/gis/index.md) 旨在成为一个世界级的地理 Web 框架。它的目标是让你尽可能轻松地构建 GIS Web 应用，并充分利用空间数据的威力。
 
 ## 常用 Web 应用工具
 
@@ -143,8 +143,8 @@ Django 提供了 Web 应用开发中常见的大量工具：
 了解 Django 框架的其他一些核心功能：
 
 - [条件内容处理](topics/conditional-view-processing/index.md)
-- [内容类型与通用关系](https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/)
-- [Flatpages](https://docs.djangoproject.com/en/6.1/ref/contrib/flatpages/)
+- [内容类型与通用关系](ref/contrib/contenttypes/index.md)
+- [Flatpages](ref/contrib/flatpages/index.md)
 - [重定向](https://docs.djangoproject.com/en/6.1/ref/contrib/redirects/)
 - [信号](topics/signals/index.md)
 - [系统检查框架](topics/checks/index.md)

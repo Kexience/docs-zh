@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/i18n/translation/
 source_hash: sha256:d8e5c43cd65a4bcd09d6e951ab68e43349aa22d2b406b9c3382247fb3e2313f8
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -792,7 +792,7 @@ Django 为这些问题提供了一套集成解决方案：它把译文传给 Jav
 
 **packages**
 
-已安装应用中的应用名称列表（[`AppConfig.name`](https://docs.djangoproject.com/en/6.1/ref/applications/#django.apps.AppConfig.name)）。这些应用应当包含 `locale` 目录。所有这些目录以及 [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 中找到的所有目录（它们始终被包含）会合并为一个目录。默认为 `None`，表示把所有 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中所有可用的译文都提供到 JavaScript 输出中。
+已安装应用中的应用名称列表（[`AppConfig.name`](../../../ref/applications/index.md#django.apps.AppConfig.name)）。这些应用应当包含 `locale` 目录。所有这些目录以及 [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 中找到的所有目录（它们始终被包含）会合并为一个目录。默认为 `None`，表示把所有 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中所有可用的译文都提供到 JavaScript 输出中。
 
 **使用默认值的示例**：
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/migrations/
 source_hash: sha256:db15e9cb4c503299e60cadbfa0fd1efa801cc0e9a59c1380fd673461167753b0
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -171,7 +171,7 @@ class Migration(migrations.Migration):
     atomic = False
 ```
 
-也可以使用 [`atomic()`](../db/transactions/index.md#django.db.transaction.atomic) 或者在调用 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 时传入 `atomic=True`，在事务内执行迁移的部分内容。更多细节请参见 [非原子迁移](https://docs.djangoproject.com/en/6.1/howto/writing-migrations/#non-atomic-migrations)。
+也可以使用 [`atomic()`](../db/transactions/index.md#django.db.transaction.atomic) 或者在调用 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 时传入 `atomic=True`，在事务内执行迁移的部分内容。更多细节请参见 [非原子迁移](../../howto/writing-migrations/index.md#non-atomic-migrations)。
 
 ## 依赖
 
@@ -375,7 +375,7 @@ django.db.migrations.exceptions.IrreversibleError: Operation <RunSQL  sql='DROP 
 >
 > 这意味着当你在迁移中访问对象时，**不会**调用自定义的 `save()` 方法，也**不会**有自定义构造函数或实例方法。请相应地规划！
 
-字段选项中对函数的引用（例如 `upload_to` 和 `limit_choices_to`），以及带有 `use_in_migrations = True` 管理器的模型管理器声明，都会被序列化进迁移，因此只要还有迁移引用这些函数和类，就需要保留它们。任何 [自定义模型字段](https://docs.djangoproject.com/en/6.1/howto/custom-model-fields/) 也同样需要保留，因为它们会被迁移直接导入。
+字段选项中对函数的引用（例如 `upload_to` 和 `limit_choices_to`），以及带有 `use_in_migrations = True` 管理器的模型管理器声明，都会被序列化进迁移，因此只要还有迁移引用这些函数和类，就需要保留它们。任何 [自定义模型字段](../../howto/custom-model-fields/index.md) 也同样需要保留，因为它们会被迁移直接导入。
 
 此外，模型的具象基类以指针的形式存储，因此只要还有迁移包含对它们的引用，你就必须始终保留这些基类。好的一面是，这些基类中的方法和管理器会正常继承，所以如果你确实需要访问它们，可以选择把它们挪到一个超类中。
 
@@ -445,7 +445,7 @@ class Migration(migrations.Migration):
     operations = []
 ```
 
-现在，你只需创建一个新函数，并让 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 使用它。[`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 期望参数是一个可调用对象，它接受两个参数——第一个是 [应用注册表](https://docs.djangoproject.com/en/6.1/ref/applications/)，其中加载了你所有模型的历史版本，以匹配该迁移在历史中所处的位置；第二个是 [SchemaEditor](https://docs.djangoproject.com/en/6.1/ref/schema-editor/)，你可以用它手动实施数据库结构更改（但要注意，这样做可能会让迁移自动检测器困惑）。
+现在，你只需创建一个新函数，并让 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 使用它。[`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 期望参数是一个可调用对象，它接受两个参数——第一个是 [应用注册表](../../ref/applications/index.md)，其中加载了你所有模型的历史版本，以匹配该迁移在历史中所处的位置；第二个是 [SchemaEditor](https://docs.djangoproject.com/en/6.1/ref/schema-editor/)，你可以用它手动实施数据库结构更改（但要注意，这样做可能会让迁移自动检测器困惑）。
 
 让我们写一个迁移，用 `first_name` 和 `last_name` 的组合值填充新的 `name` 字段（我们想通了，意识到并不是每个人都有名和姓）。我们需要做的只是使用历史模型并遍历各行：
 
@@ -496,7 +496,7 @@ class Migration(migrations.Migration):
 
 ### 更高级的迁移
 
-如果你对更高级的迁移操作感兴趣，或者想自己编写，请参阅 [迁移操作参考](https://docs.djangoproject.com/en/6.1/ref/migration-operations/) 以及关于 [编写迁移](https://docs.djangoproject.com/en/6.1/howto/writing-migrations/) 的“操作指南”。
+如果你对更高级的迁移操作感兴趣，或者想自己编写，请参阅 [迁移操作参考](https://docs.djangoproject.com/en/6.1/ref/migration-operations/) 以及关于 [编写迁移](../../howto/writing-migrations/index.md) 的“操作指南”。
 
 ## 压缩迁移
 
@@ -627,7 +627,7 @@ MigrationWriter.register_serializer(Decimal, DecimalSerializer)
 
 > **注意**
 >
-> 这个返回值与 [自定义字段](https://docs.djangoproject.com/en/6.1/howto/custom-model-fields/#custom-field-deconstruct-method) 的 `deconstruct()` 方法不同，后者返回包含四项的元组。
+> 这个返回值与 [自定义字段](../../howto/custom-model-fields/index.md#custom-field-deconstruct-method) 的 `deconstruct()` 方法不同，后者返回包含四项的元组。
 
 Django 会以给定参数实例化你的类的方式写出该值，与它写出 Django 字段引用的方式类似。
 
@@ -662,6 +662,6 @@ class MyCustomClass:
 >
 > 涵盖结构操作 API、特殊操作以及编写你自己的操作。
 >
-> **[编写迁移“操作指南”](https://docs.djangoproject.com/en/6.1/howto/writing-migrations/)**
+> **[编写迁移“操作指南”](../../howto/writing-migrations/index.md)**
 >
 > 说明如何为你可能遇到的不同场景组织和编写数据库迁移。

@@ -1,13 +1,13 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/async/
 source_hash: sha256:3d15a9d05a786abb99a744fe8a3c301a931da6589b7a98188e69213bcc9f7ce5
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
 # 异步支持
 
-Django 支持编写异步（“async”）视图；如果你在 [ASGI](https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/) 下运行，还能获得完全启用异步的请求栈。异步视图在 WSGI 下也能工作，但每个请求会多出一点适配开销（见[性能](#async-performance)），并且无法高效地处理长时间运行的请求。
+Django 支持编写异步（“async”）视图；如果你在 [ASGI](../../howto/deployment/asgi/index.md) 下运行，还能获得完全启用异步的请求栈。异步视图在 WSGI 下也能工作，但每个请求会多出一点适配开销（见[性能](#async-performance)），并且无法高效地处理长时间运行的请求。
 
 Django 的许多部分都提供异步 API，包括[ORM](../db/queries/index.md#async-queries)、缓存框架、认证、会话和信号。对于其他代码，[`sync_to_async()`](#asgiref.sync.sync_to_async) 适配器是一座低成本的桥梁（见[性能](#async-performance)）。大量原生异步的 Python 库也可以集成进来。
 
@@ -23,7 +23,7 @@ Django 的许多部分都提供异步 API，包括[ORM](../db/queries/index.md#a
 
 主要好处是能够在不使用 Python 线程的情况下服务成百上千个连接。这样你就可以使用慢速流式传输、长轮询以及其他令人兴奋的响应类型。
 
-如果想使用这些，你需要改用 [ASGI](https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/) 部署 Django。
+如果想使用这些，你需要改用 [ASGI](../../howto/deployment/asgi/index.md) 部署 Django。
 
 > **Note**
 >
@@ -56,8 +56,8 @@ results = await sync_to_async(sync_function, thread_sensitive=True)(pk=123)
 - [`csrf_protect()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.csrf_protect)
 - [`ensure_csrf_cookie()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.ensure_csrf_cookie)
 - [`requires_csrf_token()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.requires_csrf_token)
-- [`sensitive_variables()`](https://docs.djangoproject.com/en/6.1/howto/error-reporting/#django.views.decorators.debug.sensitive_variables)
-- [`sensitive_post_parameters()`](https://docs.djangoproject.com/en/6.1/howto/error-reporting/#django.views.decorators.debug.sensitive_post_parameters)
+- [`sensitive_variables()`](../../howto/error-reporting/index.md#django.views.decorators.debug.sensitive_variables)
+- [`sensitive_post_parameters()`](../../howto/error-reporting/index.md#django.views.decorators.debug.sensitive_post_parameters)
 - [`gzip_page()`](../http/decorators/index.md#django.views.decorators.gzip.gzip_page)
 - [`condition()`](../http/decorators/index.md#django.views.decorators.http.condition)
 - `conditional_page()`
@@ -85,7 +85,7 @@ def my_sync_view(request): ...
 async def my_async_view(request): ...
 ```
 
-[`method_decorator()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.decorators.method_decorator) 可用于异步方法，包括 `async def` 视图处理器。但请注意，如果你要在带异步处理器的 `View` 上装饰 [`dispatch()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.dispatch)，就需要重写 `dispatch`，让它同样成为 `async def`：
+[`method_decorator()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.decorators.method_decorator) 可用于异步方法，包括 `async def` 视图处理器。但请注意，如果你要在带异步处理器的 `View` 上装饰 [`dispatch()`](../../ref/class-based-views/base/index.md#django.views.generic.base.View.dispatch)，就需要重写 `dispatch`，让它同样成为 `async def`：
 
 ```python
 class MyClass(View):

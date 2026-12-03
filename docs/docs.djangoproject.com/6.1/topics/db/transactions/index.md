@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/transactions/
 source_hash: sha256:3533d0f24829232112901cc9ddd941968fe0ee87f526aa24ad10152ac6df86db
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

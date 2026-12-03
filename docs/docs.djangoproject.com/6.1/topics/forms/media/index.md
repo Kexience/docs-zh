@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/forms/media/
 source_hash: sha256:dbd0cd091937c321600a8d83fc96fb07ec5c954ce09677f5cddb6dacd1588732
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

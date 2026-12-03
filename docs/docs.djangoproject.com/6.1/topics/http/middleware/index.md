@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/http/middleware/
 source_hash: sha256:5affa3b6369ec7308ff0b9e51a1a6e5c83861867d1fd3223ee21188ccb3438ea
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

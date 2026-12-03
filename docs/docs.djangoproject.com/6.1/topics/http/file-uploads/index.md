@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/http/file-uploads/
 source_hash: sha256:310a8343270c969971df5ac70e49889eac2355db902922f8ee71106f60b849f5
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -158,7 +158,7 @@ class FileFieldForm(forms.Form):
     file_field = MultipleFileField()
 ```
 
-然后覆盖 [`FormView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-editing/#django.views.generic.edit.FormView) 子类的 `form_valid()` 方法，以处理多文件上传：
+然后覆盖 [`FormView`](../../../ref/class-based-views/generic-editing/index.md#django.views.generic.edit.FormView) 子类的 `form_valid()` 方法，以处理多文件上传：
 
 **views.py**
 
@@ -253,7 +253,7 @@ request.upload_handlers = [ProgressBarUploadHandler(request)]
 >     ...
 > ```
 >
-> 如果你使用的是基于类的视图，则需要在它的 [`dispatch()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.dispatch) 方法上使用 [`csrf_exempt()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.csrf_exempt)，并在真正处理请求的方法上使用 [`csrf_protect()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.csrf_protect)。示例代码：
+> 如果你使用的是基于类的视图，则需要在它的 [`dispatch()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.dispatch) 方法上使用 [`csrf_exempt()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.csrf_exempt)，并在真正处理请求的方法上使用 [`csrf_protect()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.csrf_protect)。示例代码：
 >
 > ```python
 > from django.utils.decorators import method_decorator

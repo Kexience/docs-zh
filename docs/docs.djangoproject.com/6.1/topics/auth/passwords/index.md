@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/auth/passwords/
 source_hash: sha256:1912abb9f5e13f10d96f7271b9d0d39ab566c51e6b86524e30e584e3a2a0e9a7
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

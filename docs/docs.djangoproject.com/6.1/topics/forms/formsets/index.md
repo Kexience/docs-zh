@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/forms/formsets/
 source_hash: sha256:52f8e53a5da812195ae0e166b674b05e29ab98bab1d5540830e307d4016122bb
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

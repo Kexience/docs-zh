@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/serialization/
 source_hash: sha256:dd027e62617685b70746e25b2ca54b3ebf84a7aac0fbaa312d9df9a59e490bc3
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -357,7 +357,7 @@ SERIALIZATION_MODULES = {
 
 外键和多对多关系的默认序列化策略是序列化关系中对象主键的值。这种策略对大多数对象都适用，但在某些情况下可能带来困难。
 
-考虑这样一个列表：其中的对象有一个外键指向 [`ContentType`](https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/#django.contrib.contenttypes.models.ContentType)。如果你要序列化一个引用内容类型的对象，那么你首先需要有一种方式来引用那个内容类型。由于 `ContentType` 对象是由 Django 在数据库同步过程中自动创建的，给定内容类型的主键并不容易预测；它取决于 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 是如何以及何时执行的。对于所有自动生成对象的模型都是如此，尤其包括 [`Permission`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Permission)、[`Group`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Group) 和 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User)。
+考虑这样一个列表：其中的对象有一个外键指向 [`ContentType`](../../ref/contrib/contenttypes/index.md#django.contrib.contenttypes.models.ContentType)。如果你要序列化一个引用内容类型的对象，那么你首先需要有一种方式来引用那个内容类型。由于 `ContentType` 对象是由 Django 在数据库同步过程中自动创建的，给定内容类型的主键并不容易预测；它取决于 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 是如何以及何时执行的。对于所有自动生成对象的模型都是如此，尤其包括 [`Permission`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Permission)、[`Group`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Group) 和 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User)。
 
 > **警告**
 >

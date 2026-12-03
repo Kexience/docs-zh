@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/testing/advanced/
 source_hash: sha256:d73e1e3d0da0400f2bac687bb605e6b08dc55fa4f2b0015789e5ef48e9f3a14e
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -68,7 +68,7 @@ class SimpleTest(TestCase):
 
 ## 测试基于类的视图
 
-要在请求/响应循环之外测试基于类的视图，你必须确保它们被正确配置，即在实例化后调用 [`setup()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.setup)。
+要在请求/响应循环之外测试基于类的视图，你必须确保它们被正确配置，即在实例化后调用 [`setup()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.setup)。
 
 例如，假设有如下基于类的视图：
 

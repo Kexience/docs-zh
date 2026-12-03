@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/class-based-views/intro/
 source_hash: sha256:b5c1d0b6be80fd1cfe80d36c4fbdd08828f72354de6ceede983276fa869a5e58
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -53,7 +53,7 @@ class MyView(View):
         return HttpResponse("result")
 ```
 
-因为 Django 的 URL 解析器期望把请求和相关参数发送给一个可调用函数，而不是一个类，所以基于类的视图有一个 [`as_view()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.as_view) 类方法，它返回一个函数，当有请求到达与该模式匹配的 URL 时就可以调用这个函数。这个函数会创建该类的一个实例，调用 [`setup()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.setup) 来初始化它的属性，然后调用它的 [`dispatch()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.dispatch) 方法。`dispatch` 会检查请求以判断它是 `GET`、`POST` 还是别的，并在定义了匹配方法时把请求转发给它，否则抛出 [`HttpResponseNotAllowed`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseNotAllowed)：
+因为 Django 的 URL 解析器期望把请求和相关参数发送给一个可调用函数，而不是一个类，所以基于类的视图有一个 [`as_view()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.as_view) 类方法，它返回一个函数，当有请求到达与该模式匹配的 URL 时就可以调用这个函数。这个函数会创建该类的一个实例，调用 [`setup()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.setup) 来初始化它的属性，然后调用它的 [`dispatch()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.dispatch) 方法。`dispatch` 会检查请求以判断它是 `GET`、`POST` 还是别的，并在定义了匹配方法时把请求转发给它，否则抛出 [`HttpResponseNotAllowed`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseNotAllowed)：
 
 ```python
 # urls.py
@@ -89,7 +89,7 @@ class MorningGreetingView(GreetingView):
     greeting = "Morning to ya"
 ```
 
-另一种方式是在 URLconf 中把类属性作为关键字参数传给 [`as_view()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.as_view) 调用：
+另一种方式是在 URLconf 中把类属性作为关键字参数传给 [`as_view()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.as_view) 调用：
 
 ```python
 urlpatterns = [
@@ -99,17 +99,17 @@ urlpatterns = [
 
 > **注意**
 >
-> 虽然你的类会为分派给它的每个请求都实例化一次，但通过 [`as_view()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.as_view) 入口设置的类属性只在你的 URL 被导入时配置一次。
+> 虽然你的类会为分派给它的每个请求都实例化一次，但通过 [`as_view()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.as_view) 入口设置的类属性只在你的 URL 被导入时配置一次。
 
 ## 使用 mixin
 
 mixin 是一种多重继承形式，可以把多个父类的行为和属性组合起来。
 
-例如，在基于类的通用视图中有一种叫 [`TemplateResponseMixin`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-simple/#django.views.generic.base.TemplateResponseMixin) 的 mixin，它的主要目的是定义 [`render_to_response()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-simple/#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法。当它与 [`View`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View) 基类的行为组合起来时，结果就是一个 [`TemplateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.TemplateView) 类，它会把请求分派给相应的匹配方法（这一行为定义在 `View` 基类中），并且拥有一个 [`render_to_response()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-simple/#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法，该方法使用 [`template_name`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-simple/#django.views.generic.base.TemplateResponseMixin.template_name) 属性返回一个 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse) 对象（这一行为定义在 `TemplateResponseMixin` 中）。
+例如，在基于类的通用视图中有一种叫 [`TemplateResponseMixin`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin) 的 mixin，它的主要目的是定义 [`render_to_response()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法。当它与 [`View`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View) 基类的行为组合起来时，结果就是一个 [`TemplateView`](../../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView) 类，它会把请求分派给相应的匹配方法（这一行为定义在 `View` 基类中），并且拥有一个 [`render_to_response()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法，该方法使用 [`template_name`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.template_name) 属性返回一个 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse) 对象（这一行为定义在 `TemplateResponseMixin` 中）。
 
 mixin 是在多个类之间复用代码的绝佳方式，但它们也有一些代价。你的代码越是分散在各个 mixin 中，就越难读懂一个子类究竟在做什么，如果你继承的东西有很深的继承树，也就越难知道该覆盖哪些 mixin 的哪些方法。
 
-还要注意，你只能从一个通用视图继承——也就是说，只有一个父类可以继承自 [`View`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View)，其余（如果有的话）都应该是 mixin。试图从多个继承自 `View` 的类继承——例如，试图在列表顶部使用一个表单并把 [`ProcessFormView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.ProcessFormView) 和 [`ListView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.list.ListView) 组合起来——不会如预期般工作。
+还要注意，你只能从一个通用视图继承——也就是说，只有一个父类可以继承自 [`View`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View)，其余（如果有的话）都应该是 mixin。试图从多个继承自 `View` 的类继承——例如，试图在列表顶部使用一个表单并把 [`ProcessFormView`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.ProcessFormView) 和 [`ListView`](../../../ref/class-based-views/generic-display/index.md#django.views.generic.list.ListView) 组合起来——不会如预期般工作。
 
 ## 用基于类的视图处理表单
 
@@ -168,7 +168,7 @@ class MyFormView(View):
 
 ### 在 URLconf 中装饰
 
-你可以通过装饰 [`as_view()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.as_view) 方法的结果来调整基于类的视图。最容易的地方是在部署视图的 URLconf 中：
+你可以通过装饰 [`as_view()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.as_view) 方法的结果来调整基于类的视图。最容易的地方是在部署视图的 URLconf 中：
 
 ```python
 from django.contrib.auth.decorators import login_required, permission_required
@@ -186,7 +186,7 @@ urlpatterns = [
 
 ### 装饰类
 
-要装饰基于类的视图的每个实例，你需要装饰类定义本身。为此，你把装饰器应用到类的 [`dispatch()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.dispatch) 方法上。
+要装饰基于类的视图的每个实例，你需要装饰类定义本身。为此，你把装饰器应用到类的 [`dispatch()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.dispatch) 方法上。
 
 类上的方法并不完全等同于独立的函数，所以你不能直接把函数装饰器应用到方法上——你需要先把它转换成方法装饰器。`method_decorator` 装饰器把函数装饰器转换成方法装饰器，使它可以用在实例方法上。例如：
 

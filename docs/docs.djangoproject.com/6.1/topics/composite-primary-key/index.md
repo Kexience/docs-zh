@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/composite-primary-key/
 source_hash: sha256:23c31466ec265e979446d90089b99c34a3cf3387c4512dbd47f1c61d0785e148
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -58,7 +58,7 @@ class OrderLineItem(models.Model):
 1
 ```
 
-我们仍在为[关系字段](#cpk-and-relations)开发复合主键支持，包括 [`GenericForeignKey`](https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/#django.contrib.contenttypes.fields.GenericForeignKey) 字段，以及 Django 管理后台。目前具有复合主键的模型无法在 Django 管理后台中注册。你可以期待在未来的版本中看到这一功能。
+我们仍在为[关系字段](#cpk-and-relations)开发复合主键支持，包括 [`GenericForeignKey`](../../ref/contrib/contenttypes/index.md#django.contrib.contenttypes.fields.GenericForeignKey) 字段，以及 Django 管理后台。目前具有复合主键的模型无法在 Django 管理后台中注册。你可以期待在未来的版本中看到这一功能。
 
 ## 迁移到复合主键
 
@@ -76,7 +76,7 @@ Django 不支持在表创建之后迁移到复合主键，也不支持从复合�
 
 ## 复合主键与关系
 
-[关系字段](https://docs.djangoproject.com/en/6.1/ref/models/fields/#relationship-fields)，包括[通用关系](https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/#generic-relations)，都不支持复合主键。
+[关系字段](https://docs.djangoproject.com/en/6.1/ref/models/fields/#relationship-fields)，包括[通用关系](../../ref/contrib/contenttypes/index.md#generic-relations)，都不支持复合主键。
 
 例如，给定 `OrderLineItem` 模型，以下写法不受支持：
 

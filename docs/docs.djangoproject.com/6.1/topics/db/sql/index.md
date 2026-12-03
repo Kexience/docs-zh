@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/sql/
 source_hash: sha256:6370394767f4355e061b8080a5f3979a9bbd5aae2a587c9b84e88b448f905f9a
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

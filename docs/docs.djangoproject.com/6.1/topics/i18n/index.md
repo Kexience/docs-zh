@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/i18n/
 source_hash: sha256:1faaae190b7715315e4e8cfeae72c75857751cad07909a784cfe9de8d02d3217
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

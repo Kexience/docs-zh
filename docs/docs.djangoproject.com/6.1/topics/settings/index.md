@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/settings/
 source_hash: sha256:380ece84f9d8b0e85f69b52fb2270f222b2dfb8093dcccd54b6680ca451897e8
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -77,7 +77,7 @@ import os
 os.environ["DJANGO_SETTINGS_MODULE"] = "mysite.settings"
 ```
 
-阅读 [Django mod_wsgi 文档](https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/modwsgi/) 以了解更多信息，以及 Django WSGI 应用的其他常见要素。
+阅读 [Django mod_wsgi 文档](../../howto/deployment/wsgi/modwsgi/index.md) 以了解更多信息，以及 Django WSGI 应用的其他常见要素。
 
 ## 默认配置
 
@@ -215,7 +215,7 @@ if not settings.configured:
 
 如果你“独立”使用 Django 的组件——例如，编写一个加载一些 Django 模板并渲染它们的 Python 脚本，或者用 ORM 获取一些数据——除了完成配置之外，还有一步需要做。
 
-在你设置 [`DJANGO_SETTINGS_MODULE`](#envvar-DJANGO_SETTINGS_MODULE) 或调用 `configure()` 之后，你需要调用 [`django.setup()`](https://docs.djangoproject.com/en/6.1/ref/applications/#django.setup) 来加载你的配置并填充 Django 的应用注册表。例如：
+在你设置 [`DJANGO_SETTINGS_MODULE`](#envvar-DJANGO_SETTINGS_MODULE) 或调用 `configure()` 之后，你需要调用 [`django.setup()`](../../ref/applications/index.md#django.setup) 来加载你的配置并填充 Django 的应用注册表。例如：
 
 ```python
 import django

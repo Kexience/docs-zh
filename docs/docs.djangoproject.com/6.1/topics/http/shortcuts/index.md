@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/
 source_hash: sha256:324ae48d8428cfb199c19ceee452826a482dc2e3db6167e4a380b1de52de995a
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/class-based-views/generic-display/
 source_hash: sha256:7230a54ede38aa0785e667edd8b1ff1d427776aca69e36f7466aa4285b318185
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -33,7 +33,7 @@ Django 自带以下通用视图：
 
 ## 对象的通用视图
 
-[`TemplateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.TemplateView) 当然很有用，但 Django 的通用视图在展示数据库内容时才是真正大放异彩的地方。由于这是一项如此常见的任务，Django 自带了一些内置通用视图来帮助生成对象的列表视图和详情视图。
+[`TemplateView`](../../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView) 当然很有用，但 Django 的通用视图在展示数据库内容时才是真正大放异彩的地方。由于这是一项如此常见的任务，Django 自带了一些内置通用视图来帮助生成对象的列表视图和详情视图。
 
 我们先从一些展示对象列表或单个对象的例子开始。
 
@@ -117,7 +117,7 @@ urlpatterns = [
 {% endblock %}
 ```
 
-真的就这么简单。通用视图的所有出色特性都来自修改通用视图上设置的属性。[通用视图参考](https://docs.djangoproject.com/en/6.1/ref/class-based-views/)详细记录了所有通用视图及其选项；本文档的其余部分将讨论一些你可能用来定制和扩展通用视图的常见方式。
+真的就这么简单。通用视图的所有出色特性都来自修改通用视图上设置的属性。[通用视图参考](../../../ref/class-based-views/index.md)详细记录了所有通用视图及其选项；本文档的其余部分将讨论一些你可能用来定制和扩展通用视图的常见方式。
 
 ### 让模板上下文更“友好”
 
@@ -141,9 +141,9 @@ class PublisherListView(ListView):
 
 ### 添加额外的上下文
 
-你经常需要呈现通用视图所提供信息之外的一些额外信息。例如，设想在每个 publisher 详情页上显示所有图书的列表。[`DetailView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.detail.DetailView) 通用视图会把 publisher 提供给上下文，但我们如何把额外的信息放进那个模板呢？
+你经常需要呈现通用视图所提供信息之外的一些额外信息。例如，设想在每个 publisher 详情页上显示所有图书的列表。[`DetailView`](../../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView) 通用视图会把 publisher 提供给上下文，但我们如何把额外的信息放进那个模板呢？
 
-答案是继承 [`DetailView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.detail.DetailView)，并提供你自己的 `get_context_data` 方法实现。默认实现会把正在展示的对象加到模板中，但你可以覆盖它来发送更多内容：
+答案是继承 [`DetailView`](../../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView)，并提供你自己的 `get_context_data` 方法实现。默认实现会把正在展示的对象加到模板中，但你可以覆盖它来发送更多内容：
 
 ```python
 from django.views.generic import DetailView
@@ -164,7 +164,7 @@ class PublisherDetailView(DetailView):
 >
 > 通常，`get_context_data` 会把所有父类的上下文数据与当前类的上下文数据合并。要在你希望改变上下文的自己的类中保持这一行为，务必在超类上调用 `get_context_data`。当没有两个类试图定义同一个键时，这会产生预期结果。然而，如果某个类在父类设置某个键之后（在调用 super 之后）试图覆盖它，那么该类的任何子类若想确保覆盖所有父类，也需要在 super 之后显式设置它。如果你遇到麻烦，请检查视图的方法解析顺序。
 >
-> 另一个需要考虑的点是，基于类的通用视图提供的上下文数据会覆盖上下文处理器提供的数据；示例参见 [`get_context_data()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-single-object/#django.views.generic.detail.SingleObjectMixin.get_context_data)。
+> 另一个需要考虑的点是，基于类的通用视图提供的上下文数据会覆盖上下文处理器提供的数据；示例参见 [`get_context_data()`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin.get_context_data)。
 
 ### 查看对象的子集
 
@@ -180,7 +180,7 @@ class PublisherDetailView(DetailView):
 ```
 
 指定 `model = Publisher` 是 `queryset =
-Publisher.objects.all()` 的简写。不过，通过使用 `queryset` 定义一个经过过滤的对象列表，你可以更精确地指定视图中可见的对象（关于 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet) 对象的更多信息参见[执行查询](../../db/queries/index.md)，完整细节参见[基于类的视图参考](https://docs.djangoproject.com/en/6.1/ref/class-based-views/)）。
+Publisher.objects.all()` 的简写。不过，通过使用 `queryset` 定义一个经过过滤的对象列表，你可以更精确地指定视图中可见的对象（关于 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet) 对象的更多信息参见[执行查询](../../db/queries/index.md)，完整细节参见[基于类的视图参考](../../../ref/class-based-views/index.md)）。
 
 举个例子，我们可能想按出版日期对图书列表排序，最新的排在最前面：
 
@@ -211,13 +211,13 @@ class AcmeBookListView(ListView):
 
 > **注意**
 >
-> 如果你请求 `/books/acme/` 时得到 404，请检查确认你确实有一个名为‘ACME Publishing’的 Publisher。对于这种情况，通用视图有一个 `allow_empty` 参数。更多细节参见[基于类的视图参考](https://docs.djangoproject.com/en/6.1/ref/class-based-views/)。
+> 如果你请求 `/books/acme/` 时得到 404，请检查确认你确实有一个名为‘ACME Publishing’的 Publisher。对于这种情况，通用视图有一个 `allow_empty` 参数。更多细节参见[基于类的视图参考](../../../ref/class-based-views/index.md)。
 
 ### 动态过滤
 
 另一个常见需求是按 URL 中的某个键来过滤列表页中给出的对象。前面我们把 publisher 的名称硬编码在 URLconf 里，但如果我们要写一个显示某个任意 publisher 的所有图书的视图呢？
 
-方便的是，`ListView` 有一个我们可以覆盖的 [`get_queryset()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-multiple-object/#django.views.generic.list.MultipleObjectMixin.get_queryset) 方法。默认情况下，它返回 `queryset` 属性的值，但我们可以用它来添加更多逻辑。
+方便的是，`ListView` 有一个我们可以覆盖的 [`get_queryset()`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin.get_queryset) 方法。默认情况下，它返回 `queryset` 属性的值，但我们可以用它来添加更多逻辑。
 
 让这一切奏效的关键在于，当基于类的视图被调用时，各种有用的东西会被存放在 `self` 上；除了请求（`self.request`），还包括按 URLconf 捕获的位置参数（`self.args`）和基于名称的参数（`self.kwargs`）。
 
@@ -318,4 +318,4 @@ class AuthorDetailView(DetailView):
 >
 > 这里的 URLconf 使用命名组 `pk`——这个名称是 `DetailView` 用来查找用于过滤查询集的主键值的默认名称。
 >
-> 如果你想把该组叫别的名字，可以在视图上设置 [`pk_url_kwarg`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-single-object/#django.views.generic.detail.SingleObjectMixin.pk_url_kwarg)。
+> 如果你想把该组叫别的名字，可以在视图上设置 [`pk_url_kwarg`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin.pk_url_kwarg)。

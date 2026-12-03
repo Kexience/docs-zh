@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial04/
 source_hash: sha256:7a36a08062a46542264349562c979f5af3dbbd095713681909f7417649ed9a8f
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -143,7 +143,7 @@ def results(request, question_id):
 
 这些视图代表了基础 Web 开发中一种常见的场景：根据 URL 中传入的参数从数据库取数据、加载模板并返回渲染后的模板。因为这种情况太常见了，Django 提供了一个捷径，叫作“通用视图”系统。
 
-通用视图把常见模式抽象到了这样的程度：你甚至不需要写 Python 代码就能写出一个应用。例如，[`ListView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.list.ListView) 和 [`DetailView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.detail.DetailView) 这两个通用视图，分别抽象了“显示对象列表”和“显示某类特定对象的详情页”这两个概念。
+通用视图把常见模式抽象到了这样的程度：你甚至不需要写 Python 代码就能写出一个应用。例如，[`ListView`](../../ref/class-based-views/generic-display/index.md#django.views.generic.list.ListView) 和 [`DetailView`](../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView) 这两个通用视图，分别抽象了“显示对象列表”和“显示某类特定对象的详情页”这两个概念。
 
 我们把投票应用改造成使用通用视图系统，这样就可以删掉一大堆自己写的代码。为此需要分几步来做：
 
@@ -179,7 +179,7 @@ urlpatterns = [
 ]
 ```
 
-注意，第二个和第三个模式的路径字符串中，匹配模式的名称从 `<question_id>` 变成了 `<pk>`。这是必要的，因为我们将用 [`DetailView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.detail.DetailView) 通用视图替换 `detail()` 和 `results()` 视图，而它期望从 URL 中捕获的主键值名称是 `"pk"`。
+注意，第二个和第三个模式的路径字符串中，匹配模式的名称从 `<question_id>` 变成了 `<pk>`。这是必要的，因为我们将用 [`DetailView`](../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView) 通用视图替换 `detail()` 和 `results()` 视图，而它期望从 URL 中捕获的主键值名称是 `"pk"`。
 
 ### 修改视图
 
@@ -218,12 +218,12 @@ def vote(request, question_id):
 ```
 
 每个通用视图都需要知道它将作用于哪个模型。这可以通过 `model` 属性（在本例中，`DetailView` 和 `ResultsView` 用 `model =
-Question`）或通过定义 [`get_queryset()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-multiple-object/#django.views.generic.list.MultipleObjectMixin.get_queryset) 方法（如 `IndexView` 所示）来提供。
+Question`）或通过定义 [`get_queryset()`](../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin.get_queryset) 方法（如 `IndexView` 所示）来提供。
 
-默认情况下，[`DetailView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.detail.DetailView) 通用视图使用名为 `<app name>/<model name>_detail.html` 的模板。在我们的例子里，它会使用模板 `"polls/question_detail.html"`。`template_name` 属性用来告诉 Django 使用指定的模板名，而不是自动生成的默认模板名。我们同样为 `results` 列表视图指定了 `template_name`——这样可以确保结果视图和详情视图在渲染时外观不同，尽管它们在背后都是 [`DetailView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.detail.DetailView)。
+默认情况下，[`DetailView`](../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView) 通用视图使用名为 `<app name>/<model name>_detail.html` 的模板。在我们的例子里，它会使用模板 `"polls/question_detail.html"`。`template_name` 属性用来告诉 Django 使用指定的模板名，而不是自动生成的默认模板名。我们同样为 `results` 列表视图指定了 `template_name`——这样可以确保结果视图和详情视图在渲染时外观不同，尽管它们在背后都是 [`DetailView`](../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView)。
 
-同样地，[`ListView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.list.ListView) 通用视图使用名为 `<app name>/<model
-name>_list.html` 的默认模板；我们用 `template_name` 告诉 [`ListView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.list.ListView) 改用已有的 `"polls/index.html"` 模板。
+同样地，[`ListView`](../../ref/class-based-views/generic-display/index.md#django.views.generic.list.ListView) 通用视图使用名为 `<app name>/<model
+name>_list.html` 的默认模板；我们用 `template_name` 告诉 [`ListView`](../../ref/class-based-views/generic-display/index.md#django.views.generic.list.ListView) 改用已有的 `"polls/index.html"` 模板。
 
 在本教程前面的部分，模板被传入的 context 中包含 `question` 和 `latest_question_list` 这两个 context 变量。对于 `DetailView`，`question` 变量是自动提供的——因为我们使用的是 Django 模型（`Question`），Django 能够为 context 变量确定一个合适的名字。不过对于 ListView，自动生成的 context 变量是 `question_list`。要覆盖它，我们提供了 `context_object_name` 属性，指定我们想用 `latest_question_list`。另一种做法是修改模板去匹配新的默认 context 变量——但让 Django 使用你想要的变量要容易得多。
 

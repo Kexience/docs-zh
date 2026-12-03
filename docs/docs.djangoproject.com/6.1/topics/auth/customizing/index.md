@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/auth/customizing/
 source_hash: sha256:a3d921bd363851f50df04d7ab2bfbbbcb132a0785027fb62cd9623d21a84f1fe
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -255,7 +255,7 @@ Django 允许你覆盖默认用户模型，方法是为 [`AUTH_USER_MODEL`](http
 AUTH_USER_MODEL = "myapp.MyUser"
 ```
 
-这个点分对描述了 Django 应用的 [`label`](https://docs.djangoproject.com/en/6.1/ref/applications/#django.apps.AppConfig.label)（该应用必须位于你的 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中），以及你希望用作用户模型的 Django 模型的名称。
+这个点分对描述了 Django 应用的 [`label`](../../../ref/applications/index.md#django.apps.AppConfig.label)（该应用必须位于你的 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中），以及你希望用作用户模型的 Django 模型的名称。
 
 ### 在启动项目时使用自定义用户模型
 

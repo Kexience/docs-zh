@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/
 source_hash: sha256:42f5ce9bd4c1169a55251b5b372c6620dc22fbad86e8afe63e0533fc4320699f
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

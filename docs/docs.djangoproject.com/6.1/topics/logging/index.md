@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/logging/
 source_hash: sha256:bbb42b030fa8fa677134db08e1d295eac03df078929b01382242c55c23cf2d25
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -9,7 +9,7 @@ translation_version: 1
 
 > **另见**
 >
-> - [如何配置和使用日志](https://docs.djangoproject.com/en/6.1/howto/logging/#logging-how-to)
+> - [如何配置和使用日志](../../howto/logging/index.md#logging-how-to)
 > - [Django 日志参考](https://docs.djangoproject.com/en/6.1/ref/logging/#logging-ref)
 
 Python 程序员常常会在代码中使用 `print()` 作为一种快速便捷的调试工具。使用日志框架只比这多花一点力气，却优雅灵活得多。除了对调试有用之外，日志还能为你提供更多——而且结构更好——关于应用状态和健康情况的信息。
@@ -76,7 +76,7 @@ Django 使用并扩展 Python 内置的 [`logging`](https://docs.python.org/3/li
 - 它将如何被传输
 - 谁可能访问到它。
 
-为帮助控制敏感信息的收集，你可以明确指定某些敏感信息要从错误报告中过滤掉——更多内容请阅读[过滤错误报告](https://docs.djangoproject.com/en/6.1/howto/error-reporting/#filtering-error-reports)。
+为帮助控制敏感信息的收集，你可以明确指定某些敏感信息要从错误报告中过滤掉——更多内容请阅读[过滤错误报告](../../howto/error-reporting/index.md#filtering-error-reports)。
 
 ### `AdminEmailHandler`
 

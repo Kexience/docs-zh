@@ -1,13 +1,13 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/class-based-views/
 source_hash: sha256:4072522e4cbde92f72150eaa1b1ce9a9f731c2368228254178d91b542cd9c047
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
 # 基于类的视图
 
-视图是一个可调用对象，它接收请求并返回响应。视图可以不只是函数，Django 提供了一些可以用作视图的类作为示例。它们让你能够利用继承和 mixin 来组织视图并复用代码。此外还有一些用于特定任务的通用视图，我们稍后会讲到，但你可能想针对自己的用例设计自己的可复用视图结构。完整细节参见[基于类的视图参考文档](https://docs.djangoproject.com/en/6.1/ref/class-based-views/)。
+视图是一个可调用对象，它接收请求并返回响应。视图可以不只是函数，Django 提供了一些可以用作视图的类作为示例。它们让你能够利用继承和 mixin 来组织视图并复用代码。此外还有一些用于特定任务的通用视图，我们稍后会讲到，但你可能想针对自己的用例设计自己的可复用视图结构。完整细节参见[基于类的视图参考文档](../../ref/class-based-views/index.md)。
 
 - 基于类的视图简介
 - 内置的基于类的通用视图
@@ -20,11 +20,11 @@ translation_version: 1
 
 ## 基本示例
 
-Django 提供的基视图类可以适用于广泛的应用场景。所有视图都继承自 [`View`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View) 类，它负责把视图链接到 URL、HTTP 方法分发以及其他常见功能。[`RedirectView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.RedirectView) 提供 HTTP 重定向，而 [`TemplateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.TemplateView) 扩展基类，使它还能渲染模板。
+Django 提供的基视图类可以适用于广泛的应用场景。所有视图都继承自 [`View`](../../ref/class-based-views/base/index.md#django.views.generic.base.View) 类，它负责把视图链接到 URL、HTTP 方法分发以及其他常见功能。[`RedirectView`](../../ref/class-based-views/base/index.md#django.views.generic.base.RedirectView) 提供 HTTP 重定向，而 [`TemplateView`](../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView) 扩展基类，使它还能渲染模板。
 
 ## 在 URLconf 中使用
 
-使用通用视图最直接的方式是直接在 URLconf 中创建它们。如果你只想改动基于类视图上的少数几个属性，可以把它们直接传进 [`as_view()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.as_view) 方法调用中：
+使用通用视图最直接的方式是直接在 URLconf 中创建它们。如果你只想改动基于类视图上的少数几个属性，可以把它们直接传进 [`as_view()`](../../ref/class-based-views/base/index.md#django.views.generic.base.View.as_view) 方法调用中：
 
 ```python
 from django.urls import path
@@ -35,11 +35,11 @@ urlpatterns = [
 ]
 ```
 
-传给 [`as_view()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.as_view) 的任何参数都会覆盖在类上设置的属性。在这个例子里，我们在 `TemplateView` 上设置了 `template_name`。对于 [`RedirectView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.RedirectView) 上的 `url` 属性，也可以使用类似的覆盖方式。
+传给 [`as_view()`](../../ref/class-based-views/base/index.md#django.views.generic.base.View.as_view) 的任何参数都会覆盖在类上设置的属性。在这个例子里，我们在 `TemplateView` 上设置了 `template_name`。对于 [`RedirectView`](../../ref/class-based-views/base/index.md#django.views.generic.base.RedirectView) 上的 `url` 属性，也可以使用类似的覆盖方式。
 
 ## 继承通用视图
 
-使用通用视图的第二种、也是更强大的方式，是从已有的视图继承，并在子类中覆盖属性（例如 `template_name`）或方法（例如 `get_context_data`），以提供新的值或方法。例如，考虑一个只显示一个模板 `about.html` 的视图。Django 有一个通用视图可以做到这点——[`TemplateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.TemplateView)——所以我们可以继承它，并覆盖模板名称：
+使用通用视图的第二种、也是更强大的方式，是从已有的视图继承，并在子类中覆盖属性（例如 `template_name`）或方法（例如 `get_context_data`），以提供新的值或方法。例如，考虑一个只显示一个模板 `about.html` 的视图。Django 有一个通用视图可以做到这点——[`TemplateView`](../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView)——所以我们可以继承它，并覆盖模板名称：
 
 ```python
 # some_app/views.py
@@ -49,7 +49,7 @@ class AboutView(TemplateView):
     template_name = "about.html"
 ```
 
-然后我们需要把这个新视图加到 URLconf 中。[`TemplateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.TemplateView) 是一个类，不是函数，所以我们把 URL 指向 [`as_view()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/#django.views.generic.base.View.as_view) 类方法，它为基于类的视图提供了一个类似函数的入口：
+然后我们需要把这个新视图加到 URLconf 中。[`TemplateView`](../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView) 是一个类，不是函数，所以我们把 URL 指向 [`as_view()`](../../ref/class-based-views/base/index.md#django.views.generic.base.View.as_view) 类方法，它为基于类的视图提供了一个类似函数的入口：
 
 ```python
 # urls.py

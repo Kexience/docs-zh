@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/testing/tools/
 source_hash: sha256:b8e7a9710affd9fb5d0d6e602991cf27a899f043b29f35fb43de58458b3e1812
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -1101,7 +1101,7 @@ Django 自身就使用这个信号来重置各种数据：
 
 **utils.isolate_apps(**app_labels*, *attr_name=None*, *kwarg_name=None*)**
 
-把被包裹的上下文中定义的模型注册到它们自己独立的 [`apps`](https://docs.djangoproject.com/en/6.1/ref/applications/#django.apps.apps) 注册表。在为测试创建模型类时这个功能很有用，因为这些类之后会被干净地删除，也不存在名称冲突的风险。
+把被包裹的上下文中定义的模型注册到它们自己独立的 [`apps`](../../../ref/applications/index.md#django.apps.apps) 注册表。在为测试创建模型类时这个功能很有用，因为这些类之后会被干净地删除，也不存在名称冲突的风险。
 
 隔离注册表应包含的应用标签必须作为单独的参数传入。你可以把 `isolate_apps()` 用作装饰器或上下文管理器。例如：
 

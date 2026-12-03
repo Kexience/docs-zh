@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/whatsnext/
 source_hash: sha256:ae69fd55c7b3a46ee3d39befbaf31fc0ead246e3b5b0dc95b0b61f1b9afc9774
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -31,11 +31,11 @@ Django 的主要文档被分成若干“块”，用来满足不同的需求：
 - 另一方面，[专题指南](../../topics/index.md)深入 Django 的各个部分。其中有关于 Django [模型系统](../../topics/db/index.md)、[模板引擎](../../topics/templates/index.md)、[表单框架](../../topics/forms/index.md)等等的完整指南。
 
   这大概是你想花大部分时间的地方；如果你把这些指南过一遍，出来时应该就掌握了关于 Django 的几乎所有知识。
-- Web 开发往往广而不深——问题横跨许多领域。我们写了一套[操作指南](../../howto/index.md)，回答常见的“我该怎么做……？”问题。在这里你能找到[用 Django 生成 PDF](https://docs.djangoproject.com/en/6.1/howto/outputting-pdf/)、[编写自定义模板标签](https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/)等内容。
+- Web 开发往往广而不深——问题横跨许多领域。我们写了一套[操作指南](../../howto/index.md)，回答常见的“我该怎么做……？”问题。在这里你能找到[用 Django 生成 PDF](../../howto/outputting-pdf/index.md)、[编写自定义模板标签](../../howto/custom-template-tags/index.md)等内容。
 
   非常常见的问题的答案也能在 [FAQ](https://docs.djangoproject.com/en/6.1/faq/) 里找到。
-- 指南和操作指南并不覆盖 Django 中的每一个类、函数和方法——在你学习的时候，那会让人不堪重负。关于各个类、函数、方法和模块的细节放在[参考](https://docs.djangoproject.com/en/6.1/ref/)里。想查某个函数的细节或者你需要的任何东西，就去那里找。
-- 如果你有兴趣把项目部署到公开使用，我们的文档里有针对各种部署方案的[若干指南](https://docs.djangoproject.com/en/6.1/howto/deployment/)，还有一份[部署检查清单](https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/)，列出一些你需要考虑的事情。
+- 指南和操作指南并不覆盖 Django 中的每一个类、函数和方法——在你学习的时候，那会让人不堪重负。关于各个类、函数、方法和模块的细节放在[参考](../../ref/index.md)里。想查某个函数的细节或者你需要的任何东西，就去那里找。
+- 如果你有兴趣把项目部署到公开使用，我们的文档里有针对各种部署方案的[若干指南](../../howto/deployment/index.md)，还有一份[部署检查清单](../../howto/deployment/checklist/index.md)，列出一些你需要考虑的事情。
 - 最后，还有一些通常与大多数开发者无关的“专门”文档，包括面向想给 Django 本身添加代码的人的[发布说明](https://docs.djangoproject.com/en/6.1/releases/)和[内部文档](https://docs.djangoproject.com/en/6.1/internals/)，以及[一些别处放不下的东西](https://docs.djangoproject.com/en/6.1/misc/)。
 
 ## 文档是如何更新的

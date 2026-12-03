@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/cache/
 source_hash: sha256:8611942c5ce301b3e7d01322fb31eff68b172e325092ebe3bccbd5df570d4c5c
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -500,7 +500,7 @@ def my_view(request): ...
 >
 > `cache_page` 面向的是可以安全地对同一 URL 的请求重复使用的内容。它不会自动根据认证、会话、cookie 或其他与请求相关的状态来区分。
 >
-> 由于它是直接包装视图的装饰器，响应会在响应中间件运行之前被缓存。如果缓存的区分取决于响应中间件，请确保它在响应被缓存之前运行。例如，在缓存包含受 CSRF 保护表单的视图时，请遵循[将 CSRF 保护与缓存一起使用](https://docs.djangoproject.com/en/6.1/howto/csrf/#csrf-cache-page)的说明，以确保先设置好 `Vary` 头。
+> 由于它是直接包装视图的装饰器，响应会在响应中间件运行之前被缓存。如果缓存的区分取决于响应中间件，请确保它在响应被缓存之前运行。例如，在缓存包含受 CSRF 保护表单的视图时，请遵循[将 CSRF 保护与缓存一起使用](../../howto/csrf/index.md#csrf-cache-page)的说明，以确保先设置好 `Vary` 头。
 
 ### 在 URLconf 中指定每视图缓存
 

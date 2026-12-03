@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/security/
 source_hash: sha256:3e7039d6c879173c92e547a73f6dd34b5fcf2c8435df2a65de2574814db471ff
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -60,7 +60,7 @@ Django 内置的转义旨在保护 HTML 输出。如果你使用模板系统输�
 
 CSRF 攻击使恶意用户能够在另一个用户不知情或未同意的情况下，使用该用户的凭证执行操作。
 
-Django 对大多数类型的 CSRF 攻击都有内置防护，前提是你在适当的地方 [启用并使用了它](https://docs.djangoproject.com/en/6.1/howto/csrf/#using-csrf)。不过，与任何缓解技术一样，它也有局限。例如，可以全局地或针对特定视图禁用 CSRF 模块。你只应在清楚自己在做什么的情况下这样做。如果你的站点有不受你控制的子域，还有其他 [局限](https://docs.djangoproject.com/en/6.1/ref/csrf/#csrf-limitations)。
+Django 对大多数类型的 CSRF 攻击都有内置防护，前提是你在适当的地方 [启用并使用了它](../../howto/csrf/index.md#using-csrf)。不过，与任何缓解技术一样，它也有局限。例如，可以全局地或针对特定视图禁用 CSRF 模块。你只应在清楚自己在做什么的情况下这样做。如果你的站点有不受你控制的子域，还有其他 [局限](https://docs.djangoproject.com/en/6.1/ref/csrf/#csrf-limitations)。
 
 [CSRF 防护的工作原理](https://docs.djangoproject.com/en/6.1/ref/csrf/#how-csrf-works) 是检查每个 POST 请求中的密钥。这确保恶意用户无法把表单 POST “重放”到你的网站，并让另一个已登录用户在不知情的情况下提交该表单。恶意用户必须知道这个密钥，而它是用户特定的（使用 cookie）。
 
@@ -80,7 +80,7 @@ Django 也赋予开发者编写 [原始查询](../db/sql/index.md#executing-raw-
 
 点击劫持是一种攻击类型，恶意站点把另一个站点包裹在一个框架中。这种攻击可能导致毫无戒心的用户在目标站点上被骗执行非预期的操作。
 
-Django 以 [`X-Frame-Options 中间件`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.clickjacking.XFrameOptionsMiddleware) 的形式包含 [点击劫持防护](https://docs.djangoproject.com/en/6.1/ref/clickjacking/#clickjacking-prevention)，在受支持的浏览器中，它可以阻止站点被渲染在框架内。可以按视图禁用该防护，也可以配置发送的确切响应头值。
+Django 以 [`X-Frame-Options 中间件`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.clickjacking.XFrameOptionsMiddleware) 的形式包含 [点击劫持防护](../../ref/clickjacking/index.md#clickjacking-prevention)，在受支持的浏览器中，它可以阻止站点被渲染在框架内。可以按视图禁用该防护，也可以配置发送的确切响应头值。
 
 强烈建议任何不需要让页面被第三方站点包裹在框架中的站点使用该中间件，或者只需要对站点的一小部分允许这种包裹的站点也应使用它。
 
@@ -141,7 +141,7 @@ Django 以 [`X-Frame-Options 中间件`](https://docs.djangoproject.com/en/6.1/r
 
 > **注意**
 >
-> 考虑 [从云服务或 CDN 提供静态文件](https://docs.djangoproject.com/en/6.1/howto/static-files/deployment/#staticfiles-from-cdn)，以避免其中的一些问题。
+> 考虑 [从云服务或 CDN 提供静态文件](../../howto/static-files/deployment/index.md#staticfiles-from-cdn)，以避免其中的一些问题。
 
 - 如果你的站点接受文件上传，强烈建议你在 Web 服务器配置中把这些上传限制在合理的大小，以防止拒绝服务（DOS）攻击。在 Apache 中，可以很容易地用 [LimitRequestBody](https://httpd.apache.org/docs/2.4/mod/core.html#limitrequestbody) 指令来设置。你不应仅依赖 [`DATA_UPLOAD_MAX_MEMORY_SIZE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATA_UPLOAD_MAX_MEMORY_SIZE) 或 [`FILE_UPLOAD_MAX_MEMORY_SIZE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FILE_UPLOAD_MAX_MEMORY_SIZE)。
 - 如果你自己提供静态文件，请确保像 Apache 的 `mod_php` 这样会把静态文件当作代码执行的处理器被禁用。你不会希望用户能够通过上传并请求一个特制的文件来执行任意代码。
@@ -171,7 +171,7 @@ CSP 允许 Web 应用定义哪些内容来源是可信的，指示浏览器只�
 3. 防止你的站点被非预期地嵌入框架，以防护点击劫持。
 4. 把违规报告发送到指定的端点，从而支持监控和调试。
 
-关于配置说明，请参见 [使用 CSP](https://docs.djangoproject.com/en/6.1/howto/csp/#csp-config) 文档；关于指令和设置的细节，请参阅 [CSP 概述](https://docs.djangoproject.com/en/6.1/ref/csp/#csp-overview)。
+关于配置说明，请参见 [使用 CSP](../../howto/csp/index.md#csp-config) 文档；关于指令和设置的细节，请参阅 [CSP 概述](https://docs.djangoproject.com/en/6.1/ref/csp/#csp-overview)。
 
 ### 局限与注意事项
 

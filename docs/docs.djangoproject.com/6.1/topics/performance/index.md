@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/performance/
 source_hash: sha256:2dd6ce1c4079439e502ef8f1db5471461ef8bb40088a2311a1454bb73e4c5ee3
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

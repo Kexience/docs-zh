@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial05/
 source_hash: sha256:fdb8f3c7cd538f598ec6b4ca06171d373006dabc388c88497a772e8faa4c1fcb
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -319,7 +319,7 @@ b'\n    <ul>\n    \n        <li><a href="/polls/1/">What&#x27;s up?</a></li>\n  
 
 投票列表显示了尚未发布的问题（即 `pub_date` 位于未来的那些）。我们来修好这一点。
 
-在[教程 4](../tutorial04/index.md)中，我们引入了一个基于 [`ListView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/#django.views.generic.list.ListView) 的基于类的视图：
+在[教程 4](../tutorial04/index.md)中，我们引入了一个基于 [`ListView`](../../ref/class-based-views/generic-display/index.md#django.views.generic.list.ListView) 的基于类的视图：
 
 **polls/views.py**
 

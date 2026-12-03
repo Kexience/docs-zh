@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial02/
 source_hash: sha256:cf215446f9f30e1b4b862a57d8b92243cdb5075db6d5e6318279699dece20e48
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -29,7 +29,7 @@ translation_version: 1
 
 - [`django.contrib.admin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#module-django.contrib.admin) —— 管理站点。你很快会用到它。
 - [`django.contrib.auth`](../../topics/auth/index.md#module-django.contrib.auth) —— 认证系统。
-- [`django.contrib.contenttypes`](https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/#module-django.contrib.contenttypes) —— 内容类型框架。
+- [`django.contrib.contenttypes`](../../ref/contrib/contenttypes/index.md#module-django.contrib.contenttypes) —— 内容类型框架。
 - [`django.contrib.sessions`](../../topics/http/sessions/index.md#module-django.contrib.sessions) —— 会话框架。
 - [`django.contrib.messages`](https://docs.djangoproject.com/en/6.1/ref/contrib/messages/#module-django.contrib.messages) —— 消息框架。
 - [`django.contrib.staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) —— 静态文件管理框架。

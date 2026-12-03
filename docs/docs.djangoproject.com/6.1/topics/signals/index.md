@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/signals/
 source_hash: sha256:566d94bce9b92527bf0e4d84d6632763d51459bf4f27116db1ed0636a05eb393
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -111,7 +111,7 @@ def my_receiver(sender, **kwargs):
 >
 > 严格来说，信号处理和注册代码可以放在任何你喜欢的地方，不过建议避开应用的根模块和它的 `models` 模块，以减少导入代码带来的副作用。
 >
-> 在实践中，信号接收器通常定义在与之相关的应用的 `signals` 子模块中。信号接收器在应用 [配置类](https://docs.djangoproject.com/en/6.1/ref/applications/#configuring-applications-ref) 的 [`ready()`](https://docs.djangoproject.com/en/6.1/ref/applications/#django.apps.AppConfig.ready) 方法中连接。如果你使用 [`receiver()`](#django.dispatch.receiver) 装饰器，请在 [`ready()`](https://docs.djangoproject.com/en/6.1/ref/applications/#django.apps.AppConfig.ready) 内部导入 `signals` 子模块，这会隐式地连接信号接收器：
+> 在实践中，信号接收器通常定义在与之相关的应用的 `signals` 子模块中。信号接收器在应用 [配置类](../../ref/applications/index.md#configuring-applications-ref) 的 [`ready()`](../../ref/applications/index.md#django.apps.AppConfig.ready) 方法中连接。如果你使用 [`receiver()`](#django.dispatch.receiver) 装饰器，请在 [`ready()`](../../ref/applications/index.md#django.apps.AppConfig.ready) 内部导入 `signals` 子模块，这会隐式地连接信号接收器：
 >
 > ```python
 > from django.apps import AppConfig
@@ -131,7 +131,7 @@ def my_receiver(sender, **kwargs):
 
 > **注意**
 >
-> 在测试过程中，[`ready()`](https://docs.djangoproject.com/en/6.1/ref/applications/#django.apps.AppConfig.ready) 方法可能被执行多次，因此如果你的接收器是某个可能被重建的实例上的绑定方法，你可能需要 [防止信号重复](#preventing-duplicate-signals)。
+> 在测试过程中，[`ready()`](../../ref/applications/index.md#django.apps.AppConfig.ready) 方法可能被执行多次，因此如果你的接收器是某个可能被重建的实例上的绑定方法，你可能需要 [防止信号重复](#preventing-duplicate-signals)。
 
 ### 连接到特定发送者发送的信号
 

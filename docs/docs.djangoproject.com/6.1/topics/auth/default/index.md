@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/auth/default/
 source_hash: sha256:9c0dc3e9ac6b98828fc5f8f85d27206d2c91550aaeae4b7ae722a841ca026b02
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -201,7 +201,7 @@ permission = Permission.objects.create(
 
 > **代理模型需要自己的内容类型**
 >
-> 如果你想[为代理模型创建权限](#proxy-models-permissions-topic)，请给 [`ContentTypeManager.get_for_model()`](https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/#django.contrib.contenttypes.models.ContentTypeManager.get_for_model) 传入 `for_concrete_model=False`，以获取合适的 `ContentType`：
+> 如果你想[为代理模型创建权限](#proxy-models-permissions-topic)，请给 [`ContentTypeManager.get_for_model()`](../../../ref/contrib/contenttypes/index.md#django.contrib.contenttypes.models.ContentTypeManager.get_for_model) 传入 `for_concrete_model=False`，以获取合适的 `ContentType`：
 >
 > ```python
 > content_type = ContentType.objects.get_for_model(
@@ -617,7 +617,7 @@ def my_view(request): ...
 
 #### `PermissionRequiredMixin` mixin
 
-要对[基于类的视图](https://docs.djangoproject.com/en/6.1/ref/class-based-views/)应用权限检查，你可以使用 `PermissionRequiredMixin`：
+要对[基于类的视图](../../../ref/class-based-views/index.md)应用权限检查，你可以使用 `PermissionRequiredMixin`：
 
 **class PermissionRequiredMixin[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/mixins.py#L77)**
 
@@ -646,7 +646,7 @@ class MyView(PermissionRequiredMixin, View):
 
 ### 在基于类的视图中重定向未授权请求
 
-为了简化[基于类的视图](https://docs.djangoproject.com/en/6.1/ref/class-based-views/)中的访问限制处理，可以用 `AccessMixin` 来配置视图在访问被拒绝时的行为。已认证用户在访问被拒绝时会收到 HTTP 403 Forbidden 响应。匿名用户则会被重定向到登录页面，或根据 [`raise_exception`](#django.contrib.auth.mixins.AccessMixin.raise_exception) 属性显示一个 HTTP 403 Forbidden 响应。
+为了简化[基于类的视图](../../../ref/class-based-views/index.md)中的访问限制处理，可以用 `AccessMixin` 来配置视图在访问被拒绝时的行为。已认证用户在访问被拒绝时会收到 HTTP 403 Forbidden 响应。匿名用户则会被重定向到登录页面，或根据 [`raise_exception`](#django.contrib.auth.mixins.AccessMixin.raise_exception) 属性显示一个 HTTP 403 Forbidden 响应。
 
 **class AccessMixin[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/mixins.py#L10)**
 

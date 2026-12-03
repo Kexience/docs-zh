@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/fetch-modes/
 source_hash: sha256:14877e51ddcbf472374cac7554c8a25333747be0986c3e639ad792e57f6f7fd7
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -24,7 +24,7 @@ books = Book.objects.fetch_mode(models.FETCH_PEERS)
 - [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey) 字段
 - [`OneToOneField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.OneToOneField) 字段及其反向访问器
 - 用 [`QuerySet.defer()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.defer) 或 [`QuerySet.only()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.only) 延迟加载的字段
-- [通用关系](https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/#generic-relations)
+- [通用关系](../../../ref/contrib/contenttypes/index.md#generic-relations)
 
 Django 会把实例的获取模式复制到它获取的任何关联对象上，因此该模式作用于整棵关系树，而不仅仅是初始 `QuerySet` 中的顶层模型。关联管理器也会进行这种复制，尽管获取模式并不影响这类管理器的查询。
 

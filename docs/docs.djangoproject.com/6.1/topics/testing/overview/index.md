@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/testing/overview/
 source_hash: sha256:888b06bd66ec19caf024ce4d7c8147c4fffcdaff0fc3607d2e0d7c422c31b0e8
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -124,7 +124,7 @@ $ ./manage.py test --pattern="tests_*.py"
 >
 > 如果你的代码在模块被编译时就尝试访问数据库，这会发生在测试数据库建立*之前*，可能带来意想不到的结果。例如，如果你在模块级代码中有数据库查询，而真实数据库确实存在，生产数据就可能污染你的测试。无论如何，*在代码中写这种导入时数据库查询都是个坏主意*——请重写代码，使其不再这样做。
 >
-> 这也适用于 [`ready()`](https://docs.djangoproject.com/en/6.1/ref/applications/#django.apps.AppConfig.ready) 的自定义实现。
+> 这也适用于 [`ready()`](../../../ref/applications/index.md#django.apps.AppConfig.ready) 的自定义实现。
 
 > **另见**
 >

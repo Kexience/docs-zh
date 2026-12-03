@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/fixtures/
 source_hash: sha256:bf7fd3631ab70d7244087f22fb89bb4a1bae894c571af85b27b0243b92297c91
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 > **另请参见**
 >
-> - [如何为模型提供初始数据](https://docs.djangoproject.com/en/6.1/howto/initial-data/)
+> - [如何为模型提供初始数据](../../../howto/initial-data/index.md)
 
 ## 如何生成夹具
 
@@ -26,7 +26,7 @@ class MyTestCase(TestCase):
     fixtures = ["fixture-label"]
 ```
 
-或者使用 [`loaddata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-loaddata) 命令提供一些[初始数据](https://docs.djangoproject.com/en/6.1/howto/initial-data/#initial-data-via-fixtures)：
+或者使用 [`loaddata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-loaddata) 命令提供一些[初始数据](../../../howto/initial-data/index.md#initial-data-via-fixtures)：
 
 ```bash
 django-admin loaddata <fixture label>

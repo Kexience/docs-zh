@@ -1,13 +1,13 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/files/
 source_hash: sha256:0103f044d97eb15afbc1345a0eeb3a9da31e9b0449f51d115b880e6898bd651d
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
 # 管理文件
 
-本文介绍 Django 针对文件（例如用户上传的文件）的文件访问 API。较底层的 API 足够通用，你也可以把它们用于其他目的。如果你想处理“静态文件”（JS、CSS 等），参见[如何管理静态文件（例如图片、JavaScript、CSS）](https://docs.djangoproject.com/en/6.1/howto/static-files/)。
+本文介绍 Django 针对文件（例如用户上传的文件）的文件访问 API。较底层的 API 足够通用，你也可以把它们用于其他目的。如果你想处理“静态文件”（JS、CSS 等），参见[如何管理静态文件（例如图片、JavaScript、CSS）](../../howto/static-files/index.md)。
 
 默认情况下，Django 使用 [`MEDIA_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_ROOT) 和 [`MEDIA_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_URL) 配置在本地存储文件。下面的示例假定你使用的是这些默认值。
 
@@ -145,7 +145,7 @@ OSError: [Errno 24] Too many open files
 
 Django 的默认文件存储是 `'`[`django.core.files.storage.FileSystemStorage`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.FileSystemStorage)`'`。如果你没有在 [`STORAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STORAGES) 配置的 `default` 键中显式提供存储系统，就会使用这一个。
 
-内置默认文件存储系统的细节见下文；关于编写自己的文件存储系统的信息，参见[如何编写自定义存储类](https://docs.djangoproject.com/en/6.1/howto/custom-file-storage/)。
+内置默认文件存储系统的细节见下文；关于编写自己的文件存储系统的信息，参见[如何编写自定义存储类](../../howto/custom-file-storage/index.md)。
 
 ### 存储对象
 
@@ -188,7 +188,7 @@ class Car(models.Model):
     photo = models.ImageField(storage=fs)
 ```
 
-[自定义存储系统](https://docs.djangoproject.com/en/6.1/howto/custom-file-storage/)的工作方式相同：你可以把它们作为 `storage` 参数传给 [`FileField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FileField)。
+[自定义存储系统](../../howto/custom-file-storage/index.md)的工作方式相同：你可以把它们作为 `storage` 参数传给 [`FileField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FileField)。
 
 ### 使用可调用对象
 

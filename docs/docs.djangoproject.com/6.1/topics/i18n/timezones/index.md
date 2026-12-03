@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/i18n/timezones/
 source_hash: sha256:fdac0824696f7b36da6687bf7bc9095c8d6d6d7638f29807e18fcf6944498b2a
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

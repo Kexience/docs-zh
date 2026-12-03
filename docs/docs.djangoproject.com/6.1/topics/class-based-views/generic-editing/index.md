@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/class-based-views/generic-editing/
 source_hash: sha256:0d7ca4e570dd721a5ea37b50384414523f2750629eb9a3cbaff2a28bb1bdc87a
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -55,26 +55,26 @@ class ContactFormView(FormView):
 
 注意：
 
-- FormView 继承自 [`TemplateResponseMixin`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-simple/#django.views.generic.base.TemplateResponseMixin)，所以这里可以使用 [`template_name`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-simple/#django.views.generic.base.TemplateResponseMixin.template_name)。
-- [`form_valid()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.FormMixin.form_valid) 的默认实现只是重定向到 [`success_url`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.FormMixin.success_url)。
+- FormView 继承自 [`TemplateResponseMixin`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin)，所以这里可以使用 [`template_name`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.template_name)。
+- [`form_valid()`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin.form_valid) 的默认实现只是重定向到 [`success_url`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin.success_url)。
 
 ## 模型表单
 
 通用视图在处理模型时才真正大放异彩。只要这些通用视图能确定该用哪个模型类，它们就会自动创建一个 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm)：
 
-- 如果给出了 [`model`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.ModelFormMixin.model) 属性，就会使用该模型类。
-- 如果 [`get_object()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-single-object/#django.views.generic.detail.SingleObjectMixin.get_object) 返回一个对象，就会使用该对象的类。
-- 如果给出了 [`queryset`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-single-object/#django.views.generic.detail.SingleObjectMixin.queryset)，就会使用该查询集对应的模型。
+- 如果给出了 [`model`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.ModelFormMixin.model) 属性，就会使用该模型类。
+- 如果 [`get_object()`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin.get_object) 返回一个对象，就会使用该对象的类。
+- 如果给出了 [`queryset`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin.queryset)，就会使用该查询集对应的模型。
 
-模型表单视图提供了一个会自动保存模型的 [`form_valid()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.ModelFormMixin.form_valid) 实现。如果你有特殊需求，可以覆盖它；示例见下文。
+模型表单视图提供了一个会自动保存模型的 [`form_valid()`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.ModelFormMixin.form_valid) 实现。如果你有特殊需求，可以覆盖它；示例见下文。
 
-你甚至不需要为 [`CreateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-editing/#django.views.generic.edit.CreateView) 或 [`UpdateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-editing/#django.views.generic.edit.UpdateView) 提供 `success_url`——如果模型对象上有 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url)，它们会使用它。
+你甚至不需要为 [`CreateView`](../../../ref/class-based-views/generic-editing/index.md#django.views.generic.edit.CreateView) 或 [`UpdateView`](../../../ref/class-based-views/generic-editing/index.md#django.views.generic.edit.UpdateView) 提供 `success_url`——如果模型对象上有 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url)，它们会使用它。
 
-如果你想使用自定义的 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm)（例如添加额外的校验），请在视图上设置 [`form_class`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.FormMixin.form_class)。
+如果你想使用自定义的 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm)（例如添加额外的校验），请在视图上设置 [`form_class`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin.form_class)。
 
 > **注意**
 >
-> 指定自定义表单类时，你仍然必须指定模型，即使 [`form_class`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.FormMixin.form_class) 可能就是一个 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm)。
+> 指定自定义表单类时，你仍然必须指定模型，即使 [`form_class`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin.form_class) 可能就是一个 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm)。
 
 首先我们需要给 `Author` 类添加 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url)：
 
@@ -91,7 +91,7 @@ class Author(models.Model):
         return reverse("author-detail", kwargs={"pk": self.pk})
 ```
 
-然后我们就可以用 [`CreateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/flattened-index/#CreateView) 及其同类来完成实际工作。注意这里我们只是在配置基于类的通用视图；我们自己不必写任何逻辑：
+然后我们就可以用 [`CreateView`](../../../ref/class-based-views/flattened-index/index.md#CreateView) 及其同类来完成实际工作。注意这里我们只是在配置基于类的通用视图；我们自己不必写任何逻辑：
 
 **views.py**
 
@@ -119,7 +119,7 @@ class AuthorDeleteView(DeleteView):
 
 `fields` 属性的工作方式与 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm) 内部 `Meta` 类上的 `fields` 属性相同。除非你以其他方式定义表单类，否则这个属性是必需的，若没有设置，视图会抛出 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
 
-如果你同时指定了 [`fields`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.ModelFormMixin.fields) 和 [`form_class`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.FormMixin.form_class) 两个属性，会抛出 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
+如果你同时指定了 [`fields`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.ModelFormMixin.fields) 和 [`form_class`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin.form_class) 两个属性，会抛出 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
 
 最后，我们把这两个新视图挂到 URLconf 中：
 
@@ -139,18 +139,18 @@ urlpatterns = [
 
 > **注意**
 >
-> 这些视图继承 [`SingleObjectTemplateResponseMixin`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-single-object/#django.views.generic.detail.SingleObjectTemplateResponseMixin)，它使用 [`template_name_suffix`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-single-object/#django.views.generic.detail.SingleObjectTemplateResponseMixin.template_name_suffix) 基于模型来构造 [`template_name`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-simple/#django.views.generic.base.TemplateResponseMixin.template_name)。
+> 这些视图继承 [`SingleObjectTemplateResponseMixin`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin)，它使用 [`template_name_suffix`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin.template_name_suffix) 基于模型来构造 [`template_name`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.template_name)。
 >
 > 在这个例子中：
 >
-> - [`CreateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/flattened-index/#CreateView) 和 [`UpdateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/flattened-index/#UpdateView) 使用 `myapp/author_form.html`
-> - [`DeleteView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/flattened-index/#DeleteView) 使用 `myapp/author_confirm_delete.html`
+> - [`CreateView`](../../../ref/class-based-views/flattened-index/index.md#CreateView) 和 [`UpdateView`](../../../ref/class-based-views/flattened-index/index.md#UpdateView) 使用 `myapp/author_form.html`
+> - [`DeleteView`](../../../ref/class-based-views/flattened-index/index.md#DeleteView) 使用 `myapp/author_confirm_delete.html`
 >
-> 如果你希望为 [`CreateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/flattened-index/#CreateView) 和 [`UpdateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/flattened-index/#UpdateView) 使用不同的模板，可以在视图类上设置 [`template_name`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-simple/#django.views.generic.base.TemplateResponseMixin.template_name) 或 [`template_name_suffix`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-single-object/#django.views.generic.detail.SingleObjectTemplateResponseMixin.template_name_suffix)。
+> 如果你希望为 [`CreateView`](../../../ref/class-based-views/flattened-index/index.md#CreateView) 和 [`UpdateView`](../../../ref/class-based-views/flattened-index/index.md#UpdateView) 使用不同的模板，可以在视图类上设置 [`template_name`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.template_name) 或 [`template_name_suffix`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin.template_name_suffix)。
 
 ## 模型与 `request.user`
 
-要用 [`CreateView`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/flattened-index/#CreateView) 跟踪创建对象的是哪个用户，你可以用一个自定义的 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm) 来实现。首先，给模型添加外键关系：
+要用 [`CreateView`](../../../ref/class-based-views/flattened-index/index.md#CreateView) 跟踪创建对象的是哪个用户，你可以用一个自定义的 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm) 来实现。首先，给模型添加外键关系：
 
 **models.py**
 
@@ -165,7 +165,7 @@ class Author(models.Model):
     # ...
 ```
 
-在视图中，确保不要把 `created_by` 包含在要编辑的字段列表里，并覆盖 [`form_valid()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.ModelFormMixin.form_valid) 来添加用户：
+在视图中，确保不要把 `created_by` 包含在要编辑的字段列表里，并覆盖 [`form_valid()`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.ModelFormMixin.form_valid) 来添加用户：
 
 **views.py**
 
@@ -183,7 +183,7 @@ class AuthorCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 ```
 
-[`LoginRequiredMixin`](../../auth/default/index.md#django.contrib.auth.mixins.LoginRequiredMixin) 会阻止未登录用户访问该表单。如果你省略了它，就需要在 [`form_valid()`](https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/#django.views.generic.edit.ModelFormMixin.form_valid) 中处理未授权用户。
+[`LoginRequiredMixin`](../../auth/default/index.md#django.contrib.auth.mixins.LoginRequiredMixin) 会阻止未登录用户访问该表单。如果你省略了它，就需要在 [`form_valid()`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.ModelFormMixin.form_valid) 中处理未授权用户。
 
 ## 内容协商示例
 

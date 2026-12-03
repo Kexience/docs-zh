@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/optimization/
 source_hash: sha256:c7d684da15fd272138f7a183561720873200ee28000b002a011b9f1ecbab3dd4
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

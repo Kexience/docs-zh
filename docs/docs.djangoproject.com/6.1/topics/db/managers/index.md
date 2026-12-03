@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/managers/
 source_hash: sha256:a4fe50fbc5be2f6957a0be3fffa8cda081c215521e2499cfe0160395e5237281
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

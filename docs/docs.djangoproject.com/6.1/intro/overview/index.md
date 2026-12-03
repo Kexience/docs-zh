@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/overview/
 source_hash: sha256:b1353c0846b0f99f13d05ffa903e0f86efa417abb59e0ac46893e48f0c5dc5c1
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -244,11 +244,11 @@ Django 提供了模板搜索路径，可以帮你最大限度减少模板之间�
 
 注意 `{{ article.pub_date|date:"F j, Y" }}` 用了 Unix 风格的“管道”（“|”字符）。这叫作模板过滤器，是过滤变量值的一种方式。在这里，date 过滤器按照给定格式（与 PHP 的 date 函数格式相同）格式化一个 Python datetime 对象。
 
-过滤器可以任意串联。你也可以编写[自定义模板过滤器](https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/#howto-writing-custom-template-filters)，以及[自定义模板标签](https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/)，后者在背后运行自定义的 Python 代码。
+过滤器可以任意串联。你也可以编写[自定义模板过滤器](../../howto/custom-template-tags/index.md#howto-writing-custom-template-filters)，以及[自定义模板标签](../../howto/custom-template-tags/index.md)，后者在背后运行自定义的 Python 代码。
 
 最后，Django 使用了“模板继承”的概念。`{% extends "base.html" %}` 做的就是这件事：它的意思是“先加载名为 ‘base’ 的模板，它定义了一堆块，然后用下面的块填充这些块”。简而言之，这样可以大幅削减模板中的重复内容：每个模板只需要定义它自己独有的部分。
 
-下面是一个“base.html”模板的样子，其中还使用了[静态文件](https://docs.djangoproject.com/en/6.1/howto/static-files/)：
+下面是一个“base.html”模板的样子，其中还使用了[静态文件](../../howto/static-files/index.md)：
 
 **templates/base.html**
 

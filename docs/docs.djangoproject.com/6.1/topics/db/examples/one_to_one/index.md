@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/examples/one_to_one/
 source_hash: sha256:cc9f8d08c1fe324c4be05f517e9801aed7c68a9b11614d787a1fc40c40798882
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

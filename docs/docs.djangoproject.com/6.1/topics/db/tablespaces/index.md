@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/tablespaces/
 source_hash: sha256:2824a90c6c56e7627bbdfe3124f60e539378e951594be78103adb5b5cfb04ede
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

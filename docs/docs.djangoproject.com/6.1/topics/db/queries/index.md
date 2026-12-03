@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/queries/
 source_hash: sha256:204fad6eee544a37a4ae487c22a39250d8dcc0064f38b2ac2af7250218ad3b89
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -1534,7 +1534,7 @@ e.entrydetail = ed
 
 但这是如何做到的？一个模型类在那些相关的模型类被加载之前，并不知道有哪些其他模型类与它相关。
 
-答案在于[应用注册表](https://docs.djangoproject.com/en/6.1/ref/applications/#django.apps.apps)。当 Django 启动时，它会导入 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中列出的每个应用，然后导入每个应用内部的 `models` 模块。每当创建新的模型类时，Django 都会向任何相关的模型添加反向关系。如果相关模型尚未被导入，Django 会记录这些关系，并在相关模型最终被导入时再把它们加进去。
+答案在于[应用注册表](../../../ref/applications/index.md#django.apps.apps)。当 Django 启动时，它会导入 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中列出的每个应用，然后导入每个应用内部的 `models` 模块。每当创建新的模型类时，Django 都会向任何相关的模型添加反向关系。如果相关模型尚未被导入，Django 会记录这些关系，并在相关模型最终被导入时再把它们加进去。
 
 因此，把你使用的所有模型都定义在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中列出的应用里，显得尤为重要。否则，反向关系可能无法正常工作。
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/forms/modelforms/
 source_hash: sha256:49d23f630ceba74f7a5c461cd4e81f92bbb708cf09fcb3c26881f086a5f3ebc1
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

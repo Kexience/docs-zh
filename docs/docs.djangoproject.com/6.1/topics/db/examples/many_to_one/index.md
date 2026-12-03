@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/examples/many_to_one/
 source_hash: sha256:f425c7973db8c9bc63851ce9d80c651fc37e0d4217fa4036bcbd101985936f6d
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

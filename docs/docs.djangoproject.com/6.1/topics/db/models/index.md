@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/models/
 source_hash: sha256:7544749e7015bbbf33e2f715fcb089f5a098aab5e696347ad5a10746c67c1850
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -91,7 +91,7 @@ class Album(models.Model):
 - 渲染表单字段时使用的默认 HTML [部件](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/)（例如 `<input type="text">`、`<select>`）。
 - 最小的校验要求，用于 Django 管理后台和自动生成的表单。
 
-Django 内置了数十种字段类型；完整列表可在[模型字段参考](https://docs.djangoproject.com/en/6.1/ref/models/fields/#model-field-types)中找到。如果 Django 内置的字段无法满足需要，你可以轻松编写自己的字段；参见[如何创建自定义模型字段](https://docs.djangoproject.com/en/6.1/howto/custom-model-fields/)。
+Django 内置了数十种字段类型；完整列表可在[模型字段参考](https://docs.djangoproject.com/en/6.1/ref/models/fields/#model-field-types)中找到。如果 Django 内置的字段无法满足需要，你可以轻松编写自己的字段；参见[如何创建自定义模型字段](../../../howto/custom-model-fields/index.md)。
 
 ### 字段选项
 
@@ -222,7 +222,7 @@ class Fruit(models.Model):
 
 ### 自动主键字段
 
-默认情况下，Django 为每个模型提供一个自增主键，其类型可按应用在 [`AppConfig.default_auto_field`](https://docs.djangoproject.com/en/6.1/ref/applications/#django.apps.AppConfig.default_auto_field) 中指定，或通过 [`DEFAULT_AUTO_FIELD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_AUTO_FIELD) 配置全局指定。例如：
+默认情况下，Django 为每个模型提供一个自增主键，其类型可按应用在 [`AppConfig.default_auto_field`](../../../ref/applications/index.md#django.apps.AppConfig.default_auto_field) 中指定，或通过 [`DEFAULT_AUTO_FIELD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_AUTO_FIELD) 配置全局指定。例如：
 
 ```python
 id = models.BigAutoField(primary_key=True)
@@ -578,7 +578,7 @@ SQL 保留字（如 `join`、`where` 或 `select`）*是*允许作为模型字�
 
 ### 自定义字段类型
 
-如果现有的某个模型字段无法满足你的目的，或者你想利用某些不太常见的数据库列类型，你可以创建自己的字段类。关于创建自定义字段的完整内容见[如何创建自定义模型字段](https://docs.djangoproject.com/en/6.1/howto/custom-model-fields/)。
+如果现有的某个模型字段无法满足你的目的，或者你想利用某些不太常见的数据库列类型，你可以创建自己的字段类。关于创建自定义字段的完整内容见[如何创建自定义模型字段](../../../howto/custom-model-fields/index.md)。
 
 ## `Meta` 选项
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial06/
 source_hash: sha256:ae4ac8178c58f924dd7cd39536cda4230143b76f43968f872f60436853d3f1cf
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -91,6 +91,6 @@ body {
 >
 > `{% static %}` 模板标签不能用于那些并非由 Django 生成的静态文件，比如你的样式表。你应当始终使用**相对路径**来在静态文件之间相互链接，因为这样你就可以修改 [`STATIC_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_URL)（[`static`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-static) 模板标签用它来生成 URL），而不必同时修改静态文件里的一堆路径。
 
-这些就是**基础**。关于配置以及框架附带的其他内容，更多细节见[静态文件操作指南](https://docs.djangoproject.com/en/6.1/howto/static-files/)和 [staticfiles 参考](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/)。[部署静态文件](https://docs.djangoproject.com/en/6.1/howto/static-files/deployment/)讨论了如何在真实服务器上使用静态文件。
+这些就是**基础**。关于配置以及框架附带的其他内容，更多细节见[静态文件操作指南](../../howto/static-files/index.md)和 [staticfiles 参考](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/)。[部署静态文件](../../howto/static-files/deployment/index.md)讨论了如何在真实服务器上使用静态文件。
 
 当你对静态文件比较熟悉之后，请阅读[本教程的第 7 部分](../tutorial07/index.md)，学习如何定制 Django 自动生成的管理站点。

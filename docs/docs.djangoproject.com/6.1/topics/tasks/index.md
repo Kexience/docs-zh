@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/tasks/
 source_hash: sha256:c6faf6d3d30ae57a3fe55aff9f2ceeee395dacf3a692a2b4a0756c12e105cce8
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

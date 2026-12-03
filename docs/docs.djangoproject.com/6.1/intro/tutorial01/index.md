@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial01/
 source_hash: sha256:7ccb96badcf794f489c569f0710356d36009c94b83466f8ad62dc2f23d0b193a
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -82,8 +82,8 @@ djangotutorial/
 - `mysite/__init__.py`：一个空文件，告诉 Python 这个目录应当被视为 Python 包。如果你是 Python 新手，可以读读官方 Python 文档中[关于包的更多内容](https://docs.python.org/3/tutorial/modules.html#tut-packages)。
 - `mysite/settings.py`：这个 Django 项目的设置/配置。[Django 配置](../../topics/settings/index.md)会详细告诉你配置是如何工作的。
 - `mysite/urls.py`：这个 Django 项目的 URL 声明，也就是由 Django 驱动的站点的“目录”。你可以阅读 [URL 分发器](../../topics/http/urls/index.md)了解更多。
-- `mysite/asgi.py`：兼容 ASGI 的 Web 服务器为你的项目提供服务的入口。详情见[如何用 ASGI 部署](https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/)。
-- `mysite/wsgi.py`：兼容 WSGI 的 Web 服务器为你的项目提供服务的入口。详情见[如何用 WSGI 部署](https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/)。
+- `mysite/asgi.py`：兼容 ASGI 的 Web 服务器为你的项目提供服务的入口。详情见[如何用 ASGI 部署](../../howto/deployment/asgi/index.md)。
+- `mysite/wsgi.py`：兼容 WSGI 的 Web 服务器为你的项目提供服务的入口。详情见[如何用 WSGI 部署](../../howto/deployment/wsgi/index.md)。
 
 ## 开发服务器
 

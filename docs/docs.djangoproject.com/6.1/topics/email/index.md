@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/email/
 source_hash: sha256:f01e73bb8d1358419e3f7cb6fce62a910fe6b8aa4ca4155c34c7d2fe23c147cd
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -87,7 +87,7 @@ Django 6.1 中的变更：
 
 自 6.1 版起弃用：在 Django 2028 之前，如果未定义 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置，则仍适用早先的行为：Django 会默认使用 localhost 上的 SMTP 服务器（但会发出弃用警告）。从 Django 2028 起，在未定义 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 的情况下尝试发送邮件将导致 `MailerDoesNotExist` 错误。
 
-现有项目可以通过把 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 加入 `settings.py` 来提前选用新行为。参见[把邮件迁移到 mailers](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers)。
+现有项目可以通过把 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 加入 `settings.py` 来提前选用新行为。参见[把邮件迁移到 mailers](../../howto/mailers-migration/index.md#migrating-to-mailers)。
 
 ### 多个邮件发送配置
 
@@ -184,7 +184,7 @@ send_mail(
 
 自 6.0 版起弃用：将 `fail_silently` 及其后的参数作为位置参数传递的做法已弃用。
 
-自 6.1 版起弃用：`fail_silently`、`auth_user`、`auth_password` 和 `connection` 参数已弃用。在大多数情况下，可以用 `using` 配合适当的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置来替代它们。参见[替代 fail_silently](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-fail-silently)、[替代 auth_user 和 auth_password](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-auth) 以及[替代 get_connection() 和 connection 参数](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-get-connection)。
+自 6.1 版起弃用：`fail_silently`、`auth_user`、`auth_password` 和 `connection` 参数已弃用。在大多数情况下，可以用 `using` 配合适当的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置来替代它们。参见[替代 fail_silently](../../howto/mailers-migration/index.md#migrating-to-mailers-fail-silently)、[替代 auth_user 和 auth_password](../../howto/mailers-migration/index.md#migrating-to-mailers-auth) 以及[替代 get_connection() 和 connection 参数](../../howto/mailers-migration/index.md#migrating-to-mailers-get-connection)。
 
 Django 6.1 中的变更：
 
@@ -232,7 +232,7 @@ send_mass_mail((message1, message2))
 
 自 6.0 版起弃用：将 `fail_silently` 及其后的参数作为位置参数传递的做法已弃用。
 
-自 6.1 版起弃用：`fail_silently`、`auth_user`、`auth_password` 和 `connection` 参数已弃用。在大多数情况下，可以用 `using` 配合适当的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置来替代它们。参见[替代 fail_silently](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-fail-silently)、[替代 auth_user 和 auth_password](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-auth) 以及[替代 get_connection() 和 connection 参数](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-get-connection)。
+自 6.1 版起弃用：`fail_silently`、`auth_user`、`auth_password` 和 `connection` 参数已弃用。在大多数情况下，可以用 `using` 配合适当的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置来替代它们。参见[替代 fail_silently](../../howto/mailers-migration/index.md#migrating-to-mailers-fail-silently)、[替代 auth_user 和 auth_password](../../howto/mailers-migration/index.md#migrating-to-mailers-auth) 以及[替代 get_connection() 和 connection 参数](../../howto/mailers-migration/index.md#migrating-to-mailers-get-connection)。
 
 Django 6.1 中的变更：
 
@@ -283,7 +283,7 @@ send_mass_mail(datatuple)
 
 自 6.0 版起弃用：将 `fail_silently` 及其后的参数作为位置参数传递的做法已弃用。
 
-自 6.1 版起弃用：`fail_silently` 和 `connection` 参数已弃用。在大多数情况下，可以用 `using` 配合适当的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置来替代它们。参见[替代 fail_silently](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-fail-silently) 以及[替代 get_connection() 和 connection 参数](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-get-connection)。
+自 6.1 版起弃用：`fail_silently` 和 `connection` 参数已弃用。在大多数情况下，可以用 `using` 配合适当的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置来替代它们。参见[替代 fail_silently](../../howto/mailers-migration/index.md#migrating-to-mailers-fail-silently) 以及[替代 get_connection() 和 connection 参数](../../howto/mailers-migration/index.md#migrating-to-mailers-get-connection)。
 
 Django 6.1 中的变更：
 
@@ -301,7 +301,7 @@ Django 6.1 中的变更：
 
 自 6.0 版起弃用：将 `fail_silently` 及其后的参数作为位置参数传递的做法已弃用。
 
-自 6.1 版起弃用：`fail_silently` 和 `connection` 参数已弃用。在大多数情况下，可以用 `using` 配合适当的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置来替代它们。参见[替代 fail_silently](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-fail-silently) 以及[替代 get_connection() 和 connection 参数](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-get-connection)。
+自 6.1 版起弃用：`fail_silently` 和 `connection` 参数已弃用。在大多数情况下，可以用 `using` 配合适当的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置来替代它们。参见[替代 fail_silently](../../howto/mailers-migration/index.md#migrating-to-mailers-fail-silently) 以及[替代 get_connection() 和 connection 参数](../../howto/mailers-migration/index.md#migrating-to-mailers-get-connection)。
 
 Django 6.1 中的变更：
 
@@ -349,7 +349,7 @@ Django 的 [`send_mail()`](#django.core.mail.send_mail) 和 [`send_mass_mail()`]
 - `headers`：要附加到消息上的额外头的字典。键是头名称，值是头的值。由调用方负责确保头名称和值符合邮件消息的正确格式。对应的属性是 `extra_headers`。
 - `connection`：一个[邮件后端](#topic-email-backends)实例。在使用 [send_messages()](#topics-sending-multiple-emails) 时忽略此参数。
 
-  自 6.1 版起弃用：`connection` 参数已弃用。请改为定义带有所需连接选项的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置，然后使用该配置的别名调用 [`EmailMessage.send(using="...")`](#django.core.mail.EmailMessage.send)。参见[将邮件迁移到 mailers](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers)。
+  自 6.1 版起弃用：`connection` 参数已弃用。请改为定义带有所需连接选项的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置，然后使用该配置的别名调用 [`EmailMessage.send(using="...")`](#django.core.mail.EmailMessage.send)。参见[将邮件迁移到 mailers](../../howto/mailers-migration/index.md#migrating-to-mailers)。
 
 自 6.0 版起弃用：除前四个参数以外的所有参数作为位置参数传递的做法已弃用。
 
@@ -387,7 +387,7 @@ Django 6.1 中的变更：
 
 旧版本在同时提供了 `connection` 时会忽略 `fail_silently=True`。现在这种情况会抛出 `TypeError`。
 
-自 6.1 版起弃用：`fail_silently` 参数已弃用。替代方案见[替代 fail_silently](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-fail-silently)。
+自 6.1 版起弃用：`fail_silently` 参数已弃用。替代方案见[替代 fail_silently](../../howto/mailers-migration/index.md#migrating-to-mailers-fail-silently)。
 
 **message(***, *policy=email.policy.default*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/core/mail/message.py#L339)**
 
@@ -868,7 +868,7 @@ Django 6.1 中的新增功能。
 
 自 6.0 版起弃用：将 `fail_silently` 作为位置参数传递的做法已弃用。
 
-自 6.1 版起弃用：`get_connection()` 已弃用，并将在 Django 7.0 中移除。请改用 [`mailers[alias]`](#django.core.mail.mailers)。迁移建议见[替代 get_connection() 和 connection 参数](https://docs.djangoproject.com/en/6.1/howto/mailers-migration/#migrating-to-mailers-get-connection)。
+自 6.1 版起弃用：`get_connection()` 已弃用，并将在 Django 7.0 中移除。请改用 [`mailers[alias]`](#django.core.mail.mailers)。迁移建议见[替代 get_connection() 和 connection 参数](../../howto/mailers-migration/index.md#migrating-to-mailers-get-connection)。
 
 ### 邮件后端 API
 

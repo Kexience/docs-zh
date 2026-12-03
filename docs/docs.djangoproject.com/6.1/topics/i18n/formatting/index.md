@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/i18n/formatting/
 source_hash: sha256:e48716ae193eb02dcb8120b83e2fbc59a0a3f956cac380dffa555b3153ec65e1
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

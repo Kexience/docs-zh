@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/install/
 source_hash: sha256:71f303331849feb2752d85b4e872e641f32fe7d00d6190dacd79b8c3fbc4c55a
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
@@ -17,7 +17,7 @@ Django 是一个 Python Web 框架。详情请参见[我可以配合 Django 使�
 
 > **Windows 上的 Python**
 >
-> 如果你刚开始接触 Django 并且使用 Windows，[如何在 Windows 上安装 Django](https://docs.djangoproject.com/en/6.1/howto/windows/) 可能对你有用。
+> 如果你刚开始接触 Django 并且使用 Windows，[如何在 Windows 上安装 Django](../../howto/windows/index.md) 可能对你有用。
 
 ## 安装 Apache 和 `mod_wsgi`
 
@@ -25,9 +25,9 @@ Django 是一个 Python Web 框架。详情请参见[我可以配合 Django 使�
 
 如果你想在生产站点上使用 Django，请使用 [Apache](https://httpd.apache.org/) 配合 [mod_wsgi](https://modwsgi.readthedocs.io/en/develop/)。mod_wsgi 以两种模式之一运行：嵌入式模式或守护进程模式。在嵌入式模式下，mod_wsgi 类似于 mod_perl——它把 Python 嵌入 Apache 中，并在服务器启动时将 Python 代码加载进内存。代码在整个 Apache 进程的生命周期内驻留内存，这相比其他服务器布置方式能带来显著的性能提升。在守护进程模式下，mod_wsgi 会派生一个独立的守护进程来处理请求。该守护进程可以以不同于 Web 服务器的用户身份运行，这可能会提升安全性。守护进程可以在不重启整个 Apache Web 服务器的情况下重启，这可能会让你刷新代码库的过程更加平滑。请查阅 mod_wsgi 文档，判断哪种模式适合你的环境。请确保已安装 Apache 并启用了 mod_wsgi 模块。Django 可配合任何支持 mod_wsgi 的 Apache 版本使用。
 
-安装好 mod_wsgi 之后，如何配置它请参见[如何使用 mod_wsgi 配合 Django](https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/modwsgi/)。
+安装好 mod_wsgi 之后，如何配置它请参见[如何使用 mod_wsgi 配合 Django](../../howto/deployment/wsgi/modwsgi/index.md)。
 
-如果出于某种原因你无法使用 mod_wsgi，别担心：Django 支持许多其他部署选项。其中之一是 [uWSGI](https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/uwsgi/)；它能与 [nginx](https://nginx.org/) 配合得很好。此外，Django 遵循 WSGI 规范（[**PEP 3333**](https://peps.python.org/pep-3333/)），因此可以在多种服务器平台上运行。
+如果出于某种原因你无法使用 mod_wsgi，别担心：Django 支持许多其他部署选项。其中之一是 [uWSGI](../../howto/deployment/wsgi/uwsgi/index.md)；它能与 [nginx](https://nginx.org/) 配合得很好。此外，Django 遵循 WSGI 规范（[**PEP 3333**](https://peps.python.org/pep-3333/)），因此可以在多种服务器平台上运行。
 
 ## 让数据库运行起来
 

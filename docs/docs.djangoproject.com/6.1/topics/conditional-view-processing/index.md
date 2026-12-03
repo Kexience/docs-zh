@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/conditional-view-processing/
 source_hash: sha256:16c9011997cd2def89f42fe9e9c3b13745f0dacaca6acf70218397a76a5a28fb
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 

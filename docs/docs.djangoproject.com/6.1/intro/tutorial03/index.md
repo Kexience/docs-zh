@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial03/
 source_hash: sha256:dc6cd78393cc4c0234eac1033e03b9536271fcc396dc9db45cb980f2504d10c0
-translated_at: 2026-12-03T17:37:38+08:00
+translated_at: 2026-12-03T17:49:39+08:00
 translation_version: 1
 ---
 
