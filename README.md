@@ -31,7 +31,7 @@ translation_version: 1
 | [github.com/awesome-opencode/awesome-opencode](docs/github.com/awesome-opencode/awesome-opencode/unversioned/index.md) | unversioned（上游 c125252） | 3 | 已同步 |
 | [java.testcontainers.org](docs/java.testcontainers.org/unversioned/README.md) | unversioned（上游 2.0.5） | 102 | 已同步 |
 | [openspec.dev](docs/openspec.dev/unversioned/index.md) | unversioned（上游 2.0） | 21 | 已同步 |
-| [orca.dev](docs/orca.dev/unversioned/ways-to-run.md) | unversioned | 2 | 已同步 |
+| [orca.dev](docs/orca.dev/unversioned/index.md) | unversioned | 64 | 已同步 |
 | [odoo.com](docs/odoo.com/19.0/index.md) | 19.0（开发者文档） | 148 | 已同步 |
 
 完整列表见 [INDEX.md](INDEX.md)。

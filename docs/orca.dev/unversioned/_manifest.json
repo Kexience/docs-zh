@@ -1,29 +1,462 @@
 {
   "host": "orca.dev",
   "doc_version": "unversioned",
-  "translation_version": 1,
-  "updated_at": "2026-11-18T17:27:00+08:00",
-  "source": "https://orca.dev/docs/",
+  "translation_version": 2,
+  "updated_at": "2026-12-03T09:36:27+08:00",
+  "source": "https://orca.dev/docs",
   "counts": {
-    "total": 2,
-    "translated": 2,
+    "total": 64,
+    "translated": 64,
     "failed": 0
   },
-  "updated_this_run": 1,
   "pages": [
+    {
+      "url": "https://orca.dev/docs/activity",
+      "local_path": "activity.md",
+      "status": "translated",
+      "source_hash": "sha256:46afa85940287d4a329815ce2e90bb6fac5d79dff28ddd212218930cc8f1faa7",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/claude-code",
+      "local_path": "agents/claude-code.md",
+      "status": "translated",
+      "source_hash": "sha256:2ca3a9fe4a803d315666796782b857acf717640c5e1ce4a8386cca93a21340d3",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/codex-hot-swap",
+      "local_path": "agents/codex-hot-swap.md",
+      "status": "translated",
+      "source_hash": "sha256:12f70363d597808cdd19384ed32aa1c6c0089a5746cad532553571517842c15d",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/codex",
+      "local_path": "agents/codex.md",
+      "status": "translated",
+      "source_hash": "sha256:21baebd87c2cdea4a764b1ded9d99a20bef3ab727d40af4aad9bb81fe4319da1",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/cursor-cli",
+      "local_path": "agents/cursor-cli.md",
+      "status": "translated",
+      "source_hash": "sha256:b32c8f50098e5b4ea5942c0edeb60e45bbcf40af1f28991b90d31a69e795e59c",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/glm-agent",
+      "local_path": "agents/glm-agent.md",
+      "status": "translated",
+      "source_hash": "sha256:d20fdc03a96b661396f4c493c35742f3e6696b3f75457c7c14ec6855874e89bd",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/hibernation",
+      "local_path": "agents/hibernation.md",
+      "status": "translated",
+      "source_hash": "sha256:2dd6dd645f53644bab9391a44a3ce42282ddcd1982eb27a1891e4654fa01349f",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/hooks-memory",
+      "local_path": "agents/hooks-memory.md",
+      "status": "translated",
+      "source_hash": "sha256:7d1ed8188e4efea60fd02b49e8c617d48fe3f18e180ba2e7fb11102dce1165a6",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/mcp-servers",
+      "local_path": "agents/mcp-servers.md",
+      "status": "translated",
+      "source_hash": "sha256:f61217ba369dfeddfd69793dbf76c8e89dfbabad4b9811868ee79dad3e094db3",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/native-chat",
+      "local_path": "agents/native-chat.md",
+      "status": "translated",
+      "source_hash": "sha256:661cbbe53b70120a644c987c72445f258277fc62508cbf4a1be1e5669acccab7",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/session-history",
+      "local_path": "agents/session-history.md",
+      "status": "translated",
+      "source_hash": "sha256:4c6a1f510929ec40efe2c91e77fd13da7752535f78b957e9506378c458100cc3",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/supported",
+      "local_path": "agents/supported.md",
+      "status": "translated",
+      "source_hash": "sha256:76d25240b2c12527eaa1784e7f5c98c9dc63f2d20d6323cf8213dce9179f8ac2",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/agents/usage-tracking",
+      "local_path": "agents/usage-tracking.md",
+      "status": "translated",
+      "source_hash": "sha256:ec0490f42a1820723a451bab0c37e4141f1a4183bd391e769c7db989448c1446",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/android-apk",
+      "local_path": "android-apk.md",
+      "status": "translated",
+      "source_hash": "sha256:e4e8bd79765a9d099931405762cf7d9814cfee15c31d80e26c634396bed03df3",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/bots",
+      "local_path": "bots.md",
+      "status": "translated",
+      "source_hash": "sha256:15c23ea8257d18faf94849da1083c07d39e7ae808bfec39ade485f09182581d5",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/bots/connectors",
+      "local_path": "bots/connectors.md",
+      "status": "translated",
+      "source_hash": "sha256:0b0badb4bade345043f5ab594d2b355a81fb45758ab5b9428f78d7c64c295517",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/bots/import",
+      "local_path": "bots/import.md",
+      "status": "translated",
+      "source_hash": "sha256:8c9ca540ca41309384dcbbf5eda1255e7108079210c2fced07e6ef1c4ef226eb",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/bots/security",
+      "local_path": "bots/security.md",
+      "status": "translated",
+      "source_hash": "sha256:68cc69f4ef4afd28989003423d3d116eaacc8e72b66e46f4e1dbba441f31f20e",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/bots/use-cases",
+      "local_path": "bots/use-cases.md",
+      "status": "translated",
+      "source_hash": "sha256:b599efeb6def84d9ce9ead9e043a54cebb06c82cf3bba0cd16e44091433d6f5f",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/browser/design-mode",
+      "local_path": "browser/design-mode.md",
+      "status": "translated",
+      "source_hash": "sha256:8ee0a1e8ac9f996bfa0d9b93ffa3895ff2e684fb817987be6cb941f16202d120",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/browser/overview",
+      "local_path": "browser/overview.md",
+      "status": "translated",
+      "source_hash": "sha256:cbfda26ce67d534ba1244362ab1fd3d4ee9de5c84d678797d209faaf2a0d7559",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/browser/profiles",
+      "local_path": "browser/profiles.md",
+      "status": "translated",
+      "source_hash": "sha256:dd6142f4f225df3f005df2ea43d18a25d0d8004efd7435ff94f458530ef46e4b",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/cli/automations",
+      "local_path": "cli/automations.md",
+      "status": "translated",
+      "source_hash": "sha256:70ad99d7580b7d112243c04fff0c49a8246de828814e398800f6dedffd7382b0",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/cli/computer-use",
+      "local_path": "cli/computer-use.md",
+      "status": "translated",
+      "source_hash": "sha256:c8e2441ebbbbbbcc6a89de5a115e51afdd2e043c948c34781356b3eda260cb9c",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/cli/orchestration",
+      "local_path": "cli/orchestration.md",
+      "status": "translated",
+      "source_hash": "sha256:3540c394168afc09662ffbd0048ac9753cea3f5fad47950a1965554ed3d9d008",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/cli/overview",
+      "local_path": "cli/overview.md",
+      "status": "translated",
+      "source_hash": "sha256:b0c2e0103a20cc89ee00c3d5fe9896482c7af73d34e8b1fea758f262b5bfa0a7",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/cli/reference",
+      "local_path": "cli/reference.md",
+      "status": "translated",
+      "source_hash": "sha256:fcac70ec04a0a9bcb2a46f2040683f04dc3fc6d82a35e006ee34e9e30558a826",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/cli/skills",
+      "local_path": "cli/skills.md",
+      "status": "translated",
+      "source_hash": "sha256:510575f172a3b544042f5a85d39d3c7bbdb56fe6b57fdb914fe998f269358471",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/cli/worktree-checkpoints",
+      "local_path": "cli/worktree-checkpoints.md",
+      "status": "translated",
+      "source_hash": "sha256:52da9c9f3efbee0ea7c39f845933843aaa8002ace3bbd474a9172dc6a0a4f5e5",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/editing/file-explorer",
+      "local_path": "editing/file-explorer.md",
+      "status": "translated",
+      "source_hash": "sha256:fdb3505989e5fddc061fcd38c27ab7e0cc1bdf889db58f2fa03ea5bcf5ed5f0c",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/editing/markdown",
+      "local_path": "editing/markdown.md",
+      "status": "translated",
+      "source_hash": "sha256:89712a1dbccc6266cb15274214c9ecafb95b3b74b36f79af98bdd8af0efd8ce3",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/editing/monaco",
+      "local_path": "editing/monaco.md",
+      "status": "translated",
+      "source_hash": "sha256:9756e98f2d6a556303d37daf5f6f5c849903f4eee7e5708069b83f44e195832f",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/editing/viewers",
+      "local_path": "editing/viewers.md",
+      "status": "translated",
+      "source_hash": "sha256:d91d77b0008a97f8e0559c975f1b01e98f07f88981c3f4511072eaf10ea42f28",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/first-session",
+      "local_path": "first-session.md",
+      "status": "translated",
+      "source_hash": "sha256:5459779f5b91e97b9660657cedfe6ecd6e44f04e7ee52ce0bf720af74c912831",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/github-errors",
+      "local_path": "github-errors.md",
+      "status": "translated",
+      "source_hash": "sha256:91020143b929f3f1c691b41fc3c7280074f776af353da53a90c503e098cc34b8",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs",
+      "local_path": "index.md",
+      "status": "translated",
+      "source_hash": "sha256:930b53593069246340db08b525df73e992c6a397e9842ebf9295599fdd0214f4",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/install",
+      "local_path": "install.md",
+      "status": "translated",
+      "source_hash": "sha256:06e606657cf5a790aaeebb50a8edbd13b1b5c14d982926eff7f30e1b18955e62",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/migrate-from-conductor",
+      "local_path": "migrate-from-conductor.md",
+      "status": "translated",
+      "source_hash": "sha256:8f9efd0f54b8d3941adc7dde3249907ac2d740923f8ef9fa353113aa05eda2fa",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/mobile",
+      "local_path": "mobile.md",
+      "status": "translated",
+      "source_hash": "sha256:2ff02cf1252ecd70004f6b90ef1bb51253f911f020a837d229b10beec4992cb6",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/model/agents-sessions",
+      "local_path": "model/agents-sessions.md",
+      "status": "translated",
+      "source_hash": "sha256:e7d187a4b25bd9b00edaadfc13bf0fc74747fbfe9f3d789a40eb0f887abca210",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/model/quick-open",
+      "local_path": "model/quick-open.md",
+      "status": "translated",
+      "source_hash": "sha256:3c4b35bee00ea58719c3f020833f0e8502f85db10c0404632cdf23203cc5d510",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/model/session-restore",
+      "local_path": "model/session-restore.md",
+      "status": "translated",
+      "source_hash": "sha256:8b0422d3e756361924190967d4f61b012c82d091f2b1665439478ff0b925004e",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/model/tabs-panes-splits",
+      "local_path": "model/tabs-panes-splits.md",
+      "status": "translated",
+      "source_hash": "sha256:52d529415dac69f3731460181bcba772e79921c7070e002c05087b45a9cf3e66",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/model/worktrees",
+      "local_path": "model/worktrees.md",
+      "status": "translated",
+      "source_hash": "sha256:0bfdcdad775d6ca61b8618671035bb469675040fb232ce66fd9f712bf2cab859",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/notifications",
+      "local_path": "notifications.md",
+      "status": "translated",
+      "source_hash": "sha256:4354e2e2300323c567750368ebad472761e7226acc3656a2449c9c2e53694a9d",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/recipes/design-mode-fix",
+      "local_path": "recipes/design-mode-fix.md",
+      "status": "translated",
+      "source_hash": "sha256:ef3cc7dd73d5551137cc033d1bb21896fe4f7ece3597b1c41ce736790934ffec",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/recipes/jump-worktrees",
+      "local_path": "recipes/jump-worktrees.md",
+      "status": "translated",
+      "source_hash": "sha256:3c1d0af8898ea4e329aa1198123684ca13778fa2af6861ea95533ac27464729c",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/recipes/parallel-agents",
+      "local_path": "recipes/parallel-agents.md",
+      "status": "translated",
+      "source_hash": "sha256:b7893daf906c4931027b0fee30aad05ac7968b2cd7bf5360662e9f665ba8e99a",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/recipes/remote-worktrees",
+      "local_path": "recipes/remote-worktrees.md",
+      "status": "translated",
+      "source_hash": "sha256:e6512f63583799f46d5dd524a14e3f5c5525838e1c7581d6e7fd5bbcf806b89b",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/recipes/review-ai-diff",
+      "local_path": "recipes/review-ai-diff.md",
+      "status": "translated",
+      "source_hash": "sha256:9720f85e8bedf767d81d99b76ca7bd35f70de4aa37e90aa24249abe82059810f",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/remote-servers",
+      "local_path": "remote-servers.md",
+      "status": "translated",
+      "source_hash": "sha256:4a9a6fc426f7228b3425e68b710df5165bce94e17c5bded286ec4f5e9ce794d6",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/review/annotate-ai-diff",
+      "local_path": "review/annotate-ai-diff.md",
+      "status": "translated",
+      "source_hash": "sha256:ce2f9ca89a75d22d2a2013177074e3e69a229e20b26ee8cd3c95915120fae894",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/review/attribution",
+      "local_path": "review/attribution.md",
+      "status": "translated",
+      "source_hash": "sha256:aa75e442ed3e3addad35831634937768001ae97e81686b6532c320e486aef6d1",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/review/commit-push",
+      "local_path": "review/commit-push.md",
+      "status": "translated",
+      "source_hash": "sha256:ebe9e6920077e5c7d35f6773c08a46e14d3506f45cae116069dff08c82a984dc",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/review/diff-viewer",
+      "local_path": "review/diff-viewer.md",
+      "status": "translated",
+      "source_hash": "sha256:f3d995423eb0dddd7267e7213464f8fb5bdaa6a66897ab31fd5a642a36ee3787",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/review/github",
+      "local_path": "review/github.md",
+      "status": "translated",
+      "source_hash": "sha256:7a0822958805e2331b7fefa50a5ee555c6d04bd74509ed71cdd4efbdbb98daa9",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/review/jira",
+      "local_path": "review/jira.md",
+      "status": "translated",
+      "source_hash": "sha256:e76155a648c778e05416bdd21d4f2bd48b2cdd8793b86fb8da9a9e6759e5500a",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/review/linear",
+      "local_path": "review/linear.md",
+      "status": "translated",
+      "source_hash": "sha256:2d5d3103c793ecb23eea5928bdc02de04aa10f46b457198e23ac933a06e2ac08",
+      "translation_version": 2
+    },
     {
       "url": "https://orca.dev/docs/settings",
       "local_path": "settings.md",
       "status": "translated",
-      "source_hash": "sha256:c4e2fe7f80febd9e978690f1b0a24e9158fb95f1c93c5c0c231a177fd5252525",
-      "translation_version": 1
+      "source_hash": "sha256:1c4b00483151a0bad5eb33d9f1b0958871aea79b33473827a153f297014aaadc",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/ssh",
+      "local_path": "ssh.md",
+      "status": "translated",
+      "source_hash": "sha256:30ef33c3bfc64a3527305f59686e6e54fbceab842b05d54651ea5824b4fd24fd",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/telemetry",
+      "local_path": "telemetry.md",
+      "status": "translated",
+      "source_hash": "sha256:f8065d46b7e318e64b8c04d9ead1fa3f14e1d4c14bec1953af0337e5672a0cb5",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/terminal",
+      "local_path": "terminal.md",
+      "status": "translated",
+      "source_hash": "sha256:9ef8ed157d9df7977d10b5a2fdced114b2b4487dff216b779dbf8b9ee6996afa",
+      "translation_version": 2
+    },
+    {
+      "url": "https://orca.dev/docs/troubleshooting",
+      "local_path": "troubleshooting.md",
+      "status": "translated",
+      "source_hash": "sha256:638e9435f7054e1247995182df96d6d78b22cf75692345a57e6256869ceb89b0",
+      "translation_version": 2
     },
     {
       "url": "https://orca.dev/docs/ways-to-run",
       "local_path": "ways-to-run.md",
       "status": "translated",
-      "source_hash": "sha256:1949b5924a516e791e88f84015dd92a9af530dbb744dbe13df7c664501c024d2",
-      "translation_version": 1
+      "source_hash": "sha256:86717d9217592dda03dbf1c3596597c5b4f5d8699dc6697140700142d893707c",
+      "translation_version": 2
     }
   ]
 }
