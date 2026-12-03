@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/legacy-databases/
 source_hash: sha256:214fcd1139b981fefbe9282b10db0793dc3d96eab687f48d68c0b5b04ea9afe9
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -15,18 +15,18 @@ translation_version: 1
 
 ## 把数据库参数告诉 Django
 
-你需要告诉 Django 你的数据库连接参数是什么，以及数据库的名称是什么。做法是编辑 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 配置，并为 `'default'` 连接的以下键赋值：
+你需要告诉 Django 你的数据库连接参数是什么，以及数据库的名称是什么。做法是编辑 [`DATABASES`](../../ref/settings/index.md#std-setting-DATABASES) 配置，并为 `'default'` 连接的以下键赋值：
 
-- [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-NAME)
-- [`ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-ENGINE)
-- [`USER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USER)
-- [`PASSWORD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD)
-- [`HOST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-HOST)
-- [`PORT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PORT)
+- [`NAME`](../../ref/settings/index.md#std-setting-NAME)
+- [`ENGINE`](../../ref/settings/index.md#std-setting-DATABASE-ENGINE)
+- [`USER`](../../ref/settings/index.md#std-setting-USER)
+- [`PASSWORD`](../../ref/settings/index.md#std-setting-PASSWORD)
+- [`HOST`](../../ref/settings/index.md#std-setting-HOST)
+- [`PORT`](../../ref/settings/index.md#std-setting-PORT)
 
 ## 自动生成模型
 
-Django 自带一个名为 [`inspectdb`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-inspectdb) 的工具，它可以通过内省现有数据库来创建模型。你可以运行以下命令查看输出：
+Django 自带一个名为 [`inspectdb`](../../ref/django-admin/index.md#django-admin-inspectdb) 的工具，它可以通过内省现有数据库来创建模型。你可以运行以下命令查看输出：
 
 ```bash
 $ python manage.py inspectdb
@@ -38,11 +38,11 @@ $ python manage.py inspectdb
 $ python manage.py inspectdb > models.py
 ```
 
-这个特性是一种快捷方式，而非确定性的模型生成。更多信息参见 [`inspectdb` 的文档](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-inspectdb)。
+这个特性是一种快捷方式，而非确定性的模型生成。更多信息参见 [`inspectdb` 的文档](../../ref/django-admin/index.md#django-admin-inspectdb)。
 
-清理完模型后，把文件命名为 `models.py` 并放到存放应用的 Python 包中。然后把该应用添加到你的 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中。
+清理完模型后，把文件命名为 `models.py` 并放到存放应用的 Python 包中。然后把该应用添加到你的 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 配置中。
 
-默认情况下，[`inspectdb`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-inspectdb) 创建的是不受管理的模型。也就是说，模型 `Meta` 类中的 `managed = False` 告诉 Django 不要管理每个表的创建、修改和删除：
+默认情况下，[`inspectdb`](../../ref/django-admin/index.md#django-admin-inspectdb) 创建的是不受管理的模型。也就是说，模型 `Meta` 类中的 `managed = False` 告诉 Django 不要管理每个表的创建、修改和删除：
 
 ```python
 class Person(models.Model):
@@ -54,11 +54,11 @@ class Person(models.Model):
         db_table = "CENSUS_PERSONS"
 ```
 
-如果你确实想让 Django 管理表的生命周期，你需要把上面的 [`managed`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.managed) 选项改为 `True`（或者删掉它，因为 `True` 是它的默认值）。
+如果你确实想让 Django 管理表的生命周期，你需要把上面的 [`managed`](../../ref/models/options/index.md#django.db.models.Options.managed) 选项改为 `True`（或者删掉它，因为 `True` 是它的默认值）。
 
 ## 安装 Django 的核心表
 
-接下来，运行 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 命令，安装任何额外需要的数据库记录，例如 admin 权限和内容类型：
+接下来，运行 [`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 命令，安装任何额外需要的数据库记录，例如 admin 权限和内容类型：
 
 ```bash
 $ python manage.py migrate

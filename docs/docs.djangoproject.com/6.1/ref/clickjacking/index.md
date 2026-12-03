@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/clickjacking/
 source_hash: sha256:f920d2dc58725d09b18bf5b31016c4b31c25bdedf63418dada3676b96f1de08f
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -28,7 +28,7 @@ Django 提供了几种方式来在你站点的响应中包含该头：
 
 ### 为所有响应设置 `X-Frame-Options`
 
-要为站点中的所有响应设置相同的 `X-Frame-Options` 值，请把 `'django.middleware.clickjacking.XFrameOptionsMiddleware'` 加到 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE)：
+要为站点中的所有响应设置相同的 `X-Frame-Options` 值，请把 `'django.middleware.clickjacking.XFrameOptionsMiddleware'` 加到 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE)：
 
 ```python
 MIDDLEWARE = [
@@ -38,9 +38,9 @@ MIDDLEWARE = [
 ]
 ```
 
-该中间件在 [`startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 生成的配置文件中已启用。
+该中间件在 [`startproject`](../django-admin/index.md#django-admin-startproject) 生成的配置文件中已启用。
 
-默认情况下，该中间件会为每个外发的 `HttpResponse` 把 `X-Frame-Options` 头设为 `DENY`。如果你希望为该头使用其他值，请设置 [`X_FRAME_OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-X_FRAME_OPTIONS) 配置项：
+默认情况下，该中间件会为每个外发的 `HttpResponse` 把 `X-Frame-Options` 头设为 `DENY`。如果你希望为该头使用其他值，请设置 [`X_FRAME_OPTIONS`](../settings/index.md#std-setting-X_FRAME_OPTIONS) 配置项：
 
 ```python
 X_FRAME_OPTIONS = "SAMEORIGIN"
@@ -59,7 +59,7 @@ def ok_to_load_in_a_frame(request):
 
 > **说明**
 >
-> 如果你想在 frame 或 iframe 中提交表单或访问会话 cookie，可能需要修改 [`CSRF_COOKIE_SAMESITE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CSRF_COOKIE_SAMESITE) 或 [`SESSION_COOKIE_SAMESITE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_SAMESITE) 配置。
+> 如果你想在 frame 或 iframe 中提交表单或访问会话 cookie，可能需要修改 [`CSRF_COOKIE_SAMESITE`](../settings/index.md#std-setting-CSRF_COOKIE_SAMESITE) 或 [`SESSION_COOKIE_SAMESITE`](../settings/index.md#std-setting-SESSION_COOKIE_SAMESITE) 配置。
 
 ### 按视图设置 `X-Frame-Options`
 

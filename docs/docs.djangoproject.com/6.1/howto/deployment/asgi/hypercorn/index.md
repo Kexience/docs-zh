@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/hypercorn/
 source_hash: sha256:7f9aaf4df9c982ef5bff8d07e19aeea9f405de9ae8f0408d51ea3297b3cd113e
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

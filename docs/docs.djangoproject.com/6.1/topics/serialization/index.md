@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/serialization/
 source_hash: sha256:dd027e62617685b70746e25b2ca54b3ebf84a7aac0fbaa312d9df9a59e490bc3
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ Django 的序列化框架提供了一种把 Django 模型“翻译”成其他�
 
 > **另请参阅**
 >
-> 如果你只是想把表中的一些数据变成序列化形式，可以使用 [`dumpdata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-dumpdata) 管理命令。
+> 如果你只是想把表中的一些数据变成序列化形式，可以使用 [`dumpdata`](../../ref/django-admin/index.md#django-admin-dumpdata) 管理命令。
 
 ## 序列化数据
 
@@ -23,7 +23,7 @@ from django.core import serializers
 data = serializers.serialize("json", SomeModel.objects.all())
 ```
 
-`serialize` 函数的参数是要把数据序列化成的格式（见 [序列化格式](#id2)）以及要序列化的 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet)。（实际上，第二个参数可以是任何产出 Django 模型实例的迭代器，但它几乎总是 QuerySet。）
+`serialize` 函数的参数是要把数据序列化成的格式（见 [序列化格式](#id2)）以及要序列化的 [`QuerySet`](../../ref/models/querysets/index.md#django.db.models.query.QuerySet)。（实际上，第二个参数可以是任何产出 Django 模型实例的迭代器，但它几乎总是 QuerySet。）
 
 **django.core.serializers.get_serializer(*format*)**
 
@@ -36,7 +36,7 @@ json_serializer.serialize(queryset)
 data = json_serializer.getvalue()
 ```
 
-如果你想直接把数据序列化到类文件对象（包括 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)），这会很有用：
+如果你想直接把数据序列化到类文件对象（包括 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse)），这会很有用：
 
 ```python
 with open("file.json", "w") as out:
@@ -154,7 +154,7 @@ Django 支持多种序列化格式，其中一些需要你安装第三方 Python
 
 被序列化或反序列化的整个对象集合由一个 `<django-objects>` 标签表示，其中包含多个 `<object>` 元素。每个这样的对象有两个属性：“pk” 和 “model”，后者由应用名称（“sessions”）与模型的小写名称（“session”）用点分隔表示。
 
-对象的每个字段均被序列化为一个 `<field>` 元素，带有 “type” 和 “name” 字段。元素的文本内容表示应存储的值。（如果该元素包含子标签，则引发 [`SuspiciousOperation`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.SuspiciousOperation)。）
+对象的每个字段均被序列化为一个 `<field>` 元素，带有 “type” 和 “name” 字段。元素的文本内容表示应存储的值。（如果该元素包含子标签，则引发 [`SuspiciousOperation`](../../ref/exceptions/index.md#django.core.exceptions.SuspiciousOperation)。）
 
 外键和其他关系字段的处理略有不同：
 
@@ -188,7 +188,7 @@ Django 支持多种序列化格式，其中一些需要你安装第三方 Python
 
 在 Django 6.1 中更改：
 
-当发现非预期的嵌套标签时，会引发 [`SuspiciousOperation`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.SuspiciousOperation)。
+当发现非预期的嵌套标签时，会引发 [`SuspiciousOperation`](../../ref/exceptions/index.md#django.core.exceptions.SuspiciousOperation)。
 
 ### JSON
 
@@ -231,7 +231,7 @@ from django.core.serializers import serialize
 serialize("json", SomeModel.objects.all(), cls=LazyEncoder)
 ```
 
-另请注意，GeoDjango 提供了一个 [定制的 GeoJSON 序列化器](https://docs.djangoproject.com/en/6.1/ref/contrib/gis/serializers/)。
+另请注意，GeoDjango 提供了一个 [定制的 GeoJSON 序列化器](../../ref/contrib/gis/serializers/index.md)。
 
 #### `DjangoJSONEncoder`
 
@@ -344,7 +344,7 @@ YAML 序列化看起来与 JSON 非常相似。对象列表被序列化为一系
              raise DeserializationError(f"Error deserializing object: {exc}") from exc
 ```
 
-然后把包含序列化器定义的模块添加到你的 [`SERIALIZATION_MODULES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SERIALIZATION_MODULES) 设置中：
+然后把包含序列化器定义的模块添加到你的 [`SERIALIZATION_MODULES`](../../ref/settings/index.md#std-setting-SERIALIZATION_MODULES) 设置中：
 
 ```python
 SERIALIZATION_MODULES = {
@@ -357,11 +357,11 @@ SERIALIZATION_MODULES = {
 
 外键和多对多关系的默认序列化策略是序列化关系中对象主键的值。这种策略对大多数对象都适用，但在某些情况下可能带来困难。
 
-考虑这样一个列表：其中的对象有一个外键指向 [`ContentType`](../../ref/contrib/contenttypes/index.md#django.contrib.contenttypes.models.ContentType)。如果你要序列化一个引用内容类型的对象，那么你首先需要有一种方式来引用那个内容类型。由于 `ContentType` 对象是由 Django 在数据库同步过程中自动创建的，给定内容类型的主键并不容易预测；它取决于 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 是如何以及何时执行的。对于所有自动生成对象的模型都是如此，尤其包括 [`Permission`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Permission)、[`Group`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Group) 和 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User)。
+考虑这样一个列表：其中的对象有一个外键指向 [`ContentType`](../../ref/contrib/contenttypes/index.md#django.contrib.contenttypes.models.ContentType)。如果你要序列化一个引用内容类型的对象，那么你首先需要有一种方式来引用那个内容类型。由于 `ContentType` 对象是由 Django 在数据库同步过程中自动创建的，给定内容类型的主键并不容易预测；它取决于 [`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 是如何以及何时执行的。对于所有自动生成对象的模型都是如此，尤其包括 [`Permission`](../../ref/contrib/auth/index.md#django.contrib.auth.models.Permission)、[`Group`](../../ref/contrib/auth/index.md#django.contrib.auth.models.Group) 和 [`User`](../../ref/contrib/auth/index.md#django.contrib.auth.models.User)。
 
 > **警告**
 >
-> 你绝不应把自动生成的对象包含在 fixture 或其他序列化数据中。碰巧时，fixture 中的主键可能与数据库中的一致，加载 fixture 将不产生任何效果。而在更可能的不一致情况下，fixture 加载会失败并抛出 [`IntegrityError`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.db.IntegrityError)。
+> 你绝不应把自动生成的对象包含在 fixture 或其他序列化数据中。碰巧时，fixture 中的主键可能与数据库中的一致，加载 fixture 将不产生任何效果。而在更可能的不一致情况下，fixture 加载会失败并抛出 [`IntegrityError`](../../ref/exceptions/index.md#django.db.IntegrityError)。
 
 还有一个便利性的问题。整数 id 并不总是引用对象最方便的方式；有时，更自然的引用会更有帮助。
 
@@ -503,7 +503,7 @@ class Person(models.Model):
 
 当你需要把序列化数据加载到一个已有的数据库中，而无法保证序列化的主键值尚未被使用，并且不需要确保反序列化的对象保留相同的主键时，这可能很有用。
 
-如果你使用 [`dumpdata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-dumpdata) 生成序列化数据，请使用 [`dumpdata --natural-foreign`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-dumpdata-natural-foreign) 和 [`dumpdata --natural-primary`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-dumpdata-natural-primary) 命令行标志来生成自然键。
+如果你使用 [`dumpdata`](../../ref/django-admin/index.md#django-admin-dumpdata) 生成序列化数据，请使用 [`dumpdata --natural-foreign`](../../ref/django-admin/index.md#cmdoption-dumpdata-natural-foreign) 和 [`dumpdata --natural-primary`](../../ref/django-admin/index.md#cmdoption-dumpdata-natural-primary) 命令行标志来生成自然键。
 
 > **注意**
 >
@@ -557,7 +557,7 @@ for obj in objs_with_deferred_fields:
 通过注意 fixture 中对象的顺序，往往可以避免显式处理前向引用。
 
 为帮助做到这一点，使用 [`dumpdata
---natural-foreign`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-dumpdata-natural-foreign) 选项的 [`dumpdata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-dumpdata) 调用，会在序列化标准主键对象之前，先序列化任何带有 `natural_key()` 方法的模型。
+--natural-foreign`](../../ref/django-admin/index.md#cmdoption-dumpdata-natural-foreign) 选项的 [`dumpdata`](../../ref/django-admin/index.md#django-admin-dumpdata) 调用，会在序列化标准主键对象之前，先序列化任何带有 `natural_key()` 方法的模型。
 
 不过，这可能并不总是足够。如果你的自然键引用了另一个对象（通过把指向另一个对象的外键或自然键作为自然键的一部分），那么你需要能够确保自然键所依赖的对象在序列化数据中出现于自然键需要它们之前。
 

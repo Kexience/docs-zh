@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial04/
 source_hash: sha256:7a36a08062a46542264349562c979f5af3dbbd095713681909f7417649ed9a8f
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 > **在哪里寻求帮助：**
 >
-> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](https://docs.djangoproject.com/en/6.1/faq/help/)一节。
+> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](../../faq/help/index.md)一节。
 
 ## 编写一个最小化的表单
 
@@ -38,8 +38,8 @@ translation_version: 1
 
 - 上面的模板为每个问题选项显示一个单选按钮。每个单选按钮的 `value` 是与之对应的选项 ID。每个单选按钮的 `name` 是 `"choice"`。也就是说，当有人选中某个单选按钮并提交表单时，它会发送 POST 数据 `choice=#`，其中 # 是被选中选项的 ID。这就是 HTML 表单的基本概念。
 - 我们把表单的 `action` 设为 `{% url 'polls:vote' question.id %}`，并把 `method` 设为 `"post"`。使用 `method="post"`（而不是 `method="get"`）非常重要，因为提交这个表单会在服务器端改动数据。每当你创建一个会在服务器端改动数据的表单时，都要用 `method="post"`。这个提示并非 Django 特有，而是一般的 Web 开发良好实践。
-- `forloop.counter` 表示 [`for`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-for) 标签已经循环了多少次。
-- 由于我们创建的是一个 POST 表单（它可能修改数据），就需要考虑跨站请求伪造。好消息是，你不必太操心，因为 Django 自带了一套有用的防护系统。简而言之，所有指向站内 URL 的 POST 表单都应该使用 [`{% csrf_token %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-csrf_token) 模板标签。
+- `forloop.counter` 表示 [`for`](../../ref/templates/builtins/index.md#std-templatetag-for) 标签已经循环了多少次。
+- 由于我们创建的是一个 POST 表单（它可能修改数据），就需要考虑跨站请求伪造。好消息是，你不必太操心，因为 Django 自带了一套有用的防护系统。简而言之，所有指向站内 URL 的 POST 表单都应该使用 [`{% csrf_token %}`](../../ref/templates/builtins/index.md#std-templatetag-csrf_token) 模板标签。
 
 现在，我们来创建一个 Django 视图，处理提交上来的数据并做点事情。回想一下，在[教程 3](../tutorial03/index.md)中，我们为投票应用创建了一个 URLconf，其中包含这一行：
 
@@ -87,15 +87,15 @@ def vote(request, question_id):
 
 这段代码里有几样本教程尚未涉及的东西：
 
-- [`request.POST`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.POST) 是一个类字典对象，让你按关键字名称访问提交的数据。在这里，`request.POST['choice']` 以字符串形式返回被选中选项的 ID。[`request.POST`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.POST) 的值永远是字符串。
+- [`request.POST`](../../ref/request-response/index.md#django.http.HttpRequest.POST) 是一个类字典对象，让你按关键字名称访问提交的数据。在这里，`request.POST['choice']` 以字符串形式返回被选中选项的 ID。[`request.POST`](../../ref/request-response/index.md#django.http.HttpRequest.POST) 的值永远是字符串。
 
-  注意，Django 也提供了 [`request.GET`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.GET)，用同样的方式访问 GET 数据——但我们在代码里明确使用 [`request.POST`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.POST)，以确保数据只在通过 POST 调用时才会被改动。
+  注意，Django 也提供了 [`request.GET`](../../ref/request-response/index.md#django.http.HttpRequest.GET)，用同样的方式访问 GET 数据——但我们在代码里明确使用 [`request.POST`](../../ref/request-response/index.md#django.http.HttpRequest.POST)，以确保数据只在通过 POST 调用时才会被改动。
 - 如果 POST 数据里没有 `choice`，`request.POST['choice']` 会抛出 [`KeyError`](https://docs.python.org/3/builtins/exceptions.html#KeyError)。上面的代码会捕获 [`KeyError`](https://docs.python.org/3/builtins/exceptions.html#KeyError)，并在没有提供 `choice` 时带着错误信息重新显示问题表单。
-- `F("votes") + 1` [指示数据库](https://docs.djangoproject.com/en/6.1/ref/models/expressions/#avoiding-race-conditions-using-f)把票数加 1。
-- 增加选项计数之后，代码返回的是 [`HttpResponseRedirect`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseRedirect)，而不是普通的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)。[`HttpResponseRedirect`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseRedirect) 只接受一个参数：用户将被重定向到的 URL（本处这个 URL 是如何构造的，见下一点）。
+- `F("votes") + 1` [指示数据库](../../ref/models/expressions/index.md#avoiding-race-conditions-using-f)把票数加 1。
+- 增加选项计数之后，代码返回的是 [`HttpResponseRedirect`](../../ref/request-response/index.md#django.http.HttpResponseRedirect)，而不是普通的 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse)。[`HttpResponseRedirect`](../../ref/request-response/index.md#django.http.HttpResponseRedirect) 只接受一个参数：用户将被重定向到的 URL（本处这个 URL 是如何构造的，见下一点）。
 
-  正如上面 Python 注释所指出的，成功处理完 POST 数据后，始终应该返回 [`HttpResponseRedirect`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseRedirect)。这个提示并非 Django 特有，而是一般的 Web 开发良好实践。
-- 在这个例子中，我们在 [`HttpResponseRedirect`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseRedirect) 的构造函数里调用了 [`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 函数。这个函数可以帮你避免在视图函数里硬编码 URL。它接收我们想把控制权交给的那个视图的名称，以及指向该视图的 URL 模式中的变量部分。在这里，使用我们在[教程 3](../tutorial03/index.md)中配置的 URLconf，这个 [`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 调用会返回类似这样的字符串
+  正如上面 Python 注释所指出的，成功处理完 POST 数据后，始终应该返回 [`HttpResponseRedirect`](../../ref/request-response/index.md#django.http.HttpResponseRedirect)。这个提示并非 Django 特有，而是一般的 Web 开发良好实践。
+- 在这个例子中，我们在 [`HttpResponseRedirect`](../../ref/request-response/index.md#django.http.HttpResponseRedirect) 的构造函数里调用了 [`reverse()`](../../ref/urlresolvers/index.md#django.urls.reverse) 函数。这个函数可以帮你避免在视图函数里硬编码 URL。它接收我们想把控制权交给的那个视图的名称，以及指向该视图的 URL 模式中的变量部分。在这里，使用我们在[教程 3](../tutorial03/index.md)中配置的 URLconf，这个 [`reverse()`](../../ref/urlresolvers/index.md#django.urls.reverse) 调用会返回类似这样的字符串
 
   ```python
   "/polls/3/results/"
@@ -103,7 +103,7 @@ def vote(request, question_id):
 
   其中 `3` 是 `question.id` 的值。这个重定向后的 URL 随后会调用 `'results'` 视图来显示最终页面。
 
-正如[教程 3](../tutorial03/index.md)中提到的，`request` 是一个 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 对象。关于 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 对象的更多内容，请参阅[请求与响应文档](https://docs.djangoproject.com/en/6.1/ref/request-response/)。
+正如[教程 3](../tutorial03/index.md)中提到的，`request` 是一个 [`HttpRequest`](../../ref/request-response/index.md#django.http.HttpRequest) 对象。关于 [`HttpRequest`](../../ref/request-response/index.md#django.http.HttpRequest) 对象的更多内容，请参阅[请求与响应文档](../../ref/request-response/index.md)。
 
 当有人在某个问题下投票后，`vote()` 视图会重定向到这个问题对应的结果页。我们来写这个视图：
 

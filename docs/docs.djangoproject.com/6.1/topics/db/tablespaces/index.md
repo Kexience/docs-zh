@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/tablespaces/
 source_hash: sha256:2824a90c6c56e7627bbdfe3124f60e539378e951594be78103adb5b5cfb04ede
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -15,17 +15,17 @@ translation_version: 1
 
 ## 为表声明表空间
 
-可以在模型的 `class Meta` 中提供 [`db_tablespace`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.db_tablespace) 选项，为模型生成的表指定表空间。该选项也会影响为模型中的 [`ManyToManyField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField) 自动创建的表。
+可以在模型的 `class Meta` 中提供 [`db_tablespace`](../../../ref/models/options/index.md#django.db.models.Options.db_tablespace) 选项，为模型生成的表指定表空间。该选项也会影响为模型中的 [`ManyToManyField`](../../../ref/models/fields/index.md#django.db.models.ManyToManyField) 自动创建的表。
 
-你可以使用 [`DEFAULT_TABLESPACE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_TABLESPACE) 配置为 [`db_tablespace`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.db_tablespace) 指定默认值。这对于为 Django 内置应用以及你无法控制其代码的其他应用设置表空间很有用。
+你可以使用 [`DEFAULT_TABLESPACE`](../../../ref/settings/index.md#std-setting-DEFAULT_TABLESPACE) 配置为 [`db_tablespace`](../../../ref/models/options/index.md#django.db.models.Options.db_tablespace) 指定默认值。这对于为 Django 内置应用以及你无法控制其代码的其他应用设置表空间很有用。
 
 ## 为索引声明表空间
 
-你可以把 [`db_tablespace`](https://docs.djangoproject.com/en/6.1/ref/models/indexes/#django.db.models.Index.db_tablespace) 选项传给 `Index` 构造函数，以指定索引所使用的表空间名称。对于单字段索引，你可以把 [`db_tablespace`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_tablespace) 选项传给 `Field` 构造函数，为字段的列索引指定一个备用表空间。如果该列没有索引，此选项会被忽略。
+你可以把 [`db_tablespace`](../../../ref/models/indexes/index.md#django.db.models.Index.db_tablespace) 选项传给 `Index` 构造函数，以指定索引所使用的表空间名称。对于单字段索引，你可以把 [`db_tablespace`](../../../ref/models/fields/index.md#django.db.models.Field.db_tablespace) 选项传给 `Field` 构造函数，为字段的列索引指定一个备用表空间。如果该列没有索引，此选项会被忽略。
 
-你可以使用 [`DEFAULT_INDEX_TABLESPACE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_INDEX_TABLESPACE) 配置为 [`db_tablespace`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_tablespace) 指定默认值。
+你可以使用 [`DEFAULT_INDEX_TABLESPACE`](../../../ref/settings/index.md#std-setting-DEFAULT_INDEX_TABLESPACE) 配置为 [`db_tablespace`](../../../ref/models/fields/index.md#django.db.models.Field.db_tablespace) 指定默认值。
 
-如果没有指定 [`db_tablespace`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_tablespace)，并且你也没有设置 [`DEFAULT_INDEX_TABLESPACE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_INDEX_TABLESPACE)，那么索引会创建在表所在的同一个表空间中。
+如果没有指定 [`db_tablespace`](../../../ref/models/fields/index.md#django.db.models.Field.db_tablespace)，并且你也没有设置 [`DEFAULT_INDEX_TABLESPACE`](../../../ref/settings/index.md#std-setting-DEFAULT_INDEX_TABLESPACE)，那么索引会创建在表所在的同一个表空间中。
 
 ## 一个例子
 

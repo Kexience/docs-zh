@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/upgrade-version/
 source_hash: sha256:916b67ffc52b27886fd62350801466f963507e322a57a9d6f9b8c093c87da2f8
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 - 可以使用新功能和改进。
 - 缺陷得到修复。
-- 较老的 Django 版本最终会停止接收安全更新（参见[受支持的版本](https://docs.djangoproject.com/en/6.1/internals/release-process/#supported-versions-policy)）。
+- 较老的 Django 版本最终会停止接收安全更新（参见[受支持的版本](../../internals/release-process/index.md#supported-versions-policy)）。
 - 每发布一个新版本就跟着升级，有助于让你的代码库保持最新，也让未来的升级更顺利。
 
 > **有助于版本升级的工具**
@@ -22,12 +22,12 @@ translation_version: 1
 
 ## 必读内容
 
-如果你这是第一次做升级，阅读[关于各类发布流程的指南](https://docs.djangoproject.com/en/6.1/internals/release-process/)会很有帮助。
+如果你这是第一次做升级，阅读[关于各类发布流程的指南](../../internals/release-process/index.md)会很有帮助。
 
 之后，你应当熟悉新 Django 版本中所做的改动：
 
 - 从你当前 Django 版本之后的第一个“final”版本开始，一直读到（并包含）你打算升级到的版本，逐个阅读每个版本的[发布说明](https://docs.djangoproject.com/en/6.1/releases/)。
-- 查看相关版本的[弃用时间表](https://docs.djangoproject.com/en/6.1/internals/deprecation/)。
+- 查看相关版本的[弃用时间表](../../internals/deprecation/index.md)。
 
 要特别留意向后不兼容的改动，以便清楚地了解成功升级需要做哪些事情。
 
@@ -103,10 +103,10 @@ $ python -Wa manage.py test
 
 运行完测试之后，修掉所有失败。趁你对发布说明还记忆犹新，这也可能是重构代码、消除所有弃用警告从而利用 Django 新功能的好时机。
 
-如果你要升级到 alpha、beta 或候选发布版本，请参阅我们关于[如何测试 Django 预发布版本](https://docs.djangoproject.com/en/6.1/internals/contributing/bugs-and-features/#testing-pre-releases) 的指南，其中有更多关于发现回归和报告缺陷的具体提示。
+如果你要升级到 alpha、beta 或候选发布版本，请参阅我们关于[如何测试 Django 预发布版本](../../internals/contributing/bugs-and-features/index.md#testing-pre-releases) 的指南，其中有更多关于发现回归和报告缺陷的具体提示。
 
 ## 部署
 
 当你充分确信应用能在新的 Django 版本下正常工作后，就可以继续[部署](../deployment/index.md)升级后的 Django 项目了。
 
-如果你使用了 Django 提供的缓存，升级后应考虑清空缓存。否则你可能会遇到问题，例如，如果你缓存的是经过 pickle 序列化的对象，因为这些对象并不保证在不同 Django 版本之间保持 pickle 兼容。过去就出现过一次不兼容的例子：缓存经过 pickle 序列化的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象，无论是直接缓存还是通过 [`cache_page()`](../../topics/cache/index.md#django.views.decorators.cache.cache_page) 装饰器间接缓存。
+如果你使用了 Django 提供的缓存，升级后应考虑清空缓存。否则你可能会遇到问题，例如，如果你缓存的是经过 pickle 序列化的对象，因为这些对象并不保证在不同 Django 版本之间保持 pickle 兼容。过去就出现过一次不兼容的例子：缓存经过 pickle 序列化的 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse) 对象，无论是直接缓存还是通过 [`cache_page()`](../../topics/cache/index.md#django.views.decorators.cache.cache_page) 装饰器间接缓存。

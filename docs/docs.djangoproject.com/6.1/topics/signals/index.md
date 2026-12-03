@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/signals/
 source_hash: sha256:566d94bce9b92527bf0e4d84d6632763d51459bf4f27116db1ed0636a05eb393
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -25,7 +25,7 @@ class MyAppConfig(AppConfig):
         setting_changed.connect(my_receiver)
 ```
 
-Django 的 [内置信号](https://docs.djangoproject.com/en/6.1/ref/signals/) 让用户代码能够接收某些动作的通知。
+Django 的 [内置信号](../../ref/signals/index.md) 让用户代码能够接收某些动作的通知。
 
 你也可以定义并发送自己的自定义信号。参见下面的 [定义并发送信号](#defining-and-sending-signals)。
 
@@ -48,7 +48,7 @@ Django 的 [内置信号](https://docs.djangoproject.com/en/6.1/ref/signals/) �
 - **weak** – Django 默认以弱引用保存信号接收器。因此，如果你的接收器是一个局部函数，它可能会被垃圾回收。要防止这种情况，请在调用信号的 `connect()` 方法时传入 `weak=False`。
 - **dispatch_uid** – 在可能重复发送信号的情况下，用于标识信号接收器的唯一标识符。参见 [防止重复信号](#preventing-duplicate-signals) 了解更多信息。
 
-让我们通过注册一个在每个 HTTP 请求结束后被调用的信号来看看它是如何工作的。我们将连接到 [`request_finished`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.core.signals.request_finished) 信号。
+让我们通过注册一个在每个 HTTP 请求结束后被调用的信号来看看它是如何工作的。我们将连接到 [`request_finished`](../../ref/signals/index.md#django.core.signals.request_finished) 信号。
 
 ### 接收器函数
 
@@ -61,7 +61,7 @@ def my_receiver(sender, **kwargs):
 
 注意该函数接收一个 `sender` 参数，以及通配的关键字参数（`**kwargs`）；所有信号接收器都必须接收这些参数。
 
-我们会在 [稍后](#connecting-to-specific-signals) 讨论发送者，现在先来看 `**kwargs` 参数。所有信号都会发送关键字参数，并且可能随时改变这些关键字参数。对于 [`request_finished`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.core.signals.request_finished) 来说，文档说明它不发送任何参数，这意味着我们可能会想把信号处理写成 `my_receiver(sender)`。
+我们会在 [稍后](#connecting-to-specific-signals) 讨论发送者，现在先来看 `**kwargs` 参数。所有信号都会发送关键字参数，并且可能随时改变这些关键字参数。对于 [`request_finished`](../../ref/signals/index.md#django.core.signals.request_finished) 来说，文档说明它不发送任何参数，这意味着我们可能会想把信号处理写成 `my_receiver(sender)`。
 
 这样做是错误的 —— 事实上，如果这样做，Django 会抛出错误。这是因为任何时候都可能向信号添加参数，而你的接收器必须能够处理这些新参数。
 
@@ -135,9 +135,9 @@ def my_receiver(sender, **kwargs):
 
 ### 连接到特定发送者发送的信号
 
-有些信号会被发送很多次，但你只关心其中的某个子集。例如，考虑模型被保存之前发送的 [`django.db.models.signals.pre_save`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.pre_save) 信号。大多数情况下，你不需要知道*任何*模型被保存，只需要知道某个*特定*模型被保存。
+有些信号会被发送很多次，但你只关心其中的某个子集。例如，考虑模型被保存之前发送的 [`django.db.models.signals.pre_save`](../../ref/signals/index.md#django.db.models.signals.pre_save) 信号。大多数情况下，你不需要知道*任何*模型被保存，只需要知道某个*特定*模型被保存。
 
-在这些情况下，你可以注册只接收特定发送者发出的信号。对于 [`django.db.models.signals.pre_save`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.pre_save)，发送者就是被保存的模型类，因此你可以指明只想接收某个模型发出的信号：
+在这些情况下，你可以注册只接收特定发送者发出的信号。对于 [`django.db.models.signals.pre_save`](../../ref/signals/index.md#django.db.models.signals.pre_save)，发送者就是被保存的模型类，因此你可以指明只想接收某个模型发出的信号：
 
 ```python
 from django.db.models.signals import pre_save
@@ -150,7 +150,7 @@ def my_handler(sender, **kwargs): ...
 
 只有当 `MyModel` 的实例被保存时，`my_handler` 函数才会被调用。
 
-不同的信号使用不同的对象作为发送者；你需要查阅 [内置信号文档](https://docs.djangoproject.com/en/6.1/ref/signals/) 了解每个具体信号的细节。
+不同的信号使用不同的对象作为发送者；你需要查阅 [内置信号文档](../../ref/signals/index.md) 了解每个具体信号的细节。
 
 ### 防止重复信号
 

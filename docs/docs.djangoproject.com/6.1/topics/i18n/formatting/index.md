@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/i18n/formatting/
 source_hash: sha256:e48716ae193eb02dcb8120b83e2fbc59a0a3f956cac380dffa555b3153ec65e1
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -15,11 +15,11 @@ Django 的格式化系统能够按照当前 [locale](../index.md#term-locale-nam
 
 > **注意**
 >
-> 要启用带千位分隔符的数字格式化，必须在配置文件中设置 [`USE_THOUSAND_SEPARATOR = True`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_THOUSAND_SEPARATOR)。或者，你也可以在模板中使用 [`intcomma`](https://docs.djangoproject.com/en/6.1/ref/contrib/humanize/#std-templatefilter-intcomma) 来格式化数字。
+> 要启用带千位分隔符的数字格式化，必须在配置文件中设置 [`USE_THOUSAND_SEPARATOR = True`](../../../ref/settings/index.md#std-setting-USE_THOUSAND_SEPARATOR)。或者，你也可以在模板中使用 [`intcomma`](../../../ref/contrib/humanize/index.md#std-templatefilter-intcomma) 来格式化数字。
 
 > **注意**
 >
-> 有一个相关的 [`USE_I18N`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_I18N) 配置项，用于控制 Django 是否应启用翻译。更多细节请参见[翻译](../translation/index.md)。
+> 有一个相关的 [`USE_I18N`](../../../ref/settings/index.md#std-setting-USE_I18N) 配置项，用于控制 Django 是否应启用翻译。更多细节请参见[翻译](../translation/index.md)。
 
 ## 表单中感知 locale 的输入
 
@@ -69,7 +69,7 @@ class CashRegisterForm(forms.Form):
 {% endlocalize %}
 ```
 
-当本地化被禁用时，会应用[本地化配置](https://docs.djangoproject.com/en/6.1/ref/settings/#settings-l10n)中的格式。
+当本地化被禁用时，会应用[本地化配置](../../../ref/settings/index.md#settings-l10n)中的格式。
 
 关于可以针对单个变量完成同样工作的模板过滤器，请参见 [`localize`](#std-templatefilter-localize) 和 [`unlocalize`](#std-templatefilter-unlocalize)。
 
@@ -103,13 +103,13 @@ class CashRegisterForm(forms.Form):
 
 要强制对单个值进行本地化，请使用 [`localize`](#std-templatefilter-localize)。要控制模板中大段内容的本地化，请使用 [`localize`](#std-templatetag-localize) 模板标签。
 
-对数字（`int`、`float` 或 `Decimal`）返回应用了[本地化配置](https://docs.djangoproject.com/en/6.1/ref/settings/#settings-l10n)格式的字符串表示。
+对数字（`int`、`float` 或 `Decimal`）返回应用了[本地化配置](../../../ref/settings/index.md#settings-l10n)格式的字符串表示。
 
 ## 创建自定义格式文件
 
 Django 为许多 locale 提供了格式定义，但有时你可能想创建自己的格式，因为你的 locale 没有对应的格式文件，或者因为你想覆盖其中的某些值。
 
-要使用自定义格式，请先指定你放置格式文件的路径。为此，请把 [`FORMAT_MODULE_PATH`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FORMAT_MODULE_PATH) 配置项设置为格式文件将存在的包，例如：
+要使用自定义格式，请先指定你放置格式文件的路径。为此，请把 [`FORMAT_MODULE_PATH`](../../../ref/settings/index.md#std-setting-FORMAT_MODULE_PATH) 配置项设置为格式文件将存在的包，例如：
 
 ```python
 FORMAT_MODULE_PATH = [
@@ -118,7 +118,7 @@ FORMAT_MODULE_PATH = [
 ]
 ```
 
-文件并不直接放在这个目录里，而是放在以 locale 命名的目录中，并且必须命名为 `formats.py`。注意不要在这些文件中放入敏感信息，因为如果你把该字符串传给 `django.utils.formats.get_format()`（[`date`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-date) 模板过滤器会使用它），其中的值可能会被暴露。
+文件并不直接放在这个目录里，而是放在以 locale 命名的目录中，并且必须命名为 `formats.py`。注意不要在这些文件中放入敏感信息，因为如果你把该字符串传给 `django.utils.formats.get_format()`（[`date`](../../../ref/templates/builtins/index.md#std-templatefilter-date) 模板过滤器会使用它），其中的值可能会被暴露。
 
 要定制英文格式，需要类似这样的结构：
 

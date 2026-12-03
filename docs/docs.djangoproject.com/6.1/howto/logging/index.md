@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/logging/
 source_hash: sha256:57151a7a701edeb06def174d0ee4ec0b92b58e9c23add635a2db0d7178fd4550
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -9,10 +9,10 @@ translation_version: 1
 
 > **参见**
 >
-> - [Django 日志参考](https://docs.djangoproject.com/en/6.1/ref/logging/#logging-ref)
+> - [Django 日志参考](../../ref/logging/index.md#logging-ref)
 > - [Django 日志概览](../../topics/logging/index.md#logging-explanation)
 
-Django 提供了一份可直接使用的[默认日志配置](https://docs.djangoproject.com/en/6.1/ref/logging/#default-logging-configuration)，它很容易扩展。
+Django 提供了一份可直接使用的[默认日志配置](../../ref/logging/index.md#default-logging-configuration)，它很容易扩展。
 
 ## 发起一次基本的日志调用
 
@@ -64,7 +64,7 @@ logger.critical("Payment system is not responding")
 - 过滤器（filter），用于对记录的传递提供额外控制，甚至就地修改记录
 - 格式化器（formatter），用于把 [`LogRecord`](https://docs.python.org/3/library/logging.html#logging.LogRecord) 对象转换为字符串或其它形式，供人或其它系统使用
 
-配置日志有各种方式。在 Django 中，最常用的是 [`LOGGING`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGGING) 配置。该配置使用 [dictConfig 格式](https://docs.python.org/3/library/logging.config.html#logging-config-dictschema)，并扩展了[默认日志配置](https://docs.djangoproject.com/en/6.1/ref/logging/#default-logging-definition)。
+配置日志有各种方式。在 Django 中，最常用的是 [`LOGGING`](../../ref/settings/index.md#std-setting-LOGGING) 配置。该配置使用 [dictConfig 格式](https://docs.python.org/3/library/logging.config.html#logging-config-dictschema)，并扩展了[默认日志配置](../../ref/logging/index.md#default-logging-definition)。
 
 关于你的自定义配置如何与 Django 的默认配置合并，参见[配置日志](../../topics/logging/index.md#configuring-logging)。
 
@@ -103,7 +103,7 @@ LOGGING = {
 }
 ```
 
-不同的处理器类接受不同的配置选项。关于可用处理器类的更多信息，参见 Django 提供的 [`AdminEmailHandler`](https://docs.djangoproject.com/en/6.1/ref/logging/#django.utils.log.AdminEmailHandler) 以及 Python 提供的各种[处理器类](https://docs.python.org/3/library/logging.handlers.html#module-logging.handlers)。
+不同的处理器类接受不同的配置选项。关于可用处理器类的更多信息，参见 Django 提供的 [`AdminEmailHandler`](../../ref/logging/index.md#django.utils.log.AdminEmailHandler) 以及 Python 提供的各种[处理器类](https://docs.python.org/3/library/logging.handlers.html#module-logging.handlers)。
 
 日志级别也可以设置在处理器上（默认情况下，它们接受所有级别的日志消息）。以上面的例子来说，添加：
 

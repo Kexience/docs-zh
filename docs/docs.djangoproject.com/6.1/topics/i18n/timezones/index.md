@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/i18n/timezones/
 source_hash: sha256:fdac0824696f7b36da6687bf7bc9095c8d6d6d7638f29807e18fcf6944498b2a
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -15,7 +15,7 @@ translation_version: 1
 
 即使你的网站只在一个时区可用，把数据以 UTC 存储在数据库中仍然是个好做法。主要原因是夏令时（DST）。许多国家实行夏令时制度，在春季把时钟拨快、在秋季拨慢。如果你按本地时间工作，那么在一年两次转换发生时，你很可能会遇到错误。这对你的博客可能无关紧要，但如果你每年都在一年两次时把客户的账单多算或少算一小时，那就是个问题。解决这个问题的办法是在代码中使用 UTC，只在和最终用户交互时使用本地时间。
 
-时区支持默认启用。要禁用它，请在配置文件中设置 [`USE_TZ = False`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ)。
+时区支持默认启用。要禁用它，请在配置文件中设置 [`USE_TZ = False`](../../../ref/settings/index.md#std-setting-USE_TZ)。
 
 时区支持使用 [`zoneinfo`](https://docs.python.org/3/library/zoneinfo.html#module-zoneinfo)，从 Python 3.9 起它是 Python 标准库的一部分。
 
@@ -27,7 +27,7 @@ translation_version: 1
 
 Python 的 [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) 对象有一个 `tzinfo` 属性，可用于存储时区信息，表示为 [`datetime.tzinfo`](https://docs.python.org/3/library/datetime.html#datetime.tzinfo) 子类的实例。当该属性被设置并描述了一个偏移量时，日期时间对象是**感知的**（aware）。否则它是**朴素的**（naive）。
 
-你可以使用 [`is_aware()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.is_aware) 和 [`is_naive()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.is_naive) 来判断日期时间是感知的还是朴素的。
+你可以使用 [`is_aware()`](../../../ref/utils/index.md#django.utils.timezone.is_aware) 和 [`is_naive()`](../../../ref/utils/index.md#django.utils.timezone.is_naive) 来判断日期时间是感知的还是朴素的。
 
 当时区支持被禁用时，Django 在本地时间中使用朴素的日期时间对象。这对许多用例来说已经足够。在这种模式下，要获取当前时间，你会写：
 
@@ -37,7 +37,7 @@ import datetime
 now = datetime.datetime.now()
 ```
 
-当时区支持被启用（[`USE_TZ=True`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ)）时，Django 使用感知时区的日期时间对象。如果你的代码创建日期时间对象，它们也应当是感知的。在这种模式下，上面的示例变为：
+当时区支持被启用（[`USE_TZ=True`](../../../ref/settings/index.md#std-setting-USE_TZ)）时，Django 使用感知时区的日期时间对象。如果你的代码创建日期时间对象，它们也应当是感知的。在这种模式下，上面的示例变为：
 
 ```python
 from django.utils import timezone
@@ -57,35 +57,35 @@ now = timezone.now()
 
 ### 朴素日期时间对象的解释
 
-当 [`USE_TZ`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ) 为 `True` 时，为了保持向后兼容性，Django 仍然接受朴素的日期时间对象。当数据库层收到一个时，它会尝试按[默认时区](#default-current-time-zone)解释它，从而使其变为感知的，并发出警告。
+当 [`USE_TZ`](../../../ref/settings/index.md#std-setting-USE_TZ) 为 `True` 时，为了保持向后兼容性，Django 仍然接受朴素的日期时间对象。当数据库层收到一个时，它会尝试按[默认时区](#default-current-time-zone)解释它，从而使其变为感知的，并发出警告。
 
 不幸的是，在夏令时转换期间，有些日期时间并不存在或是模糊的。这就是为什么在启用时区支持时，你应当始终创建感知的日期时间对象。（关于使用 `fold` 属性来指定夏令时转换期间某个日期时间应适用的偏移量的示例，请参见 [`zoneinfo 文档中的 Using ZoneInfo 一节`](https://docs.python.org/3/library/zoneinfo.html#module-zoneinfo)。）
 
-在实践中，这很少成为问题。Django 在模型和表单中给你感知的日期时间对象，而且通常新的日期时间对象是通过 [`timedelta`](https://docs.python.org/3/library/datetime.html#datetime.timedelta) 运算从已有对象创建的。在应用代码中经常创建的唯一一个日期时间就是当前时间，而 [`timezone.now()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.now) 会自动做正确的事。
+在实践中，这很少成为问题。Django 在模型和表单中给你感知的日期时间对象，而且通常新的日期时间对象是通过 [`timedelta`](https://docs.python.org/3/library/datetime.html#datetime.timedelta) 运算从已有对象创建的。在应用代码中经常创建的唯一一个日期时间就是当前时间，而 [`timezone.now()`](../../../ref/utils/index.md#django.utils.timezone.now) 会自动做正确的事。
 
 ### 默认时区和当前时区
 
-**默认时区**是由 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_ZONE) 配置项定义的时区。
+**默认时区**是由 [`TIME_ZONE`](../../../ref/settings/index.md#std-setting-TIME_ZONE) 配置项定义的时区。
 
 **当前时区**是用于渲染的时区。
 
-你应当用 [`activate()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.activate) 把当前时区设为最终用户的实际时区。否则将使用默认时区。
+你应当用 [`activate()`](../../../ref/utils/index.md#django.utils.timezone.activate) 把当前时区设为最终用户的实际时区。否则将使用默认时区。
 
 > **注意**
 >
-> 正如 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_ZONE) 文档中所解释的，Django 会设置环境变量，使它的进程运行在默认时区中。无论 [`USE_TZ`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ) 的值和当前时区如何，这都是如此。
+> 正如 [`TIME_ZONE`](../../../ref/settings/index.md#std-setting-TIME_ZONE) 文档中所解释的，Django 会设置环境变量，使它的进程运行在默认时区中。无论 [`USE_TZ`](../../../ref/settings/index.md#std-setting-USE_TZ) 的值和当前时区如何，这都是如此。
 >
-> 当 [`USE_TZ`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ) 为 `True` 时，这对于保持与仍然依赖本地时间的应用之间的向后兼容性很有用。不过，[如上所述](#naive-datetime-objects)，这并不完全可靠，你在自己的代码中应当始终使用以 UTC 表示的感知日期时间。例如，使用 [`fromtimestamp()`](https://docs.python.org/3/library/datetime.html#datetime.datetime.fromtimestamp) 并把 `tz` 参数设置为 [`datetime.UTC`](https://docs.python.org/3/library/datetime.html#datetime.UTC)。
+> 当 [`USE_TZ`](../../../ref/settings/index.md#std-setting-USE_TZ) 为 `True` 时，这对于保持与仍然依赖本地时间的应用之间的向后兼容性很有用。不过，[如上所述](#naive-datetime-objects)，这并不完全可靠，你在自己的代码中应当始终使用以 UTC 表示的感知日期时间。例如，使用 [`fromtimestamp()`](https://docs.python.org/3/library/datetime.html#datetime.datetime.fromtimestamp) 并把 `tz` 参数设置为 [`datetime.UTC`](https://docs.python.org/3/library/datetime.html#datetime.UTC)。
 
 ### 选择当前时区
 
-当前时区相当于翻译中的当前 [locale](../index.md#term-locale-name)。不过，并没有类似 `Accept-Language` HTTP 请求头的东西可让 Django 用来自动确定用户的时区。取而代之，Django 提供了[时区选择函数](https://docs.djangoproject.com/en/6.1/ref/utils/#time-zone-selection-functions)。用它们来构建适合你的时区选择逻辑。
+当前时区相当于翻译中的当前 [locale](../index.md#term-locale-name)。不过，并没有类似 `Accept-Language` HTTP 请求头的东西可让 Django 用来自动确定用户的时区。取而代之，Django 提供了[时区选择函数](../../../ref/utils/index.md#time-zone-selection-functions)。用它们来构建适合你的时区选择逻辑。
 
 大多数关心时区的网站会询问用户住在哪个时区，并把这一信息存储在用户资料中。对于匿名用户，它们使用其主要受众所在的时区或 UTC。[`zoneinfo.available_timezones()`](https://docs.python.org/3/library/zoneinfo.html#zoneinfo.available_timezones) 提供了一组可用时区，你可以用它来构建从可能的位置到时区的映射。
 
 下面是一个把当前时区存储在会话中的示例。（为了简单起见，它完全跳过了错误处理。）
 
-把下面的中间件加入 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE)：
+把下面的中间件加入 [`MIDDLEWARE`](../../../ref/settings/index.md#std-setting-MIDDLEWARE)：
 
 ```python
 import zoneinfo
@@ -164,7 +164,7 @@ def set_timezone(request):
 
 在所属的块内启用或禁用把感知的日期时间对象转换为当前时区。
 
-就模板引擎而言，这个标签与 [`USE_TZ`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ) 配置项的效果完全相同。它允许对转换进行更细粒度的控制。
+就模板引擎而言，这个标签与 [`USE_TZ`](../../../ref/settings/index.md#std-setting-USE_TZ) 配置项的效果完全相同。它允许对转换进行更细粒度的控制。
 
 要为一个模板块启用或禁用转换，请使用：
 
@@ -182,7 +182,7 @@ def set_timezone(request):
 
 > **注意**
 >
-> 在 `{% localtime %}` 块内部不会遵循 [`USE_TZ`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ) 的值。
+> 在 `{% localtime %}` 块内部不会遵循 [`USE_TZ`](../../../ref/settings/index.md#std-setting-USE_TZ) 的值。
 
 #### `timezone`
 
@@ -208,7 +208,7 @@ def set_timezone(request):
 {% get_current_timezone as TIME_ZONE %}
 ```
 
-或者，你可以启用 [`tz()`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.context_processors.tz) 上下文处理器并使用 `TIME_ZONE` 上下文变量。
+或者，你可以启用 [`tz()`](../../../ref/templates/api/index.md#django.template.context_processors.tz) 上下文处理器并使用 `TIME_ZONE` 上下文变量。
 
 ### 模板过滤器
 
@@ -262,11 +262,11 @@ def set_timezone(request):
 
 PostgreSQL 后端把日期时间存储为 `timestamp with time zone`。在实践中，这意味着它在存储时把日期时间从连接的时区转换为 UTC，在读取时从 UTC 转换为连接的时区。
 
-因此，如果你使用 PostgreSQL，你可以自由地在 `USE_TZ = False` 和 `USE_TZ = True` 之间切换。数据库连接的时区将分别被设置为 [`DATABASE-TIME-ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-TIME-ZONE) 或 `UTC`，这样 Django 在所有情况下都能获得正确的日期时间。你不需要执行任何数据转换。
+因此，如果你使用 PostgreSQL，你可以自由地在 `USE_TZ = False` 和 `USE_TZ = True` 之间切换。数据库连接的时区将分别被设置为 [`DATABASE-TIME-ZONE`](../../../ref/settings/index.md#std-setting-DATABASE-TIME-ZONE) 或 `UTC`，这样 Django 在所有情况下都能获得正确的日期时间。你不需要执行任何数据转换。
 
 > **时区配置**
 >
-> 在 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 配置中为连接配置的[时区](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-TIME-ZONE)与通用的 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_ZONE) 配置项是不同的。
+> 在 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 配置中为连接配置的[时区](../../../ref/settings/index.md#std-setting-DATABASE-TIME-ZONE)与通用的 [`TIME_ZONE`](../../../ref/settings/index.md#std-setting-TIME_ZONE) 配置项是不同的。
 
 #### 其他数据库
 
@@ -274,11 +274,11 @@ PostgreSQL 后端把日期时间存储为 `timestamp with time zone`。在实践
 
 ### 代码
 
-第一步是在配置文件中添加 [`USE_TZ = True`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ)。到这一步，大部分事情应当都能正常工作。如果你的代码创建朴素的日期时间对象，Django 会在必要时使它们变为感知的。
+第一步是在配置文件中添加 [`USE_TZ = True`](../../../ref/settings/index.md#std-setting-USE_TZ)。到这一步，大部分事情应当都能正常工作。如果你的代码创建朴素的日期时间对象，Django 会在必要时使它们变为感知的。
 
 不过，这些转换在夏令时转换前后可能会失败，这意味着你还没有获得时区支持的全部好处。此外，你很可能遇到一些问题，因为无法把朴素的日期时间与感知的日期时间进行比较。由于 Django 现在给你感知的日期时间，凡是把来自模型或表单的日期时间与你在代码中创建的朴素日期时间相比较的地方，都会得到异常。
 
-所以第二步是重构你的代码中实例化日期时间对象的地方，使它们变为感知的。这可以逐步进行。[`django.utils.timezone`](https://docs.djangoproject.com/en/6.1/ref/utils/#module-django.utils.timezone) 为兼容代码定义了一些便捷的辅助函数：[`now()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.now)、[`is_aware()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.is_aware)、[`is_naive()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.is_naive)、[`make_aware()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.make_aware) 以及 [`make_naive()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.make_naive)。
+所以第二步是重构你的代码中实例化日期时间对象的地方，使它们变为感知的。这可以逐步进行。[`django.utils.timezone`](../../../ref/utils/index.md#module-django.utils.timezone) 为兼容代码定义了一些便捷的辅助函数：[`now()`](../../../ref/utils/index.md#django.utils.timezone.now)、[`is_aware()`](../../../ref/utils/index.md#django.utils.timezone.is_aware)、[`is_naive()`](../../../ref/utils/index.md#django.utils.timezone.is_naive)、[`make_aware()`](../../../ref/utils/index.md#django.utils.timezone.make_aware) 以及 [`make_naive()`](../../../ref/utils/index.md#django.utils.timezone.make_naive)。
 
 最后，为了帮助你定位需要升级的代码，Django 在你试图把朴素的日期时间保存到数据库时会发出警告：
 
@@ -314,11 +314,11 @@ warnings.filterwarnings(
 "2011-09-01T13:20:30"
 ```
 
-对于带有 [`DateTimeField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateTimeField) 的模型，这一差异使得无法编写既能在启用时区支持下工作、又能在未启用时工作的夹具。
+对于带有 [`DateTimeField`](../../../ref/models/fields/index.md#django.db.models.DateTimeField) 的模型，这一差异使得无法编写既能在启用时区支持下工作、又能在未启用时工作的夹具。
 
 用 `USE_TZ = False` 或 Django 1.4 之前版本生成的夹具使用“朴素”格式。如果你的项目包含这类夹具，在启用时区支持后，加载它们时会看到 [`RuntimeWarning`](https://docs.python.org/3/builtins/exceptions.html#RuntimeWarning)。要消除这些警告，你必须把夹具转换为“感知”格式。
 
-你可以用 [`loaddata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-loaddata) 再 [`dumpdata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-dumpdata) 重新生成夹具。或者，如果它们足够小，你也可以手动编辑，为每个序列化的日期时间添加与你的 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_ZONE) 相匹配的 UTC 偏移量。
+你可以用 [`loaddata`](../../../ref/django-admin/index.md#django-admin-loaddata) 再 [`dumpdata`](../../../ref/django-admin/index.md#django-admin-dumpdata) 重新生成夹具。或者，如果它们足够小，你也可以手动编辑，为每个序列化的日期时间添加与你的 [`TIME_ZONE`](../../../ref/settings/index.md#std-setting-TIME_ZONE) 相匹配的 UTC 偏移量。
 
 ## 常见问题
 
@@ -357,9 +357,9 @@ warnings.filterwarnings(
    要正确地实现这样一个函数，你必须决定 2012-02-29 减一年是 2011-02-28 还是 2011-03-01，这取决于你的业务需求。
 3. **我如何与一个以本地时间存储日期时间的数据库交互？**
 
-   在 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 配置中，把该数据库的 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-TIME-ZONE) 选项设置为合适的时区。
+   在 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 配置中，把该数据库的 [`TIME_ZONE`](../../../ref/settings/index.md#std-setting-DATABASE-TIME-ZONE) 选项设置为合适的时区。
 
-   当 [`USE_TZ`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ) 为 `True` 时，这对于连接一个不支持时区且不由 Django 管理的数据库很有用。
+   当 [`USE_TZ`](../../../ref/settings/index.md#std-setting-USE_TZ) 为 `True` 时，这对于连接一个不支持时区且不由 Django 管理的数据库很有用。
 
 ### 故障排查
 
@@ -384,7 +384,7 @@ warnings.filterwarnings(
 
    一般来说，正确的解决办法是修改你的代码，改用感知日期时间。
 
-   如果你正在编写一个预期能够独立于 [`USE_TZ`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ) 的值而工作的可插拔应用，你可能会发现 [`django.utils.timezone.now()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.now) 很有用。当 `USE_TZ = False` 时该函数以朴素日期时间返回当前日期和时间，当 `USE_TZ = True` 时则以感知日期时间返回。你可以按需加减 [`datetime.timedelta`](https://docs.python.org/3/library/datetime.html#datetime.timedelta)。
+   如果你正在编写一个预期能够独立于 [`USE_TZ`](../../../ref/settings/index.md#std-setting-USE_TZ) 的值而工作的可插拔应用，你可能会发现 [`django.utils.timezone.now()`](../../../ref/utils/index.md#django.utils.timezone.now) 很有用。当 `USE_TZ = False` 时该函数以朴素日期时间返回当前日期和时间，当 `USE_TZ = True` 时则以感知日期时间返回。你可以按需加减 [`datetime.timedelta`](https://docs.python.org/3/library/datetime.html#datetime.timedelta)。
 2. **我看到大量** `RuntimeWarning: DateTimeField received a naive datetime` `(YYYY-MM-DD HH:MM:SS)` `while time zone support is active` **——这有问题吗？**
 
    启用时区支持后，数据库层期望从你的代码中只收到感知日期时间。当它收到朴素日期时间时就会出现这个警告。这表明你还没有完成代码向时区支持的移植。关于这一过程的提示，请参阅[迁移指南](#time-zones-migration-guide)。
@@ -420,7 +420,7 @@ warnings.filterwarnings(
 
    这在实践中意味着什么？
 
-   一般来说，你应当避免把 [`datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) 转换为 [`date`](https://docs.python.org/3/library/datetime.html#datetime.date)。例如，你可以使用 [`date`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-date) 模板过滤器只显示日期时间的日期部分。该过滤器会先把日期时间转换为当前时区再格式化，从而确保结果正确显示。
+   一般来说，你应当避免把 [`datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) 转换为 [`date`](https://docs.python.org/3/library/datetime.html#datetime.date)。例如，你可以使用 [`date`](../../../ref/templates/builtins/index.md#std-templatefilter-date) 模板过滤器只显示日期时间的日期部分。该过滤器会先把日期时间转换为当前时区再格式化，从而确保结果正确显示。
 
    如果你确实需要自己做这个转换，你必须先确保日期时间被转换为合适的时区。通常这会是当前时区：
 
@@ -438,7 +438,7 @@ warnings.filterwarnings(
    ```
 4. **我遇到错误** “`Are time zone definitions for your database installed?`”
 
-   如果你使用 MySQL，请参阅 MySQL 说明中的[时区定义](https://docs.djangoproject.com/en/6.1/ref/databases/#mysql-time-zone-definitions)一节，了解如何加载时区定义。
+   如果你使用 MySQL，请参阅 MySQL 说明中的[时区定义](../../../ref/databases/index.md#mysql-time-zone-definitions)一节，了解如何加载时区定义。
 
 ### 用法
 
@@ -459,7 +459,7 @@ warnings.filterwarnings(
 
    你只应在与人类交互时使用本地时间，而模板层提供了[过滤器和标签](#time-zones-in-templates)来把日期时间转换为你所选的时区。
 
-   此外，Python 知道如何比较感知日期时间，必要时会考虑 UTC 偏移量。把所有模型和视图代码都用 UTC 来写要容易得多（也可能更快）。所以，在大多数情况下，[`django.utils.timezone.now()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.timezone.now) 返回的 UTC 日期时间就足够了。
+   此外，Python 知道如何比较感知日期时间，必要时会考虑 UTC 偏移量。把所有模型和视图代码都用 UTC 来写要容易得多（也可能更快）。所以，在大多数情况下，[`django.utils.timezone.now()`](../../../ref/utils/index.md#django.utils.timezone.now) 返回的 UTC 日期时间就足够了。
 
    不过，为了完整起见，如果你确实想要当前时区的本地时间，下面是你获取它的方法：
 

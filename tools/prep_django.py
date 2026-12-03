@@ -105,7 +105,9 @@ def main():
         os.makedirs(d, exist_ok=True)
 
     pages = json.load(open(CLEAN, encoding="utf-8"))
-    todo = [p for p in pages if p["local_path"].startswith(prefix + "/" if prefix else "")]
+    prefixes = [x for x in prefix.split(",") if x]
+    todo = [p for p in pages
+            if not prefixes or any(p["local_path"].startswith(x + "/") for x in prefixes)]
     index, parts_all = [], []
     for p in todo:
         rel = p["local_path"]

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/
 source_hash: sha256:9d1970fe828ec8df911d0477f043eb4360dc11d7bacfeb5bd8230dc266407ed8
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ Django 处处都是让 Web 开发者的工作更轻松的捷径，但如果你�
 
 部署 Django 应用有多种选择，取决于你的架构或特定的业务需求，但那方面的讨论超出了 Django 能为你提供指导的范围。
 
-Django 是一个 Web 框架，需要一个 Web 服务器才能运行。而大多数 Web 服务器并不能原生理解 Python，所以我们需要一个接口来实现这种通信。[`runserver`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-runserver) 命令会启动一个轻量级的开发服务器，它不适合用于生产环境。
+Django 是一个 Web 框架，需要一个 Web 服务器才能运行。而大多数 Web 服务器并不能原生理解 Python，所以我们需要一个接口来实现这种通信。[`runserver`](../../ref/django-admin/index.md#django-admin-runserver) 命令会启动一个轻量级的开发服务器，它不适合用于生产环境。
 
 Django 目前支持两种接口：WSGI 和 ASGI。
 

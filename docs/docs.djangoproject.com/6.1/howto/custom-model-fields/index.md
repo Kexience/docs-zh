@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/custom-model-fields/
 source_hash: sha256:5926a441988c68f63b3afadb6bff5e0602ab96ad2b7dc89784186718449e3744
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -9,7 +9,7 @@ translation_version: 1
 
 ## 介绍
 
-[模型参考](../../topics/db/models/index.md)文档说明了如何使用 Django 的标准字段类——[`CharField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField)、[`DateField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateField) 等。许多情况下，这些类就足够用了。但有时 Django 版本无法满足你的确切需求，或者你想使用与 Django 自带字段完全不同的字段。
+[模型参考](../../topics/db/models/index.md)文档说明了如何使用 Django 的标准字段类——[`CharField`](../../ref/models/fields/index.md#django.db.models.CharField)、[`DateField`](../../ref/models/fields/index.md#django.db.models.DateField) 等。许多情况下，这些类就足够用了。但有时 Django 版本无法满足你的确切需求，或者你想使用与 Django 自带字段完全不同的字段。
 
 Django 内置的字段类型并未覆盖所有可能的数据库列类型——只覆盖了常见类型，例如 `VARCHAR` 和 `INTEGER`。对于更冷僻的列类型，例如地理多边形，甚至是用户创建的类型，例如 [PostgreSQL 自定义类型](https://www.postgresql.org/docs/current/sql-createtype.html)，你可以定义自己的 Django `Field` 子类。
 
@@ -66,7 +66,7 @@ example.save()
 
 ### 字段类做什么？
 
-Django 的所有字段（在本文档中提到*字段*时，我们总是指模型字段，而不是[表单字段](https://docs.djangoproject.com/en/6.1/ref/forms/fields/)）都是 [`django.db.models.Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 的子类。Django 记录的关于字段的大部分信息对所有字段都是通用的——名称、帮助文本、唯一性等等。保存所有这些信息由 `Field` 处理。我们稍后会深入探讨 `Field` 能做什么的精确细节；现在只需说明：一切都继承自 `Field`，然后定制该类行为的关键部分。
+Django 的所有字段（在本文档中提到*字段*时，我们总是指模型字段，而不是[表单字段](../../ref/forms/fields/index.md)）都是 [`django.db.models.Field`](../../ref/models/fields/index.md#django.db.models.Field) 的子类。Django 记录的关于字段的大部分信息对所有字段都是通用的——名称、帮助文本、唯一性等等。保存所有这些信息由 `Field` 处理。我们稍后会深入探讨 `Field` 能做什么的精确细节；现在只需说明：一切都继承自 `Field`，然后定制该类行为的关键部分。
 
 重要的是要认识到，Django 字段类并不是存储在模型属性中的东西。模型属性包含普通的 Python 对象。你在模型中定义的字段类实际上在模型类创建时被存储在 `Meta` 类中（具体如何做到的细节在这里并不重要）。这是因为当你只是创建和修改属性时，并不需要字段类。相反，它们提供了在属性值与数据库中存储的内容或发送给[序列化器](../../topics/serialization/index.md)的内容之间进行转换的机制。
 
@@ -77,11 +77,11 @@ Django 的所有字段（在本文档中提到*字段*时，我们总是指模�
 
 ## 编写字段子类
 
-在规划你的 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 子类时，请先想一想你的新字段与哪个已有的 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 类最相似。你能子类化一个已有的 Django 字段从而省下一些工作吗？如果不能，你应该子类化 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 类，一切皆派生自它。
+在规划你的 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 子类时，请先想一想你的新字段与哪个已有的 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 类最相似。你能子类化一个已有的 Django 字段从而省下一些工作吗？如果不能，你应该子类化 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 类，一切皆派生自它。
 
-初始化新字段就是把针对你这种情况的参数与通用参数区分开，并把后者传给 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field)（或你的父类）的 `__init__()` 方法。
+初始化新字段就是把针对你这种情况的参数与通用参数区分开，并把后者传给 [`Field`](../../ref/models/fields/index.md#django.db.models.Field)（或你的父类）的 `__init__()` 方法。
 
-在我们的示例中，我们把字段称为 `HandField`。（建议把你的 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 子类命名为 `<Something>Field`，这样它很容易被识别为 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 子类。）它的行为与任何已有字段都不同，所以我们直接子类化 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field)：
+在我们的示例中，我们把字段称为 `HandField`。（建议把你的 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 子类命名为 `<Something>Field`，这样它很容易被识别为 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 子类。）它的行为与任何已有字段都不同，所以我们直接子类化 [`Field`](../../ref/models/fields/index.md#django.db.models.Field)：
 
 ```python
 from django.db import models
@@ -98,38 +98,38 @@ class HandField(models.Field):
 
 > **备注**
 >
-> Django 的许多模型字段接受它们并不做任何处理的选项。例如，你可以同时把 [`editable`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.editable) 和 [`auto_now`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateField.auto_now) 传给 [`django.db.models.DateField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateField)，它会忽略 [`editable`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.editable) 参数（设置 [`auto_now`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateField.auto_now) 意味着 `editable=False`）。在这种情况下不会抛出错误。
+> Django 的许多模型字段接受它们并不做任何处理的选项。例如，你可以同时把 [`editable`](../../ref/models/fields/index.md#django.db.models.Field.editable) 和 [`auto_now`](../../ref/models/fields/index.md#django.db.models.DateField.auto_now) 传给 [`django.db.models.DateField`](../../ref/models/fields/index.md#django.db.models.DateField)，它会忽略 [`editable`](../../ref/models/fields/index.md#django.db.models.Field.editable) 参数（设置 [`auto_now`](../../ref/models/fields/index.md#django.db.models.DateField.auto_now) 意味着 `editable=False`）。在这种情况下不会抛出错误。
 >
 > 这种行为简化了字段类，因为它们不需要检查不需要的选项。它们把所有选项传给父类，之后就不再使用。你的字段是对所选选项更严格，还是采用当前字段更宽松的行为，由你决定。
 
 `Field.__init__()` 方法接受以下参数：
 
-- [`verbose_name`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.verbose_name)
+- [`verbose_name`](../../ref/models/fields/index.md#django.db.models.Field.verbose_name)
 - `name`
-- [`primary_key`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.primary_key)
-- [`max_length`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField.max_length)
-- [`unique`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.unique)
-- [`blank`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.blank)
-- [`null`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.null)
-- [`db_index`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_index)
-- `rel`：用于关联字段（例如 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey)）。仅供高级用法。
-- [`default`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.default)
-- [`editable`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.editable)
+- [`primary_key`](../../ref/models/fields/index.md#django.db.models.Field.primary_key)
+- [`max_length`](../../ref/models/fields/index.md#django.db.models.CharField.max_length)
+- [`unique`](../../ref/models/fields/index.md#django.db.models.Field.unique)
+- [`blank`](../../ref/models/fields/index.md#django.db.models.Field.blank)
+- [`null`](../../ref/models/fields/index.md#django.db.models.Field.null)
+- [`db_index`](../../ref/models/fields/index.md#django.db.models.Field.db_index)
+- `rel`：用于关联字段（例如 [`ForeignKey`](../../ref/models/fields/index.md#django.db.models.ForeignKey)）。仅供高级用法。
+- [`default`](../../ref/models/fields/index.md#django.db.models.Field.default)
+- [`editable`](../../ref/models/fields/index.md#django.db.models.Field.editable)
 - `serialize`：如果为 `False`，当模型被传给 Django 的[序列化器](../../topics/serialization/index.md)时该字段不会被序列化。默认为 `True`。
-- [`unique_for_date`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.unique_for_date)
-- [`unique_for_month`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.unique_for_month)
-- [`unique_for_year`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.unique_for_year)
-- [`choices`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.choices)
-- [`help_text`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.help_text)
-- [`db_column`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_column)
-- [`db_tablespace`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_tablespace)：仅用于创建索引，前提是后端支持[表空间](../../topics/db/tablespaces/index.md)。通常可以忽略此选项。
-- [`auto_created`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.auto_created)：如果字段是自动创建的（例如模型继承所用的 [`OneToOneField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.OneToOneField)），则为 `True`。仅供高级用法。
+- [`unique_for_date`](../../ref/models/fields/index.md#django.db.models.Field.unique_for_date)
+- [`unique_for_month`](../../ref/models/fields/index.md#django.db.models.Field.unique_for_month)
+- [`unique_for_year`](../../ref/models/fields/index.md#django.db.models.Field.unique_for_year)
+- [`choices`](../../ref/models/fields/index.md#django.db.models.Field.choices)
+- [`help_text`](../../ref/models/fields/index.md#django.db.models.Field.help_text)
+- [`db_column`](../../ref/models/fields/index.md#django.db.models.Field.db_column)
+- [`db_tablespace`](../../ref/models/fields/index.md#django.db.models.Field.db_tablespace)：仅用于创建索引，前提是后端支持[表空间](../../topics/db/tablespaces/index.md)。通常可以忽略此选项。
+- [`auto_created`](../../ref/models/fields/index.md#django.db.models.Field.auto_created)：如果字段是自动创建的（例如模型继承所用的 [`OneToOneField`](../../ref/models/fields/index.md#django.db.models.OneToOneField)），则为 `True`。仅供高级用法。
 
-上面列表中没有解释的所有选项，其含义与普通 Django 字段相同。请参阅[字段文档](https://docs.djangoproject.com/en/6.1/ref/models/fields/)获取示例和细节。
+上面列表中没有解释的所有选项，其含义与普通 Django 字段相同。请参阅[字段文档](../../ref/models/fields/index.md)获取示例和细节。
 
 ### 字段反构造
 
-与编写 `__init__()` 方法相对应的是编写 [`deconstruct()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.deconstruct) 方法。它在[模型迁移](../../topics/migrations/index.md)期间使用，用来告诉 Django 如何取你的新字段实例并把它简化为可序列化的形式——具体来说，就是要把哪些参数传给 `__init__()` 才能重建它。
+与编写 `__init__()` 方法相对应的是编写 [`deconstruct()`](../../ref/models/fields/index.md#django.db.models.Field.deconstruct) 方法。它在[模型迁移](../../topics/migrations/index.md)期间使用，用来告诉 Django 如何取你的新字段实例并把它简化为可序列化的形式——具体来说，就是要把哪些参数传给 `__init__()` 才能重建它。
 
 如果你没有在所继承的字段之上添加任何额外选项，那么就不需要编写新的 `deconstruct()` 方法。但如果你改变了传给 `__init__()` 的参数（就像我们在 `HandField` 中所做的那样），就需要补充传入的值。
 
@@ -226,9 +226,9 @@ class CustomTextField(models.TextField): ...
 
 ### 为自定义字段编写文档
 
-一如既往，你应该为你的字段类型编写文档，以便用户知道它是什么。除了为它提供 docstring（这对开发者有用）之外，你还可以通过 [django.contrib.admindocs](../../ref/contrib/admin/admindocs/index.md) 应用让管理后台的用户看到该字段类型的简短描述。为此，请在你的自定义字段的 [`description`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.description) 类属性中提供描述性文本。在上面的示例中，`admindocs` 应用为 `HandField` 显示的描述将是“A hand of cards (bridge style)”。
+一如既往，你应该为你的字段类型编写文档，以便用户知道它是什么。除了为它提供 docstring（这对开发者有用）之外，你还可以通过 [django.contrib.admindocs](../../ref/contrib/admin/admindocs/index.md) 应用让管理后台的用户看到该字段类型的简短描述。为此，请在你的自定义字段的 [`description`](../../ref/models/fields/index.md#django.db.models.Field.description) 类属性中提供描述性文本。在上面的示例中，`admindocs` 应用为 `HandField` 显示的描述将是“A hand of cards (bridge style)”。
 
-在 [`django.contrib.admindocs`](../../ref/contrib/admin/admindocs/index.md#module-django.contrib.admindocs) 的显示中，字段描述会与 `field.__dict__` 进行插值，这使描述能够包含字段的参数。例如，[`CharField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField) 的描述是：
+在 [`django.contrib.admindocs`](../../ref/contrib/admin/admindocs/index.md#module-django.contrib.admindocs) 的显示中，字段描述会与 `field.__dict__` 进行插值，这使描述能够包含字段的参数。例如，[`CharField`](../../ref/models/fields/index.md#django.db.models.CharField) 的描述是：
 
 ```python
 description = _("String (up to %(max_length)s)")
@@ -236,11 +236,11 @@ description = _("String (up to %(max_length)s)")
 
 ### 有用的方法
 
-创建好你的 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 子类之后，你可能需要考虑覆盖一些标准方法，具体取决于你的字段行为。下面的方法列表大致按重要性递减排列，所以从最上面开始。
+创建好你的 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 子类之后，你可能需要考虑覆盖一些标准方法，具体取决于你的字段行为。下面的方法列表大致按重要性递减排列，所以从最上面开始。
 
 #### 自定义数据库类型
 
-假设你创建了一个名为 `mytype` 的 PostgreSQL 自定义类型。你可以子类化 `Field` 并实现 [`db_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_type) 方法，如下所示：
+假设你创建了一个名为 `mytype` 的 PostgreSQL 自定义类型。你可以子类化 `Field` 并实现 [`db_type()`](../../ref/models/fields/index.md#django.db.models.Field.db_type) 方法，如下所示：
 
 ```python
 from django.db import models
@@ -258,7 +258,7 @@ class Person(models.Model):
     something_else = MytypeField()
 ```
 
-如果你的目标是构建一个与数据库无关的应用，你应当考虑数据库列类型的差异。例如，PostgreSQL 中的日期／时间列类型称为 `timestamp`，而 MySQL 中同样的列称为 `datetime`。你可以在 [`db_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_type) 方法中检查 `connection.vendor` 属性来处理这一点。目前内置的厂商名是：`sqlite`、`postgresql`、`mysql` 和 `oracle`。
+如果你的目标是构建一个与数据库无关的应用，你应当考虑数据库列类型的差异。例如，PostgreSQL 中的日期／时间列类型称为 `timestamp`，而 MySQL 中同样的列称为 `datetime`。你可以在 [`db_type()`](../../ref/models/fields/index.md#django.db.models.Field.db_type) 方法中检查 `connection.vendor` 属性来处理这一点。目前内置的厂商名是：`sqlite`、`postgresql`、`mysql` 和 `oracle`。
 
 例如：
 
@@ -271,7 +271,7 @@ class MyDateField(models.Field):
             return "timestamp"
 ```
 
-当框架为你的应用构造 `CREATE TABLE` 语句时——也就是你首次创建表时——Django 会调用 [`db_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_type) 和 [`rel_db_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.rel_db_type) 方法。在构造包含该模型字段的 `WHERE` 子句时也会调用这些方法——也就是当你使用 `get()`、`filter()` 和 `exclude()` 等 QuerySet 方法检索数据并以该模型字段作为参数时。
+当框架为你的应用构造 `CREATE TABLE` 语句时——也就是你首次创建表时——Django 会调用 [`db_type()`](../../ref/models/fields/index.md#django.db.models.Field.db_type) 和 [`rel_db_type()`](../../ref/models/fields/index.md#django.db.models.Field.rel_db_type) 方法。在构造包含该模型字段的 `WHERE` 子句时也会调用这些方法——也就是当你使用 `get()`、`filter()` 和 `exclude()` 等 QuerySet 方法检索数据并以该模型字段作为参数时。
 
 有些数据库列类型接受参数，例如 `CHAR(25)`，其中参数 `25` 表示最大列长度。在这种情况下，如果在模型中指定该参数，而不是在 `db_type()` 方法中硬编码，会更加灵活。例如，这里展示的 `CharMaxlength25Field` 就没有太大意义：
 
@@ -305,9 +305,9 @@ class MyModel(models.Model):
     my_field = BetterCharField(25)
 ```
 
-最后，如果你的列需要真正复杂的 SQL 设置，请从 [`db_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_type) 返回 `None`。这会让 Django 的 SQL 创建代码跳过该字段。之后你就需要以其他方式负责在正确的表中创建该列，但这给了你一种告诉 Django 让开的方式。
+最后，如果你的列需要真正复杂的 SQL 设置，请从 [`db_type()`](../../ref/models/fields/index.md#django.db.models.Field.db_type) 返回 `None`。这会让 Django 的 SQL 创建代码跳过该字段。之后你就需要以其他方式负责在正确的表中创建该列，但这给了你一种告诉 Django 让开的方式。
 
-[`rel_db_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.rel_db_type) 方法由诸如 `ForeignKey` 和 `OneToOneField` 这类指向另一个字段的字段调用，用以确定它们的数据库列数据类型。例如，如果你有一个 `UnsignedAutoField`，那么指向该字段的外键也需要使用相同的数据类型：
+[`rel_db_type()`](../../ref/models/fields/index.md#django.db.models.Field.rel_db_type) 方法由诸如 `ForeignKey` 和 `OneToOneField` 这类指向另一个字段的字段调用，用以确定它们的数据库列数据类型。例如，如果你有一个 `UnsignedAutoField`，那么指向该字段的外键也需要使用相同的数据类型：
 
 ```python
 # MySQL unsigned integer (range 0 to 4294967295).
@@ -321,11 +321,11 @@ class UnsignedAutoField(models.AutoField):
 
 #### 把值转换为 Python 对象
 
-如果你的自定义 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 类处理的数据结构比字符串、日期、整数或浮点数更复杂，那么你可能需要覆盖 [`from_db_value()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.from_db_value) 和 [`to_python()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.to_python)。
+如果你的自定义 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 类处理的数据结构比字符串、日期、整数或浮点数更复杂，那么你可能需要覆盖 [`from_db_value()`](../../ref/models/fields/index.md#django.db.models.Field.from_db_value) 和 [`to_python()`](../../ref/models/fields/index.md#django.db.models.Field.to_python)。
 
-如果字段子类提供了 `from_db_value()`，那么在所有从数据库加载数据的情况下都会调用它，包括聚合和 [`values()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.values) 调用中。
+如果字段子类提供了 `from_db_value()`，那么在所有从数据库加载数据的情况下都会调用它，包括聚合和 [`values()`](../../ref/models/querysets/index.md#django.db.models.query.QuerySet.values) 调用中。
 
-`to_python()` 由反序列化调用，以及在表单中使用的 [`clean()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.clean) 方法期间调用。
+`to_python()` 由反序列化调用，以及在表单中使用的 [`clean()`](../../ref/models/instances/index.md#django.db.models.Model.clean) 方法期间调用。
 
 作为一般规则，`to_python()` 应当优雅地处理以下任何参数：
 
@@ -371,11 +371,11 @@ class HandField(models.Field):
 
 注意我们总是从这些方法返回 `Hand` 实例。这就是我们希望存储在模型属性中的 Python 对象类型。
 
-对于 `to_python()`，如果值转换过程中出了任何问题，你应该抛出 [`ValidationError`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ValidationError) 异常。
+对于 `to_python()`，如果值转换过程中出了任何问题，你应该抛出 [`ValidationError`](../../ref/exceptions/index.md#django.core.exceptions.ValidationError) 异常。
 
 #### 把 Python 对象转换为查询值
 
-由于使用数据库需要双向转换，如果你覆盖了 [`from_db_value()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.from_db_value)，你也必须覆盖 [`get_prep_value()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.get_prep_value)，以便把 Python 对象转换回查询值。
+由于使用数据库需要双向转换，如果你覆盖了 [`from_db_value()`](../../ref/models/fields/index.md#django.db.models.Field.from_db_value)，你也必须覆盖 [`get_prep_value()`](../../ref/models/fields/index.md#django.db.models.Field.get_prep_value)，以便把 Python 对象转换回查询值。
 
 例如：
 
@@ -391,13 +391,13 @@ class HandField(models.Field):
 
 > **警告**
 >
-> 如果你的自定义字段对 MySQL 使用 `CHAR`、`VARCHAR` 或 `TEXT` 类型，你必须确保 [`get_prep_value()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.get_prep_value) 始终返回字符串类型。当对这类类型执行查询而提供的值是整数时，MySQL 会执行灵活且出乎意料的匹配，这可能导致查询结果中包含意料之外的对象。如果你总是从 [`get_prep_value()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.get_prep_value) 返回字符串类型，就不会出现这个问题。
+> 如果你的自定义字段对 MySQL 使用 `CHAR`、`VARCHAR` 或 `TEXT` 类型，你必须确保 [`get_prep_value()`](../../ref/models/fields/index.md#django.db.models.Field.get_prep_value) 始终返回字符串类型。当对这类类型执行查询而提供的值是整数时，MySQL 会执行灵活且出乎意料的匹配，这可能导致查询结果中包含意料之外的对象。如果你总是从 [`get_prep_value()`](../../ref/models/fields/index.md#django.db.models.Field.get_prep_value) 返回字符串类型，就不会出现这个问题。
 
 #### 把查询值转换为数据库值
 
-有些数据类型（例如日期）在被数据库后端使用之前需要采用特定格式。[`get_db_prep_value()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.get_db_prep_value) 就是应该进行这些转换的方法。将用于查询的特定连接会作为 `connection` 参数传入。这使你在需要时可以使用特定于后端的转换逻辑。
+有些数据类型（例如日期）在被数据库后端使用之前需要采用特定格式。[`get_db_prep_value()`](../../ref/models/fields/index.md#django.db.models.Field.get_db_prep_value) 就是应该进行这些转换的方法。将用于查询的特定连接会作为 `connection` 参数传入。这使你在需要时可以使用特定于后端的转换逻辑。
 
-例如，Django 为其 [`BinaryField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.BinaryField) 使用以下方法：
+例如，Django 为其 [`BinaryField`](../../ref/models/fields/index.md#django.db.models.BinaryField) 使用以下方法：
 
 ```python
 def get_db_prep_value(self, value, connection, prepared=False):
@@ -407,25 +407,25 @@ def get_db_prep_value(self, value, connection, prepared=False):
     return value
 ```
 
-如果你的自定义字段在保存时需要与普通查询参数不同的特殊转换，你可以覆盖 [`get_db_prep_save()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.get_db_prep_save)。
+如果你的自定义字段在保存时需要与普通查询参数不同的特殊转换，你可以覆盖 [`get_db_prep_save()`](../../ref/models/fields/index.md#django.db.models.Field.get_db_prep_save)。
 
 #### 在保存前预处理值
 
-如果你想在保存前立即对值进行预处理，可以使用 [`pre_save()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.pre_save)。例如，Django 的 [`DateTimeField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateTimeField) 使用该方法在 [`auto_now`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateField.auto_now) 或 [`auto_now_add`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateField.auto_now_add) 的情况下正确设置属性。
+如果你想在保存前立即对值进行预处理，可以使用 [`pre_save()`](../../ref/models/fields/index.md#django.db.models.Field.pre_save)。例如，Django 的 [`DateTimeField`](../../ref/models/fields/index.md#django.db.models.DateTimeField) 使用该方法在 [`auto_now`](../../ref/models/fields/index.md#django.db.models.DateField.auto_now) 或 [`auto_now_add`](../../ref/models/fields/index.md#django.db.models.DateField.auto_now_add) 的情况下正确设置属性。
 
 如果你确实覆盖了此方法，则必须在最后返回该属性的值。如果你对值做了任何修改，还应更新模型的属性，以便持有该模型引用的代码始终能看到正确的值。
 
 #### 为模型字段指定表单字段
 
-要自定义 [`ModelForm`](../../topics/forms/modelforms/index.md#django.forms.ModelForm) 使用的表单字段，你可以覆盖 [`formfield()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.formfield)。
+要自定义 [`ModelForm`](../../topics/forms/modelforms/index.md#django.forms.ModelForm) 使用的表单字段，你可以覆盖 [`formfield()`](../../ref/models/fields/index.md#django.db.models.Field.formfield)。
 
-表单字段类可以通过 `form_class` 和 `choices_form_class` 参数指定；如果字段指定了 choices，则使用后者，否则使用前者。如果未提供这些参数，将使用 [`CharField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.CharField) 或 [`TypedChoiceField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.TypedChoiceField)。
+表单字段类可以通过 `form_class` 和 `choices_form_class` 参数指定；如果字段指定了 choices，则使用后者，否则使用前者。如果未提供这些参数，将使用 [`CharField`](../../ref/forms/fields/index.md#django.forms.CharField) 或 [`TypedChoiceField`](../../ref/forms/fields/index.md#django.forms.TypedChoiceField)。
 
 整个 `kwargs` 字典会直接传给表单字段的 `__init__()` 方法。通常，你只需要为 `form_class`（可能还有 `choices_form_class`）参数设置一个好的默认值，然后把进一步的处理委托给父类。这可能需要你编写自定义表单字段（甚至表单控件）。相关信息请参阅[表单文档](../../topics/forms/index.md)。
 
-如果你希望把该字段从 [`ModelForm`](../../topics/forms/modelforms/index.md#django.forms.ModelForm) 中排除，可以覆盖 [`formfield()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.formfield) 方法使其返回 `None`。
+如果你希望把该字段从 [`ModelForm`](../../topics/forms/modelforms/index.md#django.forms.ModelForm) 中排除，可以覆盖 [`formfield()`](../../ref/models/fields/index.md#django.db.models.Field.formfield) 方法使其返回 `None`。
 
-继续我们的示例，我们可以把 [`formfield()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.formfield) 方法编写为：
+继续我们的示例，我们可以把 [`formfield()`](../../ref/models/fields/index.md#django.db.models.Field.formfield) 方法编写为：
 
 ```python
 class HandField(models.Field):
@@ -447,7 +447,7 @@ class HandField(models.Field):
 
 #### 模拟内置字段类型
 
-如果你已经创建了 [`db_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_type) 方法，就不需要担心 [`get_internal_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.get_internal_type)——它不会被大量使用。不过，有时你的数据库存储类型与某个其他字段相似，那么你可以利用那个字段的逻辑来创建正确的列。
+如果你已经创建了 [`db_type()`](../../ref/models/fields/index.md#django.db.models.Field.db_type) 方法，就不需要担心 [`get_internal_type()`](../../ref/models/fields/index.md#django.db.models.Field.get_internal_type)——它不会被大量使用。不过，有时你的数据库存储类型与某个其他字段相似，那么你可以利用那个字段的逻辑来创建正确的列。
 
 例如：
 
@@ -459,13 +459,13 @@ class HandField(models.Field):
         return "CharField"
 ```
 
-无论我们使用哪个数据库后端，这都意味着 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 和其他 SQL 命令都会创建正确的列类型来存储字符串。
+无论我们使用哪个数据库后端，这都意味着 [`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 和其他 SQL 命令都会创建正确的列类型来存储字符串。
 
-如果 [`get_internal_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.get_internal_type) 返回的字符串对于你使用的数据库后端来说不为 Django 所知——也就是说，它没有出现在 `django.db.backends.<db_name>.base.DatabaseWrapper.data_types` 中——该字符串仍会被序列化器使用，但默认的 [`db_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_type) 方法会返回 `None`。关于这可能有什么用的原因，请参阅 [`db_type()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_type) 的文档。如果你以后要在 Django 之外的某个其他位置使用序列化器输出，把描述性字符串作为字段类型提供给序列化器是个有用的主意。
+如果 [`get_internal_type()`](../../ref/models/fields/index.md#django.db.models.Field.get_internal_type) 返回的字符串对于你使用的数据库后端来说不为 Django 所知——也就是说，它没有出现在 `django.db.backends.<db_name>.base.DatabaseWrapper.data_types` 中——该字符串仍会被序列化器使用，但默认的 [`db_type()`](../../ref/models/fields/index.md#django.db.models.Field.db_type) 方法会返回 `None`。关于这可能有什么用的原因，请参阅 [`db_type()`](../../ref/models/fields/index.md#django.db.models.Field.db_type) 的文档。如果你以后要在 Django 之外的某个其他位置使用序列化器输出，把描述性字符串作为字段类型提供给序列化器是个有用的主意。
 
 #### 为序列化转换字段数据
 
-要自定义序列化器如何序列化值，你可以覆盖 [`value_to_string()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.value_to_string)。使用 [`value_from_object()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.value_from_object) 是在序列化之前获取字段值的最佳方式。例如，由于 `HandField` 本来就用字符串存储数据，我们可以复用一些已有的转换代码：
+要自定义序列化器如何序列化值，你可以覆盖 [`value_to_string()`](../../ref/models/fields/index.md#django.db.models.Field.value_to_string)。使用 [`value_from_object()`](../../ref/models/fields/index.md#django.db.models.Field.value_from_object) 是在序列化之前获取字段值的最佳方式。例如，由于 `HandField` 本来就用字符串存储数据，我们可以复用一些已有的转换代码：
 
 ```python
 class HandField(models.Field):
@@ -487,7 +487,7 @@ class HandField(models.Field):
 
 除上述方法外，处理文件的字段还有一些必须考虑的其他特殊要求。`FileField` 提供的大部分机制（例如控制数据库存储与检索）可以保持不变，让子类去应对支持特定类型文件的挑战。
 
-Django 提供了一个 `File` 类，它被用作文件内容及操作的代理。可以子类化它来自定义文件的访问方式以及可用的方法。它位于 `django.db.models.fields.files`，其默认行为在[文件文档](https://docs.djangoproject.com/en/6.1/ref/files/file/)中有说明。
+Django 提供了一个 `File` 类，它被用作文件内容及操作的代理。可以子类化它来自定义文件的访问方式以及可用的方法。它位于 `django.db.models.fields.files`，其默认行为在[文件文档](../../ref/files/file/index.md)中有说明。
 
 创建好 `File` 的子类后，必须告诉新的 `FileField` 子类使用它。为此，把新的 `File` 子类赋给 `FileField` 子类的特殊 `attr_class` 属性。
 

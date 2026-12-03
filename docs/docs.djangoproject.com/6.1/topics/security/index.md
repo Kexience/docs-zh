@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/security/
 source_hash: sha256:3e7039d6c879173c92e547a73f6dd34b5fcf2c8435df2a65de2574814db471ff
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -30,7 +30,7 @@ Web 应用安全的黄金法则是绝不要信任用户控制的数据。因此�
 
 跨站脚本攻击可以来自任何不可信的数据源，包括 cookie 或 Web 服务，只要这些数据在发布到页面之前没有得到充分的净化。
 
-Django 模板通过 [自动转义有风险的字符](https://docs.djangoproject.com/en/6.1/ref/templates/language/#automatic-html-escaping)（也就是说，那些可能被浏览器*解释*而产生恶意效果的 HTML 字符，反而会被安全地*显示*出来）来为大多数跨站脚本攻击提供防护。
+Django 模板通过 [自动转义有风险的字符](../../ref/templates/language/index.md#automatic-html-escaping)（也就是说，那些可能被浏览器*解释*而产生恶意效果的 HTML 字符，反而会被安全地*显示*出来）来为大多数跨站脚本攻击提供防护。
 
 不过，应当理解这种保护的程度及其局限。
 
@@ -50,7 +50,7 @@ Django 模板通过 [自动转义有风险的字符](https://docs.djangoproject.
 
 就能消除这种可能性。
 
-在使用自定义模板标签的 `is_safe` 属性、[`safe`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-safe) 模板标签、[`mark_safe`](https://docs.djangoproject.com/en/6.1/ref/utils/#module-django.utils.safestring) 以及关闭自动转义时，格外小心也很重要。
+在使用自定义模板标签的 `is_safe` 属性、[`safe`](../../ref/templates/builtins/index.md#std-templatefilter-safe) 模板标签、[`mark_safe`](../../ref/utils/index.md#module-django.utils.safestring) 以及关闭自动转义时，格外小心也很重要。
 
 Django 内置的转义旨在保护 HTML 输出。如果你使用模板系统输出 HTML 之外的内容，那么需要转义的字符和字符串可能完全不同。
 
@@ -60,9 +60,9 @@ Django 内置的转义旨在保护 HTML 输出。如果你使用模板系统输�
 
 CSRF 攻击使恶意用户能够在另一个用户不知情或未同意的情况下，使用该用户的凭证执行操作。
 
-Django 对大多数类型的 CSRF 攻击都有内置防护，前提是你在适当的地方 [启用并使用了它](../../howto/csrf/index.md#using-csrf)。不过，与任何缓解技术一样，它也有局限。例如，可以全局地或针对特定视图禁用 CSRF 模块。你只应在清楚自己在做什么的情况下这样做。如果你的站点有不受你控制的子域，还有其他 [局限](https://docs.djangoproject.com/en/6.1/ref/csrf/#csrf-limitations)。
+Django 对大多数类型的 CSRF 攻击都有内置防护，前提是你在适当的地方 [启用并使用了它](../../howto/csrf/index.md#using-csrf)。不过，与任何缓解技术一样，它也有局限。例如，可以全局地或针对特定视图禁用 CSRF 模块。你只应在清楚自己在做什么的情况下这样做。如果你的站点有不受你控制的子域，还有其他 [局限](../../ref/csrf/index.md#csrf-limitations)。
 
-[CSRF 防护的工作原理](https://docs.djangoproject.com/en/6.1/ref/csrf/#how-csrf-works) 是检查每个 POST 请求中的密钥。这确保恶意用户无法把表单 POST “重放”到你的网站，并让另一个已登录用户在不知情的情况下提交该表单。恶意用户必须知道这个密钥，而它是用户特定的（使用 cookie）。
+[CSRF 防护的工作原理](../../ref/csrf/index.md#how-csrf-works) 是检查每个 POST 请求中的密钥。这确保恶意用户无法把表单 POST “重放”到你的网站，并让另一个已登录用户在不知情的情况下提交该表单。恶意用户必须知道这个密钥，而它是用户特定的（使用 cookie）。
 
 当以 [HTTPS](#security-recommendation-ssl) 部署时，`CsrfViewMiddleware` 会检查 HTTP referer 头是否被设置为同一来源（包括子域和端口）上的 URL。由于 HTTPS 提供了额外的安全性，务必确保在可用的地方让连接使用 HTTPS，方法是转发不安全的连接请求，并为受支持的浏览器使用 HSTS。
 
@@ -74,13 +74,13 @@ SQL 注入是一种攻击类型，恶意用户能够对数据库执行任意 SQL
 
 Django 的查询集通过使用查询参数化构造查询，从而免受 SQL 注入攻击。查询的 SQL 代码与查询的参数分开定义。由于参数可能由用户提供、因而并不安全，它们会被底层数据库驱动转义。
 
-Django 也赋予开发者编写 [原始查询](../db/sql/index.md#executing-raw-queries) 或执行 [自定义 sql](../db/sql/index.md#executing-custom-sql) 的能力。这些能力应谨慎使用，你应始终小心正确地转义用户能够控制的任何参数。此外，在使用 [`extra()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.extra) 和 [`RawSQL`](https://docs.djangoproject.com/en/6.1/ref/models/expressions/#django.db.models.expressions.RawSQL) 时应保持谨慎。
+Django 也赋予开发者编写 [原始查询](../db/sql/index.md#executing-raw-queries) 或执行 [自定义 sql](../db/sql/index.md#executing-custom-sql) 的能力。这些能力应谨慎使用，你应始终小心正确地转义用户能够控制的任何参数。此外，在使用 [`extra()`](../../ref/models/querysets/index.md#django.db.models.query.QuerySet.extra) 和 [`RawSQL`](../../ref/models/expressions/index.md#django.db.models.expressions.RawSQL) 时应保持谨慎。
 
 ## 点击劫持防护
 
 点击劫持是一种攻击类型，恶意站点把另一个站点包裹在一个框架中。这种攻击可能导致毫无戒心的用户在目标站点上被骗执行非预期的操作。
 
-Django 以 [`X-Frame-Options 中间件`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.clickjacking.XFrameOptionsMiddleware) 的形式包含 [点击劫持防护](../../ref/clickjacking/index.md#clickjacking-prevention)，在受支持的浏览器中，它可以阻止站点被渲染在框架内。可以按视图禁用该防护，也可以配置发送的确切响应头值。
+Django 以 [`X-Frame-Options 中间件`](../../ref/middleware/index.md#django.middleware.clickjacking.XFrameOptionsMiddleware) 的形式包含 [点击劫持防护](../../ref/clickjacking/index.md#clickjacking-prevention)，在受支持的浏览器中，它可以阻止站点被渲染在框架内。可以按视图禁用该防护，也可以配置发送的确切响应头值。
 
 强烈建议任何不需要让页面被第三方站点包裹在框架中的站点使用该中间件，或者只需要对站点的一小部分允许这种包裹的站点也应使用它。
 
@@ -90,40 +90,40 @@ Django 以 [`X-Frame-Options 中间件`](https://docs.djangoproject.com/en/6.1/r
 
 如果你想要 HTTPS 提供的保护，并且已在服务器上启用它，还有一些额外步骤你可能需要做：
 
-- 如有必要，设置 [`SECURE_PROXY_SSL_HEADER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_PROXY_SSL_HEADER)，确保你已彻底理解其中的警告。不这样做可能导致 CSRF 漏洞，而做错也同样危险！
-- 把 [`SECURE_SSL_REDIRECT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_SSL_REDIRECT) 设为 `True`，从而把通过 HTTP 的请求重定向到 HTTPS。
+- 如有必要，设置 [`SECURE_PROXY_SSL_HEADER`](../../ref/settings/index.md#std-setting-SECURE_PROXY_SSL_HEADER)，确保你已彻底理解其中的警告。不这样做可能导致 CSRF 漏洞，而做错也同样危险！
+- 把 [`SECURE_SSL_REDIRECT`](../../ref/settings/index.md#std-setting-SECURE_SSL_REDIRECT) 设为 `True`，从而把通过 HTTP 的请求重定向到 HTTPS。
 
-  请注意 [`SECURE_PROXY_SSL_HEADER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_PROXY_SSL_HEADER) 下的注意事项。对于反向代理的情况，配置主 Web 服务器来做 HTTPS 重定向可能更简单或更安全。
+  请注意 [`SECURE_PROXY_SSL_HEADER`](../../ref/settings/index.md#std-setting-SECURE_PROXY_SSL_HEADER) 下的注意事项。对于反向代理的情况，配置主 Web 服务器来做 HTTPS 重定向可能更简单或更安全。
 - 使用“安全”cookie。
 
-  如果浏览器最初通过 HTTP 连接（这是大多数浏览器的默认行为），现有的 cookie 就可能泄露。出于这个原因，你应把 [`SESSION_COOKIE_SECURE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_SECURE) 和 [`CSRF_COOKIE_SECURE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CSRF_COOKIE_SECURE) 设置都设为 `True`。这会指示浏览器只通过 HTTPS 连接发送这些 cookie。注意这意味着会话在 HTTP 下将无法工作，而 CSRF 防护会阻止在 HTTP 下接受任何 POST 数据（如果你把所有 HTTP 流量都重定向到 HTTPS，这没什么问题）。
-- 使用 [HTTP 严格传输安全](https://docs.djangoproject.com/en/6.1/ref/middleware/#http-strict-transport-security)（HSTS）
+  如果浏览器最初通过 HTTP 连接（这是大多数浏览器的默认行为），现有的 cookie 就可能泄露。出于这个原因，你应把 [`SESSION_COOKIE_SECURE`](../../ref/settings/index.md#std-setting-SESSION_COOKIE_SECURE) 和 [`CSRF_COOKIE_SECURE`](../../ref/settings/index.md#std-setting-CSRF_COOKIE_SECURE) 设置都设为 `True`。这会指示浏览器只通过 HTTPS 连接发送这些 cookie。注意这意味着会话在 HTTP 下将无法工作，而 CSRF 防护会阻止在 HTTP 下接受任何 POST 数据（如果你把所有 HTTP 流量都重定向到 HTTPS，这没什么问题）。
+- 使用 [HTTP 严格传输安全](../../ref/middleware/index.md#http-strict-transport-security)（HSTS）
 
-  HSTS 是一个 HTTP 头，它告知浏览器将来对某个特定站点的所有连接都应始终使用 HTTPS。结合把通过 HTTP 的请求重定向到 HTTPS，这将确保只要成功建立过一次连接，之后的连接就总能享受 SSL 带来的额外安全性。HSTS 既可以通过 [`SECURE_HSTS_SECONDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_HSTS_SECONDS)、[`SECURE_HSTS_INCLUDE_SUBDOMAINS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_HSTS_INCLUDE_SUBDOMAINS) 和 [`SECURE_HSTS_PRELOAD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_HSTS_PRELOAD) 来配置，也可以在 Web 服务器上配置。
+  HSTS 是一个 HTTP 头，它告知浏览器将来对某个特定站点的所有连接都应始终使用 HTTPS。结合把通过 HTTP 的请求重定向到 HTTPS，这将确保只要成功建立过一次连接，之后的连接就总能享受 SSL 带来的额外安全性。HSTS 既可以通过 [`SECURE_HSTS_SECONDS`](../../ref/settings/index.md#std-setting-SECURE_HSTS_SECONDS)、[`SECURE_HSTS_INCLUDE_SUBDOMAINS`](../../ref/settings/index.md#std-setting-SECURE_HSTS_INCLUDE_SUBDOMAINS) 和 [`SECURE_HSTS_PRELOAD`](../../ref/settings/index.md#std-setting-SECURE_HSTS_PRELOAD) 来配置，也可以在 Web 服务器上配置。
 
 ## Host 头校验
 
 在某些情况下，Django 会使用客户端提供的 `Host` 头来构造 URL。虽然这些值会被净化以防止跨站脚本攻击，但伪造的 `Host` 值可用于跨站请求伪造、缓存污染攻击，以及污染电子邮件中的链接。
 
-因为即便是看起来安全的 Web 服务器配置也容易受到伪造 `Host` 头的影响，Django 会在 [`django.http.HttpRequest.get_host()`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.get_host) 方法中根据 [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ALLOWED_HOSTS) 设置来校验 `Host` 头。
+因为即便是看起来安全的 Web 服务器配置也容易受到伪造 `Host` 头的影响，Django 会在 [`django.http.HttpRequest.get_host()`](../../ref/request-response/index.md#django.http.HttpRequest.get_host) 方法中根据 [`ALLOWED_HOSTS`](../../ref/settings/index.md#std-setting-ALLOWED_HOSTS) 设置来校验 `Host` 头。
 
-这种校验只通过 [`get_host()`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.get_host) 生效；如果你的代码直接从 `request.META` 访问 `Host` 头，你就绕过了这层安全防护。
+这种校验只通过 [`get_host()`](../../ref/request-response/index.md#django.http.HttpRequest.get_host) 生效；如果你的代码直接从 `request.META` 访问 `Host` 头，你就绕过了这层安全防护。
 
-更多细节请参见完整的 [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ALLOWED_HOSTS) 文档。
+更多细节请参见完整的 [`ALLOWED_HOSTS`](../../ref/settings/index.md#std-setting-ALLOWED_HOSTS) 文档。
 
 > **警告**
 >
-> 本文档的早期版本建议配置你的 Web 服务器，以确保它校验传入的 HTTP `Host` 头。虽然这仍是一个建议，但在许多常见的 Web 服务器中，看似会校验 `Host` 头的配置实际上可能并没有这么做。例如，即使 Apache 被配置为从设置了 `ServerName` 的非默认虚拟主机提供你的 Django 站点，仍然可能有 HTTP 请求匹配到这个虚拟主机并提供伪造的 `Host` 头。因此，Django 现在要求你显式设置 [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ALLOWED_HOSTS)，而不是依赖 Web 服务器配置。
+> 本文档的早期版本建议配置你的 Web 服务器，以确保它校验传入的 HTTP `Host` 头。虽然这仍是一个建议，但在许多常见的 Web 服务器中，看似会校验 `Host` 头的配置实际上可能并没有这么做。例如，即使 Apache 被配置为从设置了 `ServerName` 的非默认虚拟主机提供你的 Django 站点，仍然可能有 HTTP 请求匹配到这个虚拟主机并提供伪造的 `Host` 头。因此，Django 现在要求你显式设置 [`ALLOWED_HOSTS`](../../ref/settings/index.md#std-setting-ALLOWED_HOSTS)，而不是依赖 Web 服务器配置。
 
-此外，如果你的配置需要，Django 还要求你显式启用对 `X-Forwarded-Host` 头的支持（通过 [`USE_X_FORWARDED_HOST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_X_FORWARDED_HOST) 设置）。
+此外，如果你的配置需要，Django 还要求你显式启用对 `X-Forwarded-Host` 头的支持（通过 [`USE_X_FORWARDED_HOST`](../../ref/settings/index.md#std-setting-USE_X_FORWARDED_HOST) 设置）。
 
 ## 参照来源策略
 
-浏览器使用 `Referer` 头作为一种向站点发送关于用户如何到达那里的信息的方式。通过设置*参照来源策略*（Referrer Policy），你可以帮助保护用户的隐私，限制在哪些情况下设置 `Referer` 头。详情请参见 [安全中间件参考中的参照来源策略一节](https://docs.djangoproject.com/en/6.1/ref/middleware/#referrer-policy)。
+浏览器使用 `Referer` 头作为一种向站点发送关于用户如何到达那里的信息的方式。通过设置*参照来源策略*（Referrer Policy），你可以帮助保护用户的隐私，限制在哪些情况下设置 `Referer` 头。详情请参见 [安全中间件参考中的参照来源策略一节](../../ref/middleware/index.md#referrer-policy)。
 
 ## 跨源打开者策略
 
-跨源打开者策略（COOP）头允许浏览器把顶层窗口与其他文档隔离开，将它们放入不同的上下文组，使它们无法直接与顶层窗口交互。如果某个受 COOP 保护的文档打开了一个跨源弹出窗口，该弹出窗口的 `window.opener` 属性将是 `null`。COOP 可防护跨源攻击。详情请参见 [安全中间件参考中的跨源打开者策略一节](https://docs.djangoproject.com/en/6.1/ref/middleware/#cross-origin-opener-policy)。
+跨源打开者策略（COOP）头允许浏览器把顶层窗口与其他文档隔离开，将它们放入不同的上下文组，使它们无法直接与顶层窗口交互。如果某个受 COOP 保护的文档打开了一个跨源弹出窗口，该弹出窗口的 `window.opener` 属性将是 `null`。COOP 可防护跨源攻击。详情请参见 [安全中间件参考中的跨源打开者策略一节](../../ref/middleware/index.md#cross-origin-opener-policy)。
 
 ## 跨源资源共享（CORS）
 
@@ -135,7 +135,7 @@ Django 以 [`X-Frame-Options 中间件`](https://docs.djangoproject.com/en/6.1/r
 
 ## 会话安全
 
-类似于 [CSRF 的局限](https://docs.djangoproject.com/en/6.1/ref/csrf/#csrf-limitations) 要求站点部署成不可信用户无法访问任何子域，[`django.contrib.sessions`](../http/sessions/index.md#module-django.contrib.sessions) 也有局限。详情请参见 [会话主题指南中关于安全的一节](../http/sessions/index.md#topics-session-security)。
+类似于 [CSRF 的局限](../../ref/csrf/index.md#csrf-limitations) 要求站点部署成不可信用户无法访问任何子域，[`django.contrib.sessions`](../http/sessions/index.md#module-django.contrib.sessions) 也有局限。详情请参见 [会话主题指南中关于安全的一节](../http/sessions/index.md#topics-session-security)。
 
 ## 用户上传的内容
 
@@ -143,18 +143,18 @@ Django 以 [`X-Frame-Options 中间件`](https://docs.djangoproject.com/en/6.1/r
 >
 > 考虑 [从云服务或 CDN 提供静态文件](../../howto/static-files/deployment/index.md#staticfiles-from-cdn)，以避免其中的一些问题。
 
-- 如果你的站点接受文件上传，强烈建议你在 Web 服务器配置中把这些上传限制在合理的大小，以防止拒绝服务（DOS）攻击。在 Apache 中，可以很容易地用 [LimitRequestBody](https://httpd.apache.org/docs/2.4/mod/core.html#limitrequestbody) 指令来设置。你不应仅依赖 [`DATA_UPLOAD_MAX_MEMORY_SIZE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATA_UPLOAD_MAX_MEMORY_SIZE) 或 [`FILE_UPLOAD_MAX_MEMORY_SIZE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FILE_UPLOAD_MAX_MEMORY_SIZE)。
+- 如果你的站点接受文件上传，强烈建议你在 Web 服务器配置中把这些上传限制在合理的大小，以防止拒绝服务（DOS）攻击。在 Apache 中，可以很容易地用 [LimitRequestBody](https://httpd.apache.org/docs/2.4/mod/core.html#limitrequestbody) 指令来设置。你不应仅依赖 [`DATA_UPLOAD_MAX_MEMORY_SIZE`](../../ref/settings/index.md#std-setting-DATA_UPLOAD_MAX_MEMORY_SIZE) 或 [`FILE_UPLOAD_MAX_MEMORY_SIZE`](../../ref/settings/index.md#std-setting-FILE_UPLOAD_MAX_MEMORY_SIZE)。
 - 如果你自己提供静态文件，请确保像 Apache 的 `mod_php` 这样会把静态文件当作代码执行的处理器被禁用。你不会希望用户能够通过上传并请求一个特制的文件来执行任意代码。
-- 当 Django 的媒体上传处理所处理的媒体以不遵循安全最佳实践的方式被提供时，会带来一些漏洞。具体来说，如果一个 HTML 文件包含有效的 PNG 头，后面跟着恶意 HTML，它就可以作为图片被上传。该文件会通过 Django 用于 [`ImageField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ImageField) 图像处理的库（Pillow）的校验。当这个文件随后显示给用户时，它可能会根据你的 Web 服务器的类型和配置而被当作 HTML 显示。
+- 当 Django 的媒体上传处理所处理的媒体以不遵循安全最佳实践的方式被提供时，会带来一些漏洞。具体来说，如果一个 HTML 文件包含有效的 PNG 头，后面跟着恶意 HTML，它就可以作为图片被上传。该文件会通过 Django 用于 [`ImageField`](../../ref/models/fields/index.md#django.db.models.ImageField) 图像处理的库（Pillow）的校验。当这个文件随后显示给用户时，它可能会根据你的 Web 服务器的类型和配置而被当作 HTML 显示。
 
   在框架层面不存在能够安全校验所有用户上传文件内容的万无一失的技术方案，不过你可以采取一些其他步骤来缓解这些攻击：
 
-  1. 有一类攻击可以通过始终从独立的顶级或二级域名提供用户上传内容来防止。这可以阻止任何被 [同源策略](https://en.wikipedia.org/wiki/Same-origin_policy) 保护（例如跨站脚本）所拦截的漏洞利用。例如，如果你的站点运行在 `example.com` 上，你会希望从类似 `usercontent-example.com` 的地方提供上传内容（[`MEDIA_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_URL) 设置）。像 `usercontent.example.com` 这样的子域来提供内容*并不*足够。
+  1. 有一类攻击可以通过始终从独立的顶级或二级域名提供用户上传内容来防止。这可以阻止任何被 [同源策略](https://en.wikipedia.org/wiki/Same-origin_policy) 保护（例如跨站脚本）所拦截的漏洞利用。例如，如果你的站点运行在 `example.com` 上，你会希望从类似 `usercontent-example.com` 的地方提供上传内容（[`MEDIA_URL`](../../ref/settings/index.md#std-setting-MEDIA_URL) 设置）。像 `usercontent.example.com` 这样的子域来提供内容*并不*足够。
   2. 在此基础上，应用可以选择为用户上传的文件定义一个允许的文件扩展名列表，并配置 Web 服务器只提供这类文件。
 
 ## 表单提交
 
-- 包含文件的表单提交不受 [`DATA_UPLOAD_MAX_MEMORY_SIZE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATA_UPLOAD_MAX_MEMORY_SIZE) 的限制。在 ASGI 下，整个请求可能在执行任何文件大小校验之前就被暂存到磁盘。强烈建议你在 Web 服务器配置中限制请求体的最大大小，以防止拒绝服务（DOS）攻击。
+- 包含文件的表单提交不受 [`DATA_UPLOAD_MAX_MEMORY_SIZE`](../../ref/settings/index.md#std-setting-DATA_UPLOAD_MAX_MEMORY_SIZE) 的限制。在 ASGI 下，整个请求可能在执行任何文件大小校验之前就被暂存到磁盘。强烈建议你在 Web 服务器配置中限制请求体的最大大小，以防止拒绝服务（DOS）攻击。
 
 ## 内容安全策略
 
@@ -171,7 +171,7 @@ CSP 允许 Web 应用定义哪些内容来源是可信的，指示浏览器只�
 3. 防止你的站点被非预期地嵌入框架，以防护点击劫持。
 4. 把违规报告发送到指定的端点，从而支持监控和调试。
 
-关于配置说明，请参见 [使用 CSP](../../howto/csp/index.md#csp-config) 文档；关于指令和设置的细节，请参阅 [CSP 概述](https://docs.djangoproject.com/en/6.1/ref/csp/#csp-overview)。
+关于配置说明，请参见 [使用 CSP](../../howto/csp/index.md#csp-config) 文档；关于指令和设置的细节，请参阅 [CSP 概述](../../ref/csp/index.md#csp-overview)。
 
 ### 局限与注意事项
 
@@ -188,9 +188,9 @@ CSP 允许 Web 应用定义哪些内容来源是可信的，指示浏览器只�
 虽然 Django 开箱即提供了良好的安全防护，但正确部署你的应用并利用 Web 服务器、操作系统和其他组件的安全防护仍然很重要。
 
 - 确保你的 Python 代码位于 Web 服务器的根目录之外。这将确保你的 Python 代码不会被意外地作为纯文本提供（或被意外执行）。
-- 小心处理任何 [用户上传的文件](https://docs.djangoproject.com/en/6.1/ref/models/fields/#file-upload-security)。
+- 小心处理任何 [用户上传的文件](../../ref/models/fields/index.md#file-upload-security)。
 - Django 不会对认证用户的请求进行限流。为了防止针对认证系统的暴力破解攻击，你可以考虑部署一个 Django 插件或 Web 服务器模块来对这些请求限流。
-- 对你的 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY)，以及在使用中的 [`SECRET_KEY_FALLBACKS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY_FALLBACKS) 保密。
+- 对你的 [`SECRET_KEY`](../../ref/settings/index.md#std-setting-SECRET_KEY)，以及在使用中的 [`SECRET_KEY_FALLBACKS`](../../ref/settings/index.md#std-setting-SECRET_KEY_FALLBACKS) 保密。
 - 用防火墙限制你的缓存系统和数据库的可访问性是个好主意。
 - 看看开放 Web 应用安全项目（OWASP）的 [十大列表](https://owasp.org/Top10/)，它列出了 Web 应用中一些常见的漏洞。虽然 Django 有工具可以处理其中一些问题，但其他问题必须在你的项目设计中加以考虑。
 - Mozilla 讨论了关于 [Web 安全](https://infosec.mozilla.org/guidelines/web_security.html) 的各种主题。他们的页面还包含适用于任何系统的安全原则。

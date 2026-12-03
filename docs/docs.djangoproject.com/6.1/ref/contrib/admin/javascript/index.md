@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/contrib/admin/javascript/
 source_hash: sha256:a0a3d0f74a9f3426fcbf1c4136edd1f079b30385ab5f67c6d66d7a5ddd6e87f2
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

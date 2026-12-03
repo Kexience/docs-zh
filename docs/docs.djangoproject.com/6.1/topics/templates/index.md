@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/templates/
 source_hash: sha256:9662354bedd20e15c20f9639fbd91fc5d43533c34eebf88d35e659de7465aad6
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -13,7 +13,7 @@ Django 项目可以配置一个或多个模板引擎（如果你不使用模板�
 
 无论使用哪个后端，Django 都为加载和渲染模板定义了标准 API。加载是指为给定的标识符找到模板并对其进行预处理，通常编译为内存中的表示形式。渲染是指用上下文数据对模板进行插值，并返回结果字符串。
 
-[Django 模板语言](https://docs.djangoproject.com/en/6.1/ref/templates/language/) 是 Django 自有的模板系统。直到 Django 1.8，它都是唯一可用的内置选项。它是一个不错的模板库，尽管它相当有主见，也有几个独特之处。如果你没有迫切的理由选择其他后端，就应该使用 DTL，尤其是当你编写可插拔应用并打算分发模板时。Django 中那些包含模板的 contrib 应用，例如 [django.contrib.admin](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/)，都使用 DTL。
+[Django 模板语言](../../ref/templates/language/index.md) 是 Django 自有的模板系统。直到 Django 1.8，它都是唯一可用的内置选项。它是一个不错的模板库，尽管它相当有主见，也有几个独特之处。如果你没有迫切的理由选择其他后端，就应该使用 DTL，尤其是当你编写可插拔应用并打算分发模板时。Django 中那些包含模板的 contrib 应用，例如 [django.contrib.admin](../../ref/contrib/admin/index.md)，都使用 DTL。
 
 由于历史原因，对模板引擎的通用支持以及 Django 模板语言的实现都位于 `django.template` 命名空间下。
 
@@ -27,7 +27,7 @@ Django 项目可以配置一个或多个模板引擎（如果你不使用模板�
 
 > **关于本节**
 >
-> 本节是 Django 模板语言语法的概述。详情请参阅 [语言语法参考](https://docs.djangoproject.com/en/6.1/ref/templates/language/)。
+> 本节是 Django 模板语言语法的概述。详情请参阅 [语言语法参考](../../ref/templates/language/index.md)。
 
 Django 模板是用 Django 模板语言标记的文本文件或 Python 字符串。有些结构会被模板引擎识别并解释，其中最主要的是变量和标签。
 
@@ -85,7 +85,7 @@ My first name is John. My last name is Doe.
 {% if user.is_authenticated %}Hello, {{ user.username }}.{% endif %}
 ```
 
-另外还提供了 [内置标签参考](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#ref-templates-builtins-tags)，以及 [编写自定义标签的说明](../../howto/custom-template-tags/index.md#howto-writing-custom-template-tags)。
+另外还提供了 [内置标签参考](../../ref/templates/builtins/index.md#ref-templates-builtins-tags)，以及 [编写自定义标签的说明](../../howto/custom-template-tags/index.md#howto-writing-custom-template-tags)。
 
 #### 过滤器
 
@@ -110,7 +110,7 @@ The Web Framework For Perfectionists With Deadlines
 {{ my_date|date:"Y-m-d" }}
 ```
 
-另外还提供了 [内置过滤器参考](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#ref-templates-builtins-filters)，以及 [编写自定义过滤器的说明](../../howto/custom-template-tags/index.md#howto-writing-custom-template-filters)。
+另外还提供了 [内置过滤器参考](../../ref/templates/builtins/index.md#ref-templates-builtins-filters)，以及 [编写自定义过滤器的说明](../../howto/custom-template-tags/index.md#howto-writing-custom-template-filters)。
 
 #### 注释
 
@@ -120,53 +120,53 @@ The Web Framework For Perfectionists With Deadlines
 {# this won't be rendered #}
 ```
 
-[`{% comment %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-comment) 标签提供多行注释。
+[`{% comment %}`](../../ref/templates/builtins/index.md#std-templatetag-comment) 标签提供多行注释。
 
 ### 组件
 
 > **关于本节**
 >
-> 本节是 Django 模板语言 API 的概述。详情请参阅 [API 参考](https://docs.djangoproject.com/en/6.1/ref/templates/api/)。
+> 本节是 Django 模板语言 API 的概述。详情请参阅 [API 参考](../../ref/templates/api/index.md)。
 
 #### 引擎
 
-[`django.template.Engine`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Engine) 封装了 Django 模板系统的一个实例。直接实例化 [`Engine`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Engine) 的主要原因是在 Django 项目之外使用 Django 模板语言。
+[`django.template.Engine`](../../ref/templates/api/index.md#django.template.Engine) 封装了 Django 模板系统的一个实例。直接实例化 [`Engine`](../../ref/templates/api/index.md#django.template.Engine) 的主要原因是在 Django 项目之外使用 Django 模板语言。
 
-[`django.template.backends.django.DjangoTemplates`](#django.template.backends.django.DjangoTemplates) 是一个薄包装层，把 [`django.template.Engine`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Engine) 适配到 Django 的模板后端 API。
+[`django.template.backends.django.DjangoTemplates`](#django.template.backends.django.DjangoTemplates) 是一个薄包装层，把 [`django.template.Engine`](../../ref/templates/api/index.md#django.template.Engine) 适配到 Django 的模板后端 API。
 
 #### 模板
 
-[`django.template.Template`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Template) 表示一个已编译的模板。模板通过 [`Engine.get_template()`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Engine.get_template) 或 [`Engine.from_string()`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Engine.from_string) 获得。
+[`django.template.Template`](../../ref/templates/api/index.md#django.template.Template) 表示一个已编译的模板。模板通过 [`Engine.get_template()`](../../ref/templates/api/index.md#django.template.Engine.get_template) 或 [`Engine.from_string()`](../../ref/templates/api/index.md#django.template.Engine.from_string) 获得。
 
-同样，`django.template.backends.django.Template` 是一个薄包装层，把 [`django.template.Template`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Template) 适配到通用模板 API。
+同样，`django.template.backends.django.Template` 是一个薄包装层，把 [`django.template.Template`](../../ref/templates/api/index.md#django.template.Template) 适配到通用模板 API。
 
 #### 上下文
 
-[`django.template.Context`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Context) 除了上下文数据之外还保存一些元数据。它被传给 [`Template.render()`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Template.render) 以渲染模板。
+[`django.template.Context`](../../ref/templates/api/index.md#django.template.Context) 除了上下文数据之外还保存一些元数据。它被传给 [`Template.render()`](../../ref/templates/api/index.md#django.template.Template.render) 以渲染模板。
 
-[`django.template.RequestContext`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.RequestContext) 是 [`Context`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Context) 的子类，它保存当前的 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 并运行模板上下文处理器。
+[`django.template.RequestContext`](../../ref/templates/api/index.md#django.template.RequestContext) 是 [`Context`](../../ref/templates/api/index.md#django.template.Context) 的子类，它保存当前的 [`HttpRequest`](../../ref/request-response/index.md#django.http.HttpRequest) 并运行模板上下文处理器。
 
-通用 API 没有等价的概念。上下文数据通过普通的 [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict) 传入，如果需要，当前的 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 则单独传入。
+通用 API 没有等价的概念。上下文数据通过普通的 [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict) 传入，如果需要，当前的 [`HttpRequest`](../../ref/request-response/index.md#django.http.HttpRequest) 则单独传入。
 
 #### 加载器
 
-模板加载器负责定位模板、加载它们并返回 [`Template`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Template) 对象。
+模板加载器负责定位模板、加载它们并返回 [`Template`](../../ref/templates/api/index.md#django.template.Template) 对象。
 
-Django 提供了几个 [内置模板加载器](https://docs.djangoproject.com/en/6.1/ref/templates/api/#template-loaders)，并支持 [自定义模板加载器](https://docs.djangoproject.com/en/6.1/ref/templates/api/#custom-template-loaders)。
+Django 提供了几个 [内置模板加载器](../../ref/templates/api/index.md#template-loaders)，并支持 [自定义模板加载器](../../ref/templates/api/index.md#custom-template-loaders)。
 
 #### 上下文处理器
 
-上下文处理器是接收当前 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 作为参数、并返回要加入渲染上下文的 [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict) 数据的函数。
+上下文处理器是接收当前 [`HttpRequest`](../../ref/request-response/index.md#django.http.HttpRequest) 作为参数、并返回要加入渲染上下文的 [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict) 数据的函数。
 
 它们的主要用途是把所有模板共享的公共数据加入上下文，而无需在每个视图中重复代码。
 
-Django 提供了许多 [内置上下文处理器](https://docs.djangoproject.com/en/6.1/ref/templates/api/#context-processors)，你也可以实现自己的额外上下文处理器。
+Django 提供了许多 [内置上下文处理器](../../ref/templates/api/index.md#context-processors)，你也可以实现自己的额外上下文处理器。
 
 ## 对模板引擎的支持
 
 ### 配置
 
-模板引擎通过 [`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 配置进行配置。它是一个配置列表，每个引擎对应一项。默认值是空列表。由 [`startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 命令生成的 `settings.py` 定义了一个更有用的值：
+模板引擎通过 [`TEMPLATES`](../../ref/settings/index.md#std-setting-TEMPLATES) 配置进行配置。它是一个配置列表，每个引擎对应一项。默认值是空列表。由 [`startproject`](../../ref/django-admin/index.md#django-admin-startproject) 命令生成的 `settings.py` 定义了一个更有用的值：
 
 ```python
 TEMPLATES = [
@@ -181,16 +181,16 @@ TEMPLATES = [
 ]
 ```
 
-[`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-BACKEND) 是实现 Django 模板后端 API 的模板引擎类的点分 Python 路径。内置后端是 [`django.template.backends.django.DjangoTemplates`](#django.template.backends.django.DjangoTemplates) 和 [`django.template.backends.jinja2.Jinja2`](#django.template.backends.jinja2.Jinja2)。
+[`BACKEND`](../../ref/settings/index.md#std-setting-TEMPLATES-BACKEND) 是实现 Django 模板后端 API 的模板引擎类的点分 Python 路径。内置后端是 [`django.template.backends.django.DjangoTemplates`](#django.template.backends.django.DjangoTemplates) 和 [`django.template.backends.jinja2.Jinja2`](#django.template.backends.jinja2.Jinja2)。
 
 由于大多数引擎都从文件中加载模板，每个引擎的顶层配置都包含两个通用配置项：
 
-- [`DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-DIRS) 定义一个目录列表，引擎应按照搜索顺序在这些目录中查找模板源文件。
-- [`APP_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-APP_DIRS) 告诉引擎是否应在已安装的应用内部查找模板。每个后端都为应用内部存放模板的子目录定义了一个约定名称。
+- [`DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-DIRS) 定义一个目录列表，引擎应按照搜索顺序在这些目录中查找模板源文件。
+- [`APP_DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-APP_DIRS) 告诉引擎是否应在已安装的应用内部查找模板。每个后端都为应用内部存放模板的子目录定义了一个约定名称。
 
-虽然不常见，但也可以用不同的选项配置同一个后端的多个实例。在这种情况下，你应该为每个引擎定义一个唯一的 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-NAME)。
+虽然不常见，但也可以用不同的选项配置同一个后端的多个实例。在这种情况下，你应该为每个引擎定义一个唯一的 [`NAME`](../../ref/settings/index.md#std-setting-TEMPLATES-NAME)。
 
-[`OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-OPTIONS) 包含后端特定的配置项。
+[`OPTIONS`](../../ref/settings/index.md#std-setting-TEMPLATES-OPTIONS) 包含后端特定的配置项。
 
 ### 用法
 
@@ -206,11 +206,11 @@ TEMPLATES = [
 
 模板如何被搜索和加载，取决于每个引擎的后端和配置。
 
-如果你想把搜索限制在某个特定的模板引擎上，请在 `using` 参数中传入该引擎的 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-NAME)。
+如果你想把搜索限制在某个特定的模板引擎上，请在 `using` 参数中传入该引擎的 [`NAME`](../../ref/settings/index.md#std-setting-TEMPLATES-NAME)。
 
 **部分加载：**
 
-使用 [`DjangoTemplates`](#django.template.backends.django.DjangoTemplates) 后端时，可以按名称加载模板中的某个特定片段。该片段应事先使用 [`partialdef`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-partialdef) 模板标签定义：
+使用 [`DjangoTemplates`](#django.template.backends.django.DjangoTemplates) 后端时，可以按名称加载模板中的某个特定片段。该片段应事先使用 [`partialdef`](../../ref/templates/builtins/index.md#std-templatetag-partialdef) 模板标签定义：
 
 ```python
 from django.template.loader import get_template
@@ -224,7 +224,7 @@ partial = get_template("template.html#partial_name")
 
 加载部分模板时，返回的对象行为与普通的 `Template` 相同，但只包含该部分的内容。
 
-关于定义和使用模板片段的更多信息，参见 [模板部分](https://docs.djangoproject.com/en/6.1/ref/templates/language/#template-partials)。
+关于定义和使用模板片段的更多信息，参见 [模板部分](../../ref/templates/language/index.md#template-partials)。
 
 Django 6.0 中的变化：
 
@@ -264,9 +264,9 @@ Django 6.0 中的变化：
 
 如果提供了 `context`，它必须是 [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)。如果未提供，引擎将用空上下文渲染模板。
 
-如果提供了 `request`，它必须是 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest)。那么引擎必须让它以及 CSRF 令牌在模板中可用。如何实现由各个后端自行决定。
+如果提供了 `request`，它必须是 [`HttpRequest`](../../ref/request-response/index.md#django.http.HttpRequest)。那么引擎必须让它以及 CSRF 令牌在模板中可用。如何实现由各个后端自行决定。
 
-下面是搜索算法的一个示例。对于这个示例，[`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 配置如下：
+下面是搜索算法的一个示例。对于这个示例，[`TEMPLATES`](../../ref/settings/index.md#std-setting-TEMPLATES) 配置如下：
 
 ```python
 TEMPLATES = [
@@ -319,7 +319,7 @@ TEMPLATES = [
 get_template("news/story_detail.html")
 ```
 
-使用与上面相同的 [`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 配置，这会尝试加载以下模板：
+使用与上面相同的 [`TEMPLATES`](../../ref/settings/index.md#std-setting-TEMPLATES) 配置，这会尝试加载以下模板：
 
 - `/home/html/example.com/news/story_detail.html`（`'django'` 引擎）
 - `/home/html/default/news/story_detail.html`（`'django'` 引擎）
@@ -341,11 +341,11 @@ get_template("news/story_detail.html")
 
 **`request`**
 
-一个可选的 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest)，它会在模板渲染过程中可用。
+一个可选的 [`HttpRequest`](../../ref/request-response/index.md#django.http.HttpRequest)，它会在模板渲染过程中可用。
 
 **`using`**
 
-可选的模板引擎 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-NAME)。模板搜索将被限制在该引擎中。
+可选的模板引擎 [`NAME`](../../ref/settings/index.md#std-setting-TEMPLATES-NAME)。模板搜索将被限制在该引擎中。
 
 用法示例：
 
@@ -355,7 +355,7 @@ from django.template.loader import render_to_string
 rendered = render_to_string("my_template.html", {"foo": "bar"})
 ```
 
-另请参见 [`render()`](../http/shortcuts/index.md#django.shortcuts.render) 快捷函数，它调用 [`render_to_string()`](#django.template.loader.render_to_string) 并把结果送入一个 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)，以便从视图中返回。
+另请参见 [`render()`](../http/shortcuts/index.md#django.shortcuts.render) 快捷函数，它调用 [`render_to_string()`](#django.template.loader.render_to_string) 并把结果送入一个 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse)，以便从视图中返回。
 
 最后，你可以直接使用已配置的引擎：
 
@@ -370,17 +370,17 @@ django_engine = engines["django"]
 template = django_engine.from_string("Hello {{ name }}!")
 ```
 
-查找键 —— 本例中是 `'django'` —— 就是引擎的 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-NAME)。
+查找键 —— 本例中是 `'django'` —— 就是引擎的 [`NAME`](../../ref/settings/index.md#std-setting-TEMPLATES-NAME)。
 
 ### 内置后端
 
 **class DjangoTemplates[[source]](https://github.com/django/django/blob/stable/6.1.x/django/template/backends/django.py#L16)**
 
-把 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-BACKEND) 设为 `'django.template.backends.django.DjangoTemplates'` 即可配置一个 Django 模板引擎。
+把 [`BACKEND`](../../ref/settings/index.md#std-setting-TEMPLATES-BACKEND) 设为 `'django.template.backends.django.DjangoTemplates'` 即可配置一个 Django 模板引擎。
 
-当 [`APP_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-APP_DIRS) 为 `True` 时，`DjangoTemplates` 引擎会在已安装应用的 `templates` 子目录中查找模板。这个通用名称是为了向后兼容而保留的。
+当 [`APP_DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-APP_DIRS) 为 `True` 时，`DjangoTemplates` 引擎会在已安装应用的 `templates` 子目录中查找模板。这个通用名称是为了向后兼容而保留的。
 
-`DjangoTemplates` 引擎接受以下 [`OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-OPTIONS)：
+`DjangoTemplates` 引擎接受以下 [`OPTIONS`](../../ref/settings/index.md#std-setting-TEMPLATES-OPTIONS)：
 
 - `'autoescape'`：一个布尔值，控制是否启用 HTML 自动转义。
 
@@ -393,20 +393,20 @@ template = django_engine.from_string("Hello {{ name }}!")
 
   默认为空列表。
 
-  更多信息参见 [`RequestContext`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.RequestContext)。
+  更多信息参见 [`RequestContext`](../../ref/templates/api/index.md#django.template.RequestContext)。
 - `'debug'`：一个布尔值，用于打开/关闭模板调试模式。如果为 `True`，那么模板渲染过程中引发的任何异常都会在花哨的错误页面上显示详细报告。该报告包含模板的相关片段，并高亮相应的行。
 
-  它默认为 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 配置的值。
+  它默认为 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 配置的值。
 - `'loaders'`：一个点分 Python 路径列表，指向模板加载器类。每个 `Loader` 类知道如何从特定来源导入模板。可选地，可以使用元组代替字符串。元组的第一项应是 `Loader` 类名，其后的项在初始化时传给 `Loader`。
 
-  默认值取决于 [`DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-DIRS) 和 [`APP_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-APP_DIRS) 的值。
+  默认值取决于 [`DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-DIRS) 和 [`APP_DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-APP_DIRS) 的值。
 
-  详情参见 [加载器类型](https://docs.djangoproject.com/en/6.1/ref/templates/api/#template-loaders)。
+  详情参见 [加载器类型](../../ref/templates/api/index.md#template-loaders)。
 - `'string_if_invalid'`：模板系统对无效（例如拼写错误）变量应使用的输出字符串。
 
   它默认为空字符串。
 
-  详情参见 [无效变量如何处理](https://docs.djangoproject.com/en/6.1/ref/templates/api/#invalid-template-variables)。
+  详情参见 [无效变量如何处理](../../ref/templates/api/index.md#invalid-template-variables)。
 - `'file_charset'`：读取磁盘上模板文件所用的字符集。
 
   它默认为 `'utf-8'`。
@@ -421,8 +421,8 @@ template = django_engine.from_string("Hello {{ name }}!")
   }
   ```
 
-  可以通过把相应的字典键传给 [`{% load %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-load) 标签来加载库。
-- `'builtins'`：一个点分 Python 路径列表，指向要添加到 [内置项](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/) 的模板标签模块。例如：
+  可以通过把相应的字典键传给 [`{% load %}`](../../ref/templates/builtins/index.md#std-templatetag-load) 标签来加载库。
+- `'builtins'`：一个点分 Python 路径列表，指向要添加到 [内置项](../../ref/templates/builtins/index.md) 的模板标签模块。例如：
 
   ```python
   OPTIONS = {
@@ -430,7 +430,7 @@ template = django_engine.from_string("Hello {{ name }}!")
   }
   ```
 
-  来自内置库的标签和过滤器无需先调用 [`{% load %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-load) 标签即可使用。
+  来自内置库的标签和过滤器无需先调用 [`{% load %}`](../../ref/templates/builtins/index.md#std-templatetag-load) 标签即可使用。
 
 **class Jinja2[[source]](https://github.com/django/django/blob/stable/6.1.x/django/template/backends/jinja2.py#L14)**
 
@@ -448,18 +448,18 @@ $ python -m pip install Jinja2
 ...\> py -m pip install Jinja2
 ```
 
-把 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-BACKEND) 设为 `'django.template.backends.jinja2.Jinja2'` 即可配置一个 [Jinja2](https://jinja.palletsprojects.com/) 引擎。
+把 [`BACKEND`](../../ref/settings/index.md#std-setting-TEMPLATES-BACKEND) 设为 `'django.template.backends.jinja2.Jinja2'` 即可配置一个 [Jinja2](https://jinja.palletsprojects.com/) 引擎。
 
-当 [`APP_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-APP_DIRS) 为 `True` 时，`Jinja2` 引擎会在已安装应用的 `jinja2` 子目录中查找模板。
+当 [`APP_DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-APP_DIRS) 为 `True` 时，`Jinja2` 引擎会在已安装应用的 `jinja2` 子目录中查找模板。
 
-[`OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-OPTIONS) 中最重要的条目是 `'environment'`。它是一个点分 Python 路径，指向返回 Jinja2 环境的可调用对象。它默认为 `'jinja2.Environment'`。Django 会调用该可调用对象，并把其他选项作为关键字参数传入。此外，Django 还为几个选项添加了与 Jinja2 不同的默认值：
+[`OPTIONS`](../../ref/settings/index.md#std-setting-TEMPLATES-OPTIONS) 中最重要的条目是 `'environment'`。它是一个点分 Python 路径，指向返回 Jinja2 环境的可调用对象。它默认为 `'jinja2.Environment'`。Django 会调用该可调用对象，并把其他选项作为关键字参数传入。此外，Django 还为几个选项添加了与 Jinja2 不同的默认值：
 
 - `'autoescape'`：`True`
-- `'loader'`：为 [`DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-DIRS) 和 [`APP_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-APP_DIRS) 配置的加载器
+- `'loader'`：为 [`DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-DIRS) 和 [`APP_DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-APP_DIRS) 配置的加载器
 - `'auto_reload'`：`settings.DEBUG`
 - `'undefined'`：`DebugUndefined if settings.DEBUG else Undefined`
 
-`Jinja2` 引擎还接受以下 [`OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-OPTIONS)：
+`Jinja2` 引擎还接受以下 [`OPTIONS`](../../ref/settings/index.md#std-setting-TEMPLATES-OPTIONS)：
 
 - `'context_processors'`：一个点分 Python 路径列表，指向在带请求渲染模板时用于填充上下文的可调用对象。这些可调用对象接收请求对象作为参数，并返回要合并进上下文的 [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict) 项。
 

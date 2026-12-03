@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/http/views/
 source_hash: sha256:2743904c22baabf1784279ea86d4ac05f3b67eea92c58606553a76833789381a
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -25,15 +25,15 @@ def current_datetime(request):
 
 我们逐行过一遍这段代码：
 
-- 首先，我们从 [`django.http`](https://docs.djangoproject.com/en/6.1/ref/request-response/#module-django.http) 模块导入 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 类，以及 Python 的 `datetime` 库。
-- 接下来，我们定义一个名为 `current_datetime` 的函数。这就是视图函数。每个视图函数都把 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 对象作为它的第一个参数，该参数通常命名为 `request`。
+- 首先，我们从 [`django.http`](../../../ref/request-response/index.md#module-django.http) 模块导入 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 类，以及 Python 的 `datetime` 库。
+- 接下来，我们定义一个名为 `current_datetime` 的函数。这就是视图函数。每个视图函数都把 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 对象作为它的第一个参数，该参数通常命名为 `request`。
 
   请注意，视图函数的名称并不重要；它不必按某种方式命名才能被 Django 识别。我们在这里把它叫 `current_datetime`，是因为这个名称清楚地表明了它的作用。
-- 该视图返回一个包含所生成响应的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象。每个视图函数都负责返回一个 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象。（也有例外，但我们稍后再讲。）
+- 该视图返回一个包含所生成响应的 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 对象。每个视图函数都负责返回一个 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 对象。（也有例外，但我们稍后再讲。）
 
 > **Django 的时区**
 >
-> Django 包含一个 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_ZONE) 配置项，默认值为 `America/Chicago`。这很可能不是你所在的地方，所以你可能想在你的配置文件中修改它。
+> Django 包含一个 [`TIME_ZONE`](../../../ref/settings/index.md#std-setting-TIME_ZONE) 配置项，默认值为 `America/Chicago`。这很可能不是你所在的地方，所以你可能想在你的配置文件中修改它。
 
 ## 把 URL 映射到视图
 
@@ -41,7 +41,7 @@ def current_datetime(request):
 
 ## 返回错误
 
-Django 为返回 HTTP 错误码提供了帮助。对于除 200（意为 *“OK”*）之外的许多常见 HTTP 状态码，都有 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 的子类。你可以在[请求/响应](https://docs.djangoproject.com/en/6.1/ref/request-response/#ref-httpresponse-subclasses)文档中找到可用子类的完整列表。要表示错误，请返回这些子类之一的实例，而不是普通的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)。例如：
+Django 为返回 HTTP 错误码提供了帮助。对于除 200（意为 *“OK”*）之外的许多常见 HTTP 状态码，都有 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 的子类。你可以在[请求/响应](../../../ref/request-response/index.md#ref-httpresponse-subclasses)文档中找到可用子类的完整列表。要表示错误，请返回这些子类之一的实例，而不是普通的 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse)。例如：
 
 ```python
 from django.http import HttpResponse, HttpResponseNotFound
@@ -54,7 +54,7 @@ def my_view(request):
         return HttpResponse("<h1>Page was found</h1>")
 ```
 
-并非每种可能的 HTTP 响应码都有专门的子类，因为其中许多并不会那么常见。不过，正如 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 文档中所说，你也可以把 HTTP 状态码传入 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 的构造函数，从而为你想要的任何状态码创建一个返回类。例如：
+并非每种可能的 HTTP 响应码都有专门的子类，因为其中许多并不会那么常见。不过，正如 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 文档中所说，你也可以把 HTTP 状态码传入 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 的构造函数，从而为你想要的任何状态码创建一个返回类。例如：
 
 ```python
 from django.http import HttpResponse
@@ -72,7 +72,7 @@ def my_view(request):
 
 **class django.http.Http404**
 
-当你返回诸如 [`HttpResponseNotFound`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseNotFound) 这样的错误时，你需要负责定义结果错误页面的 HTML：
+当你返回诸如 [`HttpResponseNotFound`](../../../ref/request-response/index.md#django.http.HttpResponseNotFound) 这样的错误时，你需要负责定义结果错误页面的 HTML：
 
 ```python
 return HttpResponseNotFound("<h1>Page not found</h1>")
@@ -95,33 +95,33 @@ def detail(request, poll_id):
     return render(request, "polls/detail.html", {"poll": p})
 ```
 
-为了在 Django 返回 404 时展示自定义的 HTML，你可以创建一个名为 `404.html` 的 HTML 模板，并把它放在模板树的顶层。当 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 设置为 `False` 时，就会使用这个模板。
+为了在 Django 返回 404 时展示自定义的 HTML，你可以创建一个名为 `404.html` 的 HTML 模板，并把它放在模板树的顶层。当 [`DEBUG`](../../../ref/settings/index.md#std-setting-DEBUG) 设置为 `False` 时，就会使用这个模板。
 
-当 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 为 `True` 时，你可以给 `Http404` 提供一个消息，它会显示在标准的 404 调试模板中。这些消息用于调试目的；它们通常不适合用于生产环境的 404 模板。
+当 [`DEBUG`](../../../ref/settings/index.md#std-setting-DEBUG) 为 `True` 时，你可以给 `Http404` 提供一个消息，它会显示在标准的 404 调试模板中。这些消息用于调试目的；它们通常不适合用于生产环境的 404 模板。
 
 ## 定制错误视图
 
 Django 中默认的错误视图对大多数 Web 应用来说足够用，但如果你需要任何自定义行为，也可以轻松覆盖它们。像下面这样在你的 URLconf 中指定处理程序（在其他任何地方设置都不会起作用）。
 
-[`page_not_found()`](https://docs.djangoproject.com/en/6.1/ref/views/#django.views.defaults.page_not_found) 视图由 [`handler404`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.conf.urls.handler404) 覆盖：
+[`page_not_found()`](../../../ref/views/index.md#django.views.defaults.page_not_found) 视图由 [`handler404`](../../../ref/urls/index.md#django.conf.urls.handler404) 覆盖：
 
 ```python
 handler404 = "mysite.views.my_custom_page_not_found_view"
 ```
 
-[`server_error()`](https://docs.djangoproject.com/en/6.1/ref/views/#django.views.defaults.server_error) 视图由 [`handler500`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.conf.urls.handler500) 覆盖：
+[`server_error()`](../../../ref/views/index.md#django.views.defaults.server_error) 视图由 [`handler500`](../../../ref/urls/index.md#django.conf.urls.handler500) 覆盖：
 
 ```python
 handler500 = "mysite.views.my_custom_error_view"
 ```
 
-[`permission_denied()`](https://docs.djangoproject.com/en/6.1/ref/views/#django.views.defaults.permission_denied) 视图由 [`handler403`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.conf.urls.handler403) 覆盖：
+[`permission_denied()`](../../../ref/views/index.md#django.views.defaults.permission_denied) 视图由 [`handler403`](../../../ref/urls/index.md#django.conf.urls.handler403) 覆盖：
 
 ```python
 handler403 = "mysite.views.my_custom_permission_denied_view"
 ```
 
-[`bad_request()`](https://docs.djangoproject.com/en/6.1/ref/views/#django.views.defaults.bad_request) 视图由 [`handler400`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.conf.urls.handler400) 覆盖：
+[`bad_request()`](../../../ref/views/index.md#django.views.defaults.bad_request) 视图由 [`handler400`](../../../ref/urls/index.md#django.conf.urls.handler400) 覆盖：
 
 ```python
 handler400 = "mysite.views.my_custom_bad_request_view"
@@ -129,7 +129,7 @@ handler400 = "mysite.views.my_custom_bad_request_view"
 
 > **另请参见**
 >
-> 使用 [`CSRF_FAILURE_VIEW`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CSRF_FAILURE_VIEW) 配置项来覆盖 CSRF 错误视图。
+> 使用 [`CSRF_FAILURE_VIEW`](../../../ref/settings/index.md#std-setting-CSRF_FAILURE_VIEW) 配置项来覆盖 CSRF 错误视图。
 
 ### 测试自定义错误视图
 

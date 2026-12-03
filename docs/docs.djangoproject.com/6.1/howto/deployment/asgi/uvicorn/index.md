@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/uvicorn/
 source_hash: sha256:625b91de23cc265e5182afd9a2a35098106893597498992163d30d83c3d0e15f
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial08/
 source_hash: sha256:296d71c173203be6808571c5dbf6d16e7e1a75fda8c273ce11808645dd5b3aa9
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -13,7 +13,7 @@ translation_version: 1
 
 > **在哪里寻求帮助：**
 >
-> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](https://docs.djangoproject.com/en/6.1/faq/help/)一节。
+> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](../../faq/help/index.md)一节。
 
 ## 安装 Django Debug Toolbar
 
@@ -33,7 +33,7 @@ $ python -m pip install django-debug-toolbar
 ...\> py -m pip install django-debug-toolbar
 ```
 
-与 Django 集成的第三方包通常需要一些安装后的设置，才能与你的项目集成。通常你需要把这个包的 Django 应用加到 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中。有些包还需要别的改动，例如修改你的 URLconf（`urls.py`）。
+与 Django 集成的第三方包通常需要一些安装后的设置，才能与你的项目集成。通常你需要把这个包的 Django 应用加到 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 配置中。有些包还需要别的改动，例如修改你的 URLconf（`urls.py`）。
 
 Django Debug Toolbar 需要几个设置步骤。请按照[它的安装指南](https://django-debug-toolbar.readthedocs.io/en/latest/installation.html)操作。本教程不再重复这些步骤，因为作为一个第三方包，它的更新节奏可能与 Django 不同。
 

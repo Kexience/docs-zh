@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/i18n/translation/
 source_hash: sha256:d8e5c43cd65a4bcd09d6e951ab68e43349aa22d2b406b9c3382247fb3e2313f8
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -15,31 +15,31 @@ translation_version: 1
 
 完成之后，Django 会根据用户的语言偏好，为每种可用语言即时地翻译 Web 应用。
 
-Django 的国际化钩子默认开启，这意味着框架的某些位置会有一些与 i18n 相关的开销。如果你不使用国际化，就应当花两秒钟在配置文件中设置 [`USE_I18N = False`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_I18N)。这样 Django 会做一些优化，不再加载国际化机制。
+Django 的国际化钩子默认开启，这意味着框架的某些位置会有一些与 i18n 相关的开销。如果你不使用国际化，就应当花两秒钟在配置文件中设置 [`USE_I18N = False`](../../../ref/settings/index.md#std-setting-USE_I18N)。这样 Django 会做一些优化，不再加载国际化机制。
 
 > **注意**
 >
-> 请确保你已为项目激活了翻译（最快的方法是检查 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中是否包含 [`django.middleware.locale.LocaleMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.locale.LocaleMiddleware)）。如果还没有，请参见 [Django 如何发现语言偏好](#how-django-discovers-language-preference)。
+> 请确保你已为项目激活了翻译（最快的方法是检查 [`MIDDLEWARE`](../../../ref/settings/index.md#std-setting-MIDDLEWARE) 中是否包含 [`django.middleware.locale.LocaleMiddleware`](../../../ref/middleware/index.md#django.middleware.locale.LocaleMiddleware)）。如果还没有，请参见 [Django 如何发现语言偏好](#how-django-discovers-language-preference)。
 
 ## 国际化：在 Python 代码中
 
 ### 标准翻译
 
-使用函数 [`gettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext) 指定翻译字符串。惯例是把它导入为更短的别名 `_`，以少打些字。
+使用函数 [`gettext()`](../../../ref/utils/index.md#django.utils.translation.gettext) 指定翻译字符串。惯例是把它导入为更短的别名 `_`，以少打些字。
 
 > **注意**
 >
 > Python 标准库的 `gettext` 模块会把 `_()` 安装到全局命名空间，作为 `gettext()` 的别名。在 Django 中，出于几个原因，我们选择不遵循这一做法：
 >
-> 1. 有时，你应当把 [`gettext_lazy()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext_lazy) 用作特定文件的默认翻译方法。如果全局命名空间中没有 `_()`，开发者就必须思考哪个翻译函数最合适。
+> 1. 有时，你应当把 [`gettext_lazy()`](../../../ref/utils/index.md#django.utils.translation.gettext_lazy) 用作特定文件的默认翻译方法。如果全局命名空间中没有 `_()`，开发者就必须思考哪个翻译函数最合适。
 > 2. 下划线字符（`_`）在 Python 交互式 shell 和 doctest 测试中用于表示“上一个结果”。安装全局的 `_()` 函数会造成干扰。显式地把 `gettext()` 导入为 `_()` 可以避免这个问题。
 
 > **哪些函数可以别名为 `_`？**
 >
-> 由于 `xgettext`（[`makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 使用它）的工作方式，只有接受单个字符串参数的函数才能导入为 `_`：
+> 由于 `xgettext`（[`makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 使用它）的工作方式，只有接受单个字符串参数的函数才能导入为 `_`：
 >
-> - [`gettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext)
-> - [`gettext_lazy()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext_lazy)
+> - [`gettext()`](../../../ref/utils/index.md#django.utils.translation.gettext)
+> - [`gettext_lazy()`](../../../ref/utils/index.md#django.utils.translation.gettext_lazy)
 
 在这个示例中，文本 `"Welcome to my site."` 被标记为翻译字符串：
 
@@ -81,7 +81,7 @@ def my_view(request):
     return HttpResponse(output)
 ```
 
-（像前两个示例那样使用变量或计算值，需要注意的是 Django 的翻译字符串检测工具 [`django-admin makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 无法找到这些字符串。关于 [`makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 的更多内容见后文。）
+（像前两个示例那样使用变量或计算值，需要注意的是 Django 的翻译字符串检测工具 [`django-admin makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 无法找到这些字符串。关于 [`makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 的更多内容见后文。）
 
 传给 `_()` 或 `gettext()` 的字符串可以带有占位符，使用 Python 标准的命名字符串插值语法指定。例如：
 
@@ -137,13 +137,13 @@ def my_view(request):
 
 ### 把字符串标记为不翻译
 
-使用函数 [`django.utils.translation.gettext_noop()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext_noop) 把字符串标记为翻译字符串但不翻译它。该字符串稍后从变量翻译。
+使用函数 [`django.utils.translation.gettext_noop()`](../../../ref/utils/index.md#django.utils.translation.gettext_noop) 把字符串标记为翻译字符串但不翻译它。该字符串稍后从变量翻译。
 
 如果你有一些常量字符串，因为它们要在系统或用户之间交换（例如数据库中的字符串）而应当以源语言存储，但应当在尽可能晚的时刻（例如把字符串呈现给用户时）才翻译，就可以使用这个函数。
 
 ### 复数形式
 
-使用函数 [`django.utils.translation.ngettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.ngettext) 指定复数形式的消息。
+使用函数 [`django.utils.translation.ngettext()`](../../../ref/utils/index.md#django.utils.translation.ngettext) 指定复数形式的消息。
 
 `ngettext()` 接受三个参数：单数翻译字符串、复数翻译字符串和对象数量。
 
@@ -217,7 +217,7 @@ text = ngettext(
 > ```
 >
 > 运行 [`django-admin
-> compilemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-compilemessages) 时你会得到错误：
+> compilemessages`](../../../ref/django-admin/index.md#django-admin-compilemessages) 时你会得到错误：
 >
 > ```pytb
 > a format specification for argument 'name', as in 'msgstr[0]', doesn't exist in 'msgid'
@@ -225,7 +225,7 @@ text = ngettext(
 
 ### 上下文标记
 
-有时词有多个含义，例如英语中的 `"May"`，它既指月份名，也指一个动词。为了让译者能够在不同上下文中正确翻译这些词，你可以使用 [`django.utils.translation.pgettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.pgettext) 函数，或者当字符串需要复数形式时使用 [`django.utils.translation.npgettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.npgettext) 函数。两者都以一个上下文字符串作为第一个变量。
+有时词有多个含义，例如英语中的 `"May"`，它既指月份名，也指一个动词。为了让译者能够在不同上下文中正确翻译这些词，你可以使用 [`django.utils.translation.pgettext()`](../../../ref/utils/index.md#django.utils.translation.pgettext) 函数，或者当字符串需要复数形式时使用 [`django.utils.translation.npgettext()`](../../../ref/utils/index.md#django.utils.translation.npgettext) 函数。两者都以一个上下文字符串作为第一个变量。
 
 在生成的 `.po` 文件中，同一字符串有多少个不同的上下文标记，它就会出现多少次（上下文会出现在 `msgctxt` 行上），从而让译者可以为每一处给出不同的译文。
 
@@ -261,7 +261,7 @@ msgstr ""
 
 ### 惰性翻译
 
-使用 [`django.utils.translation`](https://docs.djangoproject.com/en/6.1/ref/utils/#module-django.utils.translation) 中翻译函数的惰性版本（很容易通过名称中的 `lazy` 后缀识别）来惰性翻译字符串——在被访问时翻译，而不是在被调用时翻译。
+使用 [`django.utils.translation`](../../../ref/utils/index.md#module-django.utils.translation) 中翻译函数的惰性版本（很容易通过名称中的 `lazy` 后缀识别）来惰性翻译字符串——在被访问时翻译，而不是在被调用时翻译。
 
 这些函数存储的是对字符串的惰性引用——而不是实际的译文。真正的翻译会在该字符串于字符串上下文中使用时（例如在模板渲染时）完成。
 
@@ -281,7 +281,7 @@ class MyThing(models.Model):
     name = models.CharField(help_text=_("This is the help text"))
 ```
 
-你可以通过 [`verbose_name`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.verbose_name) 选项，把 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey)、[`ManyToManyField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField) 或 [`OneToOneField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.OneToOneField) 关系的名称标记为可翻译：
+你可以通过 [`verbose_name`](../../../ref/models/options/index.md#django.db.models.Options.verbose_name) 选项，把 [`ForeignKey`](../../../ref/models/fields/index.md#django.db.models.ForeignKey)、[`ManyToManyField`](../../../ref/models/fields/index.md#django.db.models.ManyToManyField) 或 [`OneToOneField`](../../../ref/models/fields/index.md#django.db.models.OneToOneField) 关系的名称标记为可翻译：
 
 ```python
 class MyThing(models.Model):
@@ -293,11 +293,11 @@ class MyThing(models.Model):
     )
 ```
 
-就像你在 [`verbose_name`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.verbose_name) 中所做的那样，你应当为该关系提供一个以小写开头的详细名称文本，因为 Django 会在需要时自动把它转为标题式大小写。
+就像你在 [`verbose_name`](../../../ref/models/options/index.md#django.db.models.Options.verbose_name) 中所做的那样，你应当为该关系提供一个以小写开头的详细名称文本，因为 Django 会在需要时自动把它转为标题式大小写。
 
 #### 模型的 verbose name 值
 
-建议始终显式提供 [`verbose_name`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.verbose_name) 和 [`verbose_name_plural`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.verbose_name_plural) 选项，而不要依赖 Django 通过查看模型类名所做的、以英语为中心且有些幼稚的兜底推断：
+建议始终显式提供 [`verbose_name`](../../../ref/models/options/index.md#django.db.models.Options.verbose_name) 和 [`verbose_name_plural`](../../../ref/models/options/index.md#django.db.models.Options.verbose_name_plural) 选项，而不要依赖 Django 通过查看模型类名所做的、以英语为中心且有些幼稚的兜底推断：
 
 ```python
 from django.db import models
@@ -313,7 +313,7 @@ class MyThing(models.Model):
 
 #### 模型方法的 `@display` 装饰器 `description` 参数
 
-对于模型方法，你可以通过 [`display()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.display) 装饰器的 `description` 参数向 Django 和管理后台提供译文：
+对于模型方法，你可以通过 [`display()`](../../../ref/contrib/admin/index.md#django.contrib.admin.display) 装饰器的 `description` 参数向 Django 和管理后台提供译文：
 
 ```python
 from django.contrib import admin
@@ -399,7 +399,7 @@ class MyForm(forms.Form):
 
 #### 格式化字符串：`format_lazy()`
 
-当 `format_string` 或传给 [`str.format()`](https://docs.python.org/3/builtins/stdtypes.html#str.format) 的任何参数包含惰性翻译对象时，Python 的 [`str.format()`](https://docs.python.org/3/builtins/stdtypes.html#str.format) 方法将无法工作。这时你可以改用 [`django.utils.text.format_lazy()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.text.format_lazy)，它会创建一个惰性对象，只有在结果被包含进字符串时才运行 `str.format()` 方法。例如：
+当 `format_string` 或传给 [`str.format()`](https://docs.python.org/3/builtins/stdtypes.html#str.format) 的任何参数包含惰性翻译对象时，Python 的 [`str.format()`](https://docs.python.org/3/builtins/stdtypes.html#str.format) 方法将无法工作。这时你可以改用 [`django.utils.text.format_lazy()`](../../../ref/utils/index.md#django.utils.text.format_lazy)，它会创建一个惰性对象，只有在结果被包含进字符串时才运行 `str.format()` 方法。例如：
 
 ```python
 from django.utils.text import format_lazy
@@ -453,7 +453,7 @@ German Deutsch Allemand False
 
 ## 国际化：在模板代码中
 
-[Django 模板](https://docs.djangoproject.com/en/6.1/ref/templates/language/)中的翻译使用两个模板标签，语法与 Python 代码中略有不同。为了让模板能使用这些标签，请在模板顶部附近放入 `{% load i18n %}`。与所有模板标签一样，这个标签需要在使用翻译的所有模板中加载，即使是那些从已经加载了 `i18n` 标签的其他模板继承而来的模板也一样。
+[Django 模板](../../../ref/templates/language/index.md)中的翻译使用两个模板标签，语法与 Python 代码中略有不同。为了让模板能使用这些标签，请在模板顶部附近放入 `{% load i18n %}`。与所有模板标签一样，这个标签需要在使用翻译的所有模板中加载，即使是那些从已经加载了 `i18n` 标签的其他模板继承而来的模板也一样。
 
 > **警告**
 >
@@ -474,7 +474,7 @@ German Deutsch Allemand False
 <title>{% translate "myvar" noop %}</title>
 ```
 
-在内部，内联翻译使用 [`gettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext) 调用。
+在内部，内联翻译使用 [`gettext()`](../../../ref/utils/index.md#django.utils.translation.gettext) 调用。
 
 如果向该标签传入了模板变量（上面的 `myvar`），标签会先在运行时把该变量解析为字符串，然后在消息目录中查找该字符串。
 
@@ -544,9 +544,9 @@ This is {{ book_t }} by {{ author_t }}
 >
 > 之前那种更冗长的格式仍然受支持：`{% blocktranslate with book|title as book_t and author|title as author_t %}`
 
-其他块标签（例如 [`{% for %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-for) 或 [`{% if %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-if)）不允许出现在 `blocktranslate` 标签内。
+其他块标签（例如 [`{% for %}`](../../../ref/templates/builtins/index.md#std-templatetag-for) 或 [`{% if %}`](../../../ref/templates/builtins/index.md#std-templatetag-if)）不允许出现在 `blocktranslate` 标签内。
 
-如果解析某个块参数失败，`blocktranslate` 会通过 [`deactivate_all()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.deactivate_all) 函数临时停用当前激活的语言，从而回退到默认语言。
+如果解析某个块参数失败，`blocktranslate` 会通过 [`deactivate_all()`](../../../ref/utils/index.md#django.utils.translation.deactivate_all) 函数临时停用当前激活的语言，从而回退到默认语言。
 
 这个标签也支持复数形式。使用方法：
 
@@ -629,7 +629,7 @@ This is a URL: {{ the_url }}
 
 ### 模板中给译者的注释
 
-就像 [Python 代码](#translator-comments)中一样，这些给译者的注释可以用注释来指定，既可以借助 [`comment`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-comment) 标签：
+就像 [Python 代码](#translator-comments)中一样，这些给译者的注释可以用注释来指定，既可以借助 [`comment`](../../../ref/templates/builtins/index.md#std-templatetag-comment) 标签：
 
 ```html+django
 {% comment %}Translators: View verb{% endcomment %}
@@ -640,7 +640,7 @@ This is a URL: {{ the_url }}
 literal.{% endblocktranslate %}</p>
 ```
 
-也可以借助 `{#` … `#}` [单行注释结构](https://docs.djangoproject.com/en/6.1/ref/templates/language/#template-comments)：
+也可以借助 `{#` … `#}` [单行注释结构](../../../ref/templates/language/index.md#template-comments)：
 
 ```html+django
 {# Translators: Label of a button that triggers search #}
@@ -718,7 +718,7 @@ literal.{% endblocktranslate %}</p>
 
 #### `i18n` 上下文处理器
 
-如果你启用 [`django.template.context_processors.i18n`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.context_processors.i18n) 上下文处理器，那么每个 `RequestContext` 都可以访问上文定义的 `LANGUAGES`、`LANGUAGE_CODE` 和 `LANGUAGE_BIDI`。
+如果你启用 [`django.template.context_processors.i18n`](../../../ref/templates/api/index.md#django.template.context_processors.i18n) 上下文处理器，那么每个 `RequestContext` 都可以访问上文定义的 `LANGUAGES`、`LANGUAGE_CODE` 和 `LANGUAGE_BIDI`。
 
 #### `get_language_info`
 
@@ -741,9 +741,9 @@ Name in the active language: {{ lang.name_translated }}
 
 #### `get_language_info_list`
 
-你还可以使用 `{% get_language_info_list %}` 模板标签获取一组语言（例如 [`LANGUAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGES) 中指定的激活语言）的信息。如何使用 `{% get_language_info_list %}` 显示语言选择器的示例，请参见[关于 set_language 重定向视图的一节](#set-language-redirect-view)。
+你还可以使用 `{% get_language_info_list %}` 模板标签获取一组语言（例如 [`LANGUAGES`](../../../ref/settings/index.md#std-setting-LANGUAGES) 中指定的激活语言）的信息。如何使用 `{% get_language_info_list %}` 显示语言选择器的示例，请参见[关于 set_language 重定向视图的一节](#set-language-redirect-view)。
 
-除了 [`LANGUAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGES) 风格的元组列表之外，`{% get_language_info_list %}` 还支持语言代码列表。如果你在视图中这样做：
+除了 [`LANGUAGES`](../../../ref/settings/index.md#std-setting-LANGUAGES) 风格的元组列表之外，`{% get_language_info_list %}` 还支持语言代码列表。如果你在视图中这样做：
 
 ```python
 context = {"available_languages": ["en", "es", "fr"]}
@@ -792,7 +792,7 @@ Django 为这些问题提供了一套集成解决方案：它把译文传给 Jav
 
 **packages**
 
-已安装应用中的应用名称列表（[`AppConfig.name`](../../../ref/applications/index.md#django.apps.AppConfig.name)）。这些应用应当包含 `locale` 目录。所有这些目录以及 [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 中找到的所有目录（它们始终被包含）会合并为一个目录。默认为 `None`，表示把所有 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中所有可用的译文都提供到 JavaScript 输出中。
+已安装应用中的应用名称列表（[`AppConfig.name`](../../../ref/applications/index.md#django.apps.AppConfig.name)）。这些应用应当包含 `locale` 目录。所有这些目录以及 [`LOCALE_PATHS`](../../../ref/settings/index.md#std-setting-LOCALE_PATHS) 中找到的所有目录（它们始终被包含）会合并为一个目录。默认为 `None`，表示把所有 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中所有可用的译文都提供到 JavaScript 输出中。
 
 **使用默认值的示例**：
 
@@ -916,20 +916,20 @@ document.write(get_format('DATE_FORMAT'));
 
 它可以访问以下配置：
 
-- [`DATE_FORMAT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATE_FORMAT)
-- [`DATE_INPUT_FORMATS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATE_INPUT_FORMATS)
-- [`DATETIME_FORMAT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATETIME_FORMAT)
-- [`DATETIME_INPUT_FORMATS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATETIME_INPUT_FORMATS)
-- [`DECIMAL_SEPARATOR`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DECIMAL_SEPARATOR)
-- [`FIRST_DAY_OF_WEEK`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FIRST_DAY_OF_WEEK)
-- [`MONTH_DAY_FORMAT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MONTH_DAY_FORMAT)
-- [`NUMBER_GROUPING`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-NUMBER_GROUPING)
-- [`SHORT_DATE_FORMAT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SHORT_DATE_FORMAT)
-- [`SHORT_DATETIME_FORMAT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SHORT_DATETIME_FORMAT)
-- [`THOUSAND_SEPARATOR`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-THOUSAND_SEPARATOR)
-- [`TIME_FORMAT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_FORMAT)
-- [`TIME_INPUT_FORMATS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_INPUT_FORMATS)
-- [`YEAR_MONTH_FORMAT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-YEAR_MONTH_FORMAT)
+- [`DATE_FORMAT`](../../../ref/settings/index.md#std-setting-DATE_FORMAT)
+- [`DATE_INPUT_FORMATS`](../../../ref/settings/index.md#std-setting-DATE_INPUT_FORMATS)
+- [`DATETIME_FORMAT`](../../../ref/settings/index.md#std-setting-DATETIME_FORMAT)
+- [`DATETIME_INPUT_FORMATS`](../../../ref/settings/index.md#std-setting-DATETIME_INPUT_FORMATS)
+- [`DECIMAL_SEPARATOR`](../../../ref/settings/index.md#std-setting-DECIMAL_SEPARATOR)
+- [`FIRST_DAY_OF_WEEK`](../../../ref/settings/index.md#std-setting-FIRST_DAY_OF_WEEK)
+- [`MONTH_DAY_FORMAT`](../../../ref/settings/index.md#std-setting-MONTH_DAY_FORMAT)
+- [`NUMBER_GROUPING`](../../../ref/settings/index.md#std-setting-NUMBER_GROUPING)
+- [`SHORT_DATE_FORMAT`](../../../ref/settings/index.md#std-setting-SHORT_DATE_FORMAT)
+- [`SHORT_DATETIME_FORMAT`](../../../ref/settings/index.md#std-setting-SHORT_DATETIME_FORMAT)
+- [`THOUSAND_SEPARATOR`](../../../ref/settings/index.md#std-setting-THOUSAND_SEPARATOR)
+- [`TIME_FORMAT`](../../../ref/settings/index.md#std-setting-TIME_FORMAT)
+- [`TIME_INPUT_FORMATS`](../../../ref/settings/index.md#std-setting-TIME_INPUT_FORMATS)
+- [`YEAR_MONTH_FORMAT`](../../../ref/settings/index.md#std-setting-YEAR_MONTH_FORMAT)
 
 这对于与 Python 渲染的值保持格式一致很有用。
 
@@ -945,7 +945,7 @@ document.write(gettext_noop("this will not be translated"))
 
 #### `pgettext`
 
-`pgettext` 函数的行为类似 Python 版本（[`pgettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.pgettext)），提供一个带上下文的译文单词：
+`pgettext` 函数的行为类似 Python 版本（[`pgettext()`](../../../ref/utils/index.md#django.utils.translation.pgettext)），提供一个带上下文的译文单词：
 
 ```python
 document.write(pgettext("month name", "May"))
@@ -953,7 +953,7 @@ document.write(pgettext("month name", "May"))
 
 #### `npgettext`
 
-`npgettext` 函数的行为同样类似 Python 版本（[`npgettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.npgettext)），提供一个**带复数形式**的上下文译文单词：
+`npgettext` 函数的行为同样类似 Python 版本（[`npgettext()`](../../../ref/utils/index.md#django.utils.translation.npgettext)），提供一个**带复数形式**的上下文译文单词：
 
 ```javascript
 document.write(npgettext('group', 'party', 1));
@@ -964,7 +964,7 @@ document.write(npgettext('group', 'party', 2));
 
 #### `pluralidx`
 
-`pluralidx` 函数的工作方式类似于 [`pluralize`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-pluralize) 模板过滤器，用于判断给定的 `count` 是否应使用单词的复数形式：
+`pluralidx` 函数的工作方式类似于 [`pluralize`](../../../ref/templates/builtins/index.md#std-templatefilter-pluralize) 模板过滤器，用于判断给定的 `count` 是否应使用单词的复数形式：
 
 ```javascript
 document.write(pluralidx(0));
@@ -1025,7 +1025,7 @@ urlpatterns = [
 ]
 ```
 
-客户端缓存会节省带宽并让你的站点加载更快。如果你使用 ETag（[`ConditionalGetMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.http.ConditionalGetMiddleware)），那就已经覆盖到了。否则，你可以应用[条件装饰器](../../conditional-view-processing/index.md#conditional-decorators)。在下面的示例中，每当你重启应用服务器，缓存都会失效：
+客户端缓存会节省带宽并让你的站点加载更快。如果你使用 ETag（[`ConditionalGetMiddleware`](../../../ref/middleware/index.md#django.middleware.http.ConditionalGetMiddleware)），那就已经覆盖到了。否则，你可以应用[条件装饰器](../../conditional-view-processing/index.md#conditional-decorators)。在下面的示例中，每当你重启应用服务器，缓存都会失效：
 
 ```python
 from django.utils import timezone
@@ -1051,12 +1051,12 @@ urlpatterns = [
 
 Django 提供两种机制来国际化 URL 模式：
 
-- 把语言前缀添加到 URL 模式的根部，使 [`LocaleMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.locale.LocaleMiddleware) 能够从请求的 URL 中检测要激活的语言。
-- 借助 [`django.utils.translation.gettext_lazy()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext_lazy) 函数让 URL 模式本身可翻译。
+- 把语言前缀添加到 URL 模式的根部，使 [`LocaleMiddleware`](../../../ref/middleware/index.md#django.middleware.locale.LocaleMiddleware) 能够从请求的 URL 中检测要激活的语言。
+- 借助 [`django.utils.translation.gettext_lazy()`](../../../ref/utils/index.md#django.utils.translation.gettext_lazy) 函数让 URL 模式本身可翻译。
 
 > **警告**
 >
-> 使用其中任一功能都要求为每个请求设置一个激活的语言；换句话说，你需要在 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置中包含 [`django.middleware.locale.LocaleMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.locale.LocaleMiddleware)。
+> 使用其中任一功能都要求为每个请求设置一个激活的语言；换句话说，你需要在 [`MIDDLEWARE`](../../../ref/settings/index.md#std-setting-MIDDLEWARE) 配置中包含 [`django.middleware.locale.LocaleMiddleware`](../../../ref/middleware/index.md#django.middleware.locale.LocaleMiddleware)。
 
 ### URL 模式中的语言前缀
 
@@ -1064,7 +1064,7 @@ Django 提供两种机制来国际化 URL 模式：
 
 这个函数可以用在根 URLconf 中，Django 会自动把当前激活的语言代码加在 [`i18n_patterns()`](#django.conf.urls.i18n.i18n_patterns) 内定义的所有 URL 模式前面。
 
-把 `prefix_default_language` 设为 `False` 会去掉默认语言（[`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE)）的前缀。这在为已有站点添加翻译时很有用，可以保持当前的 URL 不变。
+把 `prefix_default_language` 设为 `False` 会去掉默认语言（[`LANGUAGE_CODE`](../../../ref/settings/index.md#std-setting-LANGUAGE_CODE)）的前缀。这在为已有站点添加翻译时很有用，可以保持当前的 URL 不变。
 
 示例 URL 模式：
 
@@ -1126,7 +1126,7 @@ urlpatterns += i18n_patterns(
 
 > **警告**
 >
-> [`i18n_patterns()`](#django.conf.urls.i18n.i18n_patterns) 只允许用在根 URLconf 中。在被包含的 URLconf 内使用它会抛出 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
+> [`i18n_patterns()`](#django.conf.urls.i18n.i18n_patterns) 只允许用在根 URLconf 中。在被包含的 URLconf 内使用它会抛出 [`ImproperlyConfigured`](../../../ref/exceptions/index.md#django.core.exceptions.ImproperlyConfigured) 异常。
 
 > **警告**
 >
@@ -1134,7 +1134,7 @@ urlpatterns += i18n_patterns(
 
 ### 翻译 URL 模式
 
-URL 模式也可以用 [`gettext_lazy()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext_lazy) 函数标记为可翻译。例如：
+URL 模式也可以用 [`gettext_lazy()`](../../../ref/utils/index.md#django.utils.translation.gettext_lazy) 函数标记为可翻译。例如：
 
 ```python
 from django.conf.urls.i18n import i18n_patterns
@@ -1164,7 +1164,7 @@ urlpatterns += i18n_patterns(
 )
 ```
 
-创建好译文后，[`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 函数会返回激活语言中的 URL。例如：
+创建好译文后，[`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 函数会返回激活语言中的 URL。例如：
 
 ```pycon
 >>> from django.urls import reverse
@@ -1210,7 +1210,7 @@ urlpatterns += i18n_patterns(
 
 第一步是为一种新语言创建[消息文件](../index.md#term-message-file)。消息文件是一个纯文本文件，代表单一语言，其中包含所有可用的翻译字符串以及它们在给定语言中应当如何表示。消息文件的扩展名是 `.po`。
 
-Django 附带一个工具 [`django-admin makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages)，可自动创建和维护这些文件。
+Django 附带一个工具 [`django-admin makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages)，可自动创建和维护这些文件。
 
 > **Gettext 工具集**
 >
@@ -1231,11 +1231,11 @@ django-admin makemessages -l de
 - 你的 Django 项目的根目录（包含 `manage.py` 的那个目录）。
 - 你的某个 Django 应用的根目录。
 
-脚本会遍历你的项目源代码树或应用源代码树，提取出所有标记为可翻译的字符串（参见 [Django 如何发现翻译](#how-django-discovers-translations)，并确保 [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 配置正确）。它会在 `locale/LANG/LC_MESSAGES` 目录中创建（或更新）消息文件。在 `de` 示例中，文件将是 `locale/de/LC_MESSAGES/django.po`。
+脚本会遍历你的项目源代码树或应用源代码树，提取出所有标记为可翻译的字符串（参见 [Django 如何发现翻译](#how-django-discovers-translations)，并确保 [`LOCALE_PATHS`](../../../ref/settings/index.md#std-setting-LOCALE_PATHS) 配置正确）。它会在 `locale/LANG/LC_MESSAGES` 目录中创建（或更新）消息文件。在 `de` 示例中，文件将是 `locale/de/LC_MESSAGES/django.po`。
 
-当你从项目根目录运行 `makemessages` 时，提取出的字符串会被自动分发到相应的消息文件中。也就是说，从含有 `locale` 目录的应用的文件中提取的字符串，会写入该目录下的消息文件。从不含任何 `locale` 目录的应用的文件中提取的字符串，要么写入 [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 中列在最前面的目录下的消息文件，要么在 [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 为空时产生错误。
+当你从项目根目录运行 `makemessages` 时，提取出的字符串会被自动分发到相应的消息文件中。也就是说，从含有 `locale` 目录的应用的文件中提取的字符串，会写入该目录下的消息文件。从不含任何 `locale` 目录的应用的文件中提取的字符串，要么写入 [`LOCALE_PATHS`](../../../ref/settings/index.md#std-setting-LOCALE_PATHS) 中列在最前面的目录下的消息文件，要么在 [`LOCALE_PATHS`](../../../ref/settings/index.md#std-setting-LOCALE_PATHS) 为空时产生错误。
 
-默认情况下，[`django-admin makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 会检查所有扩展名为 `.html`、`.txt` 或 `.py` 的文件。如果你想覆盖这一默认行为，请使用 [`--extension`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-makemessages-extension) 或 `-e` 选项指定要检查的文件扩展名：
+默认情况下，[`django-admin makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 会检查所有扩展名为 `.html`、`.txt` 或 `.py` 的文件。如果你想覆盖这一默认行为，请使用 [`--extension`](../../../ref/django-admin/index.md#cmdoption-makemessages-extension) 或 `-e` 选项指定要检查的文件扩展名：
 
 ```bash
 django-admin makemessages -l de -e txt
@@ -1253,7 +1253,7 @@ django-admin makemessages -l de -e html,txt -e xml
 
 > **使用 Jinja2 模板？**
 >
-> [`makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 不理解 Jinja2 模板的语法。要从包含 Jinja2 模板的项目中提取字符串，请改用 [Babel](https://babel.pocoo.org/en/latest/) 的 [Message Extracting](https://babel.pocoo.org/en/latest/messages.html#message-extraction)。
+> [`makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 不理解 Jinja2 模板的语法。要从包含 Jinja2 模板的项目中提取字符串，请改用 [Babel](https://babel.pocoo.org/en/latest/) 的 [Message Extracting](https://babel.pocoo.org/en/latest/messages.html#message-extraction)。
 >
 > 下面是一个 `babel.cfg` 配置文件示例：
 >
@@ -1268,15 +1268,15 @@ django-admin makemessages -l de -e html,txt -e xml
 >
 > 请务必列出你正在使用的所有扩展名！否则 Babel 将无法识别这些扩展定义的标签，并会完全忽略包含它们的 Jinja2 模板。
 >
-> Babel 提供的功能与 [`makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 类似，通常可以替代它，并且不依赖 `gettext`。更多信息请阅读其关于[处理消息目录](https://babel.pocoo.org/en/latest/messages.html)的文档。
+> Babel 提供的功能与 [`makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 类似，通常可以替代它，并且不依赖 `gettext`。更多信息请阅读其关于[处理消息目录](https://babel.pocoo.org/en/latest/messages.html)的文档。
 
 > **没有 gettext？**
 >
-> 如果你没有安装 `gettext` 工具集，[`makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 会创建空文件。若是这种情况，请安装 `gettext` 工具集，或者如果有英文消息文件（`locale/en/LC_MESSAGES/django.po`），就复制它并用作起点，那是一个空的翻译文件。
+> 如果你没有安装 `gettext` 工具集，[`makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 会创建空文件。若是这种情况，请安装 `gettext` 工具集，或者如果有英文消息文件（`locale/en/LC_MESSAGES/django.po`），就复制它并用作起点，那是一个空的翻译文件。
 
 > **在 Windows 上工作？**
 >
-> 如果你使用 Windows，并且需要安装 GNU gettext 工具集才能让 [`makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 工作，请参见 [Windows 上的 gettext](#gettext-on-windows) 获取更多信息。
+> 如果你使用 Windows，并且需要安装 GNU gettext 工具集才能让 [`makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 工作，请参见 [Windows 上的 gettext](#gettext-on-windows) 获取更多信息。
 
 每个 `.po` 文件都包含少量元数据，例如翻译维护者的联系信息，但文件的大部分内容是**消息**列表——即翻译字符串与特定语言的实际译文之间的映射。
 
@@ -1286,7 +1286,7 @@ django-admin makemessages -l de -e html,txt -e xml
 _("Welcome to my site.")
 ```
 
-……那么 [`django-admin makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 会创建一个包含以下片段的 `.po` 文件——一条消息：
+……那么 [`django-admin makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 会创建一个包含以下片段的 `.po` 文件——一条消息：
 
 ```po
 #: path/to/python/module.py:23
@@ -1308,7 +1308,7 @@ msgstr ""
 
 > **模糊条目**
 >
-> [`makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 有时会生成标记为 fuzzy 的翻译条目，例如当译文是从先前翻译过的字符串推断出来的时候。默认情况下，模糊条目**不会**被 [`compilemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-compilemessages) 处理。
+> [`makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 有时会生成标记为 fuzzy 的翻译条目，例如当译文是从先前翻译过的字符串推断出来的时候。默认情况下，模糊条目**不会**被 [`compilemessages`](../../../ref/django-admin/index.md#django-admin-compilemessages) 处理。
 
 要重新检查所有源代码和模板中的新翻译字符串，并为**所有**语言更新所有消息文件，请运行：
 
@@ -1318,9 +1318,9 @@ django-admin makemessages -a
 
 ### 编译消息文件
 
-创建好消息文件之后——以及每次修改它之后——你都需要把它编译成更高效的形式，以供 `gettext` 使用。请用 [`django-admin compilemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-compilemessages) 工具完成这件事。
+创建好消息文件之后——以及每次修改它之后——你都需要把它编译成更高效的形式，以供 `gettext` 使用。请用 [`django-admin compilemessages`](../../../ref/django-admin/index.md#django-admin-compilemessages) 工具完成这件事。
 
-这个工具会遍历所有可用的 `.po` 文件并创建 `.mo` 文件，这些是经过优化以供 `gettext` 使用的二进制文件。在你运行 [`django-admin makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 的同一个目录中，像这样运行 [`django-admin compilemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-compilemessages)：
+这个工具会遍历所有可用的 `.po` 文件并创建 `.mo` 文件，这些是经过优化以供 `gettext` 使用的二进制文件。在你运行 [`django-admin makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 的同一个目录中，像这样运行 [`django-admin compilemessages`](../../../ref/django-admin/index.md#django-admin-compilemessages)：
 
 ```bash
 django-admin compilemessages
@@ -1330,7 +1330,7 @@ django-admin compilemessages
 
 > **在 Windows 上工作？**
 >
-> 如果你使用 Windows，并且需要安装 GNU gettext 工具集才能让 [`django-admin compilemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-compilemessages) 工作，请参见 [Windows 上的 gettext](#gettext-on-windows) 获取更多信息。
+> 如果你使用 Windows，并且需要安装 GNU gettext 工具集才能让 [`django-admin compilemessages`](../../../ref/django-admin/index.md#django-admin-compilemessages) 工作，请参见 [Windows 上的 gettext](#gettext-on-windows) 获取更多信息。
 
 > **`.po` 文件：编码与 BOM 的使用。**
 >
@@ -1338,7 +1338,7 @@ django-admin compilemessages
 
 ### 疑难解答：`gettext()` 错误地在含百分号的字符串中检测到 `python-format`
 
-在某些情况下，例如字符串中含有一个百分号后跟一个空格再跟一个[字符串转换类型](https://docs.python.org/3/builtins/stdtypes.html#old-string-formatting)（例如 `_("10% interest")`），[`gettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext) 会错误地把字符串标记为 `python-format`。
+在某些情况下，例如字符串中含有一个百分号后跟一个空格再跟一个[字符串转换类型](https://docs.python.org/3/builtins/stdtypes.html#old-string-formatting)（例如 `_("10% interest")`），[`gettext()`](../../../ref/utils/index.md#django.utils.translation.gettext) 会错误地把字符串标记为 `python-format`。
 
 如果你尝试编译带有错误标记字符串的消息文件，会得到类似 `number of format specifications in 'msgid' and
 'msgstr' does not match` 或 `'msgstr' is not a valid Python format string,
@@ -1361,13 +1361,13 @@ output = _("10% interest")
 
 ### 从 JavaScript 源代码创建消息文件
 
-你和其他 Django 消息文件一样地创建和更新消息文件——使用 [`django-admin makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 工具。唯一的区别是，你需要用 gettext 术语中称为域的东西显式指定，这里就是 `djangojs` 域，方法是提供 `-d djangojs` 参数，像这样：
+你和其他 Django 消息文件一样地创建和更新消息文件——使用 [`django-admin makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 工具。唯一的区别是，你需要用 gettext 术语中称为域的东西显式指定，这里就是 `djangojs` 域，方法是提供 `-d djangojs` 参数，像这样：
 
 ```bash
 django-admin makemessages -d djangojs -l de
 ```
 
-这会为德语创建或更新 JavaScript 的消息文件。更新消息文件后，像处理普通 Django 消息文件那样运行 [`django-admin compilemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-compilemessages)。
+这会为德语创建或更新 JavaScript 的消息文件。更新消息文件后，像处理普通 Django 消息文件那样运行 [`django-admin compilemessages`](../../../ref/django-admin/index.md#django-admin-compilemessages)。
 
 ### Windows 上的 `gettext`
 
@@ -1378,7 +1378,7 @@ django-admin makemessages -d djangojs -l de
 
 ### 自定义 `makemessages` 命令
 
-如果你想向 `xgettext` 传递额外参数，需要创建一个自定义的 [`makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 命令，并覆盖其 `xgettext_options` 属性：
+如果你想向 `xgettext` 传递额外参数，需要创建一个自定义的 [`makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 命令，并覆盖其 `xgettext_options` 属性：
 
 ```python
 from django.core.management.commands import makemessages
@@ -1387,7 +1387,7 @@ class Command(makemessages.Command):
     xgettext_options = makemessages.Command.xgettext_options + ["--keyword=mytrans"]
 ```
 
-如果你需要更大的灵活性，还可以为自定义的 [`makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 命令添加一个新参数：
+如果你需要更大的灵活性，还可以为自定义的 [`makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 命令添加一个新参数：
 
 ```python
 from django.core.management.commands import makemessages
@@ -1430,7 +1430,7 @@ path("i18n/", include("django.conf.urls.i18n")),
 >
 > 请确保不要把上面的 URL 包含在 [`i18n_patterns()`](#django.conf.urls.i18n.i18n_patterns) 内——它自身必须与语言无关才能正确工作。
 
-该视图期望通过 `POST` 方法调用，并在请求中设置一个 `language` 参数。视图会把语言选择保存在一个默认名为 `django_language` 的 cookie 中。（名称可以通过 [`LANGUAGE_COOKIE_NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_NAME) 配置更改。）
+该视图期望通过 `POST` 方法调用，并在请求中设置一个 `language` 参数。视图会把语言选择保存在一个默认名为 `django_language` 的 cookie 中。（名称可以通过 [`LANGUAGE_COOKIE_NAME`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_NAME) 配置更改。）
 
 设置语言选择后，Django 会在 `POST` 或 `GET` 数据中查找 `next` 参数。如果找到，并且 Django 认为它是安全的 URL（即它不指向其他主机且使用安全的方案），就会执行到该 URL 的重定向。否则，Django 可能会退回到把用户重定向到 `Referer` 头中的 URL；如果该头未设置，则重定向到 `/`，具体取决于请求的性质：
 
@@ -1462,7 +1462,7 @@ path("i18n/", include("django.conf.urls.i18n")),
 
 ### 显式设置激活语言
 
-你可能想为当前会话显式设置激活的语言。例如，用户的语言偏好可能是从另一个系统取得的。你已经接触过 [`django.utils.translation.activate()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.activate)。它只作用于当前线程。要把语言在整个会话期间持久化到 cookie 中，请在响应上设置 [`LANGUAGE_COOKIE_NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_NAME) cookie：
+你可能想为当前会话显式设置激活的语言。例如，用户的语言偏好可能是从另一个系统取得的。你已经接触过 [`django.utils.translation.activate()`](../../../ref/utils/index.md#django.utils.translation.activate)。它只作用于当前线程。要把语言在整个会话期间持久化到 cookie 中，请在响应上设置 [`LANGUAGE_COOKIE_NAME`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_NAME) cookie：
 
 ```python
 from django.conf import settings
@@ -1475,7 +1475,7 @@ response = HttpResponse(...)
 response.set_cookie(settings.LANGUAGE_COOKIE_NAME, user_language)
 ```
 
-你通常想两者都用：[`django.utils.translation.activate()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.activate) 更改此线程的语言，而设置 cookie 让这一偏好在将来的请求中持久保留。
+你通常想两者都用：[`django.utils.translation.activate()`](../../../ref/utils/index.md#django.utils.translation.activate) 更改此线程的语言，而设置 cookie 让这一偏好在将来的请求中持久保留。
 
 ### 在视图和模板之外使用翻译
 
@@ -1496,11 +1496,11 @@ def welcome_translated(language):
     return text
 ```
 
-用值 `'de'` 调用这个函数会返回 `"Willkommen"`，无论 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE) 和中间件设置的语言是什么。
+用值 `'de'` 调用这个函数会返回 `"Willkommen"`，无论 [`LANGUAGE_CODE`](../../../ref/settings/index.md#std-setting-LANGUAGE_CODE) 和中间件设置的语言是什么。
 
-特别值得关注的函数有：[`django.utils.translation.get_language()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.get_language)，返回当前线程使用的语言；[`django.utils.translation.activate()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.activate)，为当前线程激活一个翻译目录；以及 [`django.utils.translation.check_for_language()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.check_for_language)，检查 Django 是否支持给定语言。
+特别值得关注的函数有：[`django.utils.translation.get_language()`](../../../ref/utils/index.md#django.utils.translation.get_language)，返回当前线程使用的语言；[`django.utils.translation.activate()`](../../../ref/utils/index.md#django.utils.translation.activate)，为当前线程激活一个翻译目录；以及 [`django.utils.translation.check_for_language()`](../../../ref/utils/index.md#django.utils.translation.check_for_language)，检查 Django 是否支持给定语言。
 
-为了帮助编写更简洁的代码，还有一个上下文管理器 [`django.utils.translation.override()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.override)，它在进入时保存当前语言，在退出时恢复。借助它，上面的示例变成：
+为了帮助编写更简洁的代码，还有一个上下文管理器 [`django.utils.translation.override()`](../../../ref/utils/index.md#django.utils.translation.override)，它在进入时保存当前语言，在退出时恢复。借助它，上面的示例变成：
 
 ```python
 from django.utils import translation
@@ -1514,13 +1514,13 @@ def welcome_translated(language):
 
 可以用若干配置来调整语言 cookie 的选项：
 
-- [`LANGUAGE_COOKIE_NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_NAME)
-- [`LANGUAGE_COOKIE_AGE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_AGE)
-- [`LANGUAGE_COOKIE_DOMAIN`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_DOMAIN)
-- [`LANGUAGE_COOKIE_HTTPONLY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_HTTPONLY)
-- [`LANGUAGE_COOKIE_PATH`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_PATH)
-- [`LANGUAGE_COOKIE_SAMESITE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_SAMESITE)
-- [`LANGUAGE_COOKIE_SECURE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_SECURE)
+- [`LANGUAGE_COOKIE_NAME`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_NAME)
+- [`LANGUAGE_COOKIE_AGE`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_AGE)
+- [`LANGUAGE_COOKIE_DOMAIN`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_DOMAIN)
+- [`LANGUAGE_COOKIE_HTTPONLY`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_HTTPONLY)
+- [`LANGUAGE_COOKIE_PATH`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_PATH)
+- [`LANGUAGE_COOKIE_SAMESITE`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_SAMESITE)
+- [`LANGUAGE_COOKIE_SECURE`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_SECURE)
 
 ### 翻译存储在模型中的文本
 
@@ -1541,19 +1541,19 @@ Django 的翻译机制使用 Python 自带的标准 `gettext` 模块。如果你
 
 在幕后，Django 有一个非常灵活的模型来决定应当使用哪种语言——安装范围内、针对特定用户，或两者兼顾。
 
-要设置安装范围的语言偏好，请设置 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE)。Django 把这种语言用作默认翻译——当通过区域设置中间件所采用的方法（见下文）找不到更匹配的译文时的最后尝试。
+要设置安装范围的语言偏好，请设置 [`LANGUAGE_CODE`](../../../ref/settings/index.md#std-setting-LANGUAGE_CODE)。Django 把这种语言用作默认翻译——当通过区域设置中间件所采用的方法（见下文）找不到更匹配的译文时的最后尝试。
 
-如果你想要的只是用母语运行 Django，只需设置 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE)，并确保相应的[消息文件](../index.md#term-message-file)及其编译版本（`.mo`）存在即可。
+如果你想要的只是用母语运行 Django，只需设置 [`LANGUAGE_CODE`](../../../ref/settings/index.md#std-setting-LANGUAGE_CODE)，并确保相应的[消息文件](../index.md#term-message-file)及其编译版本（`.mo`）存在即可。
 
 如果你想让每个用户各自指定其偏好的语言，那么还需要使用 `LocaleMiddleware`。`LocaleMiddleware` 根据请求中的数据启用语言选择。它为每个用户定制内容。
 
-要使用 `LocaleMiddleware`，请把 `'django.middleware.locale.LocaleMiddleware'` 添加到你的 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置中。由于中间件顺序很重要，请遵循以下指导：
+要使用 `LocaleMiddleware`，请把 `'django.middleware.locale.LocaleMiddleware'` 添加到你的 [`MIDDLEWARE`](../../../ref/settings/index.md#std-setting-MIDDLEWARE) 配置中。由于中间件顺序很重要，请遵循以下指导：
 
 - 确保它是最先安装的中间件之一。
 - 它应当位于 `SessionMiddleware` 之后，因为 `LocaleMiddleware` 会使用会话数据。并且它应当位于 `CommonMiddleware` 之前，因为 `CommonMiddleware` 需要一个已激活的语言才能解析请求的 URL。
 - 如果你使用 `CacheMiddleware`，请把 `LocaleMiddleware` 放在它之后。
 
-例如，你的 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 可能像这样：
+例如，你的 [`MIDDLEWARE`](../../../ref/settings/index.md#std-setting-MIDDLEWARE) 可能像这样：
 
 ```python
 MIDDLEWARE = [
@@ -1570,15 +1570,15 @@ MIDDLEWARE = [
 - 首先，它在请求的 URL 中查找语言前缀。只有你在根 URLconf 中使用 `i18n_patterns` 函数时才会执行这一步。关于语言前缀以及如何国际化 URL 模式的更多信息，请参见[国际化：在 URL 模式中](#url-internationalization)。
 - 如果找不到，它会查找 cookie。
 
-  所用 cookie 的名称由 [`LANGUAGE_COOKIE_NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_NAME) 配置设置。（默认名称是 `django_language`。）
+  所用 cookie 的名称由 [`LANGUAGE_COOKIE_NAME`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_NAME) 配置设置。（默认名称是 `django_language`。）
 - 如果还找不到，它会查看 `Accept-Language` HTTP 头。这个头由你的浏览器发送，按优先级顺序告诉服务器你偏好哪种（些）语言。Django 会依次尝试该头中的每种语言，直到找到一种有可用译文的语言。
-- 如果仍然找不到，它会使用全局的 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE) 配置。
+- 如果仍然找不到，它会使用全局的 [`LANGUAGE_CODE`](../../../ref/settings/index.md#std-setting-LANGUAGE_CODE) 配置。
 
 说明：
 
 - 在上述每个位置，语言偏好都应当是字符串形式的标准[语言格式](../index.md#term-language-code)。例如，巴西葡萄牙语是 `pt-br`。
 - 如果基础语言可用但指定的子语言不可用，Django 会使用基础语言。例如，如果用户指定 `de-at`（奥地利德语），但 Django 只有 `de` 可用，Django 就会使用 `de`。
-- 只有 [`LANGUAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGES) 配置中列出的语言才能被选中。如果你想把语言选择限制在所提供语言的子集内（因为你的应用并不提供所有这些语言），请把 [`LANGUAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGES) 设为一份语言列表。例如：
+- 只有 [`LANGUAGES`](../../../ref/settings/index.md#std-setting-LANGUAGES) 配置中列出的语言才能被选中。如果你想把语言选择限制在所提供语言的子集内（因为你的应用并不提供所有这些语言），请把 [`LANGUAGES`](../../../ref/settings/index.md#std-setting-LANGUAGES) 设为一份语言列表。例如：
 
   ```python
   LANGUAGES = [
@@ -1588,7 +1588,7 @@ MIDDLEWARE = [
   ```
 
   这个示例把可供自动选择的语言限制为德语和英语（以及任何子语言，例如 `de-ch` 或 `en-us`）。
-- 如果你像上一条所述定义了自定义的 [`LANGUAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGES) 配置，你可以把语言名称标记为翻译字符串——但要使用 [`gettext_lazy()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext_lazy) 而不是 [`gettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext)，以避免循环导入。
+- 如果你像上一条所述定义了自定义的 [`LANGUAGES`](../../../ref/settings/index.md#std-setting-LANGUAGES) 配置，你可以把语言名称标记为翻译字符串——但要使用 [`gettext_lazy()`](../../../ref/utils/index.md#django.utils.translation.gettext_lazy) 而不是 [`gettext()`](../../../ref/utils/index.md#django.utils.translation.gettext)，以避免循环导入。
 
   下面是一个示例配置文件：
 
@@ -1601,7 +1601,7 @@ MIDDLEWARE = [
   ]
   ```
 
-`LocaleMiddleware` 确定用户偏好后，会通过每个 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 的 `request.LANGUAGE_CODE` 提供这一偏好。你可以在视图代码中随意读取这个值。下面是一个示例：
+`LocaleMiddleware` 确定用户偏好后，会通过每个 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 的 `request.LANGUAGE_CODE` 提供这一偏好。你可以在视图代码中随意读取这个值。下面是一个示例：
 
 ```python
 from django.http import HttpResponse
@@ -1619,15 +1619,15 @@ def hello_world(request, count):
 
 在运行时，Django 会构建一个内存中的字面量与译文的统一目录。为实现这一点，它按以下关于检查不同文件路径以加载编译后[消息文件](../index.md#term-message-file)（`.mo`）的顺序以及同一字面量多个译文的优先级的算法来查找译文：
 
-1. [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 中列出的目录具有最高优先级，其中靠前出现的比靠后出现的优先级更高。
-2. 然后，它在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中列出的每个已安装应用里查找并使用 `locale` 目录（如果存在）。靠前出现的比靠后出现的优先级更高。
+1. [`LOCALE_PATHS`](../../../ref/settings/index.md#std-setting-LOCALE_PATHS) 中列出的目录具有最高优先级，其中靠前出现的比靠后出现的优先级更高。
+2. 然后，它在 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中列出的每个已安装应用里查找并使用 `locale` 目录（如果存在）。靠前出现的比靠后出现的优先级更高。
 3. 最后，使用 Django 提供的、位于 [django/conf/locale](https://github.com/django/django/blob/main/django/conf/locale) 的基础译文作为回退。
 
 > **另见**
 >
 > JavaScript 资源中所包含字面量的译文按类似但不完全相同的算法查找。更多细节请参见 [`JavaScriptCatalog`](#django.views.i18n.JavaScriptCatalog)。
 >
-> 如果你同时设置了 [`FORMAT_MODULE_PATH`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FORMAT_MODULE_PATH)，还可以把[自定义格式文件](../formatting/index.md#custom-format-files)放入 [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 目录。
+> 如果你同时设置了 [`FORMAT_MODULE_PATH`](../../../ref/settings/index.md#std-setting-FORMAT_MODULE_PATH)，还可以把[自定义格式文件](../formatting/index.md#custom-format-files)放入 [`LOCALE_PATHS`](../../../ref/settings/index.md#std-setting-LOCALE_PATHS) 目录。
 
 在所有情况下，包含译文的目录名都应当使用[区域名称](../index.md#term-locale-name)记法命名。例如 `de`、`pt_BR`、`es_AR` 等。地区性语言变体中未翻译的字符串会使用通用语言的译文。例如，未翻译的 `pt_BR` 字符串会使用 `pt` 的译文。
 
@@ -1635,18 +1635,18 @@ def hello_world(request, count):
 
 所有消息文件仓库的结构都一样。它们是：
 
-- 你配置文件中 [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 列出的所有路径中都会查找 `<language>/LC_MESSAGES/django.(po|mo)`
+- 你配置文件中 [`LOCALE_PATHS`](../../../ref/settings/index.md#std-setting-LOCALE_PATHS) 列出的所有路径中都会查找 `<language>/LC_MESSAGES/django.(po|mo)`
 - `$APPPATH/locale/<language>/LC_MESSAGES/django.(po|mo)`
 - `$PYTHONPATH/django/conf/locale/<language>/LC_MESSAGES/django.(po|mo)`
 
-要创建消息文件，你使用 [`django-admin makemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemessages) 工具。而要生成供 `gettext` 使用的二进制 `.mo` 文件，你使用 [`django-admin compilemessages`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-compilemessages)。
+要创建消息文件，你使用 [`django-admin makemessages`](../../../ref/django-admin/index.md#django-admin-makemessages) 工具。而要生成供 `gettext` 使用的二进制 `.mo` 文件，你使用 [`django-admin compilemessages`](../../../ref/django-admin/index.md#django-admin-compilemessages)。
 
 你也可以运行 [`django-admin compilemessages
---settings=path.to.settings`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-compilemessages)，让编译器处理你 [`LOCALE_PATHS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOCALE_PATHS) 配置中的所有目录。
+--settings=path.to.settings`](../../../ref/django-admin/index.md#django-admin-compilemessages)，让编译器处理你 [`LOCALE_PATHS`](../../../ref/settings/index.md#std-setting-LOCALE_PATHS) 配置中的所有目录。
 
 ### 使用非英语的基础语言
 
 Django 作了一般性假设：可翻译项目中的原始字符串是用英语写成的。你可以选择另一种语言，但必须了解某些限制：
 
 - `gettext` 只为原始消息提供两种复数形式，因此如果基础语言的复数规则与英语不同，你还需要为基础语言提供一份译文，以包含所有复数形式。
-- 当激活英语变体而英语字符串缺失时，回退语言将不是项目的 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE)，而是原始字符串。例如，一个英语用户访问 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE) 设为西班牙语、而原始字符串用俄语写成的站点时，看到的将是俄语文本而不是西班牙语文本。
+- 当激活英语变体而英语字符串缺失时，回退语言将不是项目的 [`LANGUAGE_CODE`](../../../ref/settings/index.md#std-setting-LANGUAGE_CODE)，而是原始字符串。例如，一个英语用户访问 [`LANGUAGE_CODE`](../../../ref/settings/index.md#std-setting-LANGUAGE_CODE) 设为西班牙语、而原始字符串用俄语写成的站点时，看到的将是俄语文本而不是西班牙语文本。

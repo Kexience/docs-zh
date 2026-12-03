@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/transactions/
 source_hash: sha256:3533d0f24829232112901cc9ddd941968fe0ee87f526aa24ad10152ac6df86db
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -21,7 +21,7 @@ Django 会自动使用事务或保存点（savepoint）来保证需要多条查�
 
 ### 把事务与 HTTP 请求绑定
 
-在 Web 中处理事务的一种常见方式是，把每个请求都包裹在一个事务中。在你想要启用此行为的每个数据库配置中，把 [`ATOMIC_REQUESTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-ATOMIC_REQUESTS) 设为 `True`。
+在 Web 中处理事务的一种常见方式是，把每个请求都包裹在一个事务中。在你想要启用此行为的每个数据库配置中，把 [`ATOMIC_REQUESTS`](../../../ref/settings/index.md#std-setting-DATABASE-ATOMIC_REQUESTS) 设为 `True`。
 
 它的工作方式是这样的。在调用视图函数之前，Django 会启动一个事务。如果响应顺利产生，Django 就提交这个事务。如果视图抛出异常，Django 就回滚这个事务。
 
@@ -33,7 +33,7 @@ Django 会自动使用事务或保存点（savepoint）来保证需要多条查�
 
 > **按请求的事务与流式响应**
 >
-> 当视图返回 [`StreamingHttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.StreamingHttpResponse) 时，读取响应内容往往会执行生成内容的代码。由于视图已经返回，这类代码会在事务之外运行。
+> 当视图返回 [`StreamingHttpResponse`](../../../ref/request-response/index.md#django.http.StreamingHttpResponse) 时，读取响应内容往往会执行生成内容的代码。由于视图已经返回，这类代码会在事务之外运行。
 >
 > 一般而言，不建议在生成流式响应时写数据库，因为在开始发送响应之后没有合理的方式来处理错误。
 
@@ -41,11 +41,11 @@ Django 会自动使用事务或保存点（savepoint）来保证需要多条查�
 
 注意，只有你的视图的执行被包含在事务中。中间件在事务之外运行，模板响应的渲染也是如此。
 
-启用 [`ATOMIC_REQUESTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-ATOMIC_REQUESTS) 后，仍然可以阻止视图在事务中运行。
+启用 [`ATOMIC_REQUESTS`](../../../ref/settings/index.md#std-setting-DATABASE-ATOMIC_REQUESTS) 后，仍然可以阻止视图在事务中运行。
 
 **non_atomic_requests(*using=None*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/db/transaction.py#L345)**
 
-这个装饰器会为指定的视图取消 [`ATOMIC_REQUESTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-ATOMIC_REQUESTS) 的效果：
+这个装饰器会为指定的视图取消 [`ATOMIC_REQUESTS`](../../../ref/settings/index.md#std-setting-DATABASE-ATOMIC_REQUESTS) 的效果：
 
 ```python
 from django.db import transaction
@@ -122,7 +122,7 @@ def viewfunc(request):
 >
 > 退出 `atomic` 块时，Django 会查看它是正常退出还是因异常退出，以决定是提交还是回滚。如果你在 `atomic` 块内部捕获并处理异常，你可能向 Django 隐瞒了问题已经发生这一事实。这可能导致意外的行为。
 >
-> 这主要关系到 [`DatabaseError`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.db.DatabaseError) 及其子类，例如 [`IntegrityError`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.db.IntegrityError)。发生这类错误后，事务已被破坏，Django 会在 `atomic` 块结束时执行回滚。如果你试图在回滚发生之前运行数据库查询，Django 会抛出 [`TransactionManagementError`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.db.transaction.TransactionManagementError)。当与 ORM 相关的信号处理器抛出异常时，你也可能遇到这种行为。
+> 这主要关系到 [`DatabaseError`](../../../ref/exceptions/index.md#django.db.DatabaseError) 及其子类，例如 [`IntegrityError`](../../../ref/exceptions/index.md#django.db.IntegrityError)。发生这类错误后，事务已被破坏，Django 会在 `atomic` 块结束时执行回滚。如果你试图在回滚发生之前运行数据库查询，Django 会抛出 [`TransactionManagementError`](../../../ref/exceptions/index.md#django.db.transaction.TransactionManagementError)。当与 ORM 相关的信号处理器抛出异常时，你也可能遇到这种行为。
 >
 > 捕获数据库错误的正确方式是在 `atomic` 块外围，如上所示。如有必要，为此额外添加一个 `atomic` 块。这种模式还有另一个优点：它明确界定了发生异常时哪些操作会被回滚。
 >
@@ -184,7 +184,7 @@ def viewfunc(request):
 
 ### 停用事务管理
 
-你可以通过把配置中的 [`AUTOCOMMIT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-AUTOCOMMIT) 设为 `False`，完全禁用 Django 对某个数据库的事务管理。如果你这样做，Django 不会启用自动提交，也不会执行任何提交。你会得到底层数据库库的常规行为。
+你可以通过把配置中的 [`AUTOCOMMIT`](../../../ref/settings/index.md#std-setting-DATABASE-AUTOCOMMIT) 设为 `False`，完全禁用 Django 对某个数据库的事务管理。如果你这样做，Django 不会启用自动提交，也不会执行任何提交。你会得到底层数据库库的常规行为。
 
 这要求你显式提交每一个事务，即使是 Django 或第三方库开启的事务。因此，这最适合用在你想要运行自己的事务控制中间件或做一些非常奇怪的事情的场合。
 
@@ -269,7 +269,7 @@ with transaction.atomic():  # Outer atomic, start a new transaction
 
 在自动提交模式且处于 [`atomic()`](#django.db.transaction.atomic) 块之外时，函数会立即运行，而不是在提交时运行。
 
-提交后函数只适用于[自动提交模式](#managing-autocommit)以及 [`atomic()`](#django.db.transaction.atomic)（或 [`ATOMIC_REQUESTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-ATOMIC_REQUESTS)）事务 API。在禁用自动提交且你不在 atomic 块中时调用 [`on_commit()`](#django.db.transaction.on_commit) 会导致错误。
+提交后函数只适用于[自动提交模式](#managing-autocommit)以及 [`atomic()`](#django.db.transaction.atomic)（或 [`ATOMIC_REQUESTS`](../../../ref/settings/index.md#std-setting-DATABASE-ATOMIC_REQUESTS)）事务 API。在禁用自动提交且你不在 atomic 块中时调用 [`on_commit()`](#django.db.transaction.on_commit) 会导致错误。
 
 ### 在测试中使用
 

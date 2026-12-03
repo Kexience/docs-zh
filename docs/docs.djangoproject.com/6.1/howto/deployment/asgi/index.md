@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/
 source_hash: sha256:709e58354bc23f5aef1e3b08e54b01fb386acd4d6d206ee6baa798d5c5fea527
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -9,7 +9,7 @@ translation_version: 1
 
 除了 WSGI，Django 还支持部署在 [ASGI](https://asgi.readthedocs.io/en/latest/) 上，这是新兴的用于异步 Web 服务器和应用的 Python 标准。
 
-Django 的 [`startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 管理命令会为你建立一个默认的 ASGI 配置，你可以按项目需要调整它，并指示任何兼容 ASGI 的应用服务器使用它。
+Django 的 [`startproject`](../../../ref/django-admin/index.md#django-admin-startproject) 管理命令会为你建立一个默认的 ASGI 配置，你可以按项目需要调整它，并指示任何兼容 ASGI 的应用服务器使用它。
 
 Django 为以下 ASGI 服务器提供了入门文档：
 
@@ -22,7 +22,7 @@ Django 为以下 ASGI 服务器提供了入门文档：
 
 与 WSGI 类似，ASGI 要求你提供一个 `application` 可调用对象，应用服务器用它来与你的代码通信。通常它以一个名为 `application` 的对象形式提供，位于服务器可访问的某个 Python 模块中。
 
-[`startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 命令会创建一个文件 `<project_name>/asgi.py`，其中包含这样一个 `application` 可调用对象。
+[`startproject`](../../../ref/django-admin/index.md#django-admin-startproject) 命令会创建一个文件 `<project_name>/asgi.py`，其中包含这样一个 `application` 可调用对象。
 
 它不会被开发服务器（`runserver`）使用，但任何 ASGI 服务器都可以在开发或生产环境中使用它。
 

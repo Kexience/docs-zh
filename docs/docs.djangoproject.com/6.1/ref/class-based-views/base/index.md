@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/base/
 source_hash: sha256:ec2622cc3edadf347c5522bd37b8e158fc1fc15ae825bf860ff862399795a1dc
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -71,7 +71,7 @@ response = MyView.as_view()(request)
 
 返回的视图带有 `view_class` 和 `view_initkwargs` 属性。
 
-在请求/响应周期中调用该视图时，[`setup()`](#django.views.generic.base.View.setup) 方法会把 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 赋给视图的 `request` 属性，并把[从 URL 模式捕获](../../../topics/http/urls/index.md#how-django-processes-a-request)的位置参数和/或关键字参数分别赋给 `args` 和 `kwargs` 属性。随后调用 [`dispatch()`](#django.views.generic.base.View.dispatch)。
+在请求/响应周期中调用该视图时，[`setup()`](#django.views.generic.base.View.setup) 方法会把 [`HttpRequest`](../../request-response/index.md#django.http.HttpRequest) 赋给视图的 `request` 属性，并把[从 URL 模式捕获](../../../topics/http/urls/index.md#how-django-processes-a-request)的位置参数和/或关键字参数分别赋给 `args` 和 `kwargs` 属性。随后调用 [`dispatch()`](#django.views.generic.base.View.dispatch)。
 
 如果某个 `View` 子类定义了异步（`async def`）方法处理器，`as_view()` 会把返回的可调用对象标记为协程函数。如果在同一个视图类上同时定义了异步（`async def`）和同步（`def`）处理器，将抛出 `ImproperlyConfigured` 异常。
 
@@ -79,7 +79,7 @@ response = MyView.as_view()(request)
 
 在 [`dispatch()`](#django.views.generic.base.View.dispatch) 之前执行关键的视图初始化工作。
 
-把 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 赋给视图的 `request` 属性，并把[从 URL 模式捕获](../../../topics/http/urls/index.md#how-django-processes-a-request)的位置参数和/或关键字参数分别赋给 `args` 和 `kwargs` 属性。
+把 [`HttpRequest`](../../request-response/index.md#django.http.HttpRequest) 赋给视图的 `request` 属性，并把[从 URL 模式捕获](../../../topics/http/urls/index.md#how-django-processes-a-request)的位置参数和/或关键字参数分别赋给 `args` 和 `kwargs` 属性。
 
 如果重写该方法，你必须调用 `super()`。
 

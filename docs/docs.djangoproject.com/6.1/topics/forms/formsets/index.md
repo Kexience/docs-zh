@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/forms/formsets/
 source_hash: sha256:52f8e53a5da812195ae0e166b674b05e29ab98bab1d5540830e307d4016122bb
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -37,7 +37,7 @@ translation_version: 1
 <div><label for="id_form-0-pub_date">Pub date:</label><input type="text" name="form-0-pub_date" id="id_form-0-pub_date"></div>
 ```
 
-如你所见，它只显示了一个空表单。所显示的空表单数量由 `extra` 参数控制。默认情况下，[`formset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/formsets/#django.forms.formsets.formset_factory) 定义一个额外表单；以下示例将创建一个显示两个空白表单的表单集类：
+如你所见，它只显示了一个空表单。所显示的空表单数量由 `extra` 参数控制。默认情况下，[`formset_factory()`](../../../ref/forms/formsets/index.md#django.forms.formsets.formset_factory) 定义一个额外表单；以下示例将创建一个显示两个空白表单的表单集类：
 
 ```pycon
 >>> ArticleFormSet = formset_factory(ArticleForm, extra=2)
@@ -84,7 +84,7 @@ translation_version: 1
 
 ## 限制表单的最大数量
 
-[`formset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/formsets/#django.forms.formsets.formset_factory) 的 `max_num` 参数让你能够限制表单集将显示的表单数量：
+[`formset_factory()`](../../../ref/forms/formsets/index.md#django.forms.formsets.formset_factory) 的 `max_num` 参数让你能够限制表单集将显示的表单数量：
 
 ```pycon
 >>> from django.forms import formset_factory
@@ -104,11 +104,11 @@ translation_version: 1
 
 `max_num` 值为 `None`（默认值）时，会对显示的表单数量设置一个较高的上限（1000）。在实践中这等同于没有限制。
 
-默认情况下，`max_num` 只影响显示多少个表单，不影响验证。如果向 [`formset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/formsets/#django.forms.formsets.formset_factory) 传入 `validate_max=True`，那么 `max_num` 将影响验证。参见 [validate_max](#validate-max)。
+默认情况下，`max_num` 只影响显示多少个表单，不影响验证。如果向 [`formset_factory()`](../../../ref/forms/formsets/index.md#django.forms.formsets.formset_factory) 传入 `validate_max=True`，那么 `max_num` 将影响验证。参见 [validate_max](#validate-max)。
 
 ## 限制实例化表单的最大数量
 
-[`formset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/formsets/#django.forms.formsets.formset_factory) 的 `absolute_max` 参数允许限制在提供 `POST` 数据时可以实例化的表单数量。这可以防止利用伪造的 `POST` 请求发起的耗尽内存攻击：
+[`formset_factory()`](../../../ref/forms/formsets/index.md#django.forms.formsets.formset_factory) 的 `absolute_max` 参数允许限制在提供 `POST` 数据时可以实例化的表单数量。这可以防止利用伪造的 `POST` 请求发起的耗尽内存攻击：
 
 ```pycon
 >>> from django.forms.formsets import formset_factory
@@ -316,7 +316,7 @@ Django 提供了几种方式来验证提交的表单数量的最小值或最大�
 
 ### `validate_max`
 
-如果向 [`formset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/formsets/#django.forms.formsets.formset_factory) 传入 `validate_max=True`，验证还会检查数据集中的表单数量（减去标记为删除的表单）是否小于或等于 `max_num`。
+如果向 [`formset_factory()`](../../../ref/forms/formsets/index.md#django.forms.formsets.formset_factory) 传入 `validate_max=True`，验证还会检查数据集中的表单数量（减去标记为删除的表单）是否小于或等于 `max_num`。
 
 ```pycon
 >>> from django.forms import formset_factory
@@ -349,7 +349,7 @@ False
 
 ### `validate_min`
 
-如果向 [`formset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/formsets/#django.forms.formsets.formset_factory) 传入 `validate_min=True`，验证还会检查数据集中的表单数量（减去标记为删除的表单）是否大于或等于 `min_num`。
+如果向 [`formset_factory()`](../../../ref/forms/formsets/index.md#django.forms.formsets.formset_factory) 传入 `validate_min=True`，验证还会检查数据集中的表单数量（减去标记为删除的表单）是否大于或等于 `min_num`。
 
 ```pycon
 >>> from django.forms import formset_factory
@@ -380,7 +380,7 @@ False
 
 ## 处理表单的排序和删除
 
-[`formset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/formsets/#django.forms.formsets.formset_factory) 提供了两个可选参数 `can_order` 和 `can_delete`，用于帮助对表单集中的表单排序以及从表单集中删除表单。
+[`formset_factory()`](../../../ref/forms/formsets/index.md#django.forms.formsets.formset_factory) 提供了两个可选参数 `can_order` 和 `can_delete`，用于帮助对表单集中的表单排序以及从表单集中删除表单。
 
 ### `can_order`
 
@@ -452,7 +452,7 @@ False
 
 **BaseFormSet.ordering_widget**
 
-默认值：[`NumberInput`](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/#django.forms.NumberInput)
+默认值：[`NumberInput`](../../../ref/forms/widgets/index.md#django.forms.NumberInput)
 
 设置 `ordering_widget` 以指定与 `can_order` 一起使用的控件类：
 
@@ -566,7 +566,7 @@ False
 
 **BaseFormSet.deletion_widget**
 
-默认值：[`CheckboxInput`](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/#django.forms.CheckboxInput)
+默认值：[`CheckboxInput`](../../../ref/forms/widgets/index.md#django.forms.CheckboxInput)
 
 设置 `deletion_widget` 以指定与 `can_delete` 一起使用的控件类：
 
@@ -695,31 +695,31 @@ False
 
 **BaseFormSet.renderer**
 
-指定用于该表单集的[渲染器](https://docs.djangoproject.com/en/6.1/ref/forms/renderers/)。默认使用 [`FORM_RENDERER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FORM_RENDERER) 配置指定的渲染器。
+指定用于该表单集的[渲染器](../../../ref/forms/renderers/index.md)。默认使用 [`FORM_RENDERER`](../../../ref/settings/index.md#std-setting-FORM_RENDERER) 配置指定的渲染器。
 
 **BaseFormSet.template_name[[source]](https://github.com/django/django/blob/stable/6.1.x/django/forms/formsets.py#L527)**
 
 当表单集被转换为字符串时（例如通过 `print(formset)`，或在模板中通过 `{{ formset }}`）所渲染的模板名称。
 
-默认情况下，这是一个返回渲染器 [`formset_template_name`](https://docs.djangoproject.com/en/6.1/ref/forms/renderers/#django.forms.renderers.BaseRenderer.formset_template_name) 值的属性。你可以把它设为一个字符串模板名，以便针对某个特定表单集类覆盖该值。
+默认情况下，这是一个返回渲染器 [`formset_template_name`](../../../ref/forms/renderers/index.md#django.forms.renderers.BaseRenderer.formset_template_name) 值的属性。你可以把它设为一个字符串模板名，以便针对某个特定表单集类覆盖该值。
 
-此模板将用于渲染表单集的管理表单，然后按照每个表单的 [`template_name`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.template_name) 所定义的模板，渲染表单集中的每个表单。
+此模板将用于渲染表单集的管理表单，然后按照每个表单的 [`template_name`](../../../ref/forms/api/index.md#django.forms.Form.template_name) 所定义的模板，渲染表单集中的每个表单。
 
 **BaseFormSet.template_name_div**
 
-调用 [`as_div()`](#django.forms.formsets.BaseFormSet.as_div) 时所使用的模板名称。默认是 `"django/forms/formsets/div.html"`。此模板会先渲染表单集的管理表单，然后按照表单的 [`as_div()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.as_div) 方法渲染表单集中的每个表单。
+调用 [`as_div()`](#django.forms.formsets.BaseFormSet.as_div) 时所使用的模板名称。默认是 `"django/forms/formsets/div.html"`。此模板会先渲染表单集的管理表单，然后按照表单的 [`as_div()`](../../../ref/forms/api/index.md#django.forms.Form.as_div) 方法渲染表单集中的每个表单。
 
 **BaseFormSet.template_name_p**
 
-调用 [`as_p()`](#django.forms.formsets.BaseFormSet.as_p) 时所使用的模板名称。默认是 `"django/forms/formsets/p.html"`。此模板会先渲染表单集的管理表单，然后按照表单的 [`as_p()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.as_p) 方法渲染表单集中的每个表单。
+调用 [`as_p()`](#django.forms.formsets.BaseFormSet.as_p) 时所使用的模板名称。默认是 `"django/forms/formsets/p.html"`。此模板会先渲染表单集的管理表单，然后按照表单的 [`as_p()`](../../../ref/forms/api/index.md#django.forms.Form.as_p) 方法渲染表单集中的每个表单。
 
 **BaseFormSet.template_name_table**
 
-调用 [`as_table()`](#django.forms.formsets.BaseFormSet.as_table) 时所使用的模板名称。默认是 `"django/forms/formsets/table.html"`。此模板会先渲染表单集的管理表单，然后按照表单的 [`as_table()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.as_table) 方法渲染表单集中的每个表单。
+调用 [`as_table()`](#django.forms.formsets.BaseFormSet.as_table) 时所使用的模板名称。默认是 `"django/forms/formsets/table.html"`。此模板会先渲染表单集的管理表单，然后按照表单的 [`as_table()`](../../../ref/forms/api/index.md#django.forms.Form.as_table) 方法渲染表单集中的每个表单。
 
 **BaseFormSet.template_name_ul**
 
-调用 [`as_ul()`](#django.forms.formsets.BaseFormSet.as_ul) 时所使用的模板名称。默认是 `"django/forms/formsets/ul.html"`。此模板会先渲染表单集的管理表单，然后按照表单的 [`as_ul()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.as_ul) 方法渲染表单集中的每个表单。
+调用 [`as_ul()`](#django.forms.formsets.BaseFormSet.as_ul) 时所使用的模板名称。默认是 `"django/forms/formsets/ul.html"`。此模板会先渲染表单集的管理表单，然后按照表单的 [`as_ul()`](../../../ref/forms/api/index.md#django.forms.Form.as_ul) 方法渲染表单集中的每个表单。
 
 **BaseFormSet.get_context()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/forms/formsets.py#L530)**
 
@@ -795,7 +795,7 @@ def manage_articles(request):
 </form>
 ```
 
-上面的写法最终会调用表单集类的 [`BaseFormSet.render()`](#django.forms.formsets.BaseFormSet.render) 方法。它会使用 [`template_name`](#django.forms.formsets.BaseFormSet.template_name) 属性指定的模板来渲染表单集。与表单类似，默认情况下表单集将以 `as_div` 形式渲染，另外还提供 `as_p`、`as_ul` 和 `as_table` 这些辅助方法。可以通过指定 `template_name` 属性来自定义表单集的渲染，或者更一般地，通过[覆盖默认模板](https://docs.djangoproject.com/en/6.1/ref/forms/renderers/#overriding-built-in-formset-templates)来实现。
+上面的写法最终会调用表单集类的 [`BaseFormSet.render()`](#django.forms.formsets.BaseFormSet.render) 方法。它会使用 [`template_name`](#django.forms.formsets.BaseFormSet.template_name) 属性指定的模板来渲染表单集。与表单类似，默认情况下表单集将以 `as_div` 形式渲染，另外还提供 `as_p`、`as_ul` 和 `as_table` 这些辅助方法。可以通过指定 `template_name` 属性来自定义表单集的渲染，或者更一般地，通过[覆盖默认模板](../../../ref/forms/renderers/index.md#overriding-built-in-formset-templates)来实现。
 
 ### 手动渲染 `can_delete` 和 `can_order`
 

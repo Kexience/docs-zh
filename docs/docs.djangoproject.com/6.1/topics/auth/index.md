@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/auth/
 source_hash: sha256:d7d689376284cd97b94b71b867c3616b560d8fead08f017ba2c0944f0a5bf664
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -32,15 +32,15 @@ Django 中的认证系统力求非常通用，因此并不提供 Web 认证系�
 ## 安装
 
 认证支持作为 Django contrib 模块打包在 `django.contrib.auth` 中。默认情况下，[`django-admin
-startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 生成的 `settings.py` 已包含所需配置，其中包括 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置里的两项：
+startproject`](../../ref/django-admin/index.md#django-admin-startproject) 生成的 `settings.py` 已包含所需配置，其中包括 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 配置里的两项：
 
 1. `'django.contrib.auth'` 包含认证框架的核心及其默认模型。
 2. `'django.contrib.contenttypes'` 是 Django 的[内容类型系统](../../ref/contrib/contenttypes/index.md)，它让权限能够与你创建的模型关联。
 
-以及 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置里的这些项：
+以及 [`MIDDLEWARE`](../../ref/settings/index.md#std-setting-MIDDLEWARE) 配置里的这些项：
 
-1. [`SessionMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.sessions.middleware.SessionMiddleware) 跨请求管理[会话](../http/sessions/index.md)。
-2. [`AuthenticationMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.auth.middleware.AuthenticationMiddleware) 使用会话把用户与请求关联起来。
+1. [`SessionMiddleware`](../../ref/middleware/index.md#django.contrib.sessions.middleware.SessionMiddleware) 跨请求管理[会话](../http/sessions/index.md)。
+2. [`AuthenticationMiddleware`](../../ref/middleware/index.md#django.contrib.auth.middleware.AuthenticationMiddleware) 使用会话把用户与请求关联起来。
 
 有了这些配置，运行 `manage.py migrate` 命令就会为认证相关模型创建必要的数据库表，并为已安装应用中的任何模型创建权限。
 
@@ -53,7 +53,7 @@ startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-ad
 - [Web 请求中的认证](default/index.md#auth-web-requests)
 - [在管理后台中管理用户](default/index.md#auth-admin)
 
-[默认实现的 API 参考](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/)
+[默认实现的 API 参考](../../ref/contrib/auth/index.md)
 
 [定制用户与认证](customizing/index.md)
 

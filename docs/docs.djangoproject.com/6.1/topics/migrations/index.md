@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/migrations/
 source_hash: sha256:db15e9cb4c503299e60cadbfa0fd1efa801cc0e9a59c1380fd673461167753b0
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -13,10 +13,10 @@ translation_version: 1
 
 有几个命令可以让你与迁移以及 Django 对数据库结构的处理进行交互：
 
-- [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate)，负责应用和取消应用迁移。
-- [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations)，负责根据你对模型所做的更改创建新的迁移。
-- [`sqlmigrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-sqlmigrate)，显示某个迁移的 SQL 语句。
-- [`showmigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-showmigrations)，列出某个项目的迁移及其状态。
+- [`migrate`](../../ref/django-admin/index.md#django-admin-migrate)，负责应用和取消应用迁移。
+- [`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations)，负责根据你对模型所做的更改创建新的迁移。
+- [`sqlmigrate`](../../ref/django-admin/index.md#django-admin-sqlmigrate)，显示某个迁移的 SQL 语句。
+- [`showmigrations`](../../ref/django-admin/index.md#django-admin-showmigrations)，列出某个项目的迁移及其状态。
 
 你应该把迁移看作数据库结构的版本控制系统。`makemigrations` 负责把你的模型更改打包成一个个迁移文件——类似于提交——而 `migrate` 负责把这些更改应用到你的数据库。
 
@@ -24,7 +24,7 @@ translation_version: 1
 
 > **注意**
 >
-> 可以按应用逐个修改包含迁移的包的名称，方法是修改 [`MIGRATION_MODULES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIGRATION_MODULES) 设置。
+> 可以按应用逐个修改包含迁移的包的名称，方法是修改 [`MIGRATION_MODULES`](../../ref/settings/index.md#std-setting-MIGRATION_MODULES) 设置。
 
 迁移在同一数据集上会以相同方式运行并产生一致的结果，这意味着在相同的环境下，你在开发和预发布环境中所看到的，正是生产环境中会发生的情况。
 
@@ -32,7 +32,7 @@ Django 会为你对模型或字段所做的任何更改创建迁移——即使�
 
 ## 后端支持
 
-Django 自带的所有后端都支持迁移，任何第三方后端只要编写了对结构修改的支持（通过 [SchemaEditor](https://docs.djangoproject.com/en/6.1/ref/schema-editor/) 类实现），也同样支持。
+Django 自带的所有后端都支持迁移，任何第三方后端只要编写了对结构修改的支持（通过 [SchemaEditor](../../ref/schema-editor/index.md) 类实现），也同样支持。
 
 不过，在结构迁移方面，有些数据库的能力比其他数据库更强；下文将介绍其中的一些注意事项。
 
@@ -74,7 +74,7 @@ class Book(models.Model):
     author = models.ForeignKey(Author, on_delete=models.CASCADE)
 ```
 
-Django 可以为你创建迁移。对模型做一些更改——比如添加一个字段并删除一个模型——然后运行 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations)：
+Django 可以为你创建迁移。对模型做一些更改——比如添加一个字段并删除一个模型——然后运行 [`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations)：
 
 ```bash
 $ python manage.py makemigrations
@@ -97,7 +97,7 @@ Running migrations:
 
 迁移应用之后，把迁移和模型更改作为一次提交提交到你的版本控制系统中——这样，当其他开发者（或你的生产服务器）检出代码时，他们会同时得到模型更改和相应的迁移。
 
-如果你想给迁移一个有意义的名称，而不是生成的名称，可以使用 [`makemigrations --name`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-makemigrations-name) 选项：
+如果你想给迁移一个有意义的名称，而不是生成的名称，可以使用 [`makemigrations --name`](../../ref/django-admin/index.md#cmdoption-makemigrations-name) 选项：
 
 ```bash
 $ python manage.py makemigrations --name changed_my_model your_app_label
@@ -105,7 +105,7 @@ $ python manage.py makemigrations --name changed_my_model your_app_label
 
 ### 执行 `sqlmigrate`
 
-[`sqlmigrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-sqlmigrate) 命令接收迁移名称，并返回它们将要运行的 SQL。它实际上不会在你的数据库上运行迁移——而是把它打印到屏幕上，让你看到 Django 认为需要哪些 SQL。它有助于检查 Django 将要做什么，或者用于那些要求提供变更 SQL 脚本的数据库管理员。
+[`sqlmigrate`](../../ref/django-admin/index.md#django-admin-sqlmigrate) 命令接收迁移名称，并返回它们将要运行的 SQL。它实际上不会在你的数据库上运行迁移——而是把它打印到屏幕上，让你看到 Django 认为需要哪些 SQL。它有助于检查 Django 将要做什么，或者用于那些要求提供变更 SQL 脚本的数据库管理员。
 
 要查看为上述 `books` 模型创建表的初始迁移的 SQL，运行：
 
@@ -171,7 +171,7 @@ class Migration(migrations.Migration):
     atomic = False
 ```
 
-也可以使用 [`atomic()`](../db/transactions/index.md#django.db.transaction.atomic) 或者在调用 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 时传入 `atomic=True`，在事务内执行迁移的部分内容。更多细节请参见 [非原子迁移](../../howto/writing-migrations/index.md#non-atomic-migrations)。
+也可以使用 [`atomic()`](../db/transactions/index.md#django.db.transaction.atomic) 或者在调用 [`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 时传入 `atomic=True`，在事务内执行迁移的部分内容。更多细节请参见 [非原子迁移](../../howto/writing-migrations/index.md#non-atomic-migrations)。
 
 ## 依赖
 
@@ -226,7 +226,7 @@ Django 在加载迁移文件（作为 Python 模块）时所寻找的，是一�
 
 ### 模型管理器
 
-你可以选择把管理器序列化进迁移，并让它们在 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 操作中可用。这通过在管理器类上定义一个 `use_in_migrations` 属性来实现：
+你可以选择把管理器序列化进迁移，并让它们在 [`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 操作中可用。这通过在管理器类上定义一个 `use_in_migrations` 属性来实现：
 
 ```python
 class MyManager(models.Manager):
@@ -256,15 +256,15 @@ class MyModel(models.Model):
 
 初始迁移通过在迁移类上设置 `initial = True` 类属性来标记。如果找不到 `initial` 类属性，那么如果该迁移是应用中的第一个迁移（即它不依赖同一应用中的任何其他迁移），它就会被视为“初始”迁移。
 
-当使用 [`migrate --fake-initial`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-migrate-fake-initial) 选项时，这些初始迁移会被特殊处理。对于创建了一个或多个表的初始迁移（`CreateModel` 操作），Django 会检查所有这些表是否已在数据库中，如果是，就伪造应用该迁移。同样，对于添加了一个或多个字段的初始迁移（`AddField` 操作），Django 会检查所有相应列是否已在数据库中，如果是，就伪造应用该迁移。没有 `--fake-initial` 时，初始迁移与其他任何迁移没有区别。
+当使用 [`migrate --fake-initial`](../../ref/django-admin/index.md#cmdoption-migrate-fake-initial) 选项时，这些初始迁移会被特殊处理。对于创建了一个或多个表的初始迁移（`CreateModel` 操作），Django 会检查所有这些表是否已在数据库中，如果是，就伪造应用该迁移。同样，对于添加了一个或多个字段的初始迁移（`AddField` 操作），Django 会检查所有相应列是否已在数据库中，如果是，就伪造应用该迁移。没有 `--fake-initial` 时，初始迁移与其他任何迁移没有区别。
 
 ### 历史一致性
 
-如前所述，当两个开发分支合并时，你可能需要手动对迁移做线性化。在编辑迁移依赖时，你可能无意中造成不一致的历史状态：某个迁移已被应用，但它的一些依赖尚未应用。这是依赖关系不正确的强烈信号，因此 Django 会拒绝运行迁移或创建新迁移，直到它被修正。使用多个数据库时，你可以用 [数据库路由器](../db/multi-db/index.md#topics-db-multi-db-routing) 的 [`allow_migrate()`](../db/multi-db/index.md#allow_migrate) 方法来控制 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 检查哪些数据库的一致性历史。
+如前所述，当两个开发分支合并时，你可能需要手动对迁移做线性化。在编辑迁移依赖时，你可能无意中造成不一致的历史状态：某个迁移已被应用，但它的一些依赖尚未应用。这是依赖关系不正确的强烈信号，因此 Django 会拒绝运行迁移或创建新迁移，直到它被修正。使用多个数据库时，你可以用 [数据库路由器](../db/multi-db/index.md#topics-db-multi-db-routing) 的 [`allow_migrate()`](../db/multi-db/index.md#allow_migrate) 方法来控制 [`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations) 检查哪些数据库的一致性历史。
 
 ## 为应用添加迁移
 
-新建的应用已预先配置好接受迁移，因此你只要做一些更改，然后运行 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 就可以添加迁移。
+新建的应用已预先配置好接受迁移，因此你只要做一些更改，然后运行 [`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations) 就可以添加迁移。
 
 如果你的应用已有模型和数据库表，但还没有迁移（例如，你是在之前的 Django 版本上创建它的），你需要通过运行下面的命令把它转换为使用迁移：
 
@@ -274,7 +274,7 @@ $ python manage.py makemigrations your_app_label
 
 这会为你的应用创建一个新的初始迁移。现在运行 `python
 manage.py migrate --fake-initial`，Django 会检测到你有一个初始迁移，*并且*它想要创建的表已经存在，从而把该迁移标记为已应用。（如果不用 [`migrate
---fake-initial`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-migrate-fake-initial) 标志，该命令会报错，因为它想要创建的表已经存在。）
+--fake-initial`](../../ref/django-admin/index.md#cmdoption-migrate-fake-initial) 标志，该命令会报错，因为它想要创建的表已经存在。）
 
 注意这只有在以下两个条件成立时才有效：
 
@@ -283,7 +283,7 @@ manage.py migrate --fake-initial`，Django 会检测到你有一个初始迁移�
 
 ## 反向迁移
 
-通过给 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 传入上一个迁移的编号，可以反向执行迁移。例如，要反向执行迁移 `books.0003`：
+通过给 [`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 传入上一个迁移的编号，可以反向执行迁移。例如，要反向执行迁移 `books.0003`：
 
 **Linux/macOS**
 
@@ -361,7 +361,7 @@ django.db.migrations.exceptions.IrreversibleError: Operation <RunSQL  sql='DROP 
 
 ## 历史模型
 
-当你运行迁移时，Django 是基于存储在迁移文件中的模型历史版本工作的。如果你编写使用 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 操作的 Python 代码，或者你的数据库路由器上有 `allow_migrate` 方法，你**需要使用**这些历史模型版本，而不是直接导入它们。
+当你运行迁移时，Django 是基于存储在迁移文件中的模型历史版本工作的。如果你编写使用 [`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 操作的 Python 代码，或者你的数据库路由器上有 `allow_migrate` 方法，你**需要使用**这些历史模型版本，而不是直接导入它们。
 
 > **警告**
 >
@@ -423,7 +423,7 @@ class IPAddressField(Field):
 
 更改数据的迁移通常被称为“数据迁移”；它们最好写成独立的迁移，与你的结构迁移并存。
 
-Django 无法像对待结构迁移那样自动为你生成数据迁移，但编写它们并不难。Django 中的迁移文件由 [操作](https://docs.djangoproject.com/en/6.1/ref/migration-operations/) 构成，而用于数据迁移的主要操作是 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython)。
+Django 无法像对待结构迁移那样自动为你生成数据迁移，但编写它们并不难。Django 中的迁移文件由 [操作](../../ref/migration-operations/index.md) 构成，而用于数据迁移的主要操作是 [`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython)。
 
 首先，创建一个空迁移文件以便在其上工作（Django 会把文件放到正确的位置，建议一个名称，并为你添加依赖）：
 
@@ -445,7 +445,7 @@ class Migration(migrations.Migration):
     operations = []
 ```
 
-现在，你只需创建一个新函数，并让 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 使用它。[`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 期望参数是一个可调用对象，它接受两个参数——第一个是 [应用注册表](../../ref/applications/index.md)，其中加载了你所有模型的历史版本，以匹配该迁移在历史中所处的位置；第二个是 [SchemaEditor](https://docs.djangoproject.com/en/6.1/ref/schema-editor/)，你可以用它手动实施数据库结构更改（但要注意，这样做可能会让迁移自动检测器困惑）。
+现在，你只需创建一个新函数，并让 [`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 使用它。[`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 期望参数是一个可调用对象，它接受两个参数——第一个是 [应用注册表](../../ref/applications/index.md)，其中加载了你所有模型的历史版本，以匹配该迁移在历史中所处的位置；第二个是 [SchemaEditor](../../ref/schema-editor/index.md)，你可以用它手动实施数据库结构更改（但要注意，这样做可能会让迁移自动检测器困惑）。
 
 让我们写一个迁移，用 `first_name` 和 `last_name` 的组合值填充新的 `name` 字段（我们想通了，意识到并不是每个人都有名和姓）。我们需要做的只是使用历史模型并遍历各行：
 
@@ -472,7 +472,7 @@ class Migration(migrations.Migration):
 
 完成之后，我们就可以像平常一样运行 `python manage.py migrate`，数据迁移会与其他迁移一起就地运行。
 
-你可以给 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 传入第二个可调用对象，用于在向后迁移时执行你想要的任何逻辑。如果省略这个可调用对象，向后迁移会引发异常。
+你可以给 [`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 传入第二个可调用对象，用于在向后迁移时执行你想要的任何逻辑。如果省略这个可调用对象，向后迁移会引发异常。
 
 ### 从其他应用访问模型
 
@@ -496,7 +496,7 @@ class Migration(migrations.Migration):
 
 ### 更高级的迁移
 
-如果你对更高级的迁移操作感兴趣，或者想自己编写，请参阅 [迁移操作参考](https://docs.djangoproject.com/en/6.1/ref/migration-operations/) 以及关于 [编写迁移](../../howto/writing-migrations/index.md) 的“操作指南”。
+如果你对更高级的迁移操作感兴趣，或者想自己编写，请参阅 [迁移操作参考](../../ref/migration-operations/index.md) 以及关于 [编写迁移](../../howto/writing-migrations/index.md) 的“操作指南”。
 
 ## 压缩迁移
 
@@ -504,15 +504,15 @@ class Migration(migrations.Migration):
 
 压缩就是把一组现有的众多迁移缩减成一个（有时是几个）仍然表示相同更改的迁移的行为。
 
-Django 的做法是取出你所有现有的迁移，提取它们的 `Operation`，按顺序全部排列，然后对它们运行一个优化器，试图缩短列表的长度——例如，它知道 [`CreateModel`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.CreateModel) 和 [`DeleteModel`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.DeleteModel) 会相互抵消，也知道 [`AddField`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.AddField) 可以并入 [`CreateModel`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.CreateModel)。
+Django 的做法是取出你所有现有的迁移，提取它们的 `Operation`，按顺序全部排列，然后对它们运行一个优化器，试图缩短列表的长度——例如，它知道 [`CreateModel`](../../ref/migration-operations/index.md#django.db.migrations.operations.CreateModel) 和 [`DeleteModel`](../../ref/migration-operations/index.md#django.db.migrations.operations.DeleteModel) 会相互抵消，也知道 [`AddField`](../../ref/migration-operations/index.md#django.db.migrations.operations.AddField) 可以并入 [`CreateModel`](../../ref/migration-operations/index.md#django.db.migrations.operations.CreateModel)。
 
-一旦操作序列被尽可能地缩减——能缩减多少取决于你的模型之间交织得多紧密，以及你是否有任何 [`RunSQL`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunSQL) 或 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 操作（除非它们被标记为 `elidable`，否则无法通过优化消除）——Django 就会把它写回到一组新的迁移文件中。
+一旦操作序列被尽可能地缩减——能缩减多少取决于你的模型之间交织得多紧密，以及你是否有任何 [`RunSQL`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunSQL) 或 [`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 操作（除非它们被标记为 `elidable`，否则无法通过优化消除）——Django 就会把它写回到一组新的迁移文件中。
 
 这些文件被标记为替换先前被压缩的迁移，因此它们可以与旧的迁移文件共存，Django 会根据你处在历史中的位置智能地在两者之间切换。如果你还在被压缩的那组迁移的半途，它会继续使用它们，直到走到末尾，然后切换到压缩后的历史；而新的安装会使用新的压缩迁移，跳过所有旧迁移。
 
 这使你能够进行压缩，而不会破坏那些尚未完全更新到最新版本的生产系统。推荐的流程是：压缩并保留旧文件，提交并发布，等待所有系统都用新版本升级完毕（或者，如果你是第三方项目，确保你的用户按顺序升级版本而没有跳过任何一个），然后删除旧文件，提交并做第二次发布。
 
-支撑这一切的命令是 [`squashmigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-squashmigrations)——把你想压缩到的应用标签和迁移名称传给它，它就会开始工作：
+支撑这一切的命令是 [`squashmigrations`](../../ref/django-admin/index.md#django-admin-squashmigrations)——把你想压缩到的应用标签和迁移名称传给它，它就会开始工作：
 
 ```bash
 $ ./manage.py squashmigrations myapp 0004
@@ -531,11 +531,11 @@ Created new squashed migration /home/andrew/Programs/DjangoTest/test/migrations/
   you can delete them.
 ```
 
-如果你想设置压缩后迁移的名称而不是使用自动生成的名称，请使用 [`squashmigrations --squashed-name`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-squashmigrations-squashed-name) 选项。
+如果你想设置压缩后迁移的名称而不是使用自动生成的名称，请使用 [`squashmigrations --squashed-name`](../../ref/django-admin/index.md#cmdoption-squashmigrations-squashed-name) 选项。
 
 请注意，Django 中的模型相互依赖可能非常复杂，压缩可能产生无法运行的迁移；要么是优化不当（这种情况下你可以用 `--no-optimize` 再试一次，不过你也应该报告一个问题），要么是出现 `CircularDependencyError`，这种情况下你可以手动解决。
 
-要手动解决 `CircularDependencyError`，请把循环依赖环中的一个 ForeignKey 拆到单独的迁移中，并把它对其他应用的依赖一起移过去。如果你不确定，看看 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 在被要求根据你的模型创建全新迁移时是如何处理这个问题的。在 Django 的未来版本中，[`squashmigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-squashmigrations) 会被更新为自行尝试解决这些错误。
+要手动解决 `CircularDependencyError`，请把循环依赖环中的一个 ForeignKey 拆到单独的迁移中，并把它对其他应用的依赖一起移过去。如果你不确定，看看 [`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations) 在被要求根据你的模型创建全新迁移时是如何处理这个问题的。在 Django 的未来版本中，[`squashmigrations`](../../ref/django-admin/index.md#django-admin-squashmigrations) 会被更新为自行尝试解决这些错误。
 
 压缩迁移之后，你应该把它连同它所替换的迁移一起提交，并把这一更改分发到你应用的所有运行实例，确保它们运行 `migrate` 把更改存入各自的数据库。
 
@@ -551,7 +551,7 @@ Created new squashed migration /home/andrew/Programs/DjangoTest/test/migrations/
 
 > **清理对已删除迁移的引用**
 >
-> 如果你将来可能会重用某个已删除迁移的名称，你应该用 [`migrate --prune`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-migrate-prune) 选项把对它的引用从 Django 的迁移表中移除。
+> 如果你将来可能会重用某个已删除迁移的名称，你应该用 [`migrate --prune`](../../ref/django-admin/index.md#cmdoption-migrate-prune) 选项把对它的引用从 Django 的迁移表中移除。
 
 在 Django 6.0 中更改：
 
@@ -631,7 +631,7 @@ MigrationWriter.register_serializer(Decimal, DecimalSerializer)
 
 Django 会以给定参数实例化你的类的方式写出该值，与它写出 Django 字段引用的方式类似。
 
-为了防止每次运行 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 时都创建新的迁移，你还应该给被装饰的类添加一个 `__eq__()` 方法。Django 的迁移框架会调用这个函数来检测状态之间的变化。
+为了防止每次运行 [`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations) 时都创建新的迁移，你还应该给被装饰的类添加一个 `__eq__()` 方法。Django 的迁移框架会调用这个函数来检测状态之间的变化。
 
 只要你的类构造函数的所有参数本身都是可序列化的，你就可以使用 `django.utils.deconstruct` 中的 `@deconstructible` 类装饰器来添加 `deconstruct()` 方法：
 
@@ -652,13 +652,13 @@ class MyCustomClass:
 
 ## 支持多个 Django 版本
 
-如果你是带有模型的第三方应用的维护者，你可能需要发布支持多个 Django 版本的迁移。在这种情况下，你应始终**用你希望支持的最低 Django 版本**运行 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations)。
+如果你是带有模型的第三方应用的维护者，你可能需要发布支持多个 Django 版本的迁移。在这种情况下，你应始终**用你希望支持的最低 Django 版本**运行 [`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations)。
 
 迁移系统会按照与 Django 其余部分相同的策略保持向后兼容性，因此在 Django X.Y 上生成的迁移文件应能在 Django X.Y+1 上不加修改地运行。不过，迁移系统并不承诺向前兼容。可能会添加新特性，而用更新版本 Django 生成的迁移文件可能无法在旧版本上工作。
 
 > **另请参阅**
 >
-> **[迁移操作参考](https://docs.djangoproject.com/en/6.1/ref/migration-operations/)**
+> **[迁移操作参考](../../ref/migration-operations/index.md)**
 >
 > 涵盖结构操作 API、特殊操作以及编写你自己的操作。
 >

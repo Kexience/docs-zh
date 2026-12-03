@@ -1,22 +1,22 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/sql/
 source_hash: sha256:6370394767f4355e061b8080a5f3979a9bbd5aae2a587c9b84e88b448f905f9a
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
 # 执行原生 SQL 查询
 
-Django 提供了三种执行原生 SQL 查询的方式：你可以用 [`RawSQL`](https://docs.djangoproject.com/en/6.1/ref/models/expressions/#django.db.models.expressions.RawSQL) 把原生 SQL 片段嵌入 ORM 查询中（参见[原生 SQL 片段](#raw-sql-fragments)），用 [`Manager.raw()`](#django.db.models.Manager.raw)[执行原生查询并返回模型实例](#performing-raw-queries)，或者完全绕过模型层[直接执行自定义 SQL](#executing-custom-sql-directly)。
+Django 提供了三种执行原生 SQL 查询的方式：你可以用 [`RawSQL`](../../../ref/models/expressions/index.md#django.db.models.expressions.RawSQL) 把原生 SQL 片段嵌入 ORM 查询中（参见[原生 SQL 片段](#raw-sql-fragments)），用 [`Manager.raw()`](#django.db.models.Manager.raw)[执行原生查询并返回模型实例](#performing-raw-queries)，或者完全绕过模型层[直接执行自定义 SQL](#executing-custom-sql-directly)。
 
 > **使用原生 SQL 之前先探索 ORM！**
 >
 > Django ORM 提供了许多工具，让你无需编写原生 SQL 就能表达查询。例如：
 >
-> - [QuerySet API](https://docs.djangoproject.com/en/6.1/ref/models/querysets/) 非常丰富。
-> - 你可以用许多内置的[数据库函数](https://docs.djangoproject.com/en/6.1/ref/models/database-functions/)来 [`annotate`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.annotate) 和[聚合](../aggregation/index.md)。除此之外，你还可以创建[自定义查询表达式](https://docs.djangoproject.com/en/6.1/ref/models/expressions/)。
+> - [QuerySet API](../../../ref/models/querysets/index.md) 非常丰富。
+> - 你可以用许多内置的[数据库函数](../../../ref/models/database-functions/index.md)来 [`annotate`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.annotate) 和[聚合](../aggregation/index.md)。除此之外，你还可以创建[自定义查询表达式](../../../ref/models/expressions/index.md)。
 >
-> 在使用原生 SQL 之前，请先探索一下 [ORM](../index.md)。可以在[支持渠道](https://docs.djangoproject.com/en/6.1/faq/help/)之一询问 ORM 是否支持你的用例。
+> 在使用原生 SQL 之前，请先探索一下 [ORM](../index.md)。可以在[支持渠道](../../../faq/help/index.md)之一询问 ORM 是否支持你的用例。
 
 > **警告**
 >
@@ -24,7 +24,7 @@ Django 提供了三种执行原生 SQL 查询的方式：你可以用 [`RawSQL`]
 
 ## 原生 SQL 片段
 
-在某些情况下，你可能需要把原生 SQL 片段直接嵌入 ORM 查询中——例如在 [`annotate()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.annotate) 或 [`filter()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.filter) 调用中。跨后端调用数据库函数请使用 [Func() 表达式](https://docs.djangoproject.com/en/6.1/ref/models/expressions/#func-expressions)，而要使用任意参数化的 SQL 片段则请使用 [`RawSQL`](https://docs.djangoproject.com/en/6.1/ref/models/expressions/#django.db.models.expressions.RawSQL)。
+在某些情况下，你可能需要把原生 SQL 片段直接嵌入 ORM 查询中——例如在 [`annotate()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.annotate) 或 [`filter()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.filter) 调用中。跨后端调用数据库函数请使用 [Func() 表达式](../../../ref/models/expressions/index.md#func-expressions)，而要使用任意参数化的 SQL 片段则请使用 [`RawSQL`](../../../ref/models/expressions/index.md#django.db.models.expressions.RawSQL)。
 
 ## 执行原生查询
 
@@ -32,7 +32,7 @@ Django 提供了三种执行原生 SQL 查询的方式：你可以用 [`RawSQL`]
 
 **Manager.raw(*raw_query*, *params=()*, *translations=None*)**
 
-这个方法接受一条原生 SQL 查询，执行它，并返回一个 `django.db.models.query.RawQuerySet` 实例。这个 `RawQuerySet` 实例可以像普通的 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet) 那样被遍历，以提供对象实例。
+这个方法接受一条原生 SQL 查询，执行它，并返回一个 `django.db.models.query.RawQuerySet` 实例。这个 `RawQuerySet` 实例可以像普通的 [`QuerySet`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet) 那样被遍历，以提供对象实例。
 
 用例子来说明最为清楚。假设你有下面这个模型：
 
@@ -61,7 +61,7 @@ Jane Jones
 >
 > 默认情况下，Django 通过把模型的“应用标签”——你在 `manage.py startapp` 中使用的名字——与模型的类名用下划线连接起来，来确定数据库表名。在例子中我们假设 `Person` 模型位于名为 `myapp` 的应用中，因此它的表就是 `myapp_person`。
 >
-> 更多细节请查看 [`db_table`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.db_table) 选项的文档，它还可以让你手动设置数据库表名。
+> 更多细节请查看 [`db_table`](../../../ref/models/options/index.md#django.db.models.Options.db_table) 选项的文档，它还可以让你手动设置数据库表名。
 
 > **警告**
 >
@@ -126,7 +126,7 @@ Jane Jones
 >>> people = Person.objects.raw("SELECT id, first_name FROM myapp_person")
 ```
 
-这个查询返回的 `Person` 对象是延迟加载的模型实例（参见 [`defer()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.defer)）。这意味着查询中省略的字段会按需加载。例如：
+这个查询返回的 `Person` 对象是延迟加载的模型实例（参见 [`defer()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.defer)）。这意味着查询中省略的字段会按需加载。例如：
 
 ```pycon
 >>> for p in Person.objects.raw("SELECT id, first_name FROM myapp_person"):
@@ -141,7 +141,7 @@ Jane Jones
 
 从表面上看，这似乎查询已经取回了名字和姓氏。然而，这个例子实际上发出了 3 次查询。`raw()` 查询只取回了名字——两个姓氏都是在打印时才按需取回的。
 
-只有一个字段不能省略——主键字段。Django 使用主键来标识模型实例，因此它必须始终包含在原生查询中。如果你忘记包含主键，会抛出 [`FieldDoesNotExist`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.FieldDoesNotExist) 异常。
+只有一个字段不能省略——主键字段。Django 使用主键来标识模型实例，因此它必须始终包含在原生查询中。如果你忘记包含主键，会抛出 [`FieldDoesNotExist`](../../../ref/exceptions/index.md#django.core.exceptions.FieldDoesNotExist) 异常。
 
 ### 向 `raw()` 传递参数
 

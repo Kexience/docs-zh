@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/custom-management-commands/
 source_hash: sha256:1bc597db53b615324ae9d4152367c2df9c3aabed3648cc7ea2622f8667901894
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -25,7 +25,7 @@ polls/
     views.py
 ```
 
-在这个例子中，任何在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中包含 `polls` 应用的项目都可以使用 `closepoll` 命令。
+在这个例子中，任何在 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中包含 `polls` 应用的项目都可以使用 `closepoll` 命令。
 
 `_private.py` 模块不会作为管理命令提供。
 
@@ -100,7 +100,7 @@ class Command(BaseCommand):
 
 该选项（在我们的示例中是 `delete`）可在 handle 方法的 options 字典参数中获取。有关 `add_argument` 用法的更多内容，请参阅 [`argparse`](https://docs.python.org/3/library/argparse.html#module-argparse) 的 Python 文档。
 
-除了能够添加自定义命令行选项外，所有[管理命令](https://docs.djangoproject.com/en/6.1/ref/django-admin/)都可以接受一些默认选项，例如 [`--verbosity`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-verbosity) 和 [`--traceback`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-traceback)。
+除了能够添加自定义命令行选项外，所有[管理命令](../../ref/django-admin/index.md)都可以接受一些默认选项，例如 [`--verbosity`](../../ref/django-admin/index.md#cmdoption-verbosity) 和 [`--traceback`](../../ref/django-admin/index.md#cmdoption-traceback)。
 
 ## 管理命令与区域设置
 
@@ -126,11 +126,11 @@ class Command(BaseCommand):
 
 ## 覆盖命令
 
-Django 先注册内置命令，然后按相反顺序在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中搜索命令。在搜索过程中，如果某个命令名与已注册的命令重复，则新发现的命令会覆盖先前的命令。
+Django 先注册内置命令，然后按相反顺序在 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中搜索命令。在搜索过程中，如果某个命令名与已注册的命令重复，则新发现的命令会覆盖先前的命令。
 
-换句话说，要覆盖某个命令，新命令必须具有相同的名称，并且其应用在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中必须位于被覆盖命令的应用之前。
+换句话说，要覆盖某个命令，新命令必须具有相同的名称，并且其应用在 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中必须位于被覆盖命令的应用之前。
 
-被无意覆盖的第三方应用管理命令，可以通过在你的某个项目应用中（在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中排在第三方应用之前）创建一个新命令，并在其中导入被覆盖命令的 `Command`，从而以新名称提供出来。
+被无意覆盖的第三方应用管理命令，可以通过在你的某个项目应用中（在 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中排在第三方应用之前）创建一个新命令，并在其中导入被覆盖命令的 `Command`，从而以新名称提供出来。
 
 ## 命令对象
 
@@ -174,9 +174,9 @@ Django 先注册内置命令，然后按相反顺序在 [`INSTALLED_APPS`](https
 self.stdout.write(self.style.SUCCESS("..."))
 ```
 
-有关如何修改调色板以及可用的样式，请参阅[语法着色](https://docs.djangoproject.com/en/6.1/ref/django-admin/#syntax-coloring)（使用该节所述“角色”的大写版本）。
+有关如何修改调色板以及可用的样式，请参阅[语法着色](../../ref/django-admin/index.md#syntax-coloring)（使用该节所述“角色”的大写版本）。
 
-如果在运行命令时传入 [`--no-color`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-no-color) 选项，所有 `self.style()` 调用都会返回未着色的原始字符串。
+如果在运行命令时传入 [`--no-color`](../../ref/django-admin/index.md#cmdoption-no-color) 选项，所有 `self.style()` 调用都会返回未着色的原始字符串。
 
 **BaseCommand.suppressed_base_arguments**
 
@@ -217,7 +217,7 @@ self.stdout.write(self.style.SUCCESS("..."))
 
 > **在代码中调用管理命令**
 >
-> 不应直接从你的代码中调用 `execute()` 来执行命令。请改用 [`call_command()`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django.core.management.call_command)。
+> 不应直接从你的代码中调用 `execute()` 来执行命令。请改用 [`call_command()`](../../ref/django-admin/index.md#django.core.management.call_command)。
 
 **BaseCommand.handle(**args*, ***options*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/core/management/base.py#L618)**
 
@@ -279,4 +279,4 @@ def get_check_kwargs(self, options):
 
 如果在从命令行控制台执行管理命令期间抛出此异常，它会被捕获并转换为格式良好的错误消息输出到适当的输出流（即 `stderr`）；因此，抛出此异常（附带对错误的合理描述）是表明命令执行过程中出了问题的最佳方式。它接受可选的 `returncode` 参数，用于自定义管理命令通过 [`sys.exit()`](https://docs.python.org/3/library/sys.html#sys.exit) 退出时的退出状态。
 
-如果管理命令是通过 [`call_command()`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django.core.management.call_command) 从代码中调用的，那么需要时由你负责捕获该异常。
+如果管理命令是通过 [`call_command()`](../../ref/django-admin/index.md#django.core.management.call_command) 从代码中调用的，那么需要时由你负责捕获该异常。

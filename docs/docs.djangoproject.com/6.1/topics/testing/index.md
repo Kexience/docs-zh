@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/testing/
 source_hash: sha256:b3870d161f53bce10c8ec1c549e5e50566d7c7b0a3244a006167c479cd4ed56e
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

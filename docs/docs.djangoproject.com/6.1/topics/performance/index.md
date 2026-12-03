@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/performance/
 source_hash: sha256:2dd6ce1c4079439e502ef8f1db5471461ef8bb40088a2311a1454bb73e4c5ee3
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -106,11 +106,11 @@ Django 的 [缓存框架](../cache/index.md) 通过保存动态内容，使其�
 
 不应把实现缓存视为改善写得糟糕、性能低下的代码的替代方案。它是产出高性能代码的最后几步之一，而不是一条捷径。
 
-### [`cached_property`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.functional.cached_property)
+### [`cached_property`](../../ref/utils/index.md#django.utils.functional.cached_property)
 
 经常需要多次调用某个类实例的方法。如果那个函数很昂贵，那么这样做就是浪费。
 
-使用 [`cached_property`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.functional.cached_property) 装饰器可以保存属性返回的值；下次在该实例上调用该函数时，它会返回保存的值而不是重新计算。注意这只对仅以 `self` 作为唯一参数的方法有效，并且它会把该方法变成一个属性。
+使用 [`cached_property`](../../ref/utils/index.md#django.utils.functional.cached_property) 装饰器可以保存属性返回的值；下次在该实例上调用该函数时，它会返回保存的值而不是重新计算。注意这只对仅以 `self` 作为唯一参数的方法有效，并且它会把该方法变成一个属性。
 
 某些 Django 组件也有自己的缓存功能；这些将在下面与那些组件相关的章节中讨论。
 
@@ -130,9 +130,9 @@ Python 提供了许多用于惰性求值的工具，特别是通过 [生成器](
 
 Django 本身相当惰性。一个很好的例子可以在 `QuerySet` 的求值中找到。[查询集是惰性的](../db/queries/index.md#querysets-are-lazy)。因此可以创建一个 `QuerySet`，四处传递并与其他的 `QuerySet` 实例组合，而实际上不会产生任何到数据库中去获取它所描述条目的往返。传递的是 `QuerySet` 对象，而不是那些——最终——会从数据库中被需要的条目集合。
 
-另一方面，[某些操作会强制求值 QuerySet](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#when-querysets-are-evaluated)。避免过早地对 `QuerySet` 求值可以省下一次昂贵且不必要的数据库往返。
+另一方面，[某些操作会强制求值 QuerySet](../../ref/models/querysets/index.md#when-querysets-are-evaluated)。避免过早地对 `QuerySet` 求值可以省下一次昂贵且不必要的数据库往返。
 
-Django 还提供了 [`keep_lazy()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.functional.keep_lazy) 装饰器。这允许一个以惰性参数被调用的函数自身也表现为惰性，只在需要时才求值。这样，那个惰性参数——可能很昂贵——直到确实需要时才会被要求求值。
+Django 还提供了 [`keep_lazy()`](../../ref/utils/index.md#django.utils.functional.keep_lazy) 装饰器。这允许一个以惰性参数被调用的函数自身也表现为惰性，只在需要时才求值。这样，那个惰性参数——可能很昂贵——直到确实需要时才会被要求求值。
 
 ## 数据库
 
@@ -142,7 +142,7 @@ Django 的数据库层提供了各种方式帮助开发者从数据库中获取�
 
 ### 其他与数据库相关的提示
 
-启用 [持久连接](https://docs.djangoproject.com/en/6.1/ref/databases/#persistent-database-connections) 可以加快数据库连接，而连接占用了请求处理时间的相当一部分。
+启用 [持久连接](../../ref/databases/index.md#persistent-database-connections) 可以加快数据库连接，而连接占用了请求处理时间的相当一部分。
 
 例如，这在网络性能有限的虚拟化主机上帮助很大。
 
@@ -150,15 +150,15 @@ Django 的数据库层提供了各种方式帮助开发者从数据库中获取�
 
 ### 中间件
 
-Django 自带一些有助于优化网站性能的 [中间件](https://docs.djangoproject.com/en/6.1/ref/middleware/)。它们包括：
+Django 自带一些有助于优化网站性能的 [中间件](../../ref/middleware/index.md)。它们包括：
 
-#### [`ConditionalGetMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.http.ConditionalGetMiddleware)
+#### [`ConditionalGetMiddleware`](../../ref/middleware/index.md#django.middleware.http.ConditionalGetMiddleware)
 
 为现代浏览器添加支持，可根据 `ETag` 和 `Last-Modified` 响应头有条件地 GET 响应。它还会在需要时计算并设置 ETag。
 
-#### [`GZipMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.gzip.GZipMiddleware)
+#### [`GZipMiddleware`](../../ref/middleware/index.md#django.middleware.gzip.GZipMiddleware)
 
-为所有现代浏览器压缩响应，节省带宽和传输时间。注意 GZipMiddleware 目前被认为存在安全风险，容易受到那些使 TLS/SSL 所提供的保护失效的攻击。更多信息请参见 [`GZipMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.gzip.GZipMiddleware) 中的警告。
+为所有现代浏览器压缩响应，节省带宽和传输时间。注意 GZipMiddleware 目前被认为存在安全风险，容易受到那些使 TLS/SSL 所提供的保护失效的攻击。更多信息请参见 [`GZipMiddleware`](../../ref/middleware/index.md#django.middleware.gzip.GZipMiddleware) 中的警告。
 
 ### 会话
 
@@ -170,11 +170,11 @@ Django 自带一些有助于优化网站性能的 [中间件](https://docs.djang
 
 静态文件按定义就不是动态的，因此是获得优化收益的绝佳目标。
 
-#### [`ManifestStaticFilesStorage`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#django.contrib.staticfiles.storage.ManifestStaticFilesStorage)
+#### [`ManifestStaticFilesStorage`](../../ref/contrib/staticfiles/index.md#django.contrib.staticfiles.storage.ManifestStaticFilesStorage)
 
 通过利用 Web 浏览器的缓存能力，你可以为某个文件在首次下载之后完全消除网络请求。
 
-[`ManifestStaticFilesStorage`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#django.contrib.staticfiles.storage.ManifestStaticFilesStorage) 会给 [静态文件](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/) 的文件名追加一个依赖内容的标记，使浏览器可以安全地长期缓存它们而不会漏掉将来的更改——当文件变化时，标记也会变化，因此浏览器会自动重新加载该资源。
+[`ManifestStaticFilesStorage`](../../ref/contrib/staticfiles/index.md#django.contrib.staticfiles.storage.ManifestStaticFilesStorage) 会给 [静态文件](../../ref/contrib/staticfiles/index.md) 的文件名追加一个依赖内容的标记，使浏览器可以安全地长期缓存它们而不会漏掉将来的更改——当文件变化时，标记也会变化，因此浏览器会自动重新加载该资源。
 
 #### “压缩”（Minification）
 
@@ -189,7 +189,7 @@ Django 自带一些有助于优化网站性能的 [中间件](https://docs.djang
 
 ### 缓存模板加载器
 
-启用 [`缓存模板加载器`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.loaders.cached.Loader) 往往能大幅提升性能，因为它避免了每次需要渲染时都编译每个模板。
+启用 [`缓存模板加载器`](../../ref/templates/api/index.md#django.template.loaders.cached.Loader) 往往能大幅提升性能，因为它避免了每次需要渲染时都编译每个模板。
 
 ## 使用现有软件的不同版本
 

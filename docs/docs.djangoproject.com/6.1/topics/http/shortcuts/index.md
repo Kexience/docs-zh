@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/
 source_hash: sha256:324ae48d8428cfb199c19ceee452826a482dc2e3db6167e4a380b1de52de995a
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -13,9 +13,9 @@ translation_version: 1
 
 **render(*request*, *template_name*, *context=None*, *content_type=None*, *status=None*, *using=None*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/shortcuts.py#L20)**
 
-把给定的模板与给定的上下文字典组合起来，并返回一个包含渲染后文本的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象。
+把给定的模板与给定的上下文字典组合起来，并返回一个包含渲染后文本的 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 对象。
 
-Django 没有提供返回 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse) 的快捷函数，因为 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse) 的构造函数提供了与 [`render()`](#django.shortcuts.render) 同等程度的便利。
+Django 没有提供返回 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse) 的快捷函数，因为 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse) 的构造函数提供了与 [`render()`](#django.shortcuts.render) 同等程度的便利。
 
 ### 必需参数
 
@@ -43,7 +43,7 @@ Django 没有提供返回 [`TemplateResponse`](https://docs.djangoproject.com/en
 
 **`using`**
 
-用于加载模板的模板引擎的 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-NAME)。
+用于加载模板的模板引擎的 [`NAME`](../../../ref/settings/index.md#std-setting-TEMPLATES-NAME)。
 
 ### 示例
 
@@ -81,12 +81,12 @@ def my_view(request):
 
 **redirect(*to*, **args*, *permanent=False*, *preserve_request=False*, *max_length=MAX_URL_REDIRECT_LENGTH*, ***kwargs*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/shortcuts.py#L31)**
 
-根据传入的参数返回指向相应 URL 的 [`HttpResponseRedirect`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseRedirect)。
+根据传入的参数返回指向相应 URL 的 [`HttpResponseRedirect`](../../../ref/request-response/index.md#django.http.HttpResponseRedirect)。
 
 参数可以是：
 
-- 一个模型：将调用该模型的 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url) 函数。
-- 一个视图名称，可能带参数：将使用 [`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 反向解析该名称。
+- 一个模型：将调用该模型的 [`get_absolute_url()`](../../../ref/models/instances/index.md#django.db.models.Model.get_absolute_url) 函数。
+- 一个视图名称，可能带参数：将使用 [`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 反向解析该名称。
 - 一个绝对或相对 URL，它将原样用作重定向位置。
 
 默认情况下，会发出状态码为 302 的临时重定向。如果 `permanent=True`，则发出状态码为 301 的永久重定向。
@@ -110,7 +110,7 @@ Django 6.1 中的变更：
 
 你可以通过多种方式使用 [`redirect()`](#django.shortcuts.redirect) 函数。
 
-1. 传入某个对象；将调用该对象的 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url) 方法来确定重定向 URL：
+1. 传入某个对象；将调用该对象的 [`get_absolute_url()`](../../../ref/models/instances/index.md#django.db.models.Model.get_absolute_url) 方法来确定重定向 URL：
 
    ```python
    from django.shortcuts import redirect
@@ -120,7 +120,7 @@ Django 6.1 中的变更：
        obj = MyModel.objects.get(...)
        return redirect(obj)
    ```
-2. 传入视图名称，并可选地传入一些位置参数或关键字参数；将使用 [`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 方法反向解析该 URL：
+2. 传入视图名称，并可选地传入一些位置参数或关键字参数；将使用 [`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 方法反向解析该 URL：
 
    ```python
    def my_view(request):
@@ -170,15 +170,15 @@ def my_view(request):
 
 通过解析并把给定的 `to` 参数规范化为具体 URL，返回一个 URL 字符串。参数 `to` 可以是：
 
-- 一个实现了 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url) 的对象，此时将调用该方法并返回其结果。
-- 一个视图名称、视图函数或视图类，可能带有通过 `*args` 和 `**kwargs` 传入的参数，此时将使用 [`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 反向解析该视图。
+- 一个实现了 [`get_absolute_url()`](../../../ref/models/instances/index.md#django.db.models.Model.get_absolute_url) 的对象，此时将调用该方法并返回其结果。
+- 一个视图名称、视图函数或视图类，可能带有通过 `*args` 和 `**kwargs` 传入的参数，此时将使用 [`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 反向解析该视图。
 - 一个 URL 字符串，它将原样返回。
 
 该函数由 [`redirect()`](#django.shortcuts.redirect) 快捷函数在内部使用，用于确定重定向位置的目标 URL。
 
 ### 示例
 
-1. 为一个定义了 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url) 的模型解析 URL：
+1. 为一个定义了 [`get_absolute_url()`](../../../ref/models/instances/index.md#django.db.models.Model.get_absolute_url) 的模型解析 URL：
 
    **models.py**
 
@@ -232,17 +232,17 @@ def my_view(request):
 
 *异步版本*：`aget_object_or_404()`
 
-在给定的模型管理器上调用 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get)，但它抛出的是 [`Http404`](../views/index.md#django.http.Http404)，而不是模型的 [`DoesNotExist`](https://docs.djangoproject.com/en/6.1/ref/models/class/#django.db.models.Model.DoesNotExist) 异常。
+在给定的模型管理器上调用 [`get()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.get)，但它抛出的是 [`Http404`](../views/index.md#django.http.Http404)，而不是模型的 [`DoesNotExist`](../../../ref/models/class/index.md#django.db.models.Model.DoesNotExist) 异常。
 
 ### 参数
 
 **`klass`**
 
-要从中获取对象的 [`Model`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model) 类、[`Manager`](../../db/managers/index.md#django.db.models.Manager) 或 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet) 实例。
+要从中获取对象的 [`Model`](../../../ref/models/instances/index.md#django.db.models.Model) 类、[`Manager`](../../db/managers/index.md#django.db.models.Manager) 或 [`QuerySet`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet) 实例。
 
 **`*args`**
 
-[Q() 对象](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#q-objects)。
+[Q() 对象](../../../ref/models/querysets/index.md#q-objects)。
 
 **`**kwargs`**
 
@@ -271,7 +271,7 @@ def my_view(request):
         raise Http404("No MyModel matches the given query.")
 ```
 
-最常见的用例是像上面那样传入一个 [`Model`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model)。不过，你也可以传入一个 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet) 实例：
+最常见的用例是像上面那样传入一个 [`Model`](../../../ref/models/instances/index.md#django.db.models.Model)。不过，你也可以传入一个 [`QuerySet`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet) 实例：
 
 ```python
 queryset = Book.objects.filter(title__startswith="M")
@@ -292,14 +292,14 @@ get_object_or_404(Book, title__startswith="M", pk=1)
 get_object_or_404(Book.dahl_objects, title="Matilda")
 ```
 
-你还可以使用[关联管理器](https://docs.djangoproject.com/en/6.1/ref/models/relations/#django.db.models.fields.related.RelatedManager)：
+你还可以使用[关联管理器](../../../ref/models/relations/index.md#django.db.models.fields.related.RelatedManager)：
 
 ```python
 author = Author.objects.get(name="Roald Dahl")
 get_object_or_404(author.book_set, title="Matilda")
 ```
 
-注意：与 `get()` 一样，如果找到多于一个对象，将抛出 [`MultipleObjectsReturned`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.MultipleObjectsReturned) 异常。
+注意：与 `get()` 一样，如果找到多于一个对象，将抛出 [`MultipleObjectsReturned`](../../../ref/exceptions/index.md#django.core.exceptions.MultipleObjectsReturned) 异常。
 
 ## `get_list_or_404()`
 
@@ -309,17 +309,17 @@ get_object_or_404(author.book_set, title="Matilda")
 
 *异步版本*：`aget_list_or_404()`
 
-返回在给定模型管理器上调用 [`filter()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.filter) 后转换为列表的结果；如果结果列表为空，则抛出 [`Http404`](../views/index.md#django.http.Http404)。
+返回在给定模型管理器上调用 [`filter()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.filter) 后转换为列表的结果；如果结果列表为空，则抛出 [`Http404`](../views/index.md#django.http.Http404)。
 
 ### 参数
 
 **`klass`**
 
-要从中获取列表的 [`Model`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model)、[`Manager`](../../db/managers/index.md#django.db.models.Manager) 或 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet) 实例。
+要从中获取列表的 [`Model`](../../../ref/models/instances/index.md#django.db.models.Model)、[`Manager`](../../db/managers/index.md#django.db.models.Manager) 或 [`QuerySet`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet) 实例。
 
 **`*args`**
 
-[Q() 对象](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#q-objects)。
+[Q() 对象](../../../ref/models/querysets/index.md#q-objects)。
 
 **`**kwargs`**
 

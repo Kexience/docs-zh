@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/conditional-view-processing/
 source_hash: sha256:16c9011997cd2def89f42fe9e9c3b13745f0dacaca6acf70218397a76a5a28fb
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -9,7 +9,7 @@ translation_version: 1
 
 HTTP 客户端可以发送若干标头，告知服务器它已经见过的资源副本。这通常用于获取网页（使用 HTTP `GET` 请求）时，避免把客户端已经取得的数据重新发送一遍。不过，同样的标头也适用于所有 HTTP 方法（`POST`、`PUT`、`DELETE` 等）。
 
-对于视图返回的每个页面（响应），Django 可能会提供两个 HTTP 标头：`ETag` 标头和 `Last-Modified` 标头。这两个标头在 HTTP 响应中是可选的。它们可以由你的视图函数设置，也可以依赖 [`ConditionalGetMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.http.ConditionalGetMiddleware) 中间件来设置 `ETag` 标头。
+对于视图返回的每个页面（响应），Django 可能会提供两个 HTTP 标头：`ETag` 标头和 `Last-Modified` 标头。这两个标头在 HTTP 响应中是可选的。它们可以由你的视图函数设置，也可以依赖 [`ConditionalGetMiddleware`](../../ref/middleware/index.md#django.middleware.http.ConditionalGetMiddleware) 中间件来设置 `ETag` 标头。
 
 当客户端下次请求同一资源时，它可能会附带 [**If-Modified-Since**](https://datatracker.ietf.org/doc/html/rfc9110.html#section-13.1.3) 或 [**If-Unmodified-Since**](https://datatracker.ietf.org/doc/html/rfc9110.html#section-13.1.4) 这样的标头，其中包含它上次收到的最后修改时间；或者附带 [**If-Match**](https://datatracker.ietf.org/doc/html/rfc9110.html#section-13.1.1) 或 [**If-None-Match**](https://datatracker.ietf.org/doc/html/rfc9110.html#section-13.1.2)，其中包含它上次收到的 `ETag`。如果页面的当前版本与客户端发送的 `ETag` 匹配，或者资源未被修改，就可以返回 304 状态码，而不是完整响应，告诉客户端没有任何变化。视标头而定，如果页面已被修改或与客户端发送的 `ETag` 不匹配，可能会返回 412 状态码（前置条件失败）。
 
@@ -126,7 +126,7 @@ def my_view(request): ...
 
 ## 与中间件条件处理的比较
 
-Django 通过 [`django.middleware.http.ConditionalGetMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.http.ConditionalGetMiddleware) 提供条件 `GET` 处理。虽然它适用于许多场景，但该中间件在高级用法上有局限：
+Django 通过 [`django.middleware.http.ConditionalGetMiddleware`](../../ref/middleware/index.md#django.middleware.http.ConditionalGetMiddleware) 提供条件 `GET` 处理。虽然它适用于许多场景，但该中间件在高级用法上有局限：
 
 - 它被全局应用于项目中的所有视图。
 - 它并不能免去你生成响应的工作，而生成响应可能很昂贵。

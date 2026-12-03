@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/composite-primary-key/
 source_hash: sha256:23c31466ec265e979446d90089b99c34a3cf3387c4512dbd47f1c61d0785e148
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 大多数情况下，单个主键就足够了。但在数据库设计中，有时需要定义一个由多个字段组成的主键。
 
-要使用复合主键，在定义模型时将 `pk` 属性设置为 [`CompositePrimaryKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CompositePrimaryKey)：
+要使用复合主键，在定义模型时将 `pk` 属性设置为 [`CompositePrimaryKey`](../../ref/models/fields/index.md#django.db.models.CompositePrimaryKey)：
 
 ```python
 class Product(models.Model):
@@ -39,7 +39,7 @@ class OrderLineItem(models.Model):
 (1, "A755H")
 ```
 
-你可以将 `tuple` 赋值给 [`pk`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.pk) 属性。这样会设置相关联的字段值：
+你可以将 `tuple` 赋值给 [`pk`](../../ref/models/instances/index.md#django.db.models.Model.pk) 属性。这样会设置相关联的字段值：
 
 ```pycon
 >>> item = OrderLineItem(pk=(2, "B142C"))
@@ -72,11 +72,11 @@ Django 不支持在表创建之后迁移到复合主键，也不支持从复合�
 
 为避免出错，建议使用 `--fake` 应用此类迁移。
 
-另一种方式是使用 [`SeparateDatabaseAndState`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.SeparateDatabaseAndState)，在单个操作中同时执行后端专属迁移和 Django 生成的迁移。
+另一种方式是使用 [`SeparateDatabaseAndState`](../../ref/migration-operations/index.md#django.db.migrations.operations.SeparateDatabaseAndState)，在单个操作中同时执行后端专属迁移和 Django 生成的迁移。
 
 ## 复合主键与关系
 
-[关系字段](https://docs.djangoproject.com/en/6.1/ref/models/fields/#relationship-fields)，包括[通用关系](../../ref/contrib/contenttypes/index.md#generic-relations)，都不支持复合主键。
+[关系字段](../../ref/models/fields/index.md#relationship-fields)，包括[通用关系](../../ref/contrib/contenttypes/index.md#generic-relations)，都不支持复合主键。
 
 例如，给定 `OrderLineItem` 模型，以下写法不受支持：
 
@@ -140,21 +140,21 @@ class OrderLineItemForm(forms.ModelForm):
 <OrderLineItemForm bound=False, valid=Unknown, fields=(product;order;quantity)>
 ```
 
-将复合主键字段 `pk` 设为表单字段会引发未知字段 [`FieldError`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.FieldError)。
+将复合主键字段 `pk` 设为表单字段会引发未知字段 [`FieldError`](../../ref/exceptions/index.md#django.core.exceptions.FieldError)。
 
 > **主键字段是只读的**
 >
-> 如果你更改已有对象上主键的值然后再保存，除了旧对象之外还会创建一个新对象（参见 [`Field.primary_key`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.primary_key)）。
+> 如果你更改已有对象上主键的值然后再保存，除了旧对象之外还会创建一个新对象（参见 [`Field.primary_key`](../../ref/models/fields/index.md#django.db.models.Field.primary_key)）。
 >
-> 复合主键同样如此。因此，你可能希望把所有主键字段的 [`Field.editable`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.editable) 设为 `False`，以便将它们从 ModelForm 中排除。
+> 复合主键同样如此。因此，你可能希望把所有主键字段的 [`Field.editable`](../../ref/models/fields/index.md#django.db.models.Field.editable) 设为 `False`，以便将它们从 ModelForm 中排除。
 
 ## 模型校验中的复合主键
 
-由于 `pk` 只是一个虚拟字段，在 [`Model.clean_fields()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.clean_fields) 的 `exclude` 参数中包含 `pk` 字段名没有任何效果。要将复合主键字段从[模型校验](https://docs.djangoproject.com/en/6.1/ref/models/instances/#validating-objects)中排除，需要逐个指定每个字段。[`Model.validate_unique()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.validate_unique) 仍然可以用 `exclude={"pk"}` 调用，以跳过唯一性检查。
+由于 `pk` 只是一个虚拟字段，在 [`Model.clean_fields()`](../../ref/models/instances/index.md#django.db.models.Model.clean_fields) 的 `exclude` 参数中包含 `pk` 字段名没有任何效果。要将复合主键字段从[模型校验](../../ref/models/instances/index.md#validating-objects)中排除，需要逐个指定每个字段。[`Model.validate_unique()`](../../ref/models/instances/index.md#django.db.models.Model.validate_unique) 仍然可以用 `exclude={"pk"}` 调用，以跳过唯一性检查。
 
 ## 构建支持复合主键的应用
 
-在引入复合主键之前，可以通过内省模型各字段的 [`primary_key`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.primary_key) 属性，取得构成模型主键的那个字段：
+在引入复合主键之前，可以通过内省模型各字段的 [`primary_key`](../../ref/models/fields/index.md#django.db.models.Field.primary_key) 属性，取得构成模型主键的那个字段：
 
 ```pycon
 >>> pk_field = None
@@ -167,7 +167,7 @@ class OrderLineItemForm(forms.ModelForm):
 <django.db.models.fields.AutoField: id>
 ```
 
-既然主键可以由多个字段组成，[`primary_key`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.primary_key) 属性就不再能用来标识主键成员了，因为为了维持"每个模型至多有一个字段将该属性设为 `True`"这一不变式，它会被设置为 `False`：
+既然主键可以由多个字段组成，[`primary_key`](../../ref/models/fields/index.md#django.db.models.Field.primary_key) 属性就不再能用来标识主键成员了，因为为了维持"每个模型至多有一个字段将该属性设为 `True`"这一不变式，它会被设置为 `False`：
 
 ```pycon
 >>> pk_fields = []
@@ -179,7 +179,7 @@ class OrderLineItemForm(forms.ModelForm):
 []
 ```
 
-为了编写能正确处理复合主键的应用代码，应改用 [`_meta.pk_fields`](https://docs.djangoproject.com/en/6.1/ref/models/meta/#django.db.models.options.Options.pk_fields) 属性：
+为了编写能正确处理复合主键的应用代码，应改用 [`_meta.pk_fields`](../../ref/models/meta/index.md#django.db.models.options.Options.pk_fields) 属性：
 
 ```pycon
 >>> Product._meta.pk_fields

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-date-based/
 source_hash: sha256:03c2c08f07d69664c66616864d27144f64bb6f42e8b75c481a56f6512a74f659
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -9,7 +9,7 @@ translation_version: 1
 
 > **说明**
 >
-> 这些 mixin 中所有的日期格式化属性都使用 [`strftime()`](https://docs.python.org/3/library/time.html#time.strftime) 格式字符。不要尝试使用 [`now`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-now) 模板标签的格式字符，因为它们不兼容。
+> 这些 mixin 中所有的日期格式化属性都使用 [`strftime()`](https://docs.python.org/3/library/time.html#time.strftime) 格式字符。不要尝试使用 [`now`](../../templates/builtins/index.md#std-templatetag-now) 模板标签的格式字符，因为它们不兼容。
 
 ## `YearMixin`
 
@@ -234,4 +234,4 @@ translation_version: 1
 
 **get_date_list(*queryset*, *date_type=None*, *ordering='ASC'*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/generic/dates.py#L368)**
 
-返回 `queryset` 中有条目的、类型为 `date_type` 的日期列表。例如，`get_date_list(qs, 'year')` 将返回 `qs` 中有条目的年份列表。如果没有提供 `date_type`，则使用 [`get_date_list_period()`](#django.views.generic.dates.BaseDateListView.get_date_list_period) 的结果。`date_type` 和 `ordering` 会被传给 [`QuerySet.dates()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.dates)。
+返回 `queryset` 中有条目的、类型为 `date_type` 的日期列表。例如，`get_date_list(qs, 'year')` 将返回 `qs` 中有条目的年份列表。如果没有提供 `date_type`，则使用 [`get_date_list_period()`](#django.views.generic.dates.BaseDateListView.get_date_list_period) 的结果。`date_type` 和 `ordering` 会被传给 [`QuerySet.dates()`](../../models/querysets/index.md#django.db.models.query.QuerySet.dates)。

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial07/
 source_hash: sha256:38295738d473a0b6aca11759e8eaeb9d7f5a88855bddbfa3ce845567dd8011b7
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 > **在哪里寻求帮助：**
 >
-> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](https://docs.djangoproject.com/en/6.1/faq/help/)一节。
+> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](../../faq/help/index.md)一节。
 
 ## 定制管理后台表单
 
@@ -58,7 +58,7 @@ class QuestionAdmin(admin.ModelAdmin):
 admin.site.register(Question, QuestionAdmin)
 ```
 
-[`fieldsets`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.fieldsets) 中每个元组的第一个元素是字段组的标题。现在我们的表单长这样：
+[`fieldsets`](../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.fieldsets) 中每个元组的第一个元素是字段组的标题。现在我们的表单长这样：
 
 ![表单现在有了字段组](https://docs.djangoproject.com/en/6.1/_images/admin08t.png)
 
@@ -85,7 +85,7 @@ admin.site.register(Choice)
 
 ![Choice 管理页面](https://docs.djangoproject.com/en/6.1/_images/admin09.png)
 
-在这个表单里，“Question”字段是一个下拉框，包含数据库中的每一个问题。Django 知道 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey) 在管理后台中应该表示为一个 `<select>` 下拉框。在我们的例子里，目前只有一个问题。
+在这个表单里，“Question”字段是一个下拉框，包含数据库中的每一个问题。Django 知道 [`ForeignKey`](../../ref/models/fields/index.md#django.db.models.ForeignKey) 在管理后台中应该表示为一个 `<select>` 下拉框。在我们的例子里，目前只有一个问题。
 
 另外注意“Question”字段右边的“Add another question”按钮（显示为加号）。每个 `ForeignKey` 关系都免费享有这个按钮。点击这个按钮，会弹出一个带“Add question”表单的窗口。如果你在那个窗口中添加一个问题并点击“Save”，Django 会把它保存到数据库，并动态地把它添加为你眼前这个“Add choice”表单中已选中的选项。
 
@@ -148,7 +148,7 @@ class ChoiceInline(admin.TabularInline): ...
 
 ![投票应用修改列表页面](https://docs.djangoproject.com/en/6.1/_images/admin04t.png)
 
-默认情况下，Django 显示每个对象的 `str()`。但有时候如果能显示单独的字段会更有帮助。为此，使用 [`list_display`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.list_display) 管理选项，它是一个字段名列表，这些字段会以列的形式显示在该对象的修改列表页面上：
+默认情况下，Django 显示每个对象的 `str()`。但有时候如果能显示单独的字段会更有帮助。为此，使用 [`list_display`](../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.list_display) 管理选项，它是一个字段名列表，这些字段会以列的形式显示在该对象的修改列表页面上：
 
 **polls/admin.py**
 
@@ -174,7 +174,7 @@ class QuestionAdmin(admin.ModelAdmin):
 
 你可以点击列标题按这些值排序——但 `was_published_recently` 这个标题除外，因为不支持按任意方法的输出排序。另外注意，`was_published_recently` 的列标题默认就是方法名（下划线替换成空格），而且每行包含输出的字符串表示。
 
-你可以给那个方法加上 [`display()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.display) 装饰器来改进它（需要扩展[教程 2](../tutorial02/index.md)里创建的 `polls/models.py` 文件），如下所示：
+你可以给那个方法加上 [`display()`](../../ref/contrib/admin/index.md#django.contrib.admin.display) 装饰器来改进它（需要扩展[教程 2](../tutorial02/index.md)里创建的 `polls/models.py` 文件），如下所示：
 
 **polls/models.py**
 
@@ -193,9 +193,9 @@ class Question(models.Model):
         return now - datetime.timedelta(days=1) <= self.pub_date <= now
 ```
 
-关于通过装饰器可配置的各项属性，更多信息见 [`list_display`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.list_display)。
+关于通过装饰器可配置的各项属性，更多信息见 [`list_display`](../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.list_display)。
 
-再次编辑 `polls/admin.py` 文件，为 `Question` 修改列表页面加一项改进：用 [`list_filter`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.list_filter) 添加过滤器。在 `QuestionAdmin` 中加入下面这行：
+再次编辑 `polls/admin.py` 文件，为 `Question` 修改列表页面加一项改进：用 [`list_filter`](../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.list_filter) 添加过滤器。在 `QuestionAdmin` 中加入下面这行：
 
 ```python
 list_filter = ["pub_date"]
@@ -205,7 +205,7 @@ list_filter = ["pub_date"]
 
 ![更新后的投票应用修改列表页面](https://docs.djangoproject.com/en/6.1/_images/admin13t.png)
 
-显示哪种过滤器取决于你所筛选的字段类型。因为 `pub_date` 是 [`DateTimeField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateTimeField)，Django 知道要给出合适的筛选选项：“Any date”、“Today”、“Past 7 days”、“This month”、“This year”。
+显示哪种过滤器取决于你所筛选的字段类型。因为 `pub_date` 是 [`DateTimeField`](../../ref/models/fields/index.md#django.db.models.DateTimeField)，Django 知道要给出合适的筛选选项：“Any date”、“Today”、“Past 7 days”、“This month”、“This year”。
 
 一切都很顺利。再加点搜索功能：
 
@@ -219,7 +219,7 @@ search_fields = ["question_text"]
 
 > **参见**
 >
-> 下列 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 选项可以进一步定制修改列表：[`list_per_page`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.list_per_page)、[`search_fields`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.search_fields)、[`date_hierarchy`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.date_hierarchy) 和 [`list_display`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.list_display)。
+> 下列 [`ModelAdmin`](../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin) 选项可以进一步定制修改列表：[`list_per_page`](../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.list_per_page)、[`search_fields`](../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.search_fields)、[`date_hierarchy`](../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.date_hierarchy) 和 [`list_display`](../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.list_display)。
 
 ## 定制管理后台的外观
 
@@ -231,7 +231,7 @@ search_fields = ["question_text"]
 
 在 `djangotutorial` 目录里创建一个 `templates` 目录。模板可以放在文件系统上 Django 能访问的任何位置。（Django 以你的服务器所使用的用户身份运行。）不过，把模板放在项目里是一个值得遵循的好惯例。
 
-打开你的配置文件（记得是 `mysite/settings.py`），在 [`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 配置里加一个 [`DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-DIRS) 选项：
+打开你的配置文件（记得是 `mysite/settings.py`），在 [`TEMPLATES`](../../ref/settings/index.md#std-setting-TEMPLATES) 配置里加一个 [`DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-DIRS) 选项：
 
 **mysite/settings.py**
 
@@ -252,7 +252,7 @@ TEMPLATES = [
 ]
 ```
 
-[`DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-DIRS) 是一个文件系统目录列表，加载 Django 模板时会检查这些目录；它是一个搜索路径。
+[`DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-DIRS) 是一个文件系统目录列表，加载 Django 模板时会检查这些目录；它是一个搜索路径。
 
 > **组织模板**
 >
@@ -287,7 +287,7 @@ TEMPLATES = [
 {% endblock %}
 ```
 
-我们用这种方式来教你如何覆盖模板。在实际项目中，你多半会用 [`django.contrib.admin.AdminSite.site_header`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.AdminSite.site_header) 属性来更轻松地完成这个特定的定制。
+我们用这种方式来教你如何覆盖模板。在实际项目中，你多半会用 [`django.contrib.admin.AdminSite.site_header`](../../ref/contrib/admin/index.md#django.contrib.admin.AdminSite.site_header) 属性来更轻松地完成这个特定的定制。
 
 这个模板文件里有很多像 `{% block branding %}` 和 `{{ title }}` 这样的文本。`{%` 和 `{{` 标签是 Django 模板语言的一部分。当 Django 渲染 `admin/base_site.html` 时，这个模板语言会被求值，从而生成最终的 HTML 页面，正如我们在[教程 3](../tutorial03/index.md)中看到的那样。
 
@@ -295,7 +295,7 @@ TEMPLATES = [
 
 ### 定制*应用*的模板
 
-细心的读者会问：但如果 [`DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-DIRS) 默认是空的，Django 又是怎么找到默认管理模板的呢？答案是：由于 [`APP_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-APP_DIRS) 被设为 `True`，Django 会自动在每个应用包里查找 `templates/` 子目录，作为后备（别忘了 `django.contrib.admin` 也是一个应用）。
+细心的读者会问：但如果 [`DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-DIRS) 默认是空的，Django 又是怎么找到默认管理模板的呢？答案是：由于 [`APP_DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-APP_DIRS) 被设为 `True`，Django 会自动在每个应用包里查找 `templates/` 子目录，作为后备（别忘了 `django.contrib.admin` 也是一个应用）。
 
 我们的投票应用不是很复杂，不需要自定义管理模板。但如果它变得更复杂，并且为了某些功能需要修改 Django 的标准管理模板，那么修改*应用*的模板，而不是*项目*的模板，会更合理。这样，你就可以把投票应用放进任何新项目，并确信它能找到自己需要的自定义模板。
 
@@ -305,7 +305,7 @@ TEMPLATES = [
 
 类似地，你可能想定制 Django 管理后台首页的外观。
 
-默认情况下，它会按字母顺序显示 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中所有已在 admin 应用中注册的应用。你可能想对布局做些大的改动。毕竟，首页大概是管理后台中最重要的页面，它应该易于使用。
+默认情况下，它会按字母顺序显示 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中所有已在 admin 应用中注册的应用。你可能想对布局做些大的改动。毕竟，首页大概是管理后台中最重要的页面，它应该易于使用。
 
 要定制的模板是 `admin/index.html`。（做法与上一节中的 `admin/base_site.html` 相同——把它从默认目录复制到你的自定义模板目录。）编辑这个文件，你会看到它使用了一个名为 `app_list` 的模板变量。该变量包含每一个已安装的 Django 应用。你可以不用它，而是以你认为最好的方式硬编码指向特定对象管理页面的链接。
 

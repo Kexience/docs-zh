@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-single-object/
 source_hash: sha256:7b0eb75b7682ca5d062bdc8031bf475672f354477ecee34fdae9d39c05a32118
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -27,7 +27,7 @@ Foo.objects.all()`，其中 `objects` 代表 `Foo` 的[默认管理器](../../..
 
 > **警告**
 >
-> `queryset` 是一个值可变（*mutable*）的类属性，因此直接使用它时必须小心。使用之前，请调用它的 [`all()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.all) 方法，或者用 [`get_queryset()`](#django.views.generic.detail.SingleObjectMixin.get_queryset) 获取它，后者会在后台处理克隆。
+> `queryset` 是一个值可变（*mutable*）的类属性，因此直接使用它时必须小心。使用之前，请调用它的 [`all()`](../../models/querysets/index.md#django.db.models.query.QuerySet.all) 方法，或者用 [`get_queryset()`](#django.views.generic.detail.SingleObjectMixin.get_queryset) 获取它，后者会在后台处理克隆。
 
 **slug_field**
 
@@ -59,7 +59,7 @@ URLConf 中包含主键的关键字参数的名称。默认情况下，`pk_url_k
 
 **get_queryset()**
 
-返回用于取出该视图要显示的对象的查询集。默认情况下，如果设置了 [`queryset`](#django.views.generic.detail.SingleObjectMixin.queryset) 属性，[`get_queryset()`](#django.views.generic.detail.SingleObjectMixin.get_queryset) 返回该属性的值；否则它通过调用 [`model`](#django.views.generic.detail.SingleObjectMixin.model) 属性默认管理器的 `all()` 方法来构造一个 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet)。
+返回用于取出该视图要显示的对象的查询集。默认情况下，如果设置了 [`queryset`](#django.views.generic.detail.SingleObjectMixin.queryset) 属性，[`get_queryset()`](#django.views.generic.detail.SingleObjectMixin.get_queryset) 返回该属性的值；否则它通过调用 [`model`](#django.views.generic.detail.SingleObjectMixin.model) 属性默认管理器的 `all()` 方法来构造一个 [`QuerySet`](../../models/querysets/index.md#django.db.models.query.QuerySet)。
 
 **get_context_object_name(*obj*)**
 
@@ -78,7 +78,7 @@ URLConf 中包含主键的关键字参数的名称。默认情况下，`pk_url_k
 
 > **上下文变量会覆盖模板上下文处理器提供的值**
 >
-> 来自 [`get_context_data()`](#django.views.generic.detail.SingleObjectMixin.get_context_data) 的任何变量都优先于来自[上下文处理器](https://docs.djangoproject.com/en/6.1/ref/templates/api/#subclassing-context-requestcontext)的上下文变量。例如，如果你的视图把 [`model`](#django.views.generic.detail.SingleObjectMixin.model) 属性设为 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User)，默认的上下文对象名 `user` 会覆盖来自 [`django.contrib.auth.context_processors.auth()`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.contrib.auth.context_processors.auth) 上下文处理器的 `user` 变量。请使用 [`get_context_object_name()`](#django.views.generic.detail.SingleObjectMixin.get_context_object_name) 避免冲突。
+> 来自 [`get_context_data()`](#django.views.generic.detail.SingleObjectMixin.get_context_data) 的任何变量都优先于来自[上下文处理器](../../templates/api/index.md#subclassing-context-requestcontext)的上下文变量。例如，如果你的视图把 [`model`](#django.views.generic.detail.SingleObjectMixin.model) 属性设为 [`User`](../../contrib/auth/index.md#django.contrib.auth.models.User)，默认的上下文对象名 `user` 会覆盖来自 [`django.contrib.auth.context_processors.auth()`](../../templates/api/index.md#django.contrib.auth.context_processors.auth) 上下文处理器的 `user` 变量。请使用 [`get_context_object_name()`](#django.views.generic.detail.SingleObjectMixin.get_context_object_name) 避免冲突。
 
 **get_slug_field()**
 

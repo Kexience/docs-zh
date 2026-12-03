@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/cache/
 source_hash: sha256:8611942c5ce301b3e7d01322fb31eff68b172e325092ebe3bccbd5df570d4c5c
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -31,13 +31,13 @@ Django 同样能与“下游”缓存良好配合，例如 [Squid](http://www.sq
 
 > **参见**
 >
-> [缓存框架的设计哲学](https://docs.djangoproject.com/en/6.1/misc/design-philosophies/#cache-design-philosophy) 解释了该框架的若干设计决策。
+> [缓存框架的设计哲学](../../misc/design-philosophies/index.md#cache-design-philosophy) 解释了该框架的若干设计决策。
 
 ## 配置缓存
 
 缓存系统需要少量配置。也就是说，你必须告诉它缓存数据应该存放在哪里——数据库里、文件系统上，还是直接放在内存中。这是一个会影响缓存性能的重要决定；没错，有些缓存类型比其他类型更快。
 
-你的缓存首选项写在配置文件的 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置项里。下面解释 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 的所有可用取值。
+你的缓存首选项写在配置文件的 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 配置项里。下面解释 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 的所有可用取值。
 
 ### Memcached
 
@@ -49,8 +49,8 @@ Memcached 以守护进程方式运行，并被分配一定数量的内存。它�
 
 要在 Django 中使用 Memcached：
 
-- 把 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-BACKEND) 设为 `django.core.cache.backends.memcached.PyMemcacheCache` 或 `django.core.cache.backends.memcached.PyLibMCCache`（取决于你选的 memcached 绑定库）
-- 把 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION) 设为 `ip:port` 形式的值，其中 `ip` 是 Memcached 守护进程的 IP 地址，`port` 是 Memcached 运行的端口；或者设为 `unix:path` 形式的值，其中 `path` 是 Memcached 的 Unix socket 文件路径。
+- 把 [`BACKEND`](../../ref/settings/index.md#std-setting-CACHES-BACKEND) 设为 `django.core.cache.backends.memcached.PyMemcacheCache` 或 `django.core.cache.backends.memcached.PyLibMCCache`（取决于你选的 memcached 绑定库）
+- 把 [`LOCATION`](../../ref/settings/index.md#std-setting-CACHES-LOCATION) 设为 `ip:port` 形式的值，其中 `ip` 是 Memcached 守护进程的 IP 地址，`port` 是 Memcached 运行的端口；或者设为 `unix:path` 形式的值，其中 `path` 是 Memcached 的 Unix socket 文件路径。
 
 在这个例子中，Memcached 运行在 localhost（127.0.0.1）的 11211 端口，使用 `pymemcache` 绑定：
 
@@ -74,7 +74,7 @@ CACHES = {
 }
 ```
 
-Memcached 的一个出色特性是可以在多台服务器之间共享缓存。这意味着你可以在多台机器上运行 Memcached 守护进程，而程序会把这一组机器当作*单个*缓存，无需在每台机器上复制缓存值。要利用这一特性，请把所有服务器地址都写进 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION)，可以用分号或逗号分隔的字符串，也可以用列表。
+Memcached 的一个出色特性是可以在多台服务器之间共享缓存。这意味着你可以在多台机器上运行 Memcached 守护进程，而程序会把这一组机器当作*单个*缓存，无需在每台机器上复制缓存值。要利用这一特性，请把所有服务器地址都写进 [`LOCATION`](../../ref/settings/index.md#std-setting-CACHES-LOCATION)，可以用分号或逗号分隔的字符串，也可以用列表。
 
 在这个例子中，缓存在 IP 地址 172.19.26.240 和 172.19.26.242 上运行的 Memcached 实例之间共享，两者都使用 11211 端口：
 
@@ -105,7 +105,7 @@ CACHES = {
 }
 ```
 
-默认情况下，`PyMemcacheCache` 后端会设置以下选项（你可以在 [`OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-OPTIONS) 中覆盖它们）：
+默认情况下，`PyMemcacheCache` 后端会设置以下选项（你可以在 [`OPTIONS`](../../ref/settings/index.md#std-setting-CACHES-OPTIONS) 中覆盖它们）：
 
 ```python
 "OPTIONS": {
@@ -125,8 +125,8 @@ CACHES = {
 
 要在 Django 中使用 Redis 作为缓存后端：
 
-- 把 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-BACKEND) 设为 `django.core.cache.backends.redis.RedisCache`。
-- 把 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION) 设为指向你的 Redis 实例的 URL，并使用合适的 scheme。可用的 scheme 详见 `redis-py` 文档中的[说明](https://redis.readthedocs.io/en/stable/connections.html#redis.connection.ConnectionPool.from_url)。
+- 把 [`BACKEND`](../../ref/settings/index.md#std-setting-CACHES-BACKEND) 设为 `django.core.cache.backends.redis.RedisCache`。
+- 把 [`LOCATION`](../../ref/settings/index.md#std-setting-CACHES-LOCATION) 设为指向你的 Redis 实例的 URL，并使用合适的 scheme。可用的 scheme 详见 `redis-py` 文档中的[说明](https://redis.readthedocs.io/en/stable/connections.html#redis.connection.ConnectionPool.from_url)。
 
 例如，如果 Redis 运行在 localhost（127.0.0.1）的 6379 端口：
 
@@ -171,8 +171,8 @@ Django 可以把缓存数据存到你的数据库里。如果你的数据库服�
 
 要把数据库表用作缓存后端：
 
-- 把 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-BACKEND) 设为 `django.core.cache.backends.db.DatabaseCache`
-- 把 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION) 设为 `tablename`，即数据库表名。这个名称可以随你取，只要它是一个合法的表名，并且没有被数据库中的其它表占用。
+- 把 [`BACKEND`](../../ref/settings/index.md#std-setting-CACHES-BACKEND) 设为 `django.core.cache.backends.db.DatabaseCache`
+- 把 [`LOCATION`](../../ref/settings/index.md#std-setting-CACHES-LOCATION) 设为 `tablename`，即数据库表名。这个名称可以随你取，只要它是一个合法的表名，并且没有被数据库中的其它表占用。
 
 在这个例子中，缓存表的名字是 `my_cache_table`：
 
@@ -195,15 +195,15 @@ CACHES = {
 python manage.py createcachetable
 ```
 
-这会在你的数据库中创建一张符合 Django 数据库缓存系统所要求格式的表。表名取自 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION)。
+这会在你的数据库中创建一张符合 Django 数据库缓存系统所要求格式的表。表名取自 [`LOCATION`](../../ref/settings/index.md#std-setting-CACHES-LOCATION)。
 
-如果你使用多个数据库缓存，[`createcachetable`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-createcachetable) 会为每个缓存创建一张表。
+如果你使用多个数据库缓存，[`createcachetable`](../../ref/django-admin/index.md#django-admin-createcachetable) 会为每个缓存创建一张表。
 
-如果你使用多个数据库，[`createcachetable`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-createcachetable) 会遵循数据库路由的 `allow_migrate()` 方法（见下文）。
+如果你使用多个数据库，[`createcachetable`](../../ref/django-admin/index.md#django-admin-createcachetable) 会遵循数据库路由的 `allow_migrate()` 方法（见下文）。
 
-和 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 一样，[`createcachetable`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-createcachetable) 不会碰已存在的表。它只会创建缺失的表。
+和 [`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 一样，[`createcachetable`](../../ref/django-admin/index.md#django-admin-createcachetable) 不会碰已存在的表。它只会创建缺失的表。
 
-如果只想打印将要执行的 SQL 而不实际执行，请使用 [`createcachetable --dry-run`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-createcachetable-dry-run) 选项。
+如果只想打印将要执行的 SQL 而不实际执行，请使用 [`createcachetable --dry-run`](../../ref/django-admin/index.md#cmdoption-createcachetable-dry-run) 选项。
 
 #### 多数据库
 
@@ -240,7 +240,7 @@ class CacheRouter:
 
 ### 文件系统缓存
 
-基于文件的后端会把每个缓存值序列化后存为单独的文件。要使用这个后端，请把 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-BACKEND) 设为 `"django.core.cache.backends.filebased.FileBasedCache"`，把 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION) 设为合适的目录。例如，要把缓存数据存到 `/var/tmp/django_cache`，请使用这个配置：
+基于文件的后端会把每个缓存值序列化后存为单独的文件。要使用这个后端，请把 [`BACKEND`](../../ref/settings/index.md#std-setting-CACHES-BACKEND) 设为 `"django.core.cache.backends.filebased.FileBasedCache"`，把 [`LOCATION`](../../ref/settings/index.md#std-setting-CACHES-LOCATION) 设为合适的目录。例如，要把缓存数据存到 `/var/tmp/django_cache`，请使用这个配置：
 
 ```python
 CACHES = {
@@ -268,7 +268,7 @@ CACHES = {
 
 > **警告**
 >
-> 当缓存 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION) 位于 [`MEDIA_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_ROOT)、[`STATIC_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_ROOT) 或 [`STATICFILES_FINDERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATICFILES_FINDERS) 之内时，敏感数据可能会被暴露。
+> 当缓存 [`LOCATION`](../../ref/settings/index.md#std-setting-CACHES-LOCATION) 位于 [`MEDIA_ROOT`](../../ref/settings/index.md#std-setting-MEDIA_ROOT)、[`STATIC_ROOT`](../../ref/settings/index.md#std-setting-STATIC_ROOT) 或 [`STATICFILES_FINDERS`](../../ref/settings/index.md#std-setting-STATICFILES_FINDERS) 之内时，敏感数据可能会被暴露。
 >
 > 取得缓存文件访问权限的攻击者不仅能伪造你的站点会信任的 HTML 内容，还能远程执行任意代码，因为数据是用 [`pickle`](https://docs.python.org/3/library/pickle.html#module-pickle) 序列化的。
 
@@ -278,7 +278,7 @@ CACHES = {
 
 ### 本地内存缓存
 
-如果在配置文件中没有指定其它缓存，这就是默认缓存。如果你想要内存缓存的速度优势，又没有能力运行 Memcached，可以考虑本地内存缓存后端。这种缓存是进程内独立的（见下文）并且线程安全。要使用它，请把 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-BACKEND) 设为 `"django.core.cache.backends.locmem.LocMemCache"`。例如：
+如果在配置文件中没有指定其它缓存，这就是默认缓存。如果你想要内存缓存的速度优势，又没有能力运行 Memcached，可以考虑本地内存缓存后端。这种缓存是进程内独立的（见下文）并且线程安全。要使用它，请把 [`BACKEND`](../../ref/settings/index.md#std-setting-CACHES-BACKEND) 设为 `"django.core.cache.backends.locmem.LocMemCache"`。例如：
 
 ```python
 CACHES = {
@@ -289,7 +289,7 @@ CACHES = {
 }
 ```
 
-缓存 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION) 用于标识各个内存存储。如果你只有一个 `locmem` 缓存，可以省略 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION)；不过，如果你有多个本地内存缓存，就需要至少给其中一个命名，以便把它们区分开。
+缓存 [`LOCATION`](../../ref/settings/index.md#std-setting-CACHES-LOCATION) 用于标识各个内存存储。如果你只有一个 `locmem` 缓存，可以省略 [`LOCATION`](../../ref/settings/index.md#std-setting-CACHES-LOCATION)；不过，如果你有多个本地内存缓存，就需要至少给其中一个命名，以便把它们区分开。
 
 这种缓存使用最近最少使用（LRU）的清理策略。
 
@@ -299,7 +299,7 @@ CACHES = {
 
 最后，Django 自带一种“空”缓存，它实际上并不缓存——只是实现了缓存接口而什么也不做。
 
-如果你的生产站点在若干地方使用了重量级缓存，而开发/测试环境里你既不想缓存、也不想为了后者去改代码做特殊处理，那么这很有用。要启用空缓存，请这样设置 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-BACKEND)：
+如果你的生产站点在若干地方使用了重量级缓存，而开发/测试环境里你既不想缓存、也不想为了后者去改代码做特殊处理，那么这很有用。要启用空缓存，请这样设置 [`BACKEND`](../../ref/settings/index.md#std-setting-CACHES-BACKEND)：
 
 ```python
 CACHES = {
@@ -311,7 +311,7 @@ CACHES = {
 
 ### 使用自定义缓存后端
 
-虽然 Django 开箱即支持若干缓存后端，但有时你可能想用定制的缓存后端。要在 Django 中使用外部缓存后端，请把 Python 导入路径用作 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置的 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-BACKEND)，就像这样：
+虽然 Django 开箱即支持若干缓存后端，但有时你可能想用定制的缓存后端。要在 Django 中使用外部缓存后端，请把 Python 导入路径用作 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 配置的 [`BACKEND`](../../ref/settings/index.md#std-setting-CACHES-BACKEND)，就像这样：
 
 ```python
 CACHES = {
@@ -327,10 +327,10 @@ CACHES = {
 
 ### 缓存参数
 
-每个缓存后端都可以接受额外的参数来控制缓存行为。这些参数以额外的键的形式写在 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置中。可用的参数如下：
+每个缓存后端都可以接受额外的参数来控制缓存行为。这些参数以额外的键的形式写在 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 配置中。可用的参数如下：
 
-- [`TIMEOUT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-TIMEOUT)：缓存使用的默认超时时间，以秒为单位。该参数默认为 `300` 秒（5 分钟）。你可以把 `TIMEOUT` 设为 `None`，这样默认情况下缓存键永不过期。值为 `0` 会使键立即过期（相当于“不缓存”）。
-- [`OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-OPTIONS)：应当传给缓存后端的任何选项。可用选项的列表随后端而异，由第三方库支撑的缓存后端会把它们的选项直接传给底层的缓存库。
+- [`TIMEOUT`](../../ref/settings/index.md#std-setting-CACHES-TIMEOUT)：缓存使用的默认超时时间，以秒为单位。该参数默认为 `300` 秒（5 分钟）。你可以把 `TIMEOUT` 设为 `None`，这样默认情况下缓存键永不过期。值为 `0` 会使键立即过期（相当于“不缓存”）。
+- [`OPTIONS`](../../ref/settings/index.md#std-setting-CACHES-OPTIONS)：应当传给缓存后端的任何选项。可用选项的列表随后端而异，由第三方库支撑的缓存后端会把它们的选项直接传给底层的缓存库。
 
   自己实现清理策略的缓存后端（即 `locmem`、`filesystem` 和 `database` 后端）会采用以下选项：
 
@@ -339,14 +339,14 @@ CACHES = {
 
     `CULL_FREQUENCY` 的值为 `0` 意味着达到 `MAX_ENTRIES` 时会清空整个缓存。在某些后端上（尤其是 `database`），这会让清理变得*快得多*，代价是更多的缓存未命中。
 
-  Memcached 和 Redis 后端会把 [`OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-OPTIONS) 的内容作为关键字参数传给客户端构造函数，从而可以对客户端行为做更高级的控制。用法示例见下文。
-- [`KEY_PREFIX`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-KEY_PREFIX)：一个字符串，会被自动包含（默认是前置）到 Django 服务器使用的所有缓存键中。
+  Memcached 和 Redis 后端会把 [`OPTIONS`](../../ref/settings/index.md#std-setting-CACHES-OPTIONS) 的内容作为关键字参数传给客户端构造函数，从而可以对客户端行为做更高级的控制。用法示例见下文。
+- [`KEY_PREFIX`](../../ref/settings/index.md#std-setting-CACHES-KEY_PREFIX)：一个字符串，会被自动包含（默认是前置）到 Django 服务器使用的所有缓存键中。
 
   详情参见[缓存文档](#cache-key-prefixing)。
-- [`VERSION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-VERSION)：Django 服务器生成的缓存键的默认版本号。
+- [`VERSION`](../../ref/settings/index.md#std-setting-CACHES-VERSION)：Django 服务器生成的缓存键的默认版本号。
 
   详情参见[缓存文档](#cache-versioning)。
-- [`KEY_FUNCTION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-KEY_FUNCTION) 一个字符串，包含指向某个函数的点分路径，该函数定义如何把前缀、版本和键组合成最终的缓存键。
+- [`KEY_FUNCTION`](../../ref/settings/index.md#std-setting-CACHES-KEY_FUNCTION) 一个字符串，包含指向某个函数的点分路径，该函数定义如何把前缀、版本和键组合成最终的缓存键。
 
   详情参见[缓存文档](#cache-key-transformation)。
 
@@ -416,7 +416,7 @@ CACHES = {
 
 ## 每站点缓存
 
-缓存设置好之后，使用缓存最简单的方式就是缓存整个站点。你需要把 `'django.middleware.cache.UpdateCacheMiddleware'` 和 `'django.middleware.cache.FetchFromCacheMiddleware'` 加到 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置里，如下例所示：
+缓存设置好之后，使用缓存最简单的方式就是缓存整个站点。你需要把 `'django.middleware.cache.UpdateCacheMiddleware'` 和 `'django.middleware.cache.FetchFromCacheMiddleware'` 加到 [`MIDDLEWARE`](../../ref/settings/index.md#std-setting-MIDDLEWARE) 配置里，如下例所示：
 
 ```python
 MIDDLEWARE = [
@@ -432,24 +432,24 @@ MIDDLEWARE = [
 
 接下来，把下面这几个必需的配置项加进你的 Django 配置文件：
 
-- [`CACHE_MIDDLEWARE_ALIAS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHE_MIDDLEWARE_ALIAS) – 用于存储的缓存别名。
-- [`CACHE_MIDDLEWARE_SECONDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHE_MIDDLEWARE_SECONDS) – 每个页面应被缓存的秒数，为整数。
-- [`CACHE_MIDDLEWARE_KEY_PREFIX`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHE_MIDDLEWARE_KEY_PREFIX) – 如果多个站点共用同一个 Django 安装的同一份缓存，请把它设为站点名称，或任何对这个 Django 实例唯一、能避免键冲突的字符串。不在意的话就用空字符串。
+- [`CACHE_MIDDLEWARE_ALIAS`](../../ref/settings/index.md#std-setting-CACHE_MIDDLEWARE_ALIAS) – 用于存储的缓存别名。
+- [`CACHE_MIDDLEWARE_SECONDS`](../../ref/settings/index.md#std-setting-CACHE_MIDDLEWARE_SECONDS) – 每个页面应被缓存的秒数，为整数。
+- [`CACHE_MIDDLEWARE_KEY_PREFIX`](../../ref/settings/index.md#std-setting-CACHE_MIDDLEWARE_KEY_PREFIX) – 如果多个站点共用同一个 Django 安装的同一份缓存，请把它设为站点名称，或任何对这个 Django 实例唯一、能避免键冲突的字符串。不在意的话就用空字符串。
 
 `FetchFromCacheMiddleware` 会在请求头和响应头允许的情况下，缓存状态码为 200 的 GET 和 HEAD 响应。对同一 URL 带不同查询参数的请求会被视为不同的页面，分别缓存。这个中间件假定 HEAD 请求返回的响应头与对应的 GET 请求相同；在这种情况下，它可以为 HEAD 请求返回缓存的 GET 响应。
 
-此外，`UpdateCacheMiddleware` 会自动在每个 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 里设置几个会影响[下游缓存](#downstream-caches)的响应头：
+此外，`UpdateCacheMiddleware` 会自动在每个 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse) 里设置几个会影响[下游缓存](#downstream-caches)的响应头：
 
-- 把 `Expires` 头设置为当前日期/时间加上已定义的 [`CACHE_MIDDLEWARE_SECONDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHE_MIDDLEWARE_SECONDS)。
-- 设置 `Cache-Control` 头，为页面给出 max age——同样取自 [`CACHE_MIDDLEWARE_SECONDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHE_MIDDLEWARE_SECONDS) 配置项。
+- 把 `Expires` 头设置为当前日期/时间加上已定义的 [`CACHE_MIDDLEWARE_SECONDS`](../../ref/settings/index.md#std-setting-CACHE_MIDDLEWARE_SECONDS)。
+- 设置 `Cache-Control` 头，为页面给出 max age——同样取自 [`CACHE_MIDDLEWARE_SECONDS`](../../ref/settings/index.md#std-setting-CACHE_MIDDLEWARE_SECONDS) 配置项。
 
 关于中间件的更多内容，参见[中间件](../http/middleware/index.md)。
 
-如果某个视图设置了自己的缓存过期时间（也就是它的 `Cache-Control` 头里带有 `max-age` 部分），那么页面会被缓存到该过期时间，而不是 [`CACHE_MIDDLEWARE_SECONDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHE_MIDDLEWARE_SECONDS)。借助 `django.views.decorators.cache` 里的装饰器，你可以轻松设置视图的过期时间（使用 [`cache_control()`](../http/decorators/index.md#django.views.decorators.cache.cache_control) 装饰器），或者对某个视图禁用缓存（使用 [`never_cache()`](../http/decorators/index.md#django.views.decorators.cache.never_cache) 装饰器）。关于这些装饰器的更多内容，参见[使用其他响应头](#controlling-cache-using-other-headers)一节。
+如果某个视图设置了自己的缓存过期时间（也就是它的 `Cache-Control` 头里带有 `max-age` 部分），那么页面会被缓存到该过期时间，而不是 [`CACHE_MIDDLEWARE_SECONDS`](../../ref/settings/index.md#std-setting-CACHE_MIDDLEWARE_SECONDS)。借助 `django.views.decorators.cache` 里的装饰器，你可以轻松设置视图的过期时间（使用 [`cache_control()`](../http/decorators/index.md#django.views.decorators.cache.cache_control) 装饰器），或者对某个视图禁用缓存（使用 [`never_cache()`](../http/decorators/index.md#django.views.decorators.cache.never_cache) 装饰器）。关于这些装饰器的更多内容，参见[使用其他响应头](#controlling-cache-using-other-headers)一节。
 
-如果把 [`USE_I18N`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_I18N) 设为 `True`，生成的缓存键会包含当前激活的[语言](../i18n/index.md#term-language-code)名称（另见 [Django 如何发现语言偏好](../i18n/translation/index.md#how-django-discovers-language-preference)）。这样你就能轻松地缓存多语言站点，而不必自己创建缓存键。
+如果把 [`USE_I18N`](../../ref/settings/index.md#std-setting-USE_I18N) 设为 `True`，生成的缓存键会包含当前激活的[语言](../i18n/index.md#term-language-code)名称（另见 [Django 如何发现语言偏好](../i18n/translation/index.md#how-django-discovers-language-preference)）。这样你就能轻松地缓存多语言站点，而不必自己创建缓存键。
 
-当 [`USE_TZ`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_TZ) 设为 `True` 时，缓存键还会包含[当前时区](../i18n/timezones/index.md#default-current-time-zone)。
+当 [`USE_TZ`](../../ref/settings/index.md#std-setting-USE_TZ) 设为 `True` 时，缓存键还会包含[当前时区](../i18n/timezones/index.md#default-current-time-zone)。
 
 ## 每视图缓存
 
@@ -478,21 +478,21 @@ urlpatterns = [
 
 那么对 `/foo/1/` 和 `/foo/23/` 的请求会被分别缓存，这正如你所料。但一旦某个特定 URL（例如 `/foo/23/`）被请求过，之后对该 URL 的请求就会使用缓存。
 
-`cache_page` 还可以接受一个可选的关键字参数 `cache`，用来指示装饰器在缓存视图结果时使用某个特定的缓存（来自你的 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置）。默认会使用 `default` 缓存，但你可以指定任何想要的缓存：
+`cache_page` 还可以接受一个可选的关键字参数 `cache`，用来指示装饰器在缓存视图结果时使用某个特定的缓存（来自你的 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 配置）。默认会使用 `default` 缓存，但你可以指定任何想要的缓存：
 
 ```python
 @cache_page(60 * 15, cache="special_cache")
 def my_view(request): ...
 ```
 
-你也可以针对单个视图覆盖缓存前缀。`cache_page` 接受一个可选的关键字参数 `key_prefix`，它的工作方式与中间件的 [`CACHE_MIDDLEWARE_KEY_PREFIX`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHE_MIDDLEWARE_KEY_PREFIX) 配置相同。可以这样使用：
+你也可以针对单个视图覆盖缓存前缀。`cache_page` 接受一个可选的关键字参数 `key_prefix`，它的工作方式与中间件的 [`CACHE_MIDDLEWARE_KEY_PREFIX`](../../ref/settings/index.md#std-setting-CACHE_MIDDLEWARE_KEY_PREFIX) 配置相同。可以这样使用：
 
 ```python
 @cache_page(60 * 15, key_prefix="site1")
 def my_view(request): ...
 ```
 
-`key_prefix` 和 `cache` 参数可以一起指定。`key_prefix` 参数与 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 下指定的 [`KEY_PREFIX`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-KEY_PREFIX) 会被连接起来。
+`key_prefix` 和 `cache` 参数可以一起指定。`key_prefix` 参数与 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 下指定的 [`KEY_PREFIX`](../../ref/settings/index.md#std-setting-CACHES-KEY_PREFIX) 会被连接起来。
 
 此外，`cache_page` 会自动在响应中设置 `Cache-Control` 和 `Expires` 头，它们会影响[下游缓存](#downstream-caches)。
 
@@ -550,7 +550,7 @@ urlpatterns = [
 >
 > 由于参数值在创建缓存键时会被转换成字符串，请仔细考虑唯一性，避免把同一个片段返回给共享同一字符串表示的两个不同值，例如 `None` 和 `"None"`。避免传入模型实例，因为它的 `__str__()` 不保证唯一。方便的是，在上面的例子里，对于默认的 `User` 模型，`request.user.username` 是唯一的。
 
-如果把 [`USE_I18N`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_I18N) 设为 `True`，每站点中间件缓存会[遵循当前激活的语言](#i18n-cache-key)。对于 `cache` 模板标签，你可以使用模板中可用的[翻译专用变量](../i18n/translation/index.md#template-translation-vars)之一来达到同样的效果：
+如果把 [`USE_I18N`](../../ref/settings/index.md#std-setting-USE_I18N) 设为 `True`，每站点中间件缓存会[遵循当前激活的语言](#i18n-cache-key)。对于 `cache` 模板标签，你可以使用模板中可用的[翻译专用变量](../i18n/translation/index.md#template-translation-vars)之一来达到同样的效果：
 
 ```html+django
 {% load i18n %}
@@ -605,7 +605,7 @@ True
 
 **django.core.cache.caches**
 
-你可以通过一个类似字典的对象 `django.core.cache.caches` 访问 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置中定义的各种缓存。在同一线程中重复请求同一个别名会返回同一个对象。
+你可以通过一个类似字典的对象 `django.core.cache.caches` 访问 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 配置中定义的各种缓存。在同一线程中重复请求同一个别名会返回同一个对象。
 
 ```pycon
 >>> from django.core.cache import caches
@@ -648,7 +648,7 @@ True
 
 `key` 应该是一个 `str`，`value` 可以是任何可 pickle 的 Python 对象。
 
-`timeout` 参数是可选的，默认取 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置中相应后端的 `timeout` 参数（上面已解释）。它是值应被存储在缓存中的秒数。给 `timeout` 传入 `None` 会让值被永久缓存。`timeout` 为 `0` 则不会缓存该值。
+`timeout` 参数是可选的，默认取 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 配置中相应后端的 `timeout` 参数（上面已解释）。它是值应被存储在缓存中的秒数。给 `timeout` 传入 `None` 会让值被永久缓存。`timeout` 为 `0` 则不会缓存该值。
 
 如果对象不在缓存中，`cache.get()` 返回 `None`：
 
@@ -769,7 +769,7 @@ True
 True
 ```
 
-和其他方法一样，`timeout` 参数是可选的，默认取 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置中相应后端的 `TIMEOUT` 选项。
+和其他方法一样，`timeout` 参数是可选的，默认取 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 配置中相应后端的 `TIMEOUT` 选项。
 
 如果键被成功 touch，`touch()` 返回 `True`，否则返回 `False`。
 
@@ -815,15 +815,15 @@ True
 
 如果你在多台服务器之间，或在生产环境与开发环境之间共享一个缓存实例，那么一台服务器缓存的数据有可能被另一台服务器使用。如果不同服务器上缓存数据的格式不同，这会导致一些非常难以诊断的问题。
 
-为了防止这种情况，Django 提供了为一台服务器所用的所有缓存键加上前缀的能力。当某个缓存键被保存或读取时，Django 会自动用 [`KEY_PREFIX`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-KEY_PREFIX) 缓存配置的值给缓存键加前缀。
+为了防止这种情况，Django 提供了为一台服务器所用的所有缓存键加上前缀的能力。当某个缓存键被保存或读取时，Django 会自动用 [`KEY_PREFIX`](../../ref/settings/index.md#std-setting-CACHES-KEY_PREFIX) 缓存配置的值给缓存键加前缀。
 
-通过确保每个 Django 实例都有不同的 [`KEY_PREFIX`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-KEY_PREFIX)，你可以确保缓存值之间不会发生冲突。
+通过确保每个 Django 实例都有不同的 [`KEY_PREFIX`](../../ref/settings/index.md#std-setting-CACHES-KEY_PREFIX)，你可以确保缓存值之间不会发生冲突。
 
 ### 缓存版本管理
 
 当你修改使用缓存值的运行中代码时，可能需要清除已有的缓存值。最简单的做法是清空整个缓存，但这可能导致那些仍然有效且有用的缓存值丢失。
 
-Django 提供了更好的方式来针对单个缓存值。Django 的缓存框架有一个系统范围的版本标识符，通过 [`VERSION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-VERSION) 缓存配置指定。这个配置的值会自动与缓存前缀以及用户提供的缓存键组合起来，得到最终的缓存键。
+Django 提供了更好的方式来针对单个缓存值。Django 的缓存框架有一个系统范围的版本标识符，通过 [`VERSION`](../../ref/settings/index.md#std-setting-CACHES-VERSION) 缓存配置指定。这个配置的值会自动与缓存前缀以及用户提供的缓存键组合起来，得到最终的缓存键。
 
 默认情况下，任何键请求都会自动包含站点的默认缓存键版本。不过，底层缓存函数都带有 `version` 参数，所以你可以指定特定的缓存键版本来设置或获取。例如：
 
@@ -865,13 +865,13 @@ def make_key(key, key_prefix, version):
 
 如果你想用不同的方式组合这些部分，或者对最终的键做其他处理（例如对键的各部分取哈希摘要），可以提供自定义的键函数。
 
-[`KEY_FUNCTION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-KEY_FUNCTION) 缓存配置指定了一个指向函数的点分路径，该函数与上面 `make_key()` 的原型匹配。如果提供了这个配置，就会用这个自定义键函数代替默认的键组合函数。
+[`KEY_FUNCTION`](../../ref/settings/index.md#std-setting-CACHES-KEY_FUNCTION) 缓存配置指定了一个指向函数的点分路径，该函数与上面 `make_key()` 的原型匹配。如果提供了这个配置，就会用这个自定义键函数代替默认的键组合函数。
 
 ### 缓存键警告
 
 memcached 是最常用的生产缓存后端，它不允许缓存键超过 250 个字符，也不允许包含空白字符或控制字符，使用这样的键会导致异常。为了鼓励编写可移植的缓存代码并尽量减少意外，其他内置缓存后端在使用了会在 memcached 上出错的键时，会发出警告（`django.core.cache.backends.base.CacheKeyWarning`）。
 
-如果你使用的生产后端可以接受更宽范围的键（自定义后端，或者某个非 memcached 的内置后端），并且想在不产生警告的情况下使用更宽的范围，可以在你某个 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 的 `management` 模块里用下面这段代码让 `CacheKeyWarning` 静默：
+如果你使用的生产后端可以接受更宽范围的键（自定义后端，或者某个非 memcached 的内置后端），并且想在不产生警告的情况下使用更宽的范围，可以在你某个 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 的 `management` 模块里用下面这段代码让 `CacheKeyWarning` 静默：
 
 ```python
 import warnings
@@ -892,7 +892,7 @@ class CustomLocMemCache(LocMemCache):
         ...
 ```
 
-……然后在 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置的 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-BACKEND) 部分使用指向这个类的 Python 点分路径。
+……然后在 [`CACHES`](../../ref/settings/index.md#std-setting-CACHES) 配置的 [`BACKEND`](../../ref/settings/index.md#std-setting-CACHES-BACKEND) 部分使用指向这个类的 Python 点分路径。
 
 ## 异步支持
 
@@ -963,7 +963,7 @@ def my_view(request): ...
 
 传给 `vary_on_headers` 的头名大小写不敏感；`"User-Agent"` 和 `"user-agent"` 是同一回事。
 
-你也可以直接使用辅助函数 [`django.utils.cache.patch_vary_headers()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.cache.patch_vary_headers)。这个函数会设置或追加 `Vary` 头。例如：
+你也可以直接使用辅助函数 [`django.utils.cache.patch_vary_headers()`](../../ref/utils/index.md#django.utils.cache.patch_vary_headers)。这个函数会设置或追加 `Vary` 头。例如：
 
 ```python
 from django.shortcuts import render
@@ -976,7 +976,7 @@ def my_view(request):
     return response
 ```
 
-`patch_vary_headers` 的第一个参数是一个 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 实例，第二个参数是由大小写不敏感的头名组成的列表/元组。
+`patch_vary_headers` 的第一个参数是一个 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse) 实例，第二个参数是由大小写不敏感的头名组成的列表/元组。
 
 关于 Vary 头的更多内容，参见[**Vary 官方规范**](https://datatracker.ietf.org/doc/html/rfc9110.html#section-12.5.5)。
 
@@ -1005,7 +1005,7 @@ def my_view(request): ...
 
 这个装饰器会在背后负责发送相应的 HTTP 头。
 
-注意，缓存控制设置“private”和“public”是互斥的。如果应当设置“private”，装饰器会确保“public”指令被移除（反之亦然）。这两个指令的一个示例用法是同时提供私有和公共条目的博客站点。公共条目可以被任何共享缓存缓存。下面的代码使用了 [`patch_cache_control()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.cache.patch_cache_control)，这是手动修改缓存控制头的方式（[`cache_control()`](../http/decorators/index.md#django.views.decorators.cache.cache_control) 装饰器内部会调用它）：
+注意，缓存控制设置“private”和“public”是互斥的。如果应当设置“private”，装饰器会确保“public”指令被移除（反之亦然）。这两个指令的一个示例用法是同时提供私有和公共条目的博客站点。公共条目可以被任何共享缓存缓存。下面的代码使用了 [`patch_cache_control()`](../../ref/utils/index.md#django.utils.cache.patch_cache_control)，这是手动修改缓存控制头的方式（[`cache_control()`](../http/decorators/index.md#django.views.decorators.cache.cache_control) 装饰器内部会调用它）：
 
 ```python
 from django.views.decorators.cache import patch_cache_control
@@ -1032,7 +1032,7 @@ from django.views.decorators.cache import cache_control
 def my_view(request): ...
 ```
 
-（如果你*确实*使用了缓存中间件，它已经会用 [`CACHE_MIDDLEWARE_SECONDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHE_MIDDLEWARE_SECONDS) 配置的值设置 `max-age`。在这种情况下，[`cache_control()`](../http/decorators/index.md#django.views.decorators.cache.cache_control) 装饰器中自定义的 `max_age` 会优先，并且各个头的值会被正确地合并。）
+（如果你*确实*使用了缓存中间件，它已经会用 [`CACHE_MIDDLEWARE_SECONDS`](../../ref/settings/index.md#std-setting-CACHE_MIDDLEWARE_SECONDS) 配置的值设置 `max-age`。在这种情况下，[`cache_control()`](../http/decorators/index.md#django.views.decorators.cache.cache_control) 装饰器中自定义的 `max_age` 会优先，并且各个头的值会被正确地合并。）
 
 任何合法的 `Cache-Control` 响应指令在 `cache_control()` 中都是合法的。这里还有一些例子：
 
@@ -1054,7 +1054,7 @@ def myview(request): ...
 
 ## `MIDDLEWARE` 的顺序
 
-如果你使用缓存中间件，把每一半放在 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置中正确的位置很重要。这是因为缓存中间件需要知道按哪些头来变化缓存存储。中间件在可以的时候总会向 `Vary` 响应头添加一些内容。
+如果你使用缓存中间件，把每一半放在 [`MIDDLEWARE`](../../ref/settings/index.md#std-setting-MIDDLEWARE) 配置中正确的位置很重要。这是因为缓存中间件需要知道按哪些头来变化缓存存储。中间件在可以的时候总会向 `Vary` 响应头添加一些内容。
 
 `UpdateCacheMiddleware` 在响应阶段运行，而响应阶段中间件是按相反顺序运行的，所以列表顶部的项在响应阶段会*最后*运行。因此，你需要确保 `UpdateCacheMiddleware` 出现在任何可能向 `Vary` 头添加内容的其他中间件*之前*。下面这些中间件模块会这样做：
 

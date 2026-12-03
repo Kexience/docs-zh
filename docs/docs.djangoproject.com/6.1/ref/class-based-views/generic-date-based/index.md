@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-date-based/
 source_hash: sha256:d0d1d5407a3fb322c57330b415849ffa53aa50b9ea54f73a8c93fa13e41db3ca
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -46,7 +46,7 @@ translation_version: 1
 
 除了 [`django.views.generic.list.MultipleObjectMixin`](../mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin)（经由 [`django.views.generic.dates.BaseDateListView`](../mixins-date-based/index.md#django.views.generic.dates.BaseDateListView)）提供的上下文之外，模板的上下文还将包含：
 
-- `date_list`：一个 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.dates) 对象，包含依据 `queryset` 有对象可用的所有年份，以 [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) 对象表示，按降序排列。
+- `date_list`：一个 [`QuerySet`](../../models/querysets/index.md#django.db.models.query.QuerySet.dates) 对象，包含依据 `queryset` 有对象可用的所有年份，以 [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) 对象表示，按降序排列。
 
 **说明**
 
@@ -112,7 +112,7 @@ urlpatterns = [
 
 除了 [`django.views.generic.list.MultipleObjectMixin`](../mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin)（经由 [`django.views.generic.dates.BaseDateListView`](../mixins-date-based/index.md#django.views.generic.dates.BaseDateListView)）提供的上下文之外，模板的上下文还将包含：
 
-- `date_list`：一个 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.dates) 对象，包含依据 `queryset` 有对象可用的所有月份，以 [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) 对象表示，按升序排列。
+- `date_list`：一个 [`QuerySet`](../../models/querysets/index.md#django.db.models.query.QuerySet.dates) 对象，包含依据 `queryset` 有对象可用的所有月份，以 [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) 对象表示，按升序排列。
 - `year`：一个表示给定年份的 [`date`](https://docs.python.org/3/library/datetime.html#datetime.date) 对象。
 - `next_year`：一个表示下一年第一天的 [`date`](https://docs.python.org/3/library/datetime.html#datetime.date) 对象，依据 [`allow_empty`](../mixins-date-based/index.md#django.views.generic.dates.BaseDateListView.allow_empty) 和 [`allow_future`](../mixins-date-based/index.md#django.views.generic.dates.DateMixin.allow_future)。
 - `previous_year`：一个表示上一年第一天的 [`date`](https://docs.python.org/3/library/datetime.html#datetime.date) 对象，依据 [`allow_empty`](../mixins-date-based/index.md#django.views.generic.dates.BaseDateListView.allow_empty) 和 [`allow_future`](../mixins-date-based/index.md#django.views.generic.dates.DateMixin.allow_future)。
@@ -188,7 +188,7 @@ urlpatterns = [
 
 除了 [`MultipleObjectMixin`](../mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin)（经由 [`BaseDateListView`](../mixins-date-based/index.md#django.views.generic.dates.BaseDateListView)）提供的上下文之外，模板的上下文还将包含：
 
-- `date_list`：一个 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.dates) 对象，包含给定月份中依据 `queryset` 有对象可用的所有日期，以 [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) 对象表示，按升序排列。
+- `date_list`：一个 [`QuerySet`](../../models/querysets/index.md#django.db.models.query.QuerySet.dates) 对象，包含给定月份中依据 `queryset` 有对象可用的所有日期，以 [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) 对象表示，按升序排列。
 - `month`：一个表示给定月份的 [`date`](https://docs.python.org/3/library/datetime.html#datetime.date) 对象。
 - `next_month`：一个表示下个月第一天的 [`date`](https://docs.python.org/3/library/datetime.html#datetime.date) 对象，依据 [`allow_empty`](../mixins-date-based/index.md#django.views.generic.dates.BaseDateListView.allow_empty) 和 [`allow_future`](../mixins-date-based/index.md#django.views.generic.dates.DateMixin.allow_future)。
 - `previous_month`：一个表示上个月第一天的 [`date`](https://docs.python.org/3/library/datetime.html#datetime.date) 对象，依据 [`allow_empty`](../mixins-date-based/index.md#django.views.generic.dates.BaseDateListView.allow_empty) 和 [`allow_future`](../mixins-date-based/index.md#django.views.generic.dates.DateMixin.allow_future)。
@@ -340,7 +340,7 @@ urlpatterns = [
 </p>
 ```
 
-在此示例中，你输出的是周数。请记住，用 [`date`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-date) 模板过滤器配合 `'W'` 格式字符计算出的周数，并不总是与用 [`strftime()`](https://docs.python.org/3/library/time.html#time.strftime) 和 [`strptime()`](https://docs.python.org/3/library/time.html#time.strptime) 配合 `'%W'` 格式字符串计算出的周数相同。例如在 2015 年，[`date`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-date) 输出的周数比 [`strftime()`](https://docs.python.org/3/library/time.html#time.strftime) 输出的周数大 1。在 [`date`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-date) 中没有与 `'%U'` [`strftime()`](https://docs.python.org/3/library/time.html#time.strftime) 格式字符串等价的形式。因此，你应该避免使用 [`date`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-date) 为 `WeekArchiveView` 生成 URL。
+在此示例中，你输出的是周数。请记住，用 [`date`](../../templates/builtins/index.md#std-templatefilter-date) 模板过滤器配合 `'W'` 格式字符计算出的周数，并不总是与用 [`strftime()`](https://docs.python.org/3/library/time.html#time.strftime) 和 [`strptime()`](https://docs.python.org/3/library/time.html#time.strptime) 配合 `'%W'` 格式字符串计算出的周数相同。例如在 2015 年，[`date`](../../templates/builtins/index.md#std-templatefilter-date) 输出的周数比 [`strftime()`](https://docs.python.org/3/library/time.html#time.strftime) 输出的周数大 1。在 [`date`](../../templates/builtins/index.md#std-templatefilter-date) 中没有与 `'%U'` [`strftime()`](https://docs.python.org/3/library/time.html#time.strftime) 格式字符串等价的形式。因此，你应该避免使用 [`date`](../../templates/builtins/index.md#std-templatefilter-date) 为 `WeekArchiveView` 生成 URL。
 
 ## `DayArchiveView`
 

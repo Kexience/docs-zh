@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial02/
 source_hash: sha256:cf215446f9f30e1b4b862a57d8b92243cdb5075db6d5e6318279699dece20e48
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,28 +11,28 @@ translation_version: 1
 
 > **在哪里寻求帮助：**
 >
-> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](https://docs.djangoproject.com/en/6.1/faq/help/)一节。
+> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](../../faq/help/index.md)一节。
 
 ## 数据库配置
 
 现在打开 `mysite/settings.py`。这是一个普通的 Python 模块，用模块级变量表示 Django 的配置。
 
-默认情况下，[`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 配置使用 SQLite。如果你是数据库新手，或者只是想试试 Django，这是最简单的选择。SQLite 已包含在 Python 中，所以你不需要再安装别的东西来支持数据库。不过，在开始第一个真正的项目时，你可能想用 PostgreSQL 这类更具扩展性的数据库，以免日后为切换数据库而头疼。
+默认情况下，[`DATABASES`](../../ref/settings/index.md#std-setting-DATABASES) 配置使用 SQLite。如果你是数据库新手，或者只是想试试 Django，这是最简单的选择。SQLite 已包含在 Python 中，所以你不需要再安装别的东西来支持数据库。不过，在开始第一个真正的项目时，你可能想用 PostgreSQL 这类更具扩展性的数据库，以免日后为切换数据库而头疼。
 
 如果你想用别的数据库，请参阅[定制并让数据库运行起来的细节](../../topics/install/index.md#database-installation)。
 
-在编辑 `mysite/settings.py` 时，把 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_ZONE) 设成你所在的时区。
+在编辑 `mysite/settings.py` 时，把 [`TIME_ZONE`](../../ref/settings/index.md#std-setting-TIME_ZONE) 设成你所在的时区。
 
-另外注意文件顶部的 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置。它保存着在这个 Django 实例中被激活的所有 Django 应用的名称。应用可以被多个项目使用，你也可以把它们打包分发给别人，用在别人的项目里。
+另外注意文件顶部的 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 配置。它保存着在这个 Django 实例中被激活的所有 Django 应用的名称。应用可以被多个项目使用，你也可以把它们打包分发给别人，用在别人的项目里。
 
-默认情况下，[`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 包含下列应用，它们都由 Django 自带：
+默认情况下，[`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 包含下列应用，它们都由 Django 自带：
 
-- [`django.contrib.admin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#module-django.contrib.admin) —— 管理站点。你很快会用到它。
+- [`django.contrib.admin`](../../ref/contrib/admin/index.md#module-django.contrib.admin) —— 管理站点。你很快会用到它。
 - [`django.contrib.auth`](../../topics/auth/index.md#module-django.contrib.auth) —— 认证系统。
 - [`django.contrib.contenttypes`](../../ref/contrib/contenttypes/index.md#module-django.contrib.contenttypes) —— 内容类型框架。
 - [`django.contrib.sessions`](../../topics/http/sessions/index.md#module-django.contrib.sessions) —— 会话框架。
-- [`django.contrib.messages`](https://docs.djangoproject.com/en/6.1/ref/contrib/messages/#module-django.contrib.messages) —— 消息框架。
-- [`django.contrib.staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) —— 静态文件管理框架。
+- [`django.contrib.messages`](../../ref/contrib/messages/index.md#module-django.contrib.messages) —— 消息框架。
+- [`django.contrib.staticfiles`](../../ref/contrib/staticfiles/index.md#module-django.contrib.staticfiles) —— 静态文件管理框架。
 
 这些应用是为了方便常见场景而默认包含的。
 
@@ -50,11 +50,11 @@ $ python manage.py migrate
 ...\> py manage.py migrate
 ```
 
-[`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 命令会查看 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置，并根据 `mysite/settings.py` 中的数据库配置以及应用自带的数据库迁移（我们稍后会讲到）创建所需的数据库表。你会看到它为每个应用的迁移输出的消息。如果你有兴趣，可以运行所用数据库的命令行客户端，输入 `\dt`（PostgreSQL）、`SHOW TABLES;`（MariaDB、MySQL）、`.tables`（SQLite）或者 `SELECT TABLE_NAME FROM USER_TABLES;`（Oracle），查看 Django 创建了哪些表。
+[`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 命令会查看 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 配置，并根据 `mysite/settings.py` 中的数据库配置以及应用自带的数据库迁移（我们稍后会讲到）创建所需的数据库表。你会看到它为每个应用的迁移输出的消息。如果你有兴趣，可以运行所用数据库的命令行客户端，输入 `\dt`（PostgreSQL）、`SHOW TABLES;`（MariaDB、MySQL）、`.tables`（SQLite）或者 `SELECT TABLE_NAME FROM USER_TABLES;`（Oracle），查看 Django 创建了哪些表。
 
 > **写给极简主义者**
 >
-> 正如上面所说，默认应用是为了常见场景而包含的，但并不是每个人都需要它们。如果你一个都不需要，或者不需要其中某几个，可以在运行 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 之前，放心地把 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中对应的行注释掉或删掉。[`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 命令只会为 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中的应用运行迁移。
+> 正如上面所说，默认应用是为了常见场景而包含的，但并不是每个人都需要它们。如果你一个都不需要，或者不需要其中某几个，可以在运行 [`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 之前，放心地把 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中对应的行注释掉或删掉。[`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 命令只会为 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中的应用运行迁移。
 
 ## 创建模型
 
@@ -62,7 +62,7 @@ $ python manage.py migrate
 
 > **设计哲学**
 >
-> 模型是有关你的数据的唯一、确定的来源。它包含你所存储数据的基本字段和行为。Django 遵循 [DRY 原则](https://docs.djangoproject.com/en/6.1/misc/design-philosophies/#dry)。目标是在一个地方定义你的数据模型，并自动从中派生其他东西。
+> 模型是有关你的数据的唯一、确定的来源。它包含你所存储数据的基本字段和行为。Django 遵循 [DRY 原则](../../misc/design-philosophies/index.md#dry)。目标是在一个地方定义你的数据模型，并自动从中派生其他东西。
 >
 > 这包括迁移，它们是从你的模型文件派生出来的。它们构成一段历史，Django 用它来更新数据库模式，使其与当前模型保持一致。
 
@@ -85,19 +85,19 @@ class Choice(models.Model):
     votes = models.IntegerField(default=0)
 ```
 
-这里，每个模型都由一个继承 [`django.db.models.Model`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model) 的类来表示。每个模型都有若干类变量，每个类变量代表模型中的一个数据库字段。
+这里，每个模型都由一个继承 [`django.db.models.Model`](../../ref/models/instances/index.md#django.db.models.Model) 的类来表示。每个模型都有若干类变量，每个类变量代表模型中的一个数据库字段。
 
-每个字段都是 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 类的一个实例——例如，字符字段用 [`CharField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField)，日期时间字段用 [`DateTimeField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateTimeField)。这会告诉 Django 每个字段保存的是什么类型的数据。
+每个字段都是 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 类的一个实例——例如，字符字段用 [`CharField`](../../ref/models/fields/index.md#django.db.models.CharField)，日期时间字段用 [`DateTimeField`](../../ref/models/fields/index.md#django.db.models.DateTimeField)。这会告诉 Django 每个字段保存的是什么类型的数据。
 
-每个 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 实例的名字（例如 `question_text` 或 `pub_date`）就是字段名，采用机器友好的格式。你会在 Python 代码中使用这个值，而数据库会把它用作列名。
+每个 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 实例的名字（例如 `question_text` 或 `pub_date`）就是字段名，采用机器友好的格式。你会在 Python 代码中使用这个值，而数据库会把它用作列名。
 
-你可以给 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 传一个可选的首个位置参数，用来指定人类可读的名称。它会在 Django 的一些内省场景中使用，同时也起到文档的作用。如果不提供这个参数，Django 就使用机器可读的名称。在这个例子中，我们只为 `Question.pub_date` 定义了人类可读的名称。对于这个模型中的其他字段，机器可读的名称作为人类可读名称已经足够了。
+你可以给 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 传一个可选的首个位置参数，用来指定人类可读的名称。它会在 Django 的一些内省场景中使用，同时也起到文档的作用。如果不提供这个参数，Django 就使用机器可读的名称。在这个例子中，我们只为 `Question.pub_date` 定义了人类可读的名称。对于这个模型中的其他字段，机器可读的名称作为人类可读名称已经足够了。
 
-有些 [`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 类有必填参数。例如 [`CharField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField) 要求你给出 [`max_length`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField.max_length)。它不仅用在数据库模式中，也用在数据校验中，这一点我们很快会看到。
+有些 [`Field`](../../ref/models/fields/index.md#django.db.models.Field) 类有必填参数。例如 [`CharField`](../../ref/models/fields/index.md#django.db.models.CharField) 要求你给出 [`max_length`](../../ref/models/fields/index.md#django.db.models.CharField.max_length)。它不仅用在数据库模式中，也用在数据校验中，这一点我们很快会看到。
 
-[`Field`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field) 还可以接受各种可选参数；在本例中，我们把 `votes` 的 [`default`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.default) 值设为 0。
+[`Field`](../../ref/models/fields/index.md#django.db.models.Field) 还可以接受各种可选参数；在本例中，我们把 `votes` 的 [`default`](../../ref/models/fields/index.md#django.db.models.Field.default) 值设为 0。
 
-最后，注意我们用 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey) 定义了一个关系。它告诉 Django，每个 `Choice` 都与一个 `Question` 关联。Django 支持所有常见的数据库关系：多对一、多对多和一对一。
+最后，注意我们用 [`ForeignKey`](../../ref/models/fields/index.md#django.db.models.ForeignKey) 定义了一个关系。它告诉 Django，每个 `Choice` 都与一个 `Question` 关联。Django 支持所有常见的数据库关系：多对一、多对多和一对一。
 
 ## 激活模型
 
@@ -112,7 +112,7 @@ class Choice(models.Model):
 >
 > Django 应用是“可插拔的”：你可以在多个项目中使用一个应用，也可以分发应用，因为它们不必绑定到某个特定的 Django 安装。
 
-要把这个应用加入项目，我们需要在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中加上对它的配置类的引用。`PollsConfig` 类位于 `polls/apps.py` 文件中，所以它的点分路径是 `'polls.apps.PollsConfig'`。编辑 `mysite/settings.py`，把这个点分路径加到 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中。它看起来会是这样：
+要把这个应用加入项目，我们需要在 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 配置中加上对它的配置类的引用。`PollsConfig` 类位于 `polls/apps.py` 文件中，所以它的点分路径是 `'polls.apps.PollsConfig'`。编辑 `mysite/settings.py`，把这个点分路径加到 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 配置中。它看起来会是这样：
 
 **mysite/settings.py**
 
@@ -155,9 +155,9 @@ Migrations for 'polls':
 
 迁移是 Django 保存模型改动（进而是数据库模式改动）的方式——它们是磁盘上的文件。如果你愿意，可以读一读新模型的迁移文件，即 `polls/migrations/0001_initial.py`。别担心，你不必每次 Django 生成迁移时都去读它，但它们是设计成可以人工编辑的，以防你想手动调整 Django 修改的方式。
 
-如果你有兴趣，也可以运行 [`python manage.py check`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-check)；它会检查项目中是否存在问题，而不会创建迁移或改动数据库。
+如果你有兴趣，也可以运行 [`python manage.py check`](../../ref/django-admin/index.md#django-admin-check)；它会检查项目中是否存在问题，而不会创建迁移或改动数据库。
 
-现在，再次运行 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate)，在数据库中创建这些模型对应的表：
+现在，再次运行 [`migrate`](../../ref/django-admin/index.md#django-admin-migrate)，在数据库中创建这些模型对应的表：
 
 **Linux/macOS**
 
@@ -179,19 +179,19 @@ Running migrations:
   Applying polls.0001_initial... OK
 ```
 
-[`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 命令会取出所有尚未应用的迁移（Django 通过在数据库中一个名为 `django_migrations` 的特殊表来跟踪哪些迁移已应用），并把它们应用到你的数据库上——本质上就是把你对模型所做的改动与数据库中的模式同步。
+[`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 命令会取出所有尚未应用的迁移（Django 通过在数据库中一个名为 `django_migrations` 的特殊表来跟踪哪些迁移已应用），并把它们应用到你的数据库上——本质上就是把你对模型所做的改动与数据库中的模式同步。
 
 迁移非常强大，它让你在开发项目的过程中随时间修改模型，而无需删除数据库或表再重建——它擅长在不停机、不丢数据的情况下升级你的数据库。我们会在教程后面的部分更深入地讲解它们，但现在先记住修改模型的三步流程：
 
 - 修改你的模型（在 `models.py` 中）。
-- 运行 [`python manage.py makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations)，为这些改动创建迁移。
-- 运行 [`python manage.py migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate)，把这些改动应用到数据库。
+- 运行 [`python manage.py makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations)，为这些改动创建迁移。
+- 运行 [`python manage.py migrate`](../../ref/django-admin/index.md#django-admin-migrate)，把这些改动应用到数据库。
 
 之所以要把创建迁移和应用迁移分成两个命令，是因为你要把迁移提交到版本控制系统并与应用一起发布；它们不仅让你的开发更轻松，其他开发者和生产环境也能用得上。
 
-完整细节见[迁移](../../topics/migrations/index.md)，其中包括如何用 [`sqlmigrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-sqlmigrate) 查看迁移将要执行的 SQL（见[执行 sqlmigrate](../../topics/migrations/index.md#executing-sqlmigrate)）。
+完整细节见[迁移](../../topics/migrations/index.md)，其中包括如何用 [`sqlmigrate`](../../ref/django-admin/index.md#django-admin-sqlmigrate) 查看迁移将要执行的 SQL（见[执行 sqlmigrate](../../topics/migrations/index.md#executing-sqlmigrate)）。
 
-关于 `manage.py` 工具能做什么的完整信息，请阅读 [django-admin 文档](https://docs.djangoproject.com/en/6.1/ref/django-admin/)。
+关于 `manage.py` 工具能做什么的完整信息，请阅读 [django-admin 文档](../../ref/django-admin/index.md)。
 
 ## 玩转 API
 
@@ -209,7 +209,7 @@ $ python manage.py shell
 ...\> py manage.py shell
 ```
 
-我们用它而不是直接输入“python”，是因为 `manage.py` 会设置 [`DJANGO_SETTINGS_MODULE`](../../topics/settings/index.md#envvar-DJANGO_SETTINGS_MODULE) 环境变量，这个变量给 Django 提供了指向你的 `mysite/settings.py` 文件的 Python 导入路径。默认情况下，[`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 命令会自动导入 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中的模型。
+我们用它而不是直接输入“python”，是因为 `manage.py` 会设置 [`DJANGO_SETTINGS_MODULE`](../../topics/settings/index.md#envvar-DJANGO_SETTINGS_MODULE) 环境变量，这个变量给 Django 提供了指向你的 `mysite/settings.py` 文件的 Python 导入路径。默认情况下，[`shell`](../../ref/django-admin/index.md#django-admin-shell) 命令会自动导入 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中的模型。
 
 进入 shell 之后，来探索一下[数据库 API](../../topics/db/queries/index.md)：
 
@@ -247,7 +247,7 @@ datetime.datetime(2012, 2, 26, 13, 0, 0, 775217, tzinfo=datetime.UTC)
 <QuerySet [<Question: Question object (1)>]>
 ```
 
-等等。`<Question: Question object (1)>` 并不是对这个对象有帮助的表示形式。我们来改一下：编辑 `Question` 模型（在 `polls/models.py` 文件中），给 `Question` 和 `Choice` 都加上一个 [`__str__()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.__str__) 方法：
+等等。`<Question: Question object (1)>` 并不是对这个对象有帮助的表示形式。我们来改一下：编辑 `Question` 模型（在 `polls/models.py` 文件中），给 `Question` 和 `Choice` 都加上一个 [`__str__()`](../../ref/models/instances/index.md#django.db.models.Model.__str__) 方法：
 
 **polls/models.py**
 
@@ -265,7 +265,7 @@ class Choice(models.Model):
         return self.choice_text
 ```
 
-给你的模型加上 [`__str__()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.__str__) 方法很重要，这不仅是为了你在交互式提示符下操作时方便，也是因为 Django 自动生成的管理后台各处都会用到对象的表示形式。
+给你的模型加上 [`__str__()`](../../ref/models/instances/index.md#django.db.models.Model.__str__) 方法很重要，这不仅是为了你在交互式提示符下操作时方便，也是因为 Django 自动生成的管理后台各处都会用到对象的表示形式。
 
 我们再给这个模型加一个自定义方法：
 
@@ -284,7 +284,7 @@ class Question(models.Model):
 ```
 
 注意新增的 `import datetime` 和 `from django.utils import
-timezone`，它们分别引用了 Python 标准的 [`datetime`](https://docs.python.org/3/library/datetime.html#module-datetime) 模块和 Django 中与时区相关的工具 [`django.utils.timezone`](https://docs.djangoproject.com/en/6.1/ref/utils/#module-django.utils.timezone)。如果你不熟悉 Python 中的时区处理，可以在[时区支持文档](../../topics/i18n/timezones/index.md)中了解更多。
+timezone`，它们分别引用了 Python 标准的 [`datetime`](https://docs.python.org/3/library/datetime.html#module-datetime) 模块和 Django 中与时区相关的工具 [`django.utils.timezone`](../../ref/utils/index.md#module-django.utils.timezone)。如果你不熟悉 Python 中的时区处理，可以在[时区支持文档](../../topics/i18n/timezones/index.md)中了解更多。
 
 保存这些改动，然后重新启动一个 Python 交互式 shell。（如果提示符是三个尖括号（>>>），说明你还在 shell 里，需要先用 `exit()` 退出。）再次运行 `python manage.py shell` 以重新加载模型。
 
@@ -364,7 +364,7 @@ True
 >>> c.delete()
 ```
 
-关于模型关系的更多信息，请参阅[访问关联对象](https://docs.djangoproject.com/en/6.1/ref/models/relations/)。关于如何用双下划线通过 API 进行字段查找的更多内容，请参阅[字段查找](../../topics/db/queries/index.md#field-lookups-intro)。数据库 API 的完整细节见[数据库 API 参考](../../topics/db/queries/index.md)。
+关于模型关系的更多信息，请参阅[访问关联对象](../../ref/models/relations/index.md)。关于如何用双下划线通过 API 进行字段查找的更多内容，请参阅[字段查找](../../topics/db/queries/index.md#field-lookups-intro)。数据库 API 的完整细节见[数据库 API 参考](../../topics/db/queries/index.md)。
 
 ## 初识 Django 管理后台
 
@@ -434,7 +434,7 @@ $ python manage.py runserver
 
 ![Django 管理后台登录界面](https://docs.djangoproject.com/en/6.1/_images/admin01.png)
 
-由于[翻译](../../topics/i18n/translation/index.md)默认是开启的，如果你设置了 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE)，登录界面就会以指定的语言显示（前提是 Django 有相应的翻译）。
+由于[翻译](../../topics/i18n/translation/index.md)默认是开启的，如果你设置了 [`LANGUAGE_CODE`](../../ref/settings/index.md#std-setting-LANGUAGE_CODE)，登录界面就会以指定的语言显示（前提是 Django 有相应的翻译）。
 
 ### 进入管理站点
 
@@ -477,8 +477,8 @@ admin.site.register(Question)
 这里有几点值得注意：
 
 - 这个表单是根据 `Question` 模型自动生成的。
-- 不同的模型字段类型（[`DateTimeField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateTimeField)、[`CharField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField)）对应于合适的 HTML 输入控件。每种字段都知道如何在 Django 管理后台中显示自己。
-- 每个 [`DateTimeField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateTimeField) 都免费附带了 JavaScript 快捷方式。日期字段有“Today”快捷方式和日历弹窗，时间字段有“Now”快捷方式以及一个列出常用时间值的便捷弹窗。
+- 不同的模型字段类型（[`DateTimeField`](../../ref/models/fields/index.md#django.db.models.DateTimeField)、[`CharField`](../../ref/models/fields/index.md#django.db.models.CharField)）对应于合适的 HTML 输入控件。每种字段都知道如何在 Django 管理后台中显示自己。
+- 每个 [`DateTimeField`](../../ref/models/fields/index.md#django.db.models.DateTimeField) 都免费附带了 JavaScript 快捷方式。日期字段有“Today”快捷方式和日历弹窗，时间字段有“Now”快捷方式以及一个列出常用时间值的便捷弹窗。
 
 页面底部给了你几个选项：
 
@@ -487,7 +487,7 @@ admin.site.register(Question)
 - Save and add another —— 保存改动并加载一个这类对象的新空白表单。
 - Delete —— 显示一个删除确认页面。
 
-如果“Date published”的值与你在[教程 1](../tutorial01/index.md)中创建问题的时间不一致，那多半是因为你忘了给 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_ZONE) 配置项设置正确的值。改过来并重新加载页面，确认显示的是正确的值。
+如果“Date published”的值与你在[教程 1](../tutorial01/index.md)中创建问题的时间不一致，那多半是因为你忘了给 [`TIME_ZONE`](../../ref/settings/index.md#std-setting-TIME_ZONE) 配置项设置正确的值。改过来并重新加载页面，确认显示的是正确的值。
 
 点击“Today”和“Now”快捷方式来修改“Date published”，然后点击“Save and continue editing”，接着点击右上角的“History”。你会看到一个页面，列出所有通过 Django 管理后台对这个对象所做的改动，以及改动的时间戳和操作者的用户名：
 

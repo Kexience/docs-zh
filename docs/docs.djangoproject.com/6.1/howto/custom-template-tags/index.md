@@ -1,17 +1,17 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/
 source_hash: sha256:b921b4f39a1980172e48f00e79e47dda76a749d22efb4269c3334bfd9d669924
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
 # 如何创建自定义模板标签和过滤器
 
-Django 的模板语言自带各种各样的[内置标签和过滤器](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/)，旨在满足应用的展示逻辑需求。尽管如此，你仍可能发现自己需要核心模板原语集合未覆盖的功能。你可以用 Python 定义自定义标签和过滤器来扩展模板引擎，然后用 [`{% load %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-load) 标签使它们可用于你的模板。
+Django 的模板语言自带各种各样的[内置标签和过滤器](../../ref/templates/builtins/index.md)，旨在满足应用的展示逻辑需求。尽管如此，你仍可能发现自己需要核心模板原语集合未覆盖的功能。你可以用 Python 定义自定义标签和过滤器来扩展模板引擎，然后用 [`{% load %}`](../../ref/templates/builtins/index.md#std-templatetag-load) 标签使它们可用于你的模板。
 
 ## 代码布局
 
-指定自定义模板标签和过滤器最常见的位置是在某个 Django 应用内。如果它们与某个已有应用相关，把它们捆绑在那里是合理的；否则，可以把它们添加到一个新应用中。当某个 Django 应用被添加到 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 时，它在下面描述的常规位置定义的所有标签都会自动可在模板中加载。
+指定自定义模板标签和过滤器最常见的位置是在某个 Django 应用内。如果它们与某个已有应用相关，把它们捆绑在那里是合理的；否则，可以把它们添加到一个新应用中。当某个 Django 应用被添加到 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 时，它在下面描述的常规位置定义的所有标签都会自动可在模板中加载。
 
 该应用应包含一个 `templatetags` 目录，与 `models.py`、`views.py` 等处于同一层级。如果它还不存在，请创建它——别忘了 `__init__.py` 文件，以确保该目录被视为一个 Python 包。
 
@@ -39,9 +39,9 @@ polls/
 {% load poll_extras %}
 ```
 
-包含自定义标签的应用必须位于 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中，[`{% load %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-load) 标签才能工作。这是一项安全特性：它允许你在单台主机上承载许多模板库的 Python 代码，而不必为每个 Django 安装启用对它们的全部访问。
+包含自定义标签的应用必须位于 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中，[`{% load %}`](../../ref/templates/builtins/index.md#std-templatetag-load) 标签才能工作。这是一项安全特性：它允许你在单台主机上承载许多模板库的 Python 代码，而不必为每个 Django 安装启用对它们的全部访问。
 
-`templatetags` 包中放置多少个模块没有限制。只需记住，[`{% load %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-load) 语句会加载给定 Python 模块名对应的标签／过滤器，而不是应用的名称。
+`templatetags` 包中放置多少个模块没有限制。只需记住，[`{% load %}`](../../ref/templates/builtins/index.md#std-templatetag-load) 语句会加载给定 Python 模块名对应的标签／过滤器，而不是应用的名称。
 
 要成为有效的标签库，该模块必须包含一个名为 `register` 的模块级变量，它是一个 `template.Library` 实例，所有标签和过滤器都在其中注册。因此，在你的模块顶部附近，放入以下内容：
 
@@ -57,7 +57,7 @@ register = template.Library()
 >
 > 想找大量示例，请阅读 Django 默认过滤器和标签的源代码。它们分别位于 [django/template/defaultfilters.py](https://github.com/django/django/blob/main/django/template/defaultfilters.py) 和 [django/template/defaulttags.py](https://github.com/django/django/blob/main/django/template/defaulttags.py)。
 >
-> 有关 [`load`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-load) 标签的更多信息，请阅读其文档。
+> 有关 [`load`](../../ref/templates/builtins/index.md#std-templatetag-load) 标签的更多信息，请阅读其文档。
 
 ## 编写自定义模板过滤器
 
@@ -151,7 +151,7 @@ def lower(value):
 - **原始字符串**是原生 Python 字符串。在输出时，如果自动转义生效，它们会被转义；否则原样呈现。
 - **安全字符串**是已标记为在输出时免于进一步转义的字符串。任何必要的转义已经完成。它们通常用于包含原始 HTML 且希望在客户端按原样解释的输出。
 
-在内部，这些字符串的类型是 [`SafeString`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.safestring.SafeString)。你可以用类似这样的代码检测它们：
+在内部，这些字符串的类型是 [`SafeString`](../../ref/utils/index.md#django.utils.safestring.SafeString)。你可以用类似这样的代码检测它们：
 
   ```python
   from django.utils.safestring import SafeString
@@ -194,7 +194,7 @@ def lower(value):
    把过滤器标记为 `is_safe` 会把过滤器的返回值强制转换为字符串。如果你的过滤器应返回布尔值或其他非字符串值，标记为 `is_safe` 可能会产生意外后果（例如把布尔值 False 转换为字符串 ‘False’）。
 2. 另外，你的过滤器代码可以自行处理任何必要的转义。当你向结果中引入新的 HTML 标记时，这是必需的。你希望把输出标记为免于进一步转义，以免你的 HTML 标记被进一步转义，因此你需要自己处理输入。
 
-   要把输出标记为安全字符串，请使用 [`django.utils.safestring.mark_safe()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.safestring.mark_safe)。
+   要把输出标记为安全字符串，请使用 [`django.utils.safestring.mark_safe()`](../../ref/utils/index.md#django.utils.safestring.mark_safe)。
 
    但要小心。你需要做的不仅仅是将输出标记为安全。你需要确保它确实*是*安全的，而具体做法取决于自动转义是否生效。思路是编写能在自动转义开启或关闭的模板中都能工作的过滤器，以便让模板作者更省心。
 
@@ -234,7 +234,7 @@ def lower(value):
 >
 > 在较早版本的 Django 中，复用 Django 内置过滤器时要小心，`autoescape` 默认为 `None`。你需要传入 `autoescape=True` 才能获得自动转义。
 >
-> 例如，如果你想编写一个名为 `urlize_and_linebreaks` 的自定义过滤器，组合 [`urlize`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-urlize) 和 [`linebreaksbr`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatefilter-linebreaksbr) 过滤器，该过滤器看起来会像：
+> 例如，如果你想编写一个名为 `urlize_and_linebreaks` 的自定义过滤器，组合 [`urlize`](../../ref/templates/builtins/index.md#std-templatefilter-urlize) 和 [`linebreaksbr`](../../ref/templates/builtins/index.md#std-templatefilter-linebreaksbr) 过滤器，该过滤器看起来会像：
 >
 > ```python
 > from django.template.defaultfilters import linebreaksbr, urlize
@@ -303,9 +303,9 @@ def current_time(format_string):
 - 参数周围的引号（如果有的话）已经被剥离了，所以我们收到的是一个普通字符串。
 - 如果参数是模板变量，传给我们的函数的是该变量的当前值，而不是变量本身。
 
-与其它标签工具不同，如果模板上下文处于自动转义模式，`simple_tag` 会通过 [`conditional_escape()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.html.conditional_escape) 传递其输出，以确保 HTML 正确并保护你免受 XSS 漏洞影响。
+与其它标签工具不同，如果模板上下文处于自动转义模式，`simple_tag` 会通过 [`conditional_escape()`](../../ref/utils/index.md#django.utils.html.conditional_escape) 传递其输出，以确保 HTML 正确并保护你免受 XSS 漏洞影响。
 
-如果不希望进行额外转义，你需要使用 [`mark_safe()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.safestring.mark_safe)，前提是你绝对确定自己的代码不含 XSS 漏洞。对于构建小型 HTML 片段，强烈建议使用 [`format_html()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.html.format_html) 而不是 `mark_safe()`。
+如果不希望进行额外转义，你需要使用 [`mark_safe()`](../../ref/utils/index.md#django.utils.safestring.mark_safe)，前提是你绝对确定自己的代码不含 XSS 漏洞。对于构建小型 HTML 片段，强烈建议使用 [`format_html()`](../../ref/utils/index.md#django.utils.html.format_html) 而不是 `mark_safe()`。
 
 如果你的模板标签需要访问当前上下文，可以在注册标签时使用 `takes_context` 参数：
 
@@ -569,7 +569,7 @@ def show_results(poll):
 def show_results(poll): ...
 ```
 
-另一种方式是使用 [`django.template.Template`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.Template) 实例注册包含标签：
+另一种方式是使用 [`django.template.Template`](../../ref/templates/api/index.md#django.template.Template) 实例注册包含标签：
 
 ```python
 from django.template.loader import get_template
@@ -731,13 +731,13 @@ def render(self, context):
     return t.render(Context({"var": obj}, autoescape=context.autoescape))
 ```
 
-在这个例子中，如果我们忘了把当前的 `context.autoescape` 值传给新的 `Context`，结果将*总是*被自动转义；如果该模板标签用在 [`{% autoescape off %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-autoescape) 块内，这可能不是期望的行为。
+在这个例子中，如果我们忘了把当前的 `context.autoescape` 值传给新的 `Context`，结果将*总是*被自动转义；如果该模板标签用在 [`{% autoescape off %}`](../../ref/templates/builtins/index.md#std-templatetag-autoescape) 块内，这可能不是期望的行为。
 
 ### 线程安全注意事项
 
 节点一旦被解析，它的 `render` 方法就可能被调用任意多次。由于 Django 有时运行在多线程环境中，单个节点可能同时用不同的上下文响应两个不同的请求进行渲染。因此，确保你的模板标签是线程安全的很重要。
 
-要确保你的模板标签是线程安全的，你绝不应把状态信息存储在节点本身上。例如，Django 提供了一个内置的 [`cycle`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-cycle) 模板标签，它在每次渲染时在一组给定字符串中轮转：
+要确保你的模板标签是线程安全的，你绝不应把状态信息存储在节点本身上。例如，Django 提供了一个内置的 [`cycle`](../../ref/templates/builtins/index.md#std-templatetag-cycle) 模板标签，它在每次渲染时在一组给定字符串中轮转：
 
 ```html+django
 {% for o in some_list %}
@@ -821,7 +821,7 @@ def shout(parser, token): ...
 
 虽然你可以用 `token.split_contents()` 向模板标签传递任意数量的参数，但这些参数都会被当作字符串字面量解包。要把动态内容（模板变量）作为参数传给模板标签，需要多做一点工作。
 
-前面的例子把当前时间格式化成字符串并返回该字符串，但假设你想传入某个对象上的 [`DateTimeField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateTimeField)，让模板标签格式化该日期时间：
+前面的例子把当前时间格式化成字符串并返回该字符串，但假设你想传入某个对象上的 [`DateTimeField`](../../ref/models/fields/index.md#django.db.models.DateTimeField)，让模板标签格式化该日期时间：
 
 ```html+django
 <p>This post was last updated at {% format_time blog_entry.date_updated "%Y-%m-%d %I:%M %p" %}.</p>
@@ -951,7 +951,7 @@ def do_current_time(parser, token):
 
 ### 解析直到另一个块标签
 
-模板标签可以协同工作。例如，标准的 [`{% comment %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-comment) 标签隐藏直到 `{% endcomment %}` 之前的所有内容。要创建这样的模板标签，请在编译函数中使用 `parser.parse()`。
+模板标签可以协同工作。例如，标准的 [`{% comment %}`](../../ref/templates/builtins/index.md#std-templatetag-comment) 标签隐藏直到 `{% endcomment %}` 之前的所有内容。要创建这样的模板标签，请在编译函数中使用 `parser.parse()`。
 
 下面是 `{% comment %}` 标签的一个简化实现可能的样子：
 
@@ -968,7 +968,7 @@ class CommentNode(template.Node):
 
 > **注意**
 >
-> [`{% comment %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-comment) 的实际实现略有不同，它允许在 `{% comment %}` 和 `{% endcomment %}` 之间出现损坏的模板标签。它通过调用 `parser.skip_past('endcomment')` 而不是 `parser.parse(('endcomment',))` 再跟上 `parser.delete_first_token()` 来做到这一点，从而避免生成节点列表。
+> [`{% comment %}`](../../ref/templates/builtins/index.md#std-templatetag-comment) 的实际实现略有不同，它允许在 `{% comment %}` 和 `{% endcomment %}` 之间出现损坏的模板标签。它通过调用 `parser.skip_past('endcomment')` 而不是 `parser.parse(('endcomment',))` 再跟上 `parser.delete_first_token()` 来做到这一点，从而避免生成节点列表。
 
 `parser.parse()` 接受一个块标签名称的元组，表示*解析到哪些标签为止*。它返回一个 `django.template.NodeList` 实例，即解析器在遇到元组中命名的任何标签*之前*遇到的所有 `Node` 对象的列表。
 
@@ -1009,4 +1009,4 @@ class UpperNode(template.Node):
 
 这里唯一的新概念是 `UpperNode.render()` 中的 `self.nodelist.render(context)`。
 
-关于更复杂的渲染示例，参见 [django/template/defaulttags.py](https://github.com/django/django/blob/main/django/template/defaulttags.py) 中 [`{% for %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-for) 的源代码，以及 [django/template/smartif.py](https://github.com/django/django/blob/main/django/template/smartif.py) 中 [`{% if %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-if) 的源代码。
+关于更复杂的渲染示例，参见 [django/template/defaulttags.py](https://github.com/django/django/blob/main/django/template/defaulttags.py) 中 [`{% for %}`](../../ref/templates/builtins/index.md#std-templatetag-for) 的源代码，以及 [django/template/smartif.py](https://github.com/django/django/blob/main/django/template/smartif.py) 中 [`{% if %}`](../../ref/templates/builtins/index.md#std-templatetag-if) 的源代码。

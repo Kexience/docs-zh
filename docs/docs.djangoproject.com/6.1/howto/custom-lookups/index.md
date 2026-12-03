@@ -1,13 +1,13 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/custom-lookups/
 source_hash: sha256:0a48c3a1d55f4b24864afdf43d0be4ad55c7915760477efa4d4718150369a589
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
 # 如何编写自定义查找
 
-Django 提供了各种各样的[内置查找](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#field-lookups)用于过滤（例如 `exact` 和 `icontains`）。本文档说明如何编写自定义查找，以及如何改变现有查找的工作方式。有关查找的 API 参考，请参阅 [Lookup API 参考](https://docs.djangoproject.com/en/6.1/ref/models/lookups/)。
+Django 提供了各种各样的[内置查找](../../ref/models/querysets/index.md#field-lookups)用于过滤（例如 `exact` 和 `icontains`）。本文档说明如何编写自定义查找，以及如何改变现有查找的工作方式。有关查找的 API 参考，请参阅 [Lookup API 参考](../../ref/models/lookups/index.md)。
 
 ## 一个查找示例
 
@@ -57,7 +57,7 @@ class NotEqualLookup(Lookup): ...
 
 接下来我们需要定义 `as_sql` 方法。它接收一个名为 `compiler` 的 `SQLCompiler` 对象，以及当前活动的数据库连接。`SQLCompiler` 对象没有文档记录，但我们只需要知道它们有一个 `compile()` 方法，该方法返回一个元组，包含 SQL 字符串以及要插值到该字符串中的参数。大多数情况下，你不需要直接使用它，可以把它传给 `process_lhs()` 和 `process_rhs()`。
 
-`Lookup` 处理两个值，`lhs` 和 `rhs`，分别代表左侧和右侧。左侧通常是一个字段引用，但也可以是任何实现了[查询表达式 API](https://docs.djangoproject.com/en/6.1/ref/models/lookups/#query-expression)的对象。右侧是用户提供的值。在示例 `Author.objects.filter(name__ne='Jack')` 中，左侧是对 `Author` 模型的 `name` 字段的引用，而 `'Jack'` 是右侧。
+`Lookup` 处理两个值，`lhs` 和 `rhs`，分别代表左侧和右侧。左侧通常是一个字段引用，但也可以是任何实现了[查询表达式 API](../../ref/models/lookups/index.md#query-expression)的对象。右侧是用户提供的值。在示例 `Author.objects.filter(name__ne='Jack')` 中，左侧是对 `Author` 模型的 `name` 字段的引用，而 `'Jack'` 是右侧。
 
 我们调用 `process_lhs` 和 `process_rhs`，使用前面描述的 `compiler` 对象把它们转换成 SQL 所需的值。这些方法返回的元组包含一些 SQL 以及要插值到该 SQL 中的参数，正如我们需要从 `as_sql` 方法返回的形式。在上面的示例中，`process_lhs` 返回 `('"author"."name"', [])`，`process_rhs` 返回 `('"%s"', ['Jack'])`。在这个示例中左侧没有参数，但这取决于我们拥有的对象，所以我们仍然需要把它们包含在返回的参数中。
 
@@ -174,7 +174,7 @@ AbsoluteValue.register_lookup(AbsoluteValueLessThan)
 
 这里我们来研究大小写不敏感的转换。这个转换在实践中并不太有用，因为 Django 已经内置了许多大小写不敏感的查找，但它能很好地以与数据库无关的方式演示双向转换。
 
-我们定义一个 `UpperCase` 转换器，它使用 SQL 函数 `UPPER()` 在比较之前转换值。我们定义 [`bilateral = True`](https://docs.djangoproject.com/en/6.1/ref/models/lookups/#django.db.models.Transform.bilateral) 来表明该转换应同时应用于 `lhs` 和 `rhs`：
+我们定义一个 `UpperCase` 转换器，它使用 SQL 函数 `UPPER()` 在比较之前转换值。我们定义 [`bilateral = True`](../../ref/models/lookups/index.md#django.db.models.Transform.bilateral) 来表明该转换应同时应用于 `lhs` 和 `rhs`：
 
 ```python
 from django.db.models import Transform

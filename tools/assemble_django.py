@@ -169,8 +169,9 @@ def main():
         "doc_version": VER,
         "translation_version": 1,
         "updated_at": NOW,
-        "scope": "已翻译：站点入口页 + intro/ 入门全套 + 本轮 topics/ 专题指南。"
-                 "未翻译（status=pending）：ref/、howto/、internals/、faq/、misc/、intro/contributing 与 releases/。",
+        "scope": "全站已译：站点入口、contents/、glossary/、intro/、topics/、howto/、ref/、"
+                 "internals/、faq/、misc/ 共 279 页。按约定**不翻译** releases/ 的 402 页历史发布说明，"
+                 "故这 402 页在 status 中标为 pending（有意跳过，非失败）。",
         "counts": counts,
         "pages": entries,
     }

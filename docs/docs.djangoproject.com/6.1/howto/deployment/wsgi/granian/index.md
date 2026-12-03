@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/granian/
 source_hash: sha256:c01d1f8ed921f7dc487e7a60fb7d8c2fda86f00caf76b908d4c8d8b1684de373
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

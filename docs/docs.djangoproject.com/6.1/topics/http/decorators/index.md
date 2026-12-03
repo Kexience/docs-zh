@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/http/decorators/
 source_hash: sha256:e3d34b3a28f3e224ecef4aa8aeb9e16e0eece00a101d0bcff8a080a8402ae99e
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -13,7 +13,7 @@ Django 提供了若干装饰器，可以应用到视图上以支持各种 HTTP �
 
 ## 允许的 HTTP 方法
 
-[`django.views.decorators.http`](#module-django.views.decorators.http) 中的装饰器可以根据请求方法来限制对视图的访问。如果条件不满足，这些装饰器会返回一个 [`django.http.HttpResponseNotAllowed`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseNotAllowed)。
+[`django.views.decorators.http`](#module-django.views.decorators.http) 中的装饰器可以根据请求方法来限制对视图的访问。如果条件不满足，这些装饰器会返回一个 [`django.http.HttpResponseNotAllowed`](../../../ref/request-response/index.md#django.http.HttpResponseNotAllowed)。
 
 **require_http_methods(*request_method_list*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/decorators/http.py#L20)**
 
@@ -55,7 +55,7 @@ def my_view(request):
 
 **conditional_page()**
 
-此装饰器把 [`ConditionalGetMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.http.ConditionalGetMiddleware) 的条件 GET 操作处理提供给一个视图。
+此装饰器把 [`ConditionalGetMiddleware`](../../../ref/middleware/index.md#django.middleware.http.ConditionalGetMiddleware) 的条件 GET 操作处理提供给一个视图。
 
 **etag(*etag_func*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/decorators/http.py#L163)**
 
@@ -89,7 +89,7 @@ def my_view(request):
 
 **cache_control(***kwargs*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/decorators/cache.py#L39)**
 
-此装饰器通过把所有关键字参数添加到响应的 `Cache-Control` 头部来修补它。关于具体的变换细节，见 [`patch_cache_control()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.cache.patch_cache_control)。
+此装饰器通过把所有关键字参数添加到响应的 `Cache-Control` 头部来修补它。关于具体的变换细节，见 [`patch_cache_control()`](../../../ref/utils/index.md#django.utils.cache.patch_cache_control)。
 
 **never_cache(*view_func*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/decorators/cache.py#L62)**
 
@@ -102,8 +102,8 @@ must-revalidate, private` 头部，以表明某个页面绝不应被缓存。
 
 ## 通用
 
-[`django.views.decorators.common`](#module-django.views.decorators.common) 中的装饰器允许以单个视图为粒度定制 [`CommonMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.common.CommonMiddleware) 的行为。
+[`django.views.decorators.common`](#module-django.views.decorators.common) 中的装饰器允许以单个视图为粒度定制 [`CommonMiddleware`](../../../ref/middleware/index.md#django.middleware.common.CommonMiddleware) 的行为。
 
 **no_append_slash()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/decorators/common.py#L5)**
 
-此装饰器允许把单个视图排除在 [`APPEND_SLASH`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-APPEND_SLASH) 的 URL 规范化之外。
+此装饰器允许把单个视图排除在 [`APPEND_SLASH`](../../../ref/settings/index.md#std-setting-APPEND_SLASH) 的 URL 规范化之外。

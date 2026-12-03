@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/http/urls/
 source_hash: sha256:c112970b2b0eae2a1bfabdc77d65542e2aa24b9c8bd0096c02334a115d9e36c4
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -23,14 +23,14 @@ Django 还提供了一种按当前活动语言翻译 URL 的方式。更多信�
 
 当用户向你由 Django 驱动的站点请求某个页面时，系统会按照下面的算法来确定要执行哪段 Python 代码：
 
-1. Django 确定要使用的根 URLconf 模块。通常，这就是 [`ROOT_URLCONF`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ROOT_URLCONF) 配置项的值；但如果传入的 `HttpRequest` 对象有一个 [`urlconf`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.urlconf) 属性（由中间件设置），则用它的值代替 [`ROOT_URLCONF`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ROOT_URLCONF) 配置项。
-2. Django 加载该 Python 模块并查找变量 `urlpatterns`。它应当是一个由 [`django.urls.path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 和/或 [`django.urls.re_path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.re_path) 实例组成的[序列](https://docs.python.org/3/glossary.html#term-sequence)。
-3. Django 按顺序遍历每个 URL 模式，对照 [`path_info`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.path_info) 进行匹配，并在第一个匹配所请求 URL 的模式处停止。
+1. Django 确定要使用的根 URLconf 模块。通常，这就是 [`ROOT_URLCONF`](../../../ref/settings/index.md#std-setting-ROOT_URLCONF) 配置项的值；但如果传入的 `HttpRequest` 对象有一个 [`urlconf`](../../../ref/request-response/index.md#django.http.HttpRequest.urlconf) 属性（由中间件设置），则用它的值代替 [`ROOT_URLCONF`](../../../ref/settings/index.md#std-setting-ROOT_URLCONF) 配置项。
+2. Django 加载该 Python 模块并查找变量 `urlpatterns`。它应当是一个由 [`django.urls.path()`](../../../ref/urls/index.md#django.urls.path) 和/或 [`django.urls.re_path()`](../../../ref/urls/index.md#django.urls.re_path) 实例组成的[序列](https://docs.python.org/3/glossary.html#term-sequence)。
+3. Django 按顺序遍历每个 URL 模式，对照 [`path_info`](../../../ref/request-response/index.md#django.http.HttpRequest.path_info) 进行匹配，并在第一个匹配所请求 URL 的模式处停止。
 4. 一旦某个 URL 模式匹配，Django 就导入并调用对应的视图，视图是一个 Python 函数（或[基于类的视图](../../class-based-views/index.md)）。视图会收到以下参数：
 
-   - 一个 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 实例。
+   - 一个 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 实例。
    - 如果匹配的 URL 模式不包含命名分组，则正则表达式的匹配结果作为位置参数提供。
-   - 关键字参数由路径表达式中匹配到的命名的部分构成，并可能被 [`django.urls.path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 或 [`django.urls.re_path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.re_path) 的可选 `kwargs` 参数中指定的任何参数覆盖。
+   - 关键字参数由路径表达式中匹配到的命名的部分构成，并可能被 [`django.urls.path()`](../../../ref/urls/index.md#django.urls.path) 或 [`django.urls.re_path()`](../../../ref/urls/index.md#django.urls.re_path) 的可选 `kwargs` 参数中指定的任何参数覆盖。
 5. 如果没有 URL 模式匹配，或者在此过程的任何环节抛出异常，Django 会调用相应的错误处理视图。请参见下文的[错误处理](#error-handling)。
 
 ## 示例
@@ -81,7 +81,7 @@ urlpatterns = [
 
 - 一个 `regex` 类属性，为字符串。
 - 一个 `to_python(self, value)` 方法，负责把匹配到的字符串转换为应传给视图函数的类型。如果无法转换给定的值，它应当抛出 `ValueError`。`ValueError` 被解释为不匹配，因此除非有另一个 URL 模式匹配，否则会向用户发送 404 响应。
-- 一个 `to_url(self, value)` 方法，负责把 Python 类型转换为用于 URL 的字符串。如果无法转换给定的值，它应当抛出 `ValueError`。`ValueError` 被解释为不匹配，因此除非有另一个 URL 模式匹配，[`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 将抛出 [`NoReverseMatch`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.urls.NoReverseMatch)。
+- 一个 `to_url(self, value)` 方法，负责把 Python 类型转换为用于 URL 的字符串。如果无法转换给定的值，它应当抛出 `ValueError`。`ValueError` 被解释为不匹配，因此除非有另一个 URL 模式匹配，[`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 将抛出 [`NoReverseMatch`](../../../ref/exceptions/index.md#django.urls.NoReverseMatch)。
 
 例如：
 
@@ -96,7 +96,7 @@ class FourDigitYearConverter:
         return "%04d" % value
 ```
 
-在你的 URLconf 中使用 [`register_converter()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.register_converter) 注册自定义转换器类：
+在你的 URLconf 中使用 [`register_converter()`](../../../ref/urls/index.md#django.urls.register_converter) 注册自定义转换器类：
 
 ```python
 from django.urls import path, register_converter
@@ -114,7 +114,7 @@ urlpatterns = [
 
 ## 使用正则表达式
 
-如果路径和转换器语法不足以定义你的 URL 模式，你还可以使用正则表达式。为此，请使用 [`re_path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.re_path) 而不是 [`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path)。
+如果路径和转换器语法不足以定义你的 URL 模式，你还可以使用正则表达式。为此，请使用 [`re_path()`](../../../ref/urls/index.md#django.urls.re_path) 而不是 [`path()`](../../../ref/urls/index.md#django.urls.path)。
 
 在 Python 正则表达式中，命名正则表达式分组的语法是 `(?P<name>pattern)`，其中 `name` 是分组的名称，`pattern` 是要匹配的某个模式。
 
@@ -141,7 +141,7 @@ urlpatterns = [
 - 会匹配的确切 URL 受到的限制略多一些。例如，年份 10000 将不再匹配，因为年份整数被限制为恰好四位数字。
 - 每个捕获的参数都以字符串形式传给视图，无论正则表达式做的是何种匹配。
 
-当从使用 [`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 切换到 [`re_path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.re_path) 或反之，尤其要注意视图参数的类型可能会改变，因此你可能需要调整你的视图。
+当从使用 [`path()`](../../../ref/urls/index.md#django.urls.path) 切换到 [`re_path()`](../../../ref/urls/index.md#django.urls.re_path) 或反之，尤其要注意视图参数的类型可能会改变，因此你可能需要调整你的视图。
 
 ### 使用未命名正则表达式分组
 
@@ -211,7 +211,7 @@ Django 会处理 `urlpatterns` 列表中的正则表达式，这些表达式在�
 
 ## `urlpatterns` 变量的语法
 
-`urlpatterns` 应当是一个由 [`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 和/或 [`re_path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.re_path) 实例组成的[序列](https://docs.python.org/3/glossary.html#term-sequence)。
+`urlpatterns` 应当是一个由 [`path()`](../../../ref/urls/index.md#django.urls.path) 和/或 [`re_path()`](../../../ref/urls/index.md#django.urls.re_path) 实例组成的[序列](https://docs.python.org/3/glossary.html#term-sequence)。
 
 ## 错误处理
 
@@ -227,10 +227,10 @@ Django 会处理 `urlpatterns` 列表中的正则表达式，这些表达式在�
 
 这些变量是：
 
-- `handler400` – 参见 [`django.conf.urls.handler400`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.conf.urls.handler400)。
-- `handler403` – 参见 [`django.conf.urls.handler403`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.conf.urls.handler403)。
-- `handler404` – 参见 [`django.conf.urls.handler404`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.conf.urls.handler404)。
-- `handler500` – 参见 [`django.conf.urls.handler500`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.conf.urls.handler500)。
+- `handler400` – 参见 [`django.conf.urls.handler400`](../../../ref/urls/index.md#django.conf.urls.handler400)。
+- `handler403` – 参见 [`django.conf.urls.handler403`](../../../ref/urls/index.md#django.conf.urls.handler403)。
+- `handler404` – 参见 [`django.conf.urls.handler404`](../../../ref/urls/index.md#django.conf.urls.handler404)。
+- `handler500` – 参见 [`django.conf.urls.handler500`](../../../ref/urls/index.md#django.conf.urls.handler500)。
 
 ## 包含其他 URLconf
 
@@ -249,9 +249,9 @@ urlpatterns = [
 ]
 ```
 
-每当 Django 遇到 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include)，它就会截掉 URL 中直到该点为止已匹配的部分，并把剩余的字符串发送给被包含的 URLconf 以作进一步处理。
+每当 Django 遇到 [`include()`](../../../ref/urls/index.md#django.urls.include)，它就会截掉 URL 中直到该点为止已匹配的部分，并把剩余的字符串发送给被包含的 URLconf 以作进一步处理。
 
-另一种做法是使用 [`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 实例的列表来包含额外的 URL 模式。例如，考虑下面这个 URLconf：
+另一种做法是使用 [`path()`](../../../ref/urls/index.md#django.urls.path) 实例的列表来包含额外的 URL 模式。例如，考虑下面这个 URLconf：
 
 ```python
 from django.urls import include, path
@@ -337,7 +337,7 @@ urlpatterns = [
 
 URLconf 有一个钩子，让你可以把额外的参数以 Python 字典的形式传给视图函数。
 
-[`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 函数可以接受一个可选的第三个参数，它应当是一个包含要传给视图函数的额外关键字参数的字典。
+[`path()`](../../../ref/urls/index.md#django.urls.path) 函数可以接受一个可选的第三个参数，它应当是一个包含要传给视图函数的额外关键字参数的字典。
 
 例如：
 
@@ -352,7 +352,7 @@ urlpatterns = [
 
 在这个示例中，对于发往 `/blog/2005/` 的请求，Django 会调用 `views.year_archive(request, year=2005, foo='bar')`。
 
-这项技术被用在[联合供稿框架](https://docs.djangoproject.com/en/6.1/ref/contrib/syndication/)中，用于向视图传递元数据和选项。
+这项技术被用在[联合供稿框架](../../../ref/contrib/syndication/index.md)中，用于向视图传递元数据和选项。
 
 > **处理冲突**
 >
@@ -360,7 +360,7 @@ urlpatterns = [
 
 ### 向 `include()` 传递额外选项
 
-同样地，你可以向 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include) 传递额外选项，被包含的 URLconf 中的每一行都会收到这些额外选项。
+同样地，你可以向 [`include()`](../../../ref/urls/index.md#django.urls.include) 传递额外选项，被包含的 URLconf 中的每一行都会收到这些额外选项。
 
 例如，下面这两组 URLconf 在功能上是相同的：
 
@@ -425,9 +425,9 @@ Django 提供了一种解决方案，使 URL 映射器成为 URL 设计的唯一
 
 Django 提供了用于执行 URL 反向解析的工具，它们与需要 URL 的各层次相对应：
 
-- 在模板中：使用 [`url`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-url) 模板标签。
-- 在 Python 代码中：使用 [`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 函数。
-- 在处理 Django 模型实例 URL 的更高层代码中：使用 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url) 方法。
+- 在模板中：使用 [`url`](../../../ref/templates/builtins/index.md#std-templatetag-url) 模板标签。
+- 在 Python 代码中：使用 [`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 函数。
+- 在处理 Django 模型实例 URL 的更高层代码中：使用 [`get_absolute_url()`](../../../ref/models/instances/index.md#django.db.models.Model.get_absolute_url) 方法。
 
 ### 示例
 
@@ -480,13 +480,13 @@ def redirect_to_year(request):
 
 要执行 URL 反向解析，你需要使用上面示例中那样的**命名 URL 模式**。用于 URL 名称的字符串可以包含你喜欢的任何字符。你并不局限于有效的 Python 名称。
 
-在为 URL 模式命名时，要选择不太可能与其他应用所选择的名称冲突的名字。如果你把自己的 URL 模式命名为 `comment`，而另一个应用做了同样的事，那么 [`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 找到的 URL 就取决于在你的项目 `urlpatterns` 列表中哪个模式排最后。
+在为 URL 模式命名时，要选择不太可能与其他应用所选择的名称冲突的名字。如果你把自己的 URL 模式命名为 `comment`，而另一个应用做了同样的事，那么 [`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 找到的 URL 就取决于在你的项目 `urlpatterns` 列表中哪个模式排最后。
 
 给 URL 名称加一个前缀（或许派生自应用名，例如用 `myapp-comment` 而不是 `comment`），可以降低冲突的可能性。
 
-如果你想要覆盖某个视图，可以有意选择与其他应用*相同的 URL 名称*。例如，一个常见的用例是覆盖 [`LoginView`](../../auth/default/index.md#django.contrib.auth.views.LoginView)。Django 的某些部分和大多数第三方应用都假定该视图有一个名为 `login` 的 URL 模式。如果你有自定义登录视图并给它的 URL 取名为 `login`，那么只要它位于 `django.contrib.auth.urls` 被包含之后（如果做了包含的话）的 `urlpatterns` 中，[`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 就会找到你的自定义视图。
+如果你想要覆盖某个视图，可以有意选择与其他应用*相同的 URL 名称*。例如，一个常见的用例是覆盖 [`LoginView`](../../auth/default/index.md#django.contrib.auth.views.LoginView)。Django 的某些部分和大多数第三方应用都假定该视图有一个名为 `login` 的 URL 模式。如果你有自定义登录视图并给它的 URL 取名为 `login`，那么只要它位于 `django.contrib.auth.urls` 被包含之后（如果做了包含的话）的 `urlpatterns` 中，[`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 就会找到你的自定义视图。
 
-如果多个 URL 模式的参数不同，你也可以为它们使用同一个名称。除了 URL 名称之外，[`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 还会匹配参数的数量和关键字参数的名称。路径转换器也可以抛出 `ValueError` 来表示不匹配，细节请参见[注册自定义路径转换器](#registering-custom-path-converters)。
+如果多个 URL 模式的参数不同，你也可以为它们使用同一个名称。除了 URL 名称之外，[`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 还会匹配参数的数量和关键字参数的名称。路径转换器也可以抛出 `ValueError` 来表示不匹配，细节请参见[注册自定义路径转换器](#registering-custom-path-converters)。
 
 ## URL 命名空间
 
@@ -494,7 +494,7 @@ def redirect_to_year(request):
 
 URL 命名空间让你能够唯一地反向解析[命名 URL 模式](#naming-url-patterns)，即使不同的应用使用了相同的 URL 名称。对于第三方应用来说，始终使用带命名空间的 URL 是一种好做法（我们在教程中就是这样做的）。同样，它还允许你在部署应用的多个实例时反向解析 URL。换句话说，由于单个应用的多个实例会共享命名 URL，命名空间提供了一种区分这些命名 URL 的方法。
 
-恰当使用 URL 命名空间的 Django 应用可以为特定站点部署多次。例如，[`django.contrib.admin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#module-django.contrib.admin) 有一个 [`AdminSite`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.AdminSite) 类，它允许你[部署多个管理后台实例](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#multiple-admin-sites)。在后面的示例中，我们将讨论把教程中的 polls 应用部署到两个不同位置的想法，以便把相同的功能提供给两组不同的受众（作者和发布者）。
+恰当使用 URL 命名空间的 Django 应用可以为特定站点部署多次。例如，[`django.contrib.admin`](../../../ref/contrib/admin/index.md#module-django.contrib.admin) 有一个 [`AdminSite`](../../../ref/contrib/admin/index.md#django.contrib.admin.AdminSite) 类，它允许你[部署多个管理后台实例](../../../ref/contrib/admin/index.md#multiple-admin-sites)。在后面的示例中，我们将讨论把教程中的 polls 应用部署到两个不同位置的想法，以便把相同的功能提供给两组不同的受众（作者和发布者）。
 
 URL 命名空间由两部分组成，二者都是字符串：
 
@@ -515,9 +515,9 @@ URL 命名空间由两部分组成，二者都是字符串：
 当给定一个带命名空间的 URL（例如 `'polls:index'`）要解析时，Django 把完全限定名称拆分为若干部分，然后尝试以下查找：
 
 1. 首先，Django 查找匹配的[应用命名空间](#term-application-namespace)（在此例中是 `'polls'`）。这会得到该应用的实例列表。
-2. 如果定义了当前应用，Django 会找到并返回该实例的 URL 解析器。当前应用可以用 [`reverse()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse) 函数的 `current_app` 参数指定。
+2. 如果定义了当前应用，Django 会找到并返回该实例的 URL 解析器。当前应用可以用 [`reverse()`](../../../ref/urlresolvers/index.md#django.urls.reverse) 函数的 `current_app` 参数指定。
 
-   [`url`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-url) 模板标签在 [`RequestContext`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.RequestContext) 中使用当前被解析视图的命名空间作为当前应用。你可以通过在 [`request.current_app`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.current_app) 属性上设置当前应用来覆盖这一默认值。
+   [`url`](../../../ref/templates/builtins/index.md#std-templatetag-url) 模板标签在 [`RequestContext`](../../../ref/templates/api/index.md#django.template.RequestContext) 中使用当前被解析视图的命名空间作为当前应用。你可以通过在 [`request.current_app`](../../../ref/request-response/index.md#django.http.HttpRequest.current_app) 属性上设置当前应用来覆盖这一默认值。
 3. 如果没有当前应用，Django 会查找默认的应用实例。默认应用实例是[实例命名空间](#term-instance-namespace)与[应用命名空间](#term-application-namespace)相匹配的实例（在此例中是一个名为 `'polls'` 的 `polls` 实例）。
 4. 如果没有默认的应用实例，Django 将选择该应用最后部署的实例，无论它的实例名是什么。
 5. 如果所提供的命名空间在第 1 步中不匹配任何[应用命名空间](#term-application-namespace)，Django 将尝试把它作为[实例命名空间](#term-instance-namespace)直接查找。
@@ -578,7 +578,7 @@ urlpatterns = [
 
 被包含的 URLconf 的应用命名空间可以用两种方式指定。
 
-第一种，你可以在被包含的 URLconf 模块中设置 `app_name` 属性，位置与 `urlpatterns` 属性同级。你必须把实际的模块或对模块的字符串引用传给 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include)，而不是 `urlpatterns` 列表本身。
+第一种，你可以在被包含的 URLconf 模块中设置 `app_name` 属性，位置与 `urlpatterns` 属性同级。你必须把实际的模块或对模块的字符串引用传给 [`include()`](../../../ref/urls/index.md#django.urls.include)，而不是 `urlpatterns` 列表本身。
 
 **polls/urls.py**
 
@@ -607,7 +607,7 @@ urlpatterns = [
 
 在 `polls.urls` 中定义的 URL 将具有应用命名空间 `polls`。
 
-第二种，你可以包含一个内含命名空间数据的对象。如果你 `include()` 一个由 [`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 或 [`re_path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.re_path) 实例组成的列表，该对象中包含的 URL 会被添加到全局命名空间。不过，你也可以 `include()` 一个包含以下内容的二元组：
+第二种，你可以包含一个内含命名空间数据的对象。如果你 `include()` 一个由 [`path()`](../../../ref/urls/index.md#django.urls.path) 或 [`re_path()`](../../../ref/urls/index.md#django.urls.re_path) 实例组成的列表，该对象中包含的 URL 会被添加到全局命名空间。不过，你也可以 `include()` 一个包含以下内容的二元组：
 
 ```text
 (<list of path()/re_path() instances>, <application namespace>)
@@ -635,4 +635,4 @@ urlpatterns = [
 
 这会把指定的 URL 模式包含进给定的应用命名空间。
 
-实例命名空间可以用 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include) 的 `namespace` 参数指定。如果未指定实例命名空间，它将默认为被包含 URLconf 的应用命名空间。这意味着它也将成为该命名空间的默认实例。
+实例命名空间可以用 [`include()`](../../../ref/urls/index.md#django.urls.include) 的 `namespace` 参数指定。如果未指定实例命名空间，它将默认为被包含 URLconf 的应用命名空间。这意味着它也将成为该命名空间的默认实例。

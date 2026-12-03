@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/daphne/
 source_hash: sha256:280aa9a19bc0206d6dbbfccbcd134324a3149550c8364220558e60cdc9ce48d6
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -31,9 +31,9 @@ daphne myproject.asgi:application
 
 ## 与 `runserver` 集成
 
-Daphne 提供了一个 [`runserver`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-runserver) 命令，用于在开发期间以 ASGI 方式服务你的站点。
+Daphne 提供了一个 [`runserver`](../../../../ref/django-admin/index.md#django-admin-runserver) 命令，用于在开发期间以 ASGI 方式服务你的站点。
 
-要启用它，可以把 `daphne` 添加到 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 的开头，并添加一个指向你的 ASGI 应用对象的 `ASGI_APPLICATION` 配置：
+要启用它，可以把 `daphne` 添加到 [`INSTALLED_APPS`](../../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 的开头，并添加一个指向你的 ASGI 应用对象的 `ASGI_APPLICATION` 配置：
 
 ```python
 INSTALLED_APPS = [

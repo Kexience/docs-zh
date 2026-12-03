@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/contrib/admin/filters/
 source_hash: sha256:3258b02dcc8cac77cab035255a0f87dedd52df10b696618b8341acbceae0c730
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 ![../../../../_images/list_filter.png](https://docs.djangoproject.com/en/6.1/_images/list_filter.png)
 
-要启用按字段过滤，请把 [`ModelAdmin.list_filter`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.list_filter) 设置为一个列表或元组，其中每个元素都是下列类型之一：
+要启用按字段过滤，请把 [`ModelAdmin.list_filter`](../index.md#django.contrib.admin.ModelAdmin.list_filter) 设置为一个列表或元组，其中每个元素都是下列类型之一：
 
 - 一个字段名。
 - `django.contrib.admin.SimpleListFilter` 的一个子类。
@@ -195,4 +195,4 @@ class FilterWithCustomTemplate(admin.SimpleListFilter):
 
 ## 分面
 
-默认情况下，每个过滤器的计数（称为分面）可以通过管理后台界面开关来显示。这些计数会根据当前应用的过滤器更新。详见 [`ModelAdmin.show_facets`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.show_facets)。
+默认情况下，每个过滤器的计数（称为分面）可以通过管理后台界面开关来显示。这些计数会根据当前应用的过滤器更新。详见 [`ModelAdmin.show_facets`](../index.md#django.contrib.admin.ModelAdmin.show_facets)。

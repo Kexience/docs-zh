@@ -1,13 +1,13 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/examples/many_to_many/
 source_hash: sha256:83b63c71b63bab05fa158925ecad50e8fa51821a70251b91494de0426b36f8ff
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
 # 多对多关系
 
-要定义多对多关系，使用 [`ManyToManyField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField)。
+要定义多对多关系，使用 [`ManyToManyField`](../../../../ref/models/fields/index.md#django.db.models.ManyToManyField)。
 
 在这个例子中，一个 `Article` 可以发布在多个 `Publication` 对象中，而一个 `Publication` 拥有多个 `Article` 对象：
 
@@ -98,7 +98,7 @@ Traceback (most recent call last):
 TypeError: 'Publication' instance expected
 ```
 
-使用 [`create()`](https://docs.djangoproject.com/en/6.1/ref/models/relations/#django.db.models.fields.related.RelatedManager.create) 一步创建 `Publication` 并将其添加到某个 `Article`：
+使用 [`create()`](../../../../ref/models/relations/index.md#django.db.models.fields.related.RelatedManager.create) 一步创建 `Publication` 并将其添加到某个 `Article`：
 
 ```pycon
 >>> new_publication = a2.publications.create(title="Highlights for Children")
@@ -143,7 +143,7 @@ TypeError: 'Publication' instance expected
 <QuerySet [<Article: NASA uses Python>]>
 ```
 
-[`count()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.count) 函数同样遵循 [`distinct()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.distinct)：
+[`count()`](../../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.count) 函数同样遵循 [`distinct()`](../../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.distinct)：
 
 ```pycon
 >>> Article.objects.filter(publications__title__startswith="Science").count()
@@ -158,7 +158,7 @@ TypeError: 'Publication' instance expected
 <QuerySet [<Article: Django lets you build web apps easily>, <Article: NASA uses Python>]>
 ```
 
-支持反向多对多查询（即从没有 [`ManyToManyField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField) 的那张表开始）：
+支持反向多对多查询（即从没有 [`ManyToManyField`](../../../../ref/models/fields/index.md#django.db.models.ManyToManyField) 的那张表开始）：
 
 ```pycon
 >>> Publication.objects.filter(id=1)
@@ -319,7 +319,7 @@ TypeError: 'Publication' instance expected
 >>> q.delete()
 ```
 
-在执行 [`delete()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.delete) 之后，需要清除 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet) 缓存，而被引用的对象应当已经不存在：
+在执行 [`delete()`](../../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.delete) 之后，需要清除 [`QuerySet`](../../../../ref/models/querysets/index.md#django.db.models.query.QuerySet) 缓存，而被引用的对象应当已经不存在：
 ```pycon
 >>> print(q)
 <QuerySet []>

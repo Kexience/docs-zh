@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/contrib/
 source_hash: sha256:be7435b92abea865576f8260fee8b63b556282d8cc4fa404c2c42d9bda7e42cf
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -13,7 +13,7 @@ Django 力求遵循 Python 的[“自带电池”哲学](https://docs.python.org
 
 > **在 `INSTALLED_APPS` 中包含 `contrib` 包**
 >
-> 对于这些附加组件中的大多数——具体来说，是那些包含模型或模板标签的附加组件——你需要把包名（例如 `'django.contrib.redirects'`）加到 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中，并重新运行 `manage.py migrate`。
+> 对于这些附加组件中的大多数——具体来说，是那些包含模型或模板标签的附加组件——你需要把包名（例如 `'django.contrib.redirects'`）加到 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 配置中，并重新运行 `manage.py migrate`。
 
 - Django 管理站点
 - `django.contrib.auth`
@@ -31,7 +31,7 @@ Django 力求遵循 Python 的[“自带电池”哲学](https://docs.python.org
 
 ## `admin`
 
-Django 的自动管理界面。更多信息请见[教程 2](../../intro/tutorial02/index.md)和[管理后台文档](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/)。
+Django 的自动管理界面。更多信息请见[教程 2](../../intro/tutorial02/index.md)和[管理后台文档](admin/index.md)。
 
 需要安装 [auth](#auth) 和 [contenttypes](#contenttypes) contrib 包。
 
@@ -65,25 +65,25 @@ Django 的认证框架。
 
 一组 Django 模板过滤器，可用于为数据增添“人情味”。
 
-参见 [humanize 文档](https://docs.djangoproject.com/en/6.1/ref/contrib/humanize/)。
+参见 [humanize 文档](humanize/index.md)。
 
 ## `messages`
 
 一个用于存储和获取临时的、基于 cookie 或会话的消息的框架
 
-参见 [messages 文档](https://docs.djangoproject.com/en/6.1/ref/contrib/messages/)。
+参见 [messages 文档](messages/index.md)。
 
 ## `postgres`
 
 一组 PostgreSQL 特有的功能。
 
-参见 [contrib.postgres 文档](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/)。
+参见 [contrib.postgres 文档](postgres/index.md)。
 
 ## `redirects`
 
 一个用于管理重定向的框架。
 
-参见 [redirects 文档](https://docs.djangoproject.com/en/6.1/ref/contrib/redirects/)。
+参见 [redirects 文档](redirects/index.md)。
 
 ## `sessions`
 
@@ -95,16 +95,16 @@ Django 的认证框架。
 
 一个轻量框架，让你在同一个数据库和 Django 安装上运行多个网站。它提供了把对象关联到一个或多个站点的钩子。
 
-参见 [sites 文档](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/)。
+参见 [sites 文档](sites/index.md)。
 
 ## `sitemaps`
 
 一个用于生成 Google sitemap XML 文件的框架。
 
-参见 [sitemaps 文档](https://docs.djangoproject.com/en/6.1/ref/contrib/sitemaps/)。
+参见 [sitemaps 文档](sitemaps/index.md)。
 
 ## `syndication`
 
 一个用于相当轻松地生成 RSS 和 Atom 联合供稿的框架。
 
-参见 [syndication 文档](https://docs.djangoproject.com/en/6.1/ref/contrib/syndication/)。
+参见 [syndication 文档](syndication/index.md)。

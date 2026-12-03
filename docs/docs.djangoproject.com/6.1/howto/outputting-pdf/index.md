@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/outputting-pdf/
 source_hash: sha256:edd6c61e4c72136825c647f4ff4eeb08cd85803811cf738117f040b2b8e9f135
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -39,7 +39,7 @@ $ python -m pip install reportlab
 
 ## 编写视图
 
-用 Django 动态生成 PDF 的关键在于：ReportLab 的 API 作用于类文件对象，而 Django 的 [`FileResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.FileResponse) 对象接受类文件对象。
+用 Django 动态生成 PDF 的关键在于：ReportLab 的 API 作用于类文件对象，而 Django 的 [`FileResponse`](../../ref/request-response/index.md#django.http.FileResponse) 对象接受类文件对象。
 
 下面是一个“Hello World”示例：
 
@@ -74,7 +74,7 @@ def some_view(request):
 - 响应会根据文件扩展名自动把 MIME 类型设为 *application/pdf*。这告诉浏览器该文档是 PDF 文件，而不是 HTML 文件或一般的 *application/octet-stream* 二进制内容。
 - 当把 `as_attachment=True` 传给 `FileResponse` 时，它会设置合适的 `Content-Disposition` 头，从而告诉浏览器弹出对话框，提示/确认如何处理该文档，即使该机器上已设置了默认程序。如果省略 `as_attachment` 参数，浏览器会用其配置的 PDF 程序/插件来处理该 PDF。
 - 你可以提供任意的 `filename` 参数。浏览器会在“另存为……”对话框中使用它。
-- 你可以接入 ReportLab 的 API：作为第一个参数传给 `canvas.Canvas` 的同一个缓冲区，也可以交给 [`FileResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.FileResponse) 类。
+- 你可以接入 ReportLab 的 API：作为第一个参数传给 `canvas.Canvas` 的同一个缓冲区，也可以交给 [`FileResponse`](../../ref/request-response/index.md#django.http.FileResponse) 类。
 - 注意，后续所有生成 PDF 的方法都是在 PDF 对象（本例中是 `p`）上调用，而不是在 `buffer` 上调用。
 - 最后，重要的是要调用 PDF 文件的 `showPage()` 和 `save()`。
 

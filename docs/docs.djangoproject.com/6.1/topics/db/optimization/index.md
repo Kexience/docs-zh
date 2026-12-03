@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/optimization/
 source_hash: sha256:c7d684da15fd272138f7a183561720873200ee28000b002a011b9f1ecbab3dd4
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ Django 的数据库层提供了多种方式，帮助开发者最大限度地利�
 
 ## 先做性能剖析
 
-作为通用的编程实践，这一点无需多言。弄清[你在执行哪些查询，以及它们让你付出了什么代价](https://docs.djangoproject.com/en/6.1/faq/models/#faq-see-raw-sql-queries)。使用 [`QuerySet.explain()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.explain) 了解特定的 `QuerySet` 在数据库中是如何执行的。你可能还想使用 [django-debug-toolbar](https://pypi.org/project/django-debug-toolbar/) 之类的外部项目，或者直接监控数据库的工具。
+作为通用的编程实践，这一点无需多言。弄清[你在执行哪些查询，以及它们让你付出了什么代价](../../../faq/models/index.md#faq-see-raw-sql-queries)。使用 [`QuerySet.explain()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.explain) 了解特定的 `QuerySet` 在数据库中是如何执行的。你可能还想使用 [django-debug-toolbar](https://pypi.org/project/django-debug-toolbar/) 之类的外部项目，或者直接监控数据库的工具。
 
 请记住，根据你的需求，你可能是在为速度或内存、或两者同时做优化。有时为其中一个优化会损害另一个，但有时它们会互相帮助。此外，数据库进程所做的工作，与你 Python 进程中完成同样多的工作相比，代价（对你而言）未必相同。你的优先级是什么、平衡点在哪里，都由你决定；并且需要根据情况对所有这些进行剖析，因为这取决于你的应用和服务器。
 
@@ -21,7 +21,7 @@ Django 的数据库层提供了多种方式，帮助开发者最大限度地利�
 
 ……包括：
 
-- [索引](https://en.wikipedia.org/wiki/Database_index)。这是第一优先事项，*前提是*你已经通过剖析确定应该添加哪些索引。使用 [`Meta.indexes`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.indexes) 或 [`Field.db_index`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_index) 从 Django 添加它们。考虑为你频繁使用 [`filter()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.filter)、[`exclude()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.exclude)、[`order_by()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.order_by) 等查询的字段添加索引，因为索引有助于加快查找。注意，确定最佳索引是一个复杂的、依赖数据库的话题，取决于你的具体应用。维护索引的开销可能超过查询速度上的任何收益。
+- [索引](https://en.wikipedia.org/wiki/Database_index)。这是第一优先事项，*前提是*你已经通过剖析确定应该添加哪些索引。使用 [`Meta.indexes`](../../../ref/models/options/index.md#django.db.models.Options.indexes) 或 [`Field.db_index`](../../../ref/models/fields/index.md#django.db.models.Field.db_index) 从 Django 添加它们。考虑为你频繁使用 [`filter()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.filter)、[`exclude()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.exclude)、[`order_by()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.order_by) 等查询的字段添加索引，因为索引有助于加快查找。注意，确定最佳索引是一个复杂的、依赖数据库的话题，取决于你的具体应用。维护索引的开销可能超过查询速度上的任何收益。
 
 - 恰当使用字段类型。
 
@@ -29,14 +29,14 @@ Django 的数据库层提供了多种方式，帮助开发者最大限度地利�
 
 ## 理解 `QuerySet`
 
-理解 [QuerySet](https://docs.djangoproject.com/en/6.1/ref/models/querysets/) 对于用简单的代码获得良好性能至关重要。特别是：
+理解 [QuerySet](../../../ref/models/querysets/index.md) 对于用简单的代码获得良好性能至关重要。特别是：
 
 ### 理解 `QuerySet` 的求值
 
 为避免性能问题，理解以下几点很重要：
 
 - [QuerySet 是惰性的](../queries/index.md#querysets-are-lazy)。
-- [它们何时被求值](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#when-querysets-are-evaluated)。
+- [它们何时被求值](../../../ref/models/querysets/index.md#when-querysets-are-evaluated)。
 - [数据如何保存在内存中](../queries/index.md#caching-and-querysets)。
 
 ### 理解缓存属性
@@ -59,33 +59,33 @@ Django 的数据库层提供了多种方式，帮助开发者最大限度地利�
 
 阅读模板代码时要小心 —— 模板系统不允许使用圆括号，但会自动调用可调用对象，从而隐藏上述区别。
 
-当心你自己的自定义属性 —— 需要时是否实现缓存由你决定，例如使用 [`cached_property`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.functional.cached_property) 装饰器。
+当心你自己的自定义属性 —— 需要时是否实现缓存由你决定，例如使用 [`cached_property`](../../../ref/utils/index.md#django.utils.functional.cached_property) 装饰器。
 
 ### 使用 `with` 模板标签
 
-要利用 `QuerySet` 的缓存行为，你可能需要使用 [`with`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-with) 模板标签。
+要利用 `QuerySet` 的缓存行为，你可能需要使用 [`with`](../../../ref/templates/builtins/index.md#std-templatetag-with) 模板标签。
 
 ### 使用 `iterator()`
 
-当你有很多对象时，`QuerySet` 的缓存行为可能导致占用大量内存。在这种情况下，[`iterator()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.iterator) 可能会有帮助。
+当你有很多对象时，`QuerySet` 的缓存行为可能导致占用大量内存。在这种情况下，[`iterator()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.iterator) 可能会有帮助。
 
 ### 使用 `explain()`
 
-[`QuerySet.explain()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.explain) 为你提供数据库如何执行查询的详细信息，包括所使用的索引和连接。这些细节可能帮助你找出可以改写得更高效的查询，或识别出可为提升性能而添加的索引。
+[`QuerySet.explain()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.explain) 为你提供数据库如何执行查询的详细信息，包括所使用的索引和连接。这些细节可能帮助你找出可以改写得更高效的查询，或识别出可为提升性能而添加的索引。
 
 ## 在数据库中而不是在 Python 中做数据库工作
 
 例如：
 
-- 在最基本的层面上，使用[过滤和排除](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#queryset-api)在数据库中完成过滤。
-- 使用 [F() 表达式](https://docs.djangoproject.com/en/6.1/ref/models/expressions/#f-expressions)基于同一模型内的其他字段进行过滤。
+- 在最基本的层面上，使用[过滤和排除](../../../ref/models/querysets/index.md#queryset-api)在数据库中完成过滤。
+- 使用 [F() 表达式](../../../ref/models/expressions/index.md#f-expressions)基于同一模型内的其他字段进行过滤。
 - 使用[在数据库中进行聚合的 annotate](../aggregation/index.md)。
 
 如果这些还不足以生成你需要的 SQL：
 
 ### 使用 `RawSQL`
 
-一种可移植性较差但更强大的方法是 [`RawSQL`](https://docs.djangoproject.com/en/6.1/ref/models/expressions/#django.db.models.expressions.RawSQL) 表达式，它允许把一些 SQL 显式添加到查询中。如果这仍然不够强大：
+一种可移植性较差但更强大的方法是 [`RawSQL`](../../../ref/models/expressions/index.md#django.db.models.expressions.RawSQL) 表达式，它允许把一些 SQL 显式添加到查询中。如果这仍然不够强大：
 
 ### 使用原始 SQL
 
@@ -93,7 +93,7 @@ Django 的数据库层提供了多种方式，帮助开发者最大限度地利�
 
 ## 使用唯一且带索引的列来获取单个对象
 
-使用 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get) 获取单个对象时，使用带 [`unique`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.unique) 或 [`db_index`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.db_index) 的列有两个理由。第一，由于底层的数据库索引，查询会更快。此外，如果有多个对象匹配查找，查询可能运行得慢得多；列上的唯一约束保证这永远不会发生。
+使用 [`get()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.get) 获取单个对象时，使用带 [`unique`](../../../ref/models/fields/index.md#django.db.models.Field.unique) 或 [`db_index`](../../../ref/models/fields/index.md#django.db.models.Field.db_index) 的列有两个理由。第一，由于底层的数据库索引，查询会更快。此外，如果有多个对象匹配查找，查询可能运行得慢得多；列上的唯一约束保证这永远不会发生。
 
 因此，使用[示例博客模型](../aggregation/index.md#queryset-model-example)时：
 
@@ -117,7 +117,7 @@ Django 的数据库层提供了多种方式，帮助开发者最大限度地利�
 
 首先，`headline` 没有索引，这会让底层数据库的获取更慢。
 
-其次，该查找可能返回多个结果。即使 Django 在使用 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get) 时施加了 21 个对象的限制，数据库仍可能需要扫描所有内容来求值一个非唯一条件。事先缩小查询范围更高效。
+其次，该查找可能返回多个结果。即使 Django 在使用 [`get()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.get) 时施加了 21 个对象的限制，数据库仍可能需要扫描所有内容来求值一个非唯一条件。事先缩小查询范围更高效。
 
 ## 高效地获取关联对象
 
@@ -127,27 +127,27 @@ Django 的数据库层提供了多种方式，帮助开发者最大限度地利�
 
 使用 [`FETCH_PEERS`](../fetch-modes/index.md#django.db.models.FETCH_PEERS) 获取模式，通过批量获取让按需的字段访问更高效。用[自定义管理器](../fetch-modes/index.md#fetch-modes-custom-manager)为你的模型的所有使用场景启用它。
 
-这种获取模式比用 [`select_related()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.select_related) 或 [`prefetch_related()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.prefetch_related) 声明要获取的字段更容易，尤其是在难以预测会访问哪些字段的时候。
+这种获取模式比用 [`select_related()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.select_related) 或 [`prefetch_related()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.prefetch_related) 声明要获取的字段更容易，尤其是在难以预测会访问哪些字段的时候。
 
 ### 使用 `QuerySet.select_related()` 和 `prefetch_related()`
 
-当 [`FETCH_PEERS`](../fetch-modes/index.md#django.db.models.FETCH_PEERS) 获取模式不合适或不够高效时，请使用 [`select_related()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.select_related) 和 [`prefetch_related()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.prefetch_related)。彻底理解它们的文档，并在需要的地方应用它们。
+当 [`FETCH_PEERS`](../fetch-modes/index.md#django.db.models.FETCH_PEERS) 获取模式不合适或不够高效时，请使用 [`select_related()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.select_related) 和 [`prefetch_related()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.prefetch_related)。彻底理解它们的文档，并在需要的地方应用它们。
 
 把这些方法应用在[管理器和默认管理器](../managers/index.md)中可能很有用。要注意你的管理器何时被使用、何时不被使用；例如，关联对象访问[使用基础管理器](../managers/index.md#managers-for-related-objects)，而不是默认管理器。
 
 ### 使用 `prefetch_related_objects()`
 
-如果查询集已经被求值之后 [`prefetch_related`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.prefetch_related) 才有用，请使用 [`prefetch_related_objects()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.prefetch_related_objects) 执行一次额外的预取。
+如果查询集已经被求值之后 [`prefetch_related`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.prefetch_related) 才有用，请使用 [`prefetch_related_objects()`](../../../ref/models/querysets/index.md#django.db.models.prefetch_related_objects) 执行一次额外的预取。
 
 ## 不要获取你不需要的东西
 
 ### 使用 `QuerySet.values()` 和 `values_list()`
 
-当你只需要值的 `dict` 或 `list`、不需要 ORM 模型对象时，请恰当地使用 [`values()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.values)。它们在模板代码中替换模型对象时很有用 —— 只要你提供的字典具有模板中使用的相同属性，就没问题。
+当你只需要值的 `dict` 或 `list`、不需要 ORM 模型对象时，请恰当地使用 [`values()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.values)。它们在模板代码中替换模型对象时很有用 —— 只要你提供的字典具有模板中使用的相同属性，就没问题。
 
 ### 使用 `QuerySet.defer()` 和 `only()`
 
-如果你知道某些数据库列不会用到（或在大多数情况下不会用到），请使用 [`defer()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.defer) 和 [`only()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.only) 来避免加载它们。注意，如果你*确实*用到了它们，ORM 将不得不在另一次查询中取回它们，因此不恰当地使用反而会降低性能。
+如果你知道某些数据库列不会用到（或在大多数情况下不会用到），请使用 [`defer()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.defer) 和 [`only()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.only) 来避免加载它们。注意，如果你*确实*用到了它们，ORM 将不得不在另一次查询中取回它们，因此不恰当地使用反而会降低性能。
 
 在没有做剖析的情况下不要过于激进地延迟字段，因为即使结果中某一行最终只用到少数几列，数据库也必须为这一行从磁盘读取大部分非文本、非 `VARCHAR` 的数据。当你能避免加载大量文本数据，或避免那些转换回 Python 可能需要大量处理的字段时，`defer()` 和 `only()` 方法最有用。一如既往，先剖析，再优化。
 
@@ -202,7 +202,7 @@ if display_group_members:
 
 与其取出一堆对象、设置一些值再逐个保存它们，不如通过 [QuerySet.update()](../queries/index.md#topics-db-queries-update) 使用一条批量 SQL UPDATE 语句。同样，尽可能进行[批量删除](../queries/index.md#topics-db-queries-delete)。
 
-不过请注意，这些批量更新方法无法调用单个实例的 `save()` 或 `delete()` 方法，这意味着你为这些方法添加的任何自定义行为都不会被执行，包括由常规数据库对象[信号](https://docs.djangoproject.com/en/6.1/ref/signals/)驱动的任何行为。
+不过请注意，这些批量更新方法无法调用单个实例的 `save()` 或 `delete()` 方法，这意味着你为这些方法添加的任何自定义行为都不会被执行，包括由常规数据库对象[信号](../../../ref/signals/index.md)驱动的任何行为。
 
 ### 直接使用外键值
 
@@ -220,7 +220,7 @@ entry.blog.id
 
 ### 如果你不在意，就不要对结果排序
 
-排序不是免费的；每个用于排序的字段都是数据库必须执行的一项操作。如果模型有默认排序（[`Meta.ordering`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.ordering)）而你并不需要它，可以通过不带参数调用 [`order_by()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.order_by) 在 `QuerySet` 上去掉它。
+排序不是免费的；每个用于排序的字段都是数据库必须执行的一项操作。如果模型有默认排序（[`Meta.ordering`](../../../ref/models/options/index.md#django.db.models.Options.ordering)）而你并不需要它，可以通过不带参数调用 [`order_by()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.order_by) 在 `QuerySet` 上去掉它。
 
 向数据库添加索引可能有助于改善排序性能。
 
@@ -230,7 +230,7 @@ entry.blog.id
 
 ### 批量创建
 
-创建对象时，尽可能使用 [`bulk_create()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.bulk_create) 方法减少 SQL 查询次数。例如：
+创建对象时，尽可能使用 [`bulk_create()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.bulk_create) 方法减少 SQL 查询次数。例如：
 
 ```python
 Entry.objects.bulk_create(
@@ -248,11 +248,11 @@ Entry.objects.create(headline="This is a test")
 Entry.objects.create(headline="This is only a test")
 ```
 
-注意 [`bulk_create()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.bulk_create) 有几个注意事项，所以请确保它适合你的使用场景。
+注意 [`bulk_create()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.bulk_create) 有几个注意事项，所以请确保它适合你的使用场景。
 
 ### 批量更新
 
-更新对象时，尽可能使用 [`bulk_update()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.bulk_update) 方法减少 SQL 查询次数。给定一个对象列表或查询集：
+更新对象时，尽可能使用 [`bulk_update()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.bulk_update) 方法减少 SQL 查询次数。给定一个对象列表或查询集：
 
 ```python
 entries = Entry.objects.bulk_create(
@@ -280,11 +280,11 @@ entries[1].headline = "This is no longer a test"
 entries[1].save()
 ```
 
-注意 [`bulk_update()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.bulk_update) 有几个注意事项，所以请确保它适合你的使用场景。
+注意 [`bulk_update()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.bulk_update) 有几个注意事项，所以请确保它适合你的使用场景。
 
 ### 批量插入
 
-当向 [`ManyToManyFields`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField) 插入对象时，请用 [`add()`](https://docs.djangoproject.com/en/6.1/ref/models/relations/#django.db.models.fields.related.RelatedManager.add) 一次传入多个对象，以减少 SQL 查询次数。例如：
+当向 [`ManyToManyFields`](../../../ref/models/fields/index.md#django.db.models.ManyToManyField) 插入对象时，请用 [`add()`](../../../ref/models/relations/index.md#django.db.models.fields.related.RelatedManager.add) 一次传入多个对象，以减少 SQL 查询次数。例如：
 
 ```python
 my_band.members.add(me, my_friend)
@@ -299,7 +299,7 @@ my_band.members.add(my_friend)
 
 ……其中 `Band` 和 `Artist` 是具有多对多关系的模型。
 
-当向 [`ManyToManyField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField) 插入不同的对象对，或定义了自定义 [`through`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField.through) 表时，请使用 [`bulk_create()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.bulk_create) 方法减少 SQL 查询次数。例如：
+当向 [`ManyToManyField`](../../../ref/models/fields/index.md#django.db.models.ManyToManyField) 插入不同的对象对，或定义了自定义 [`through`](../../../ref/models/fields/index.md#django.db.models.ManyToManyField.through) 表时，请使用 [`bulk_create()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.bulk_create) 方法减少 SQL 查询次数。例如：
 
 ```python
 PizzaToppingRelationship = Pizza.toppings.through
@@ -320,11 +320,11 @@ my_pizza.toppings.add(pepperoni)
 your_pizza.toppings.add(pepperoni, mushroom)
 ```
 
-……其中 `Pizza` 和 `Topping` 具有多对多关系。注意[这个方法有若干注意事项](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.bulk_create)，所以请确保它适合你的使用场景。
+……其中 `Pizza` 和 `Topping` 具有多对多关系。注意[这个方法有若干注意事项](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.bulk_create)，所以请确保它适合你的使用场景。
 
 ### 批量移除
 
-当从 [`ManyToManyFields`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField) 移除对象时，请用 [`remove()`](https://docs.djangoproject.com/en/6.1/ref/models/relations/#django.db.models.fields.related.RelatedManager.remove) 一次传入多个对象，以减少 SQL 查询次数。例如：
+当从 [`ManyToManyFields`](../../../ref/models/fields/index.md#django.db.models.ManyToManyField) 移除对象时，请用 [`remove()`](../../../ref/models/relations/index.md#django.db.models.fields.related.RelatedManager.remove) 一次传入多个对象，以减少 SQL 查询次数。例如：
 
 ```python
 my_band.members.remove(me, my_friend)
@@ -339,7 +339,7 @@ my_band.members.remove(my_friend)
 
 ……其中 `Band` 和 `Artist` 是具有多对多关系的模型。
 
-当移除涉及关联模型多个实例的多个多对多关系时，请在该字段 [`through`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField.through) 模型的过滤后查询集上使用 [`delete()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.delete) 方法。通过用 [Q() 对象](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#q-objects)组合多个条件，你可以在一次查询中删除多个关系。例如：
+当移除涉及关联模型多个实例的多个多对多关系时，请在该字段 [`through`](../../../ref/models/fields/index.md#django.db.models.ManyToManyField.through) 模型的过滤后查询集上使用 [`delete()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.delete) 方法。通过用 [Q() 对象](../../../ref/models/querysets/index.md#q-objects)组合多个条件，你可以在一次查询中删除多个关系。例如：
 
 ```python
 from django.db.models import Q

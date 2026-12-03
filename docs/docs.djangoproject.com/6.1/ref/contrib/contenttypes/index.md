@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/
 source_hash: sha256:cdbb78f0b354eda1a23098c9d99e10fe32764f9473fad8c3cb7d31aca6d279bc
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -19,7 +19,7 @@ contenttypes 应用的核心是 [`ContentType`](#django.contrib.contenttypes.mod
 
 ## 安装 contenttypes 框架
 
-contenttypes 框架包含在 `django-admin startproject` 创建的默认 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 列表中，但如果你已经删除了它，或者如果你手动设置了 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 列表，可以通过把 `'django.contrib.contenttypes'` 添加到 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置来启用它。
+contenttypes 框架包含在 `django-admin startproject` 创建的默认 [`INSTALLED_APPS`](../../settings/index.md#std-setting-INSTALLED_APPS) 列表中，但如果你已经删除了它，或者如果你手动设置了 [`INSTALLED_APPS`](../../settings/index.md#std-setting-INSTALLED_APPS) 列表，可以通过把 `'django.contrib.contenttypes'` 添加到 [`INSTALLED_APPS`](../../settings/index.md#std-setting-INSTALLED_APPS) 配置来启用它。
 
 通常最好安装 contenttypes 框架；Django 自带的另外几个应用都需要它：
 
@@ -44,9 +44,9 @@ contenttypes 框架包含在 `django-admin startproject` 创建的默认 [`INSTA
 
 **name[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/contenttypes/models.py#L149)**
 
-内容类型的人类可读名称。它取自模型的 [`verbose_name`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.verbose_name) 属性。
+内容类型的人类可读名称。它取自模型的 [`verbose_name`](../../models/fields/index.md#django.db.models.Field.verbose_name) 属性。
 
-我们看一个示例来了解它是如何工作的。如果你已经安装了 [`contenttypes`](#module-django.contrib.contenttypes) 应用，然后又把 [sites 应用](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#module-django.contrib.sites)添加到 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中并运行 `manage.py migrate` 来安装它，那么 [`django.contrib.sites.models.Site`](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#django.contrib.sites.models.Site) 模型就会被安装到你的数据库中。与此同时，会创建一个具有以下值的 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 新实例：
+我们看一个示例来了解它是如何工作的。如果你已经安装了 [`contenttypes`](#module-django.contrib.contenttypes) 应用，然后又把 [sites 应用](../sites/index.md#module-django.contrib.sites)添加到 [`INSTALLED_APPS`](../../settings/index.md#std-setting-INSTALLED_APPS) 配置中并运行 `manage.py migrate` 来安装它，那么 [`django.contrib.sites.models.Site`](../sites/index.md#django.contrib.sites.models.Site) 模型就会被安装到你的数据库中。与此同时，会创建一个具有以下值的 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 新实例：
 
 - [`app_label`](#django.contrib.contenttypes.models.ContentType.app_label) 将被设置为 `'sites'`（Python 路径 `django.contrib.sites` 的最后一部分）。
 - [`model`](#django.contrib.contenttypes.models.ContentType.model) 将被设置为 `'site'`。
@@ -57,13 +57,13 @@ contenttypes 框架包含在 `django-admin startproject` 创建的默认 [`INSTA
 
 **ContentType.get_object_for_this_type(*using=None*, ***kwargs*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/contenttypes/models.py#L172)**
 
-接收一组对该 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 所表示模型有效的[查找参数](../../../topics/db/queries/index.md#field-lookups-intro)，并在该模型上执行 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get) 查找，返回相应的对象。`using` 参数可用于指定默认数据库之外的其他数据库。
+接收一组对该 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 所表示模型有效的[查找参数](../../../topics/db/queries/index.md#field-lookups-intro)，并在该模型上执行 [`get()`](../../models/querysets/index.md#django.db.models.query.QuerySet.get) 查找，返回相应的对象。`using` 参数可用于指定默认数据库之外的其他数据库。
 
 **ContentType.model_class()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/contenttypes/models.py#L165)**
 
 返回此 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 实例所表示的模型类，如果内容类型指向的模型已被删除而过期，则返回 `None`。
 
-例如，我们可以查找 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 模型的 [`ContentType`](#django.contrib.contenttypes.models.ContentType)：
+例如，我们可以查找 [`User`](../auth/index.md#django.contrib.auth.models.User) 模型的 [`ContentType`](#django.contrib.contenttypes.models.ContentType)：
 
 ```pycon
 >>> from django.contrib.contenttypes.models import ContentType
@@ -72,7 +72,7 @@ contenttypes 框架包含在 `django-admin startproject` 创建的默认 [`INSTA
 <ContentType: user>
 ```
 
-然后用它查询某个特定的 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User)，或者获得对 `User` 模型类的访问：
+然后用它查询某个特定的 [`User`](../auth/index.md#django.contrib.auth.models.User)，或者获得对 `User` 模型类的访问：
 
 ```pycon
 >>> user_type.model_class()
@@ -86,7 +86,7 @@ contenttypes 框架包含在 `django-admin startproject` 创建的默认 [`INSTA
 1. 使用这些方法，你可以编写高层通用代码来对任何已安装的模型执行查询——你无需导入并使用单个特定的模型类，而是可以在运行时把 `app_label` 和 `model` 传入 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 查找，然后使用该模型类或从其中检索对象。
 2. 你可以把另一个模型与 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 关联，借此把它的实例绑定到特定的模型类，然后使用这些方法访问那些模型类。
 
-Django 自带的多个应用都使用了后一种技术。例如，Django 认证框架中的[权限系统](../../../topics/auth/default/index.md#topic-authorization)使用带有指向 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 的外键的 [`Permission`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Permission) 模型；这使得 [`Permission`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Permission) 能够表示诸如“可以添加博客文章”或“可以删除新闻故事”这样的概念。
+Django 自带的多个应用都使用了后一种技术。例如，Django 认证框架中的[权限系统](../../../topics/auth/default/index.md#topic-authorization)使用带有指向 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 的外键的 [`Permission`](../auth/index.md#django.contrib.auth.models.Permission) 模型；这使得 [`Permission`](../auth/index.md#django.contrib.auth.models.Permission) 能够表示诸如“可以添加博客文章”或“可以删除新闻故事”这样的概念。
 
 ### `ContentTypeManager`
 
@@ -133,7 +133,7 @@ class ContentTypesTests(TestCase):
 
 ## 通用关系
 
-从你自己的某个模型向 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 添加外键，可以让你的模型有效地把自身绑定到另一个模型类，就像上面 [`Permission`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Permission) 模型的示例那样。但你还可以更进一步，使用 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 在模型之间启用真正通用的（有时称为“多态”）关系。
+从你自己的某个模型向 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 添加外键，可以让你的模型有效地把自身绑定到另一个模型类，就像上面 [`Permission`](../auth/index.md#django.contrib.auth.models.Permission) 模型的示例那样。但你还可以更进一步，使用 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 在模型之间启用真正通用的（有时称为“多态”）关系。
 
 例如，它可以像下面这样用于标签系统：
 
@@ -157,17 +157,17 @@ class TaggedItem(models.Model):
         ]
 ```
 
-普通的 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey) 只能“指向”另一个模型，这意味着如果 `TaggedItem` 模型使用 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey)，它就必须选择一个且只能一个模型来存储标签。contenttypes 应用提供了一种特殊的字段类型（`GenericForeignKey`），它绕过了这一限制，允许与任何模型建立关系：
+普通的 [`ForeignKey`](../../models/fields/index.md#django.db.models.ForeignKey) 只能“指向”另一个模型，这意味着如果 `TaggedItem` 模型使用 [`ForeignKey`](../../models/fields/index.md#django.db.models.ForeignKey)，它就必须选择一个且只能一个模型来存储标签。contenttypes 应用提供了一种特殊的字段类型（`GenericForeignKey`），它绕过了这一限制，允许与任何模型建立关系：
 
 **class GenericForeignKey[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/contenttypes/fields.py#L28)**
 
 设置 [`GenericForeignKey`](#django.contrib.contenttypes.fields.GenericForeignKey) 分为三部分：
 
-1. 给你的模型一个指向 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 的 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey)。此字段通常命名为“content_type”。
-2. 给你的模型一个可以存储你要关联的模型的主键值的字段。对于大多数模型，这意味着使用 [`PositiveBigIntegerField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.PositiveBigIntegerField)。此字段通常命名为“object_id”。
+1. 给你的模型一个指向 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 的 [`ForeignKey`](../../models/fields/index.md#django.db.models.ForeignKey)。此字段通常命名为“content_type”。
+2. 给你的模型一个可以存储你要关联的模型的主键值的字段。对于大多数模型，这意味着使用 [`PositiveBigIntegerField`](../../models/fields/index.md#django.db.models.PositiveBigIntegerField)。此字段通常命名为“object_id”。
 3. 给你的模型一个 [`GenericForeignKey`](#django.contrib.contenttypes.fields.GenericForeignKey)，并把上述两个字段的名称传给它。如果这些字段名为“content_type”和“object_id”，你可以省略这一步——那些是 [`GenericForeignKey`](#django.contrib.contenttypes.fields.GenericForeignKey) 将要查找的默认字段名。
 
-与 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey) 不同，[`GenericForeignKey`](#django.contrib.contenttypes.fields.GenericForeignKey) 上*不会*自动创建数据库索引，因此建议你使用 [`Meta.indexes`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.indexes) 添加自己的多列索引。此行为在将来[可能会改变](https://code.djangoproject.com/ticket/23435)。
+与 [`ForeignKey`](../../models/fields/index.md#django.db.models.ForeignKey) 不同，[`GenericForeignKey`](#django.contrib.contenttypes.fields.GenericForeignKey) 上*不会*自动创建数据库索引，因此建议你使用 [`Meta.indexes`](../../models/options/index.md#django.db.models.Options.indexes) 添加自己的多列索引。此行为在将来[可能会改变](https://code.djangoproject.com/ticket/23435)。
 
 **for_concrete_model**
 
@@ -175,19 +175,19 @@ class TaggedItem(models.Model):
 
 > **主键类型兼容性**
 >
-> “object_id”字段不必与所关联模型上的主键字段类型相同，但它们的主键值必须能够通过该字段的 [`get_db_prep_value()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.get_db_prep_value) 方法强制转换为与“object_id”字段相同的类型。
+> “object_id”字段不必与所关联模型上的主键字段类型相同，但它们的主键值必须能够通过该字段的 [`get_db_prep_value()`](../../models/fields/index.md#django.db.models.Field.get_db_prep_value) 方法强制转换为与“object_id”字段相同的类型。
 >
-> 例如，如果你希望允许与主键字段为 [`IntegerField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.IntegerField) 或 [`CharField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField) 的模型建立通用关系，可以对模型上的“object_id”字段使用 [`CharField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField)，因为整数可以通过 [`get_db_prep_value()`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.get_db_prep_value) 强制转换为字符串。
+> 例如，如果你希望允许与主键字段为 [`IntegerField`](../../models/fields/index.md#django.db.models.IntegerField) 或 [`CharField`](../../models/fields/index.md#django.db.models.CharField) 的模型建立通用关系，可以对模型上的“object_id”字段使用 [`CharField`](../../models/fields/index.md#django.db.models.CharField)，因为整数可以通过 [`get_db_prep_value()`](../../models/fields/index.md#django.db.models.Field.get_db_prep_value) 强制转换为字符串。
 >
-> 为了获得最大的灵活性，你可以使用未定义最大长度的 [`TextField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.TextField)，但这可能会根据你的数据库后端带来显著的性能损失。
+> 为了获得最大的灵活性，你可以使用未定义最大长度的 [`TextField`](../../models/fields/index.md#django.db.models.TextField)，但这可能会根据你的数据库后端带来显著的性能损失。
 >
 > 至于哪种字段类型最好，并没有放之四海而皆准的方案。你应该评估预期要指向的模型，并确定哪种方案对你的用例最有效。
 
 > **序列化对 `ContentType` 对象的引用**
 >
-> 如果你正在从实现了通用关系的模型序列化数据（例如生成 [`fixtures`](../../../topics/testing/tools/index.md#django.test.TransactionTestCase.fixtures) 时），那么你很可能应该使用自然键来唯一标识相关的 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 对象。更多信息请参见[自然键](../../../topics/serialization/index.md#topics-serialization-natural-keys)和 [`dumpdata --natural-foreign`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-dumpdata-natural-foreign)。
+> 如果你正在从实现了通用关系的模型序列化数据（例如生成 [`fixtures`](../../../topics/testing/tools/index.md#django.test.TransactionTestCase.fixtures) 时），那么你很可能应该使用自然键来唯一标识相关的 [`ContentType`](#django.contrib.contenttypes.models.ContentType) 对象。更多信息请参见[自然键](../../../topics/serialization/index.md#topics-serialization-natural-keys)和 [`dumpdata --natural-foreign`](../../django-admin/index.md#cmdoption-dumpdata-natural-foreign)。
 
-这将启用一个与普通 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey) 所用的 API 类似的 API；每个 `TaggedItem` 都会有一个 `content_object` 字段，返回它所关联的对象，你也可以给该字段赋值，或者在创建 `TaggedItem` 时使用它：
+这将启用一个与普通 [`ForeignKey`](../../models/fields/index.md#django.db.models.ForeignKey) 所用的 API 类似的 API；每个 `TaggedItem` 都会有一个 `content_object` 字段，返回它所关联的对象，你也可以给该字段赋值，或者在创建 `TaggedItem` 时使用它：
 
 ```pycon
 >>> from django.contrib.auth.models import User
@@ -317,7 +317,7 @@ tags = GenericRelation(
 
 另请注意，如果你删除一个拥有 [`GenericRelation`](#django.contrib.contenttypes.fields.GenericRelation) 的对象，任何拥有指向它的 [`GenericForeignKey`](#django.contrib.contenttypes.fields.GenericForeignKey) 的对象也会被一并删除。在上面的示例中，这意味着如果删除了某个 `Bookmark` 对象，任何指向它的 `TaggedItem` 对象都会同时被删除。
 
-与 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey) 不同，[`GenericForeignKey`](#django.contrib.contenttypes.fields.GenericForeignKey) 不接受 [`on_delete`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey.on_delete) 参数来自定义此行为；如有需要，你可以通过不使用 [`GenericRelation`](#django.contrib.contenttypes.fields.GenericRelation) 来避免级联删除，也可以通过 [`pre_delete`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.pre_delete) 信号提供替代行为。
+与 [`ForeignKey`](../../models/fields/index.md#django.db.models.ForeignKey) 不同，[`GenericForeignKey`](#django.contrib.contenttypes.fields.GenericForeignKey) 不接受 [`on_delete`](../../models/fields/index.md#django.db.models.ForeignKey.on_delete) 参数来自定义此行为；如有需要，你可以通过不使用 [`GenericRelation`](#django.contrib.contenttypes.fields.GenericRelation) 来避免级联删除，也可以通过 [`pre_delete`](../../signals/index.md#django.db.models.signals.pre_delete) 信号提供替代行为。
 
 ### 通用关系与聚合
 
@@ -339,9 +339,9 @@ tags = GenericRelation(
 
 **generic_inlineformset_factory(*model*, *form=ModelForm*, *formset=BaseGenericInlineFormSet*, *ct_field='content_type'*, *fk_field='object_id'*, *fields=None*, *exclude=None*, *extra=3*, *can_order=False*, *can_delete=True*, *max_num=None*, *formfield_callback=None*, *validate_max=False*, *for_concrete_model=True*, *min_num=None*, *validate_min=False*, *absolute_max=None*, *can_delete_extra=True*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/contenttypes/forms.py#L77)**
 
-使用 [`modelformset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.modelformset_factory) 返回一个 `GenericInlineFormSet`。
+使用 [`modelformset_factory()`](../../forms/models/index.md#django.forms.models.modelformset_factory) 返回一个 `GenericInlineFormSet`。
 
-如果 `ct_field` 和 `fk_field` 与默认值 `content_type` 和 `object_id` 不同，你必须提供它们。其他参数与 [`modelformset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.modelformset_factory) 和 [`inlineformset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.inlineformset_factory) 中记录的参数类似。
+如果 `ct_field` 和 `fk_field` 与默认值 `content_type` 和 `object_id` 不同，你必须提供它们。其他参数与 [`modelformset_factory()`](../../forms/models/index.md#django.forms.models.modelformset_factory) 和 [`inlineformset_factory()`](../../forms/models/index.md#django.forms.models.inlineformset_factory) 中记录的参数类似。
 
 `for_concrete_model` 参数对应于 `GenericForeignKey` 上的 [`for_concrete_model`](#django.contrib.contenttypes.fields.GenericForeignKey.for_concrete_model) 参数。
 
@@ -349,11 +349,11 @@ tags = GenericRelation(
 
 [`django.contrib.contenttypes.admin`](#module-django.contrib.contenttypes.admin) 模块提供 [`GenericTabularInline`](#django.contrib.contenttypes.admin.GenericTabularInline) 和 [`GenericStackedInline`](#django.contrib.contenttypes.admin.GenericStackedInline)（[`GenericInlineModelAdmin`](#django.contrib.contenttypes.admin.GenericInlineModelAdmin) 的子类）
 
-这些类和函数使通用关系可以在表单和管理后台中使用。更多信息请参见[模型表单集](../../../topics/forms/modelforms/index.md)和[管理后台](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#using-generic-relations-as-an-inline)文档。
+这些类和函数使通用关系可以在表单和管理后台中使用。更多信息请参见[模型表单集](../../../topics/forms/modelforms/index.md)和[管理后台](../admin/index.md#using-generic-relations-as-an-inline)文档。
 
 **class GenericInlineModelAdmin[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/contenttypes/admin.py#L91)**
 
-[`GenericInlineModelAdmin`](#django.contrib.contenttypes.admin.GenericInlineModelAdmin) 类继承 [`InlineModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.InlineModelAdmin) 类的所有属性。不过，它增加了几个自己的属性，用于处理通用关系：
+[`GenericInlineModelAdmin`](#django.contrib.contenttypes.admin.GenericInlineModelAdmin) 类继承 [`InlineModelAdmin`](../admin/index.md#django.contrib.admin.InlineModelAdmin) 类的所有属性。不过，它增加了几个自己的属性，用于处理通用关系：
 
 **ct_field**
 

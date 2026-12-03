@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/reusable-apps/
 source_hash: sha256:460b563785c77b71c078c8106a82b1f4f6ca0019cf7339595110217d2194223c
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -89,9 +89,9 @@ Python 的*打包*指的是以某种特定格式准备好你的应用，以便�
    >
    > 给包起名时，先查一下 PyPI，避免与已有的包重名。我们建议包名使用 `django-` 前缀，以表明这个包是 Django 专用的，同时给模块名用相应的 `django_` 前缀。例如，`django-ratelimit` 包包含 `django_ratelimit` 模块。
    >
-   > 应用标签（也就是应用包点分路径的最后一段）在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中*必须*唯一。不要使用与 Django [contrib 包](../../ref/contrib/index.md)相同的标签，例如 `auth`、`admin` 或 `messages`。
+   > 应用标签（也就是应用包点分路径的最后一段）在 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中*必须*唯一。不要使用与 Django [contrib 包](../../ref/contrib/index.md)相同的标签，例如 `auth`、`admin` 或 `messages`。
 2. 把 `polls` 目录移动到 `django-polls` 目录中，并把它改名为 `django_polls`。
-3. 编辑 `django_polls/apps.py`，让 [`name`](../../ref/applications/index.md#django.apps.AppConfig.name) 指向新的模块名，添加 [`label`](../../ref/applications/index.md#django.apps.AppConfig.label) 给应用一个短名，并设置 [`default_auto_field`](../../ref/applications/index.md#django.apps.AppConfig.default_auto_field)，以确保你的迁移不会受你的可复用应用的使用者修改 [`DEFAULT_AUTO_FIELD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_AUTO_FIELD) 的影响：
+3. 编辑 `django_polls/apps.py`，让 [`name`](../../ref/applications/index.md#django.apps.AppConfig.name) 指向新的模块名，添加 [`label`](../../ref/applications/index.md#django.apps.AppConfig.label) 给应用一个短名，并设置 [`default_auto_field`](../../ref/applications/index.md#django.apps.AppConfig.default_auto_field)，以确保你的迁移不会受你的可复用应用的使用者修改 [`DEFAULT_AUTO_FIELD`](../../ref/settings/index.md#std-setting-DEFAULT_AUTO_FIELD) 的影响：
 
    **django-polls/django_polls/apps.py**
 

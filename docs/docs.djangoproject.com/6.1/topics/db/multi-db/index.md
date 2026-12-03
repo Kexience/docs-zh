@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/multi-db/
 source_hash: sha256:80646260f094c8b3532eea8a0959fabe4b102b43114f1eadba310637ec8cda05
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -15,7 +15,7 @@ translation_version: 1
 
 ## 定义你的数据库
 
-使用多个数据库的第一步，是告诉 Django 你将使用哪些数据库服务器。这是通过 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 配置完成的。该配置把数据库别名（一种在 Django 各处引用特定数据库的方式）映射到该特定连接的配置字典。内层字典中的配置在 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 文档中有完整说明。
+使用多个数据库的第一步，是告诉 Django 你将使用哪些数据库服务器。这是通过 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 配置完成的。该配置把数据库别名（一种在 Django 各处引用特定数据库的方式）映射到该特定连接的配置字典。内层字典中的配置在 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 文档中有完整说明。
 
 数据库可以使用你选定的任何别名。不过，别名 `default` 有特殊意义。当没有选择其他数据库时，Django 会使用别名为 `default` 的数据库。
 
@@ -38,7 +38,7 @@ DATABASES = {
 }
 ```
 
-如果 `default` 数据库这一概念在你的项目语境中说不通，那么你需要小心地始终指定要使用的数据库。Django 要求必须定义一个 `default` 数据库条目，但如果它不会被使用，参数字典可以留空。要做到这一点，你必须为所有应用的模型（包括你使用的任何 contrib 和第三方应用中的模型）设置 [`DATABASE_ROUTERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE_ROUTERS)，以确保没有查询被路由到默认数据库。下面是一个 `settings.py` 片段示例，定义了两个非默认数据库，并故意把 `default` 条目留空：
+如果 `default` 数据库这一概念在你的项目语境中说不通，那么你需要小心地始终指定要使用的数据库。Django 要求必须定义一个 `default` 数据库条目，但如果它不会被使用，参数字典可以留空。要做到这一点，你必须为所有应用的模型（包括你使用的任何 contrib 和第三方应用中的模型）设置 [`DATABASE_ROUTERS`](../../../ref/settings/index.md#std-setting-DATABASE_ROUTERS)，以确保没有查询被路由到默认数据库。下面是一个 `settings.py` 片段示例，定义了两个非默认数据库，并故意把 `default` 条目留空：
 
 ```python
 DATABASES = {
@@ -58,11 +58,11 @@ DATABASES = {
 }
 ```
 
-如果你试图访问一个没有在 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 配置中定义的数据库，Django 会抛出 `django.utils.connection.ConnectionDoesNotExist` 异常。
+如果你试图访问一个没有在 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 配置中定义的数据库，Django 会抛出 `django.utils.connection.ConnectionDoesNotExist` 异常。
 
 ## 同步你的数据库
 
-[`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 管理命令一次只操作一个数据库。默认情况下，它操作 `default` 数据库，但通过提供 [`--database`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-migrate-database) 选项，你可以让它同步另一个数据库。因此，要把上面第一个例子中的所有模型同步到所有数据库，你需要调用：
+[`migrate`](../../../ref/django-admin/index.md#django-admin-migrate) 管理命令一次只操作一个数据库。默认情况下，它操作 `default` 数据库，但通过提供 [`--database`](../../../ref/django-admin/index.md#cmdoption-migrate-database) 选项，你可以让它同步另一个数据库。因此，要把上面第一个例子中的所有模型同步到所有数据库，你需要调用：
 
 ```bash
 $ ./manage.py migrate
@@ -71,7 +71,7 @@ $ ./manage.py migrate --database=users
 
 如果你不希望每个应用都被同步到某个特定数据库，可以定义一个[数据库路由器](#topics-db-multi-db-routing)，实现限制特定模型可用性的策略。
 
-如果像上面第二个例子那样把 `default` 数据库留空，那么每次运行 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 时都必须提供数据库名。省略数据库名会引发错误。对于第二个例子：
+如果像上面第二个例子那样把 `default` 数据库留空，那么每次运行 [`migrate`](../../../ref/django-admin/index.md#django-admin-migrate) 时都必须提供数据库名。省略数据库名会引发错误。对于第二个例子：
 
 ```bash
 $ ./manage.py migrate --database=users
@@ -80,9 +80,9 @@ $ ./manage.py migrate --database=customers
 
 ### 使用其他管理命令
 
-其他大多数与数据库交互的 `django-admin` 命令与 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 的工作方式相同 —— 它们一次只操作一个数据库，用 `--database` 控制所使用的数据库。
+其他大多数与数据库交互的 `django-admin` 命令与 [`migrate`](../../../ref/django-admin/index.md#django-admin-migrate) 的工作方式相同 —— 它们一次只操作一个数据库，用 `--database` 控制所使用的数据库。
 
-这条规则的一个例外是 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 命令。它在创建新迁移之前，会校验数据库中的迁移历史，以捕获现有迁移文件的问题（可能是由编辑它们造成的）。默认情况下，它只检查 `default` 数据库，但如果安装了[路由器](#topics-db-multi-db-routing)，它会查询路由器的 [`allow_migrate()`](#allow_migrate) 方法。
+这条规则的一个例外是 [`makemigrations`](../../../ref/django-admin/index.md#django-admin-makemigrations) 命令。它在创建新迁移之前，会校验数据库中的迁移历史，以捕获现有迁移文件的问题（可能是由编辑它们造成的）。默认情况下，它只检查 `default` 数据库，但如果安装了[路由器](#topics-db-multi-db-routing)，它会查询路由器的 [`allow_migrate()`](#allow_migrate) 方法。
 
 ## 自动数据库路由
 
@@ -122,7 +122,7 @@ $ ./manage.py migrate --database=customers
 
 位置参数 `app_label` 是被迁移应用的标签。
 
-大多数迁移操作会把 `model_name` 设为被迁移模型的 `model._meta.model_name`（模型 `__name__` 的小写版本）的值。对于 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 和 [`RunSQL`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunSQL) 操作，除非它们通过提示提供该值，否则其值为 `None`。
+大多数迁移操作会把 `model_name` 设为被迁移模型的 `model._meta.model_name`（模型 `__name__` 的小写版本）的值。对于 [`RunPython`](../../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 和 [`RunSQL`](../../../ref/migration-operations/index.md#django.db.migrations.operations.RunSQL) 操作，除非它们通过提示提供该值，否则其值为 `None`。
 
 `hints` 被某些操作用来向路由器传达附加信息。
 
@@ -130,7 +130,7 @@ $ ./manage.py migrate --database=customers
 
 这个方法也可以用来判断某个模型在给定数据库上的可用性。
 
-[`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 总是为模型变更创建迁移，但如果 `allow_migrate()` 返回 `False`，那么在 `db` 上运行 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 时，针对 `model_name` 的任何迁移操作都会被静默跳过。对于已有迁移的模型改变 `allow_migrate()` 的行为，可能导致外键损坏、多出表或缺少表。当 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 校验迁移历史时，它会跳过那些不允许任何应用迁移的数据库。
+[`makemigrations`](../../../ref/django-admin/index.md#django-admin-makemigrations) 总是为模型变更创建迁移，但如果 `allow_migrate()` 返回 `False`，那么在 `db` 上运行 [`migrate`](../../../ref/django-admin/index.md#django-admin-migrate) 时，针对 `model_name` 的任何迁移操作都会被静默跳过。对于已有迁移的模型改变 `allow_migrate()` 的行为，可能导致外键损坏、多出表或缺少表。当 [`makemigrations`](../../../ref/django-admin/index.md#django-admin-makemigrations) 校验迁移历史时，它会跳过那些不允许任何应用迁移的数据库。
 
 路由器不必提供*全部*这些方法 —— 它可以省略其中一个或多个。如果省略了某个方法，Django 在执行相关检查时会跳过该路由器。
 
@@ -140,13 +140,13 @@ $ ./manage.py migrate --database=customers
 
 目前唯一会提供的提示是 `instance`，即一个与正在进行的读或写操作相关的对象实例。它可能是正在被保存的实例，也可能是正在被添加到多对多关系中的实例。在某些情况下，根本不会提供实例提示。路由器会检查是否存在实例提示，并判断该提示是否应用于改变路由行为。
 
-如果存在 `instance` 提示，它被获取时所在的数据库会记录在它的 [`instance._state.db`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model._state) 上。路由器需要先查询该属性，然后才回退到任何固定别名，以匹配 Django 从同一数据库获取关联实例的默认行为。
+如果存在 `instance` 提示，它被获取时所在的数据库会记录在它的 [`instance._state.db`](../../../ref/models/instances/index.md#django.db.models.Model._state) 上。路由器需要先查询该属性，然后才回退到任何固定别名，以匹配 Django 从同一数据库获取关联实例的默认行为。
 
 ### 使用路由器
 
-数据库路由器通过 [`DATABASE_ROUTERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE_ROUTERS) 配置安装。该配置定义了一个类名列表，每个类名指定一个应由基础路由器（`django.db.router`）使用的路由器。
+数据库路由器通过 [`DATABASE_ROUTERS`](../../../ref/settings/index.md#std-setting-DATABASE_ROUTERS) 配置安装。该配置定义了一个类名列表，每个类名指定一个应由基础路由器（`django.db.router`）使用的路由器。
 
-Django 的数据库操作使用基础路由器来分配数据库使用。每当查询需要知道使用哪个数据库时，它就调用基础路由器，并提供一个模型和一个提示（如果有的话）。基础路由器依次尝试每个路由器类，直到有一个返回数据库建议。如果没有路由器返回建议，基础路由器会尝试提示实例当前的 [`instance._state.db`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model._state)。如果没有提供提示实例，或者 [`instance._state.db`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model._state) 为 `None`，基础路由器会分配 `default` 数据库。
+Django 的数据库操作使用基础路由器来分配数据库使用。每当查询需要知道使用哪个数据库时，它就调用基础路由器，并提供一个模型和一个提示（如果有的话）。基础路由器依次尝试每个路由器类，直到有一个返回数据库建议。如果没有路由器返回建议，基础路由器会尝试提示实例当前的 [`instance._state.db`](../../../ref/models/instances/index.md#django.db.models.Model._state)。如果没有提供提示实例，或者 [`instance._state.db`](../../../ref/models/instances/index.md#django.db.models.Model._state) 为 `None`，基础路由器会分配 `default` 数据库。
 
 ### 一个例子
 
@@ -280,7 +280,7 @@ class PrimaryReplicaRouter:
 DATABASE_ROUTERS = ["path.to.AuthRouter", "path.to.PrimaryReplicaRouter"]
 ```
 
-路由器被处理的顺序很重要。路由器会按照它们在 [`DATABASE_ROUTERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE_ROUTERS) 配置中列出的顺序被查询。在这个例子中，`AuthRouter` 在 `PrimaryReplicaRouter` 之前被处理，因此有关 `auth` 中模型的决策会在做出任何其他决策之前被处理。如果 [`DATABASE_ROUTERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE_ROUTERS) 配置以另一个顺序列出这两个路由器，那么 `PrimaryReplicaRouter.allow_migrate()` 会先被处理。PrimaryReplicaRouter 实现的全捕获性质意味着所有模型在所有数据库上都可用。
+路由器被处理的顺序很重要。路由器会按照它们在 [`DATABASE_ROUTERS`](../../../ref/settings/index.md#std-setting-DATABASE_ROUTERS) 配置中列出的顺序被查询。在这个例子中，`AuthRouter` 在 `PrimaryReplicaRouter` 之前被处理，因此有关 `auth` 中模型的决策会在做出任何其他决策之前被处理。如果 [`DATABASE_ROUTERS`](../../../ref/settings/index.md#std-setting-DATABASE_ROUTERS) 配置以另一个顺序列出这两个路由器，那么 `PrimaryReplicaRouter.allow_migrate()` 会先被处理。PrimaryReplicaRouter 实现的全捕获性质意味着所有模型在所有数据库上都可用。
 
 安装好这套设置，并按[同步你的数据库](#synchronizing-multiple-databases)迁移了所有数据库之后，让我们运行一些 Django 代码：
 
@@ -309,7 +309,7 @@ DATABASE_ROUTERS = ["path.to.AuthRouter", "path.to.PrimaryReplicaRouter"]
 >>> mh = Book.objects.get(title="Mostly Harmless")
 ```
 
-这个例子定义了一个路由器来处理与来自 `auth` 应用的模型的交互，以及另一个路由器来处理与所有其他应用的交互。如果你把 `default` 数据库留空，并且不想定义一个全捕获的数据库路由器来处理所有未另行指定的应用，那么你的路由器必须在迁移之前处理 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中所有应用的名称。关于必须放在同一个数据库中的 contrib 应用的信息，请参阅[contrib 应用的行为](#contrib-app-multiple-databases)。
+这个例子定义了一个路由器来处理与来自 `auth` 应用的模型的交互，以及另一个路由器来处理与所有其他应用的交互。如果你把 `default` 数据库留空，并且不想定义一个全捕获的数据库路由器来处理所有未另行指定的应用，那么你的路由器必须在迁移之前处理 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中所有应用的名称。关于必须放在同一个数据库中的 contrib 应用的信息，请参阅[contrib 应用的行为](#contrib-app-multiple-databases)。
 
 ## 手动选择数据库
 
@@ -428,7 +428,7 @@ class MyManager(models.Manager):
 
 ## 在 Django 管理后台中暴露多个数据库
 
-Django 的 admin 并没有对多个数据库的任何显式支持。如果你想为某个位于路由器链所指定数据库之外的数据库上的模型提供管理界面，就需要编写自定义的 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 类，指示 admin 为内容使用特定的数据库。
+Django 的 admin 并没有对多个数据库的任何显式支持。如果你想为某个位于路由器链所指定数据库之外的数据库上的模型提供管理界面，就需要编写自定义的 [`ModelAdmin`](../../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin) 类，指示 admin 为内容使用特定的数据库。
 
 `ModelAdmin` 对象有以下方法，需要为支持多数据库而进行定制：
 
@@ -466,7 +466,7 @@ class MultiDBModelAdmin(admin.ModelAdmin):
 
 这里给出的实现采用了一种多数据库策略：某一类型的所有对象都存储在特定数据库上（例如所有 `User` 对象都在 `other` 数据库中）。如果你对多数据库的使用更复杂，你的 `ModelAdmin` 就需要反映那种策略。
 
-[`InlineModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.InlineModelAdmin) 对象可以用类似方式处理。它们需要三个定制方法：
+[`InlineModelAdmin`](../../../ref/contrib/admin/index.md#django.contrib.admin.InlineModelAdmin) 对象可以用类似方式处理。它们需要三个定制方法：
 
 ```python
 class MultiDBTabularInline(admin.TabularInline):
@@ -548,7 +548,7 @@ Django 目前不为跨多个数据库的外键或多对多关系提供任何支�
 - `admin` 依赖 `auth`，所以它的模型必须与 `auth` 在同一个数据库中。
 - `flatpages` 和 `redirects` 依赖 `sites`，所以它们的模型必须与 `sites` 在同一个数据库中。
 
-此外，有些对象会在 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 于某个数据库中创建表以容纳它们之后自动创建：
+此外，有些对象会在 [`migrate`](../../../ref/django-admin/index.md#django-admin-migrate) 于某个数据库中创建表以容纳它们之后自动创建：
 
 - 一个默认的 `Site`，
 - 每个模型（包括那些不存储在该数据库中的模型）的一个 `ContentType`，

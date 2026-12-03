@@ -1,29 +1,29 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/error-reporting/
 source_hash: sha256:c842aa620cd772e96e9568a2da6cee8caa9f7a811cbc84246114ca2bcfe7fcf6
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
 # 如何管理错误报告
 
-当你运行一个公开站点时，你应当始终关闭 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 配置。这会让服务器运行得快得多，也会防止恶意用户看到错误页面可能泄漏的关于你应用的细节。
+当你运行一个公开站点时，你应当始终关闭 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 配置。这会让服务器运行得快得多，也会防止恶意用户看到错误页面可能泄漏的关于你应用的细节。
 
-然而，把 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 设为 `False` 运行意味着你永远看不到站点产生的错误——大家反而会看到你的公开错误页面。你需要跟踪部署站点中发生的错误，因此可以配置 Django 生成包含这些错误细节的报告。
+然而，把 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 设为 `False` 运行意味着你永远看不到站点产生的错误——大家反而会看到你的公开错误页面。你需要跟踪部署站点中发生的错误，因此可以配置 Django 生成包含这些错误细节的报告。
 
 ## 电子邮件报告
 
 ### 服务器错误
 
-当 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 为 `False` 时，只要你的代码抛出未处理的异常并导致内部服务器错误（严格地说，是任何 HTTP 状态码为 500 或更大的响应），Django 就会向 [`ADMINS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ADMINS) 配置中列出的用户发送电子邮件。这能让管理员立即收到任何错误通知。[`ADMINS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ADMINS) 会收到错误描述、完整的 Python 回溯信息，以及导致该错误的 HTTP 请求的细节。
+当 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 为 `False` 时，只要你的代码抛出未处理的异常并导致内部服务器错误（严格地说，是任何 HTTP 状态码为 500 或更大的响应），Django 就会向 [`ADMINS`](../../ref/settings/index.md#std-setting-ADMINS) 配置中列出的用户发送电子邮件。这能让管理员立即收到任何错误通知。[`ADMINS`](../../ref/settings/index.md#std-setting-ADMINS) 会收到错误描述、完整的 Python 回溯信息，以及导致该错误的 HTTP 请求的细节。
 
 > **注意**
 >
-> 为了发送电子邮件，Django 需要一些配置来告诉它如何连接你的邮件服务器。至少，你需要指定 [`EMAIL_HOST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-EMAIL_HOST)，可能还需要 [`EMAIL_HOST_USER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-EMAIL_HOST_USER) 和 [`EMAIL_HOST_PASSWORD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-EMAIL_HOST_PASSWORD)，不过根据你邮件服务器的配置，可能还需要其它配置。关于与电子邮件相关的配置的完整列表，请查阅 [Django 配置文档](https://docs.djangoproject.com/en/6.1/ref/settings/)。
+> 为了发送电子邮件，Django 需要一些配置来告诉它如何连接你的邮件服务器。至少，你需要指定 [`EMAIL_HOST`](../../ref/settings/index.md#std-setting-EMAIL_HOST)，可能还需要 [`EMAIL_HOST_USER`](../../ref/settings/index.md#std-setting-EMAIL_HOST_USER) 和 [`EMAIL_HOST_PASSWORD`](../../ref/settings/index.md#std-setting-EMAIL_HOST_PASSWORD)，不过根据你邮件服务器的配置，可能还需要其它配置。关于与电子邮件相关的配置的完整列表，请查阅 [Django 配置文档](../../ref/settings/index.md)。
 
-默认情况下，Django 会从 `root@localhost` 发送电子邮件。然而，一些邮件提供商拒绝所有来自此地址的邮件。要使用不同的发件人地址，请修改 [`SERVER_EMAIL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SERVER_EMAIL) 配置。
+默认情况下，Django 会从 `root@localhost` 发送电子邮件。然而，一些邮件提供商拒绝所有来自此地址的邮件。要使用不同的发件人地址，请修改 [`SERVER_EMAIL`](../../ref/settings/index.md#std-setting-SERVER_EMAIL) 配置。
 
-要激活这一行为，请把收件人的电子邮件地址放进 [`ADMINS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ADMINS) 配置中。
+要激活这一行为，请把收件人的电子邮件地址放进 [`ADMINS`](../../ref/settings/index.md#std-setting-ADMINS) 配置中。
 
 > **参见**
 >
@@ -33,16 +33,16 @@ translation_version: 1
 
 Django 也可以配置为针对断开的链接（404 “页面未找到”错误）发送电子邮件。Django 在以下情况下发送关于 404 错误的邮件：
 
-- [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 为 `False`；
-- 你的 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置包含 [`django.middleware.common.BrokenLinkEmailsMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.common.BrokenLinkEmailsMiddleware)。
+- [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 为 `False`；
+- 你的 [`MIDDLEWARE`](../../ref/settings/index.md#std-setting-MIDDLEWARE) 配置包含 [`django.middleware.common.BrokenLinkEmailsMiddleware`](../../ref/middleware/index.md#django.middleware.common.BrokenLinkEmailsMiddleware)。
 
-如果满足这些条件，只要你的代码抛出 404 且请求带有 referer，Django 就会向 [`MANAGERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MANAGERS) 配置中列出的用户发送电子邮件。对于没有 referer 的 404，它不会费心发邮件——那通常是人们手动输入了错误的 URL 或有问题的网络机器人。当 referer 与请求的 URL 相同时，它也会忽略 404，因为这种行为同样来自有问题的网络机器人。
+如果满足这些条件，只要你的代码抛出 404 且请求带有 referer，Django 就会向 [`MANAGERS`](../../ref/settings/index.md#std-setting-MANAGERS) 配置中列出的用户发送电子邮件。对于没有 referer 的 404，它不会费心发邮件——那通常是人们手动输入了错误的 URL 或有问题的网络机器人。当 referer 与请求的 URL 相同时，它也会忽略 404，因为这种行为同样来自有问题的网络机器人。
 
 > **注意**
 >
-> [`BrokenLinkEmailsMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.common.BrokenLinkEmailsMiddleware) 必须出现在拦截 404 错误的其它中间件之前，例如 [`LocaleMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.locale.LocaleMiddleware) 或 [`FlatpageFallbackMiddleware`](../../ref/contrib/flatpages/index.md#django.contrib.flatpages.middleware.FlatpageFallbackMiddleware)。请把它放在 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置的靠前位置。
+> [`BrokenLinkEmailsMiddleware`](../../ref/middleware/index.md#django.middleware.common.BrokenLinkEmailsMiddleware) 必须出现在拦截 404 错误的其它中间件之前，例如 [`LocaleMiddleware`](../../ref/middleware/index.md#django.middleware.locale.LocaleMiddleware) 或 [`FlatpageFallbackMiddleware`](../../ref/contrib/flatpages/index.md#django.contrib.flatpages.middleware.FlatpageFallbackMiddleware)。请把它放在 [`MIDDLEWARE`](../../ref/settings/index.md#std-setting-MIDDLEWARE) 配置的靠前位置。
 
-你可以通过调整 [`IGNORABLE_404_URLS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-IGNORABLE_404_URLS) 配置来告诉 Django 停止报告特定的 404。它应当是一个已编译正则表达式对象的列表。例如：
+你可以通过调整 [`IGNORABLE_404_URLS`](../../ref/settings/index.md#std-setting-IGNORABLE_404_URLS) 配置来告诉 Django 停止报告特定的 404。它应当是一个已编译正则表达式对象的列表。例如：
 
 ```python
 import re
@@ -69,7 +69,7 @@ IGNORABLE_404_URLS = [
 
 （注意这些是正则表达式，所以我们在句点前加了反斜杠来转义它们。）
 
-如果你希望进一步自定义 [`django.middleware.common.BrokenLinkEmailsMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.common.BrokenLinkEmailsMiddleware) 的行为（例如忽略来自网络爬虫的请求），你应当继承它并覆盖它的方法。
+如果你希望进一步自定义 [`django.middleware.common.BrokenLinkEmailsMiddleware`](../../ref/middleware/index.md#django.middleware.common.BrokenLinkEmailsMiddleware) 的行为（例如忽略来自网络爬虫的请求），你应当继承它并覆盖它的方法。
 
 > **参见**
 >
@@ -83,9 +83,9 @@ IGNORABLE_404_URLS = [
 
 ### 过滤敏感信息
 
-错误报告对调试错误非常有帮助，所以一般来说，尽可能多地记录关于这些错误的相关信息是有用的。例如，默认情况下 Django 会记录所抛出异常的[完整回溯](https://en.wikipedia.org/wiki/Stack_trace)、每个[回溯帧](https://en.wikipedia.org/wiki/Stack_frame)的局部变量，以及 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 的[属性](https://docs.djangoproject.com/en/6.1/ref/request-response/#httprequest-attributes)。
+错误报告对调试错误非常有帮助，所以一般来说，尽可能多地记录关于这些错误的相关信息是有用的。例如，默认情况下 Django 会记录所抛出异常的[完整回溯](https://en.wikipedia.org/wiki/Stack_trace)、每个[回溯帧](https://en.wikipedia.org/wiki/Stack_frame)的局部变量，以及 [`HttpRequest`](../../ref/request-response/index.md#django.http.HttpRequest) 的[属性](../../ref/request-response/index.md#httprequest-attributes)。
 
-然而，有时某些类型的信息可能过于敏感，因而不适合被记录，例如用户的 password 或信用卡号。因此，除了按 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 文档所述过滤掉看起来敏感的配置之外，Django 还提供了一组函数装饰器，帮助你控制在生产环境（即 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 设为 `False` 的环境）中哪些信息应从错误报告中过滤掉：[`sensitive_variables()`](#django.views.decorators.debug.sensitive_variables) 和 [`sensitive_post_parameters()`](#django.views.decorators.debug.sensitive_post_parameters)。
+然而，有时某些类型的信息可能过于敏感，因而不适合被记录，例如用户的 password 或信用卡号。因此，除了按 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 文档所述过滤掉看起来敏感的配置之外，Django 还提供了一组函数装饰器，帮助你控制在生产环境（即 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 设为 `False` 的环境）中哪些信息应从错误报告中过滤掉：[`sensitive_variables()`](#django.views.decorators.debug.sensitive_variables) 和 [`sensitive_post_parameters()`](#django.views.decorators.debug.sensitive_post_parameters)。
 
 **sensitive_variables(**variables*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/decorators/debug.py#L10)**
 
@@ -124,7 +124,7 @@ def my_function(): ...
 
 **sensitive_post_parameters(**parameters*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/decorators/debug.py#L81)**
 
-如果你某个视图接收的 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 对象带有可能包含敏感信息的 [`POST`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.POST) 参数，你可以使用 `sensitive_post_parameters` 装饰器阻止这些参数的值出现在错误报告中：
+如果你某个视图接收的 [`HttpRequest`](../../ref/request-response/index.md#django.http.HttpRequest) 对象带有可能包含敏感信息的 [`POST`](../../ref/request-response/index.md#django.http.HttpRequest.POST) 参数，你可以使用 `sensitive_post_parameters` 装饰器阻止这些参数的值出现在错误报告中：
 
 ```python
 from django.views.decorators.debug import sensitive_post_parameters
@@ -153,7 +153,7 @@ def my_view(request): ...
 
 ### 自定义错误报告
 
-[`sensitive_variables()`](#django.views.decorators.debug.sensitive_variables) 和 [`sensitive_post_parameters()`](#django.views.decorators.debug.sensitive_post_parameters) 所做的全部事情，分别是给被装饰的函数标注敏感变量的名称，以及给 `HttpRequest` 对象标注敏感 POST 参数的名称，以便这块敏感信息之后在发生错误时可以从报告中过滤掉。实际的过滤由 Django 的默认错误报告器过滤器完成：[`django.views.debug.SafeExceptionReporterFilter`](#django.views.debug.SafeExceptionReporterFilter)。该过滤器使用装饰器的标注，在生成错误报告时把相应的值替换为星号（`**********`）。如果你希望为整个站点覆盖或自定义这一默认行为，你需要定义自己的过滤器类，并通过 [`DEFAULT_EXCEPTION_REPORTER_FILTER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_EXCEPTION_REPORTER_FILTER) 配置告诉 Django 使用它：
+[`sensitive_variables()`](#django.views.decorators.debug.sensitive_variables) 和 [`sensitive_post_parameters()`](#django.views.decorators.debug.sensitive_post_parameters) 所做的全部事情，分别是给被装饰的函数标注敏感变量的名称，以及给 `HttpRequest` 对象标注敏感 POST 参数的名称，以便这块敏感信息之后在发生错误时可以从报告中过滤掉。实际的过滤由 Django 的默认错误报告器过滤器完成：[`django.views.debug.SafeExceptionReporterFilter`](#django.views.debug.SafeExceptionReporterFilter)。该过滤器使用装饰器的标注，在生成错误报告时把相应的值替换为星号（`**********`）。如果你希望为整个站点覆盖或自定义这一默认行为，你需要定义自己的过滤器类，并通过 [`DEFAULT_EXCEPTION_REPORTER_FILTER`](../../ref/settings/index.md#std-setting-DEFAULT_EXCEPTION_REPORTER_FILTER) 配置告诉 Django 使用它：
 
 ```python
 DEFAULT_EXCEPTION_REPORTER_FILTER = "path.to.your.CustomExceptionReporterFilter"
@@ -188,7 +188,7 @@ re.compile(r"API|AUTH|TOKEN|KEY|SECRET|PASS|SIGNATURE|HTTP_COOKIE", flags=re.IGN
 
 **is_active(*request*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/debug.py#L179)**
 
-返回 `True` 以在 [`get_post_parameters()`](#django.views.debug.SafeExceptionReporterFilter.get_post_parameters) 和 [`get_traceback_frame_variables()`](#django.views.debug.SafeExceptionReporterFilter.get_traceback_frame_variables) 中激活过滤。默认情况下，如果 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 为 `False`，过滤器就是激活的。注意，如 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 文档所述，敏感的 `request.META` 值总是与敏感的配置值一起被过滤。
+返回 `True` 以在 [`get_post_parameters()`](#django.views.debug.SafeExceptionReporterFilter.get_post_parameters) 和 [`get_traceback_frame_variables()`](#django.views.debug.SafeExceptionReporterFilter.get_traceback_frame_variables) 中激活过滤。默认情况下，如果 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 为 `False`，过滤器就是激活的。注意，如 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 文档所述，敏感的 `request.META` 值总是与敏感的配置值一起被过滤。
 
 **get_post_parameters(*request*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/views/debug.py#L212)**
 
@@ -198,13 +198,13 @@ re.compile(r"API|AUTH|TOKEN|KEY|SECRET|PASS|SIGNATURE|HTTP_COOKIE", flags=re.IGN
 
 返回给定回溯帧的过滤后的局部变量字典。敏感值被替换为 [`cleansed_substitute`](#django.views.debug.SafeExceptionReporterFilter.cleansed_substitute)。
 
-如果你需要在过滤之外自定义错误报告，你可以通过定义 [`DEFAULT_EXCEPTION_REPORTER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_EXCEPTION_REPORTER) 配置来指定一个自定义的错误报告器类：
+如果你需要在过滤之外自定义错误报告，你可以通过定义 [`DEFAULT_EXCEPTION_REPORTER`](../../ref/settings/index.md#std-setting-DEFAULT_EXCEPTION_REPORTER) 配置来指定一个自定义的错误报告器类：
 
 ```python
 DEFAULT_EXCEPTION_REPORTER = "path.to.your.CustomExceptionReporter"
 ```
 
-异常报告器负责汇编异常报告数据，并将其适当地格式化为文本或 HTML。（异常报告器在准备异常报告数据时使用 [`DEFAULT_EXCEPTION_REPORTER_FILTER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_EXCEPTION_REPORTER_FILTER)。）
+异常报告器负责汇编异常报告数据，并将其适当地格式化为文本或 HTML。（异常报告器在准备异常报告数据时使用 [`DEFAULT_EXCEPTION_REPORTER_FILTER`](../../ref/settings/index.md#std-setting-DEFAULT_EXCEPTION_REPORTER_FILTER)。）
 
 你的自定义报告器类需要继承 [`django.views.debug.ExceptionReporter`](#django.views.debug.ExceptionReporter)。
 
@@ -257,4 +257,4 @@ def my_view(request):
 
 > **参见**
 >
-> 你也可以通过编写自定义的[异常中间件](../../topics/http/middleware/index.md#exception-middleware)来设置自定义错误报告。如果你确实编写了自定义错误处理，最好仿照 Django 内置的错误处理，只在 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 为 `False` 时才报告／记录错误。
+> 你也可以通过编写自定义的[异常中间件](../../topics/http/middleware/index.md#exception-middleware)来设置自定义错误报告。如果你确实编写了自定义错误处理，最好仿照 Django 内置的错误处理，只在 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 为 `False` 时才报告／记录错误。

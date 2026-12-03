@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/
 source_hash: sha256:a7641d0f3a77307c97b3f5231c8ac4367604e3cde2372885ef78a840c708056f
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

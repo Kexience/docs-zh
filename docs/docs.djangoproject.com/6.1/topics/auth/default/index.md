@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/auth/default/
 source_hash: sha256:9c0dc3e9ac6b98828fc5f8f85d27206d2c91550aaeae4b7ae722a841ca026b02
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -13,21 +13,21 @@ Django 认证同时提供认证与授权，通常被合称为认证系统，因�
 
 ## `User` 对象
 
-[`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 对象是认证系统的核心。它们通常代表与你的站点交互的人，用于限制访问、注册用户档案、把内容与创建者关联等。Django 认证框架中只存在一种用户类，即 [`'superusers'`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.is_superuser) 或管理后台 [`'staff'`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.is_staff) 用户只是设置了特殊属性的用户对象，而不是不同类别的用户对象。
+[`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 对象是认证系统的核心。它们通常代表与你的站点交互的人，用于限制访问、注册用户档案、把内容与创建者关联等。Django 认证框架中只存在一种用户类，即 [`'superusers'`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.is_superuser) 或管理后台 [`'staff'`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.is_staff) 用户只是设置了特殊属性的用户对象，而不是不同类别的用户对象。
 
 默认用户的主要属性是：
 
-- [`username`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.username)
-- [`password`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.password)
-- [`email`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.email)
-- [`first_name`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.first_name)
-- [`last_name`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.last_name)
+- [`username`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.username)
+- [`password`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.password)
+- [`email`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.email)
+- [`first_name`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.first_name)
+- [`last_name`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.last_name)
 
-完整参考见 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 的 API 文档。后面的文档更面向具体任务。
+完整参考见 [`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 的 API 文档。后面的文档更面向具体任务。
 
 ### 创建用户
 
-创建用户最直接的方式是使用内置的 [`create_user()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.UserManager.create_user) 辅助函数：
+创建用户最直接的方式是使用内置的 [`create_user()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.UserManager.create_user) 辅助函数：
 
 ```pycon
 >>> from django.contrib.auth.models import User
@@ -44,7 +44,7 @@ Django 认证同时提供认证与授权，通常被合称为认证系统，因�
 
 ### 创建超级用户
 
-使用 [`createsuperuser`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-createsuperuser) 命令创建超级用户：
+使用 [`createsuperuser`](../../../ref/django-admin/index.md#django-admin-createsuperuser) 命令创建超级用户：
 
 **Linux/macOS**
 
@@ -58,7 +58,7 @@ $ python manage.py createsuperuser --username=joe --email=joe@example.com
 ...\> py manage.py createsuperuser --username=joe --email=joe@example.com
 ```
 
-系统会提示你输入 password。输入之后，用户会立即被创建。如果你省略了 [`--username`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-createsuperuser-username) 或 [`--email`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-createsuperuser-email) 选项，系统会提示你输入这些值。
+系统会提示你输入 password。输入之后，用户会立即被创建。如果你省略了 [`--username`](../../../ref/django-admin/index.md#cmdoption-createsuperuser-username) 或 [`--email`](../../../ref/django-admin/index.md#cmdoption-createsuperuser-email) 选项，系统会提示你输入这些值。
 
 ### 修改密码
 
@@ -66,9 +66,9 @@ Django 不会在用户模型上存储原始（明文）密码，只存储散列�
 
 要修改用户的 password，有几种选择：
 
-[`manage.py changepassword *username*`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-changepassword) 提供了一种从命令行修改用户 password 的方法。它会提示你修改给定用户的 password，你需要输入两次。如果两次一致，新 password 会立即生效。如果你没有提供用户，该命令会尝试修改用户名与当前系统用户匹配的那个用户的 password。
+[`manage.py changepassword *username*`](../../../ref/django-admin/index.md#django-admin-changepassword) 提供了一种从命令行修改用户 password 的方法。它会提示你修改给定用户的 password，你需要输入两次。如果两次一致，新 password 会立即生效。如果你没有提供用户，该命令会尝试修改用户名与当前系统用户匹配的那个用户的 password。
 
-你也可以通过编程方式修改 password，使用 [`set_password()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.set_password)：
+你也可以通过编程方式修改 password，使用 [`set_password()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.set_password)：
 
 ```pycon
 >>> from django.contrib.auth.models import User
@@ -91,7 +91,7 @@ Django 还提供[视图](#built-in-auth-views)和[表单](#built-in-auth-forms)�
 
 *异步版本*：`aauthenticate()`
 
-使用 [`authenticate()`](#django.contrib.auth.authenticate) 验证一组凭据。它以关键字参数接收凭据，在默认情况下是 `username` 和 `password`，逐一与每个[认证后端](../customizing/index.md#authentication-backends)核对，并在凭据对某个后端有效时返回 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 对象。如果凭据对任何后端都无效，或者某个后端抛出 [`PermissionDenied`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.PermissionDenied)，则返回 `None`。例如：
+使用 [`authenticate()`](#django.contrib.auth.authenticate) 验证一组凭据。它以关键字参数接收凭据，在默认情况下是 `username` 和 `password`，逐一与每个[认证后端](../customizing/index.md#authentication-backends)核对，并在凭据对某个后端有效时返回 [`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 对象。如果凭据对任何后端都无效，或者某个后端抛出 [`PermissionDenied`](../../../ref/exceptions/index.md#django.core.exceptions.PermissionDenied)，则返回 `None`。例如：
 
 ```python
 from django.contrib.auth import authenticate
@@ -105,11 +105,11 @@ else:
     ...
 ```
 
-`request` 是一个可选的 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest)，会被传给认证后端的 `authenticate()` 方法。
+`request` 是一个可选的 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest)，会被传给认证后端的 `authenticate()` 方法。
 
 > **Note**
 >
-> 这是验证一组凭据的底层方式；例如，[`RemoteUserMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.auth.middleware.RemoteUserMiddleware) 就使用了它。除非你在编写自己的认证系统，否则多半不会用到它。如果你想要的是让用户登录的方法，请使用 [`LoginView`](#django.contrib.auth.views.LoginView)。
+> 这是验证一组凭据的底层方式；例如，[`RemoteUserMiddleware`](../../../ref/middleware/index.md#django.contrib.auth.middleware.RemoteUserMiddleware) 就使用了它。除非你在编写自己的认证系统，否则多半不会用到它。如果你想要的是让用户登录的方法，请使用 [`LoginView`](#django.contrib.auth.views.LoginView)。
 
 ## 权限与授权
 
@@ -124,9 +124,9 @@ Django 管理站点按如下方式使用权限：
 - 查看修改列表、查看“change”表单并修改对象的权限仅限于对该类对象拥有“change”权限的用户。
 - 删除对象的权限仅限于对该类对象拥有“delete”权限的用户。
 
-权限不仅可以按对象类型设置，还可以按具体的对象实例设置。通过使用 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 类提供的 [`has_view_permission()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.has_view_permission)、[`has_add_permission()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.has_add_permission)、[`has_change_permission()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.has_change_permission) 和 [`has_delete_permission()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.has_delete_permission) 方法，就可以为同一类型的不同对象实例定制权限。
+权限不仅可以按对象类型设置，还可以按具体的对象实例设置。通过使用 [`ModelAdmin`](../../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin) 类提供的 [`has_view_permission()`](../../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.has_view_permission)、[`has_add_permission()`](../../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.has_add_permission)、[`has_change_permission()`](../../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.has_change_permission) 和 [`has_delete_permission()`](../../../ref/contrib/admin/index.md#django.contrib.admin.ModelAdmin.has_delete_permission) 方法，就可以为同一类型的不同对象实例定制权限。
 
-[`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 对象有两个多对多字段：`groups` 和 `user_permissions`。[`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 对象可以像任何其他 [Django 模型](../../db/models/index.md)一样访问其相关对象：
+[`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 对象有两个多对多字段：`groups` 和 `user_permissions`。[`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 对象可以像任何其他 [Django 模型](../../db/models/index.md)一样访问其相关对象：
 
 ```python
 myuser.groups.set([group_list])
@@ -145,11 +145,11 @@ myuser.user_permissions.clear()
 
 ### 默认权限
 
-当 `django.contrib.auth` 列在你的 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中时，它会确保为已安装应用中定义的每个 Django 模型创建四项默认权限——add、change、delete 和 view。
+当 `django.contrib.auth` 列在你的 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 配置中时，它会确保为已安装应用中定义的每个 Django 模型创建四项默认权限——add、change、delete 和 view。
 
-这些权限会在你运行 [`manage.py migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 时创建；在把 `django.contrib.auth` 加入 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 后第一次运行 `migrate` 时，会为所有先前已安装的模型以及当时正在安装的任何新模型创建默认权限。此后，每次运行 [`manage.py migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 时，它都会为新模型创建默认权限（创建权限的函数连接在 [`post_migrate`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.post_migrate) 信号上）。
+这些权限会在你运行 [`manage.py migrate`](../../../ref/django-admin/index.md#django-admin-migrate) 时创建；在把 `django.contrib.auth` 加入 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 后第一次运行 `migrate` 时，会为所有先前已安装的模型以及当时正在安装的任何新模型创建默认权限。此后，每次运行 [`manage.py migrate`](../../../ref/django-admin/index.md#django-admin-migrate) 时，它都会为新模型创建默认权限（创建权限的函数连接在 [`post_migrate`](../../../ref/signals/index.md#django.db.models.signals.post_migrate) 信号上）。
 
-当已安装应用中的模型被重命名时，你运行 [`manage.py migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate)，Django 会自动更新相关的默认权限以匹配新的模型名。
+当已安装应用中的模型被重命名时，你运行 [`manage.py migrate`](../../../ref/django-admin/index.md#django-admin-migrate)，Django 会自动更新相关的默认权限以匹配新的模型名。
 
 如果具有新 codename 的权限已经存在（例如由于之前迁移遗留的权限），Django 会抛出错误并给出后续步骤。
 
@@ -157,16 +157,16 @@ myuser.user_permissions.clear()
 
 添加了在模型重命名时更新权限的功能。
 
-假设你有一个 [`app_label`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.app_label) 为 `foo` 的应用，以及一个名为 `Bar` 的模型，要测试基本权限，你应该使用：
+假设你有一个 [`app_label`](../../../ref/models/options/index.md#django.db.models.Options.app_label) 为 `foo` 的应用，以及一个名为 `Bar` 的模型，要测试基本权限，你应该使用：
 
 - add：`user.has_perm('foo.add_bar')`
 - change：`user.has_perm('foo.change_bar')`
 - delete：`user.has_perm('foo.delete_bar')`
 - view：`user.has_perm('foo.view_bar')`
 
-[`Permission`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Permission) 模型很少被直接访问。
+[`Permission`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.Permission) 模型很少被直接访问。
 
-[`Permission`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Permission) 模型提供了一个辅助属性 [`user_perm_str`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Permission.user_perm_str)，它返回可用于通过 [`has_perm()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.has_perm) 方法检查权限的字符串表示。
+[`Permission`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.Permission) 模型提供了一个辅助属性 [`user_perm_str`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.Permission.user_perm_str)，它返回可用于通过 [`has_perm()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.has_perm) 方法检查权限的字符串表示。
 
 在 Django 6.1 中更改：
 
@@ -174,7 +174,7 @@ myuser.user_permissions.clear()
 
 ### 组
 
-[`django.contrib.auth.models.Group`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Group) 模型是一种对用户进行分类的通用方式，这样你就可以把权限或某种其他标签应用到这些用户上。一个用户可以属于任意数量的组。
+[`django.contrib.auth.models.Group`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.Group) 模型是一种对用户进行分类的通用方式，这样你就可以把权限或某种其他标签应用到这些用户上。一个用户可以属于任意数量的组。
 
 组中的用户自动拥有授予该组的权限。例如，如果组 `Site editors` 拥有权限 `can_edit_home_page`，那么该组中的任何用户都拥有该权限。
 
@@ -197,7 +197,7 @@ permission = Permission.objects.create(
 )
 ```
 
-然后可以通过 `user_permissions` 属性把该权限赋予 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User)，或通过 `permissions` 属性赋予 [`Group`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.Group)。
+然后可以通过 `user_permissions` 属性把该权限赋予 [`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User)，或通过 `permissions` 属性赋予 [`Group`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.Group)。
 
 > **代理模型需要自己的内容类型**
 >
@@ -211,7 +211,7 @@ permission = Permission.objects.create(
 
 ### 权限缓存
 
-首次为权限检查获取权限之后，[`ModelBackend`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.backends.ModelBackend) 会把权限缓存在用户对象上。对于请求-响应周期来说，这通常没问题，因为权限通常不会在添加后立即被检查（例如在管理后台中）。如果你在添加权限后马上检查它们——例如在测试或视图中——最简单的解决方案是从数据库重新获取用户。例如：
+首次为权限检查获取权限之后，[`ModelBackend`](../../../ref/contrib/auth/index.md#django.contrib.auth.backends.ModelBackend) 会把权限缓存在用户对象上。对于请求-响应周期来说，这通常没问题，因为权限通常不会在添加后立即被检查（例如在管理后台中）。如果你在添加权限后马上检查它们——例如在测试或视图中——最简单的解决方案是从数据库重新获取用户。例如：
 
 ```python
 from django.contrib.auth.models import Permission, User
@@ -280,11 +280,11 @@ True
 
 ## Web 请求中的认证
 
-Django 使用[会话](../../http/sessions/index.md)和中间件把认证系统挂接到 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 对象上。
+Django 使用[会话](../../http/sessions/index.md)和中间件把认证系统挂接到 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 对象上。
 
-它们在每个请求上提供一个 [`request.user`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.user) 属性和一个 [`request.auser`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.auser) 异步方法，用来表示当前用户。如果当前用户尚未登录，该属性会被设为一个 [`AnonymousUser`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.AnonymousUser) 实例，否则它会是一个 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 实例。
+它们在每个请求上提供一个 [`request.user`](../../../ref/request-response/index.md#django.http.HttpRequest.user) 属性和一个 [`request.auser`](../../../ref/request-response/index.md#django.http.HttpRequest.auser) 异步方法，用来表示当前用户。如果当前用户尚未登录，该属性会被设为一个 [`AnonymousUser`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.AnonymousUser) 实例，否则它会是一个 [`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 实例。
 
-你可以用 [`is_authenticated`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.is_authenticated) 区分它们，像这样：
+你可以用 [`is_authenticated`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.is_authenticated) 区分它们，像这样：
 
 ```python
 if request.user.is_authenticated:
@@ -317,7 +317,7 @@ else:
 
 *异步版本*：`alogin()`
 
-要从视图让用户登录，请使用 [`login()`](#django.contrib.auth.login)。它接受一个 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 对象和一个 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 对象。[`login()`](#django.contrib.auth.login) 会借助 Django 的会话框架把用户的 ID 保存在会话中。
+要从视图让用户登录，请使用 [`login()`](#django.contrib.auth.login)。它接受一个 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 对象和一个 [`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 对象。[`login()`](#django.contrib.auth.login) 会借助 Django 的会话框架把用户的 ID 保存在会话中。
 
 注意，在匿名会话期间设置的任何数据，在用户登录之后都会保留在会话中。
 
@@ -345,10 +345,10 @@ def my_view(request):
 
 1. 如果提供了可选的 `backend` 参数，则使用它的值。
 2. 如果存在 `user.backend` 属性，则使用它的值。这使得 [`authenticate()`](#django.contrib.auth.authenticate) 和 [`login()`](#django.contrib.auth.login) 可以配对使用：[`authenticate()`](#django.contrib.auth.authenticate) 会在它返回的用户对象上设置 `user.backend` 属性。
-3. 如果 [`AUTHENTICATION_BACKENDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTHENTICATION_BACKENDS) 中只有一个后端，则使用其中的 `backend`。
+3. 如果 [`AUTHENTICATION_BACKENDS`](../../../ref/settings/index.md#std-setting-AUTHENTICATION_BACKENDS) 中只有一个后端，则使用其中的 `backend`。
 4. 否则抛出一个异常。
 
-在第 1 和第 2 种情况下，`backend` 参数或 `user.backend` 属性的值应当是一个点分导入路径字符串（就像 [`AUTHENTICATION_BACKENDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTHENTICATION_BACKENDS) 中的那样），而不是后端类本身。
+在第 1 和第 2 种情况下，`backend` 参数或 `user.backend` 属性的值应当是一个点分导入路径字符串（就像 [`AUTHENTICATION_BACKENDS`](../../../ref/settings/index.md#std-setting-AUTHENTICATION_BACKENDS) 中的那样），而不是后端类本身。
 
 ### 如何让用户登出
 
@@ -358,7 +358,7 @@ def my_view(request):
 
 *异步版本*：`alogout()`
 
-要让通过 [`django.contrib.auth.login()`](#django.contrib.auth.login) 登录的用户登出，请在你的视图中使用 [`django.contrib.auth.logout()`](#django.contrib.auth.logout)。它接受一个 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 对象，没有返回值。例如：
+要让通过 [`django.contrib.auth.login()`](#django.contrib.auth.login) 登录的用户登出，请在你的视图中使用 [`django.contrib.auth.logout()`](#django.contrib.auth.logout)。它接受一个 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 对象，没有返回值。例如：
 
 ```python
 from django.contrib.auth import logout
@@ -376,7 +376,7 @@ def logout_view(request):
 
 #### 原始方式
 
-限制页面访问的原始方式是检查 [`request.user.is_authenticated`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.is_authenticated)，然后要么重定向到登录页面：
+限制页面访问的原始方式是检查 [`request.user.is_authenticated`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.is_authenticated)，然后要么重定向到登录页面：
 
 ```python
 from django.conf import settings
@@ -414,7 +414,7 @@ def my_view(request): ...
 
 [`login_required()`](#django.contrib.auth.decorators.login_required) 做的是以下事情：
 
-- 如果用户没有登录，则重定向到 [`settings.LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL)，并把当前的绝对路径放在查询字符串中传递。例如：`/accounts/login/?next=/polls/3/`。
+- 如果用户没有登录，则重定向到 [`settings.LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL)，并把当前的绝对路径放在查询字符串中传递。例如：`/accounts/login/?next=/polls/3/`。
 - 如果用户已登录，则正常执行视图。视图代码可以放心地假定用户已登录。
 
 默认情况下，用户在认证成功后应被重定向到的路径，会保存在一个名为 `"next"` 的查询字符串参数中。如果你希望为这个参数使用别的名字，[`login_required()`](#django.contrib.auth.decorators.login_required) 接受一个可选的 `redirect_field_name` 参数：
@@ -437,7 +437,7 @@ from django.contrib.auth.decorators import login_required
 def my_view(request): ...
 ```
 
-注意，如果你不指定 `login_url` 参数，你需要确保 [`settings.LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL) 与你的登录视图正确关联。例如，使用默认值时，请把下面几行加到你的 URLconf 中：
+注意，如果你不指定 `login_url` 参数，你需要确保 [`settings.LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL) 与你的登录视图正确关联。例如，使用默认值时，请把下面几行加到你的 URLconf 中：
 
 ```python
 from django.contrib.auth import views as auth_views
@@ -445,15 +445,15 @@ from django.contrib.auth import views as auth_views
 path("accounts/login/", auth_views.LoginView.as_view()),
 ```
 
-[`settings.LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL) 也接受视图函数名和[命名 URL 模式](../../http/urls/index.md#naming-url-patterns)。这让你可以在 URLconf 中自由地重新映射登录视图，而不必更新该配置。
+[`settings.LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL) 也接受视图函数名和[命名 URL 模式](../../http/urls/index.md#naming-url-patterns)。这让你可以在 URLconf 中自由地重新映射登录视图，而不必更新该配置。
 
 > **备注**
 >
-> `login_required` 装饰器不会检查用户的 `is_active` 标志，但默认的 [`AUTHENTICATION_BACKENDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTHENTICATION_BACKENDS) 会拒绝非活跃用户。
+> `login_required` 装饰器不会检查用户的 `is_active` 标志，但默认的 [`AUTHENTICATION_BACKENDS`](../../../ref/settings/index.md#std-setting-AUTHENTICATION_BACKENDS) 会拒绝非活跃用户。
 
 > **参见**
 >
-> 如果你正在为 Django 的管理后台编写自定义视图（或者需要与内置视图相同的授权检查），你也许会发现 [`django.contrib.admin.views.decorators.staff_member_required()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.views.decorators.staff_member_required) 装饰器是 `login_required()` 的一个有用替代品。
+> 如果你正在为 Django 的管理后台编写自定义视图（或者需要与内置视图相同的授权检查），你也许会发现 [`django.contrib.admin.views.decorators.staff_member_required()`](../../../ref/contrib/admin/index.md#django.contrib.admin.views.decorators.staff_member_required) 装饰器是 `login_required()` 的一个有用替代品。
 
 #### `LoginRequiredMixin` mixin
 
@@ -475,21 +475,21 @@ class MyView(LoginRequiredMixin, View):
 
 > **备注**
 >
-> 就像 `login_required` 装饰器一样，这个 mixin 不会检查用户的 `is_active` 标志，但默认的 [`AUTHENTICATION_BACKENDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTHENTICATION_BACKENDS) 会拒绝非活跃用户。
+> 就像 `login_required` 装饰器一样，这个 mixin 不会检查用户的 `is_active` 标志，但默认的 [`AUTHENTICATION_BACKENDS`](../../../ref/settings/index.md#std-setting-AUTHENTICATION_BACKENDS) 会拒绝非活跃用户。
 
 #### `login_not_required` 装饰器
 
-当安装了 [`LoginRequiredMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.auth.middleware.LoginRequiredMiddleware) 时，所有视图默认都要求认证。有些视图，例如登录视图，可能需要禁用这一行为。
+当安装了 [`LoginRequiredMiddleware`](../../../ref/middleware/index.md#django.contrib.auth.middleware.LoginRequiredMiddleware) 时，所有视图默认都要求认证。有些视图，例如登录视图，可能需要禁用这一行为。
 
 **login_not_required()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/decorators.py#L89)**
 
-允许未认证的请求访问该视图，即使已安装 [`LoginRequiredMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.auth.middleware.LoginRequiredMiddleware)。
+允许未认证的请求访问该视图，即使已安装 [`LoginRequiredMiddleware`](../../../ref/middleware/index.md#django.contrib.auth.middleware.LoginRequiredMiddleware)。
 
 #### 限制通过测试的已登录用户的访问
 
 要根据特定权限或其它某种测试来限制访问，你基本上要做与上一节所述相同的事。
 
-你可以直接在视图中对 [`request.user`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.user) 运行你的测试。例如，下面这个视图会检查用户的邮箱是否属于期望的域名，如果不是就重定向到登录页面：
+你可以直接在视图中对 [`request.user`](../../../ref/request-response/index.md#django.http.HttpRequest.user) 运行你的测试。例如，下面这个视图会检查用户的邮箱是否属于期望的域名，如果不是就重定向到登录页面：
 
 ```python
 from django.shortcuts import redirect
@@ -514,13 +514,13 @@ def email_check(user):
 def my_view(request): ...
 ```
 
-[`user_passes_test()`](#django.contrib.auth.decorators.user_passes_test) 接受一个必需参数：一个可调用对象，它接受一个 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 对象，并在允许该用户查看页面时返回 `True`。注意，[`user_passes_test()`](#django.contrib.auth.decorators.user_passes_test) 不会自动检查 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 是否为匿名。
+[`user_passes_test()`](#django.contrib.auth.decorators.user_passes_test) 接受一个必需参数：一个可调用对象，它接受一个 [`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 对象，并在允许该用户查看页面时返回 `True`。注意，[`user_passes_test()`](#django.contrib.auth.decorators.user_passes_test) 不会自动检查 [`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 是否为匿名。
 
 [`user_passes_test()`](#django.contrib.auth.decorators.user_passes_test) 接受两个可选参数：
 
 **`login_url`**
 
-让你指定未通过测试的用户将被重定向到的 URL。它可以是一个登录页面，如果你不指定，则默认为 [`settings.LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL)。
+让你指定未通过测试的用户将被重定向到的 URL。它可以是一个登录页面，如果你不指定，则默认为 [`settings.LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL)。
 
 **`redirect_field_name`**
 
@@ -586,7 +586,7 @@ from django.contrib.auth.decorators import permission_required
 def my_view(request): ...
 ```
 
-和 [`has_perm()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.has_perm) 方法一样，权限名称的形式为 `"<app label>.<permission codename>"`（也就是说，`polls` 应用中某个模型上的权限写为 `polls.add_choice`）。
+和 [`has_perm()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.has_perm) 方法一样，权限名称的形式为 `"<app label>.<permission codename>"`（也就是说，`polls` 应用中某个模型上的权限写为 `polls.add_choice`）。
 
 这个装饰器也可以接受一个权限的可迭代对象，这种情况下用户必须拥有其中所有权限才能访问该视图。
 
@@ -599,9 +599,9 @@ from django.contrib.auth.decorators import permission_required
 def my_view(request): ...
 ```
 
-和在 [`login_required()`](#django.contrib.auth.decorators.login_required) 装饰器中一样，`login_url` 默认为 [`settings.LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL)。
+和在 [`login_required()`](#django.contrib.auth.decorators.login_required) 装饰器中一样，`login_url` 默认为 [`settings.LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL)。
 
-如果给出了 `raise_exception` 参数，装饰器会抛出 [`PermissionDenied`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.PermissionDenied)，从而触发[403（HTTP Forbidden）视图](https://docs.djangoproject.com/en/6.1/ref/views/#http-forbidden-view)，而不是重定向到登录页面。
+如果给出了 `raise_exception` 参数，装饰器会抛出 [`PermissionDenied`](../../../ref/exceptions/index.md#django.core.exceptions.PermissionDenied)，从而触发[403（HTTP Forbidden）视图](../../../ref/views/index.md#http-forbidden-view)，而不是重定向到登录页面。
 
 如果你想使用 `raise_exception`，同时又想给用户一个先登录的机会，可以再加上 [`login_required()`](#django.contrib.auth.decorators.login_required) 装饰器：
 
@@ -642,7 +642,7 @@ class MyView(PermissionRequiredMixin, View):
 
 **has_permission()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/mixins.py#L100)**
 
-返回一个布尔值，表示当前用户是否有权执行该视图。默认情况下，它会以 [`get_permission_required()`](#django.contrib.auth.mixins.PermissionRequiredMixin.get_permission_required) 返回的权限列表调用 [`has_perms()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.has_perms)，并返回其结果。
+返回一个布尔值，表示当前用户是否有权执行该视图。默认情况下，它会以 [`get_permission_required()`](#django.contrib.auth.mixins.PermissionRequiredMixin.get_permission_required) 返回的权限列表调用 [`has_perms()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.has_perms)，并返回其结果。
 
 ### 在基于类的视图中重定向未授权请求
 
@@ -652,7 +652,7 @@ class MyView(PermissionRequiredMixin, View):
 
 **login_url**
 
-[`get_login_url()`](#django.contrib.auth.mixins.AccessMixin.get_login_url) 的默认返回值。默认为 `None`，此时 [`get_login_url()`](#django.contrib.auth.mixins.AccessMixin.get_login_url) 会回退到 [`settings.LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL)。
+[`get_login_url()`](#django.contrib.auth.mixins.AccessMixin.get_login_url) 的默认返回值。默认为 `None`，此时 [`get_login_url()`](#django.contrib.auth.mixins.AccessMixin.get_login_url) 会回退到 [`settings.LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL)。
 
 **permission_denied_message**
 
@@ -664,11 +664,11 @@ class MyView(PermissionRequiredMixin, View):
 
 **raise_exception**
 
-如果该属性被设为 `True`，当条件不满足时会抛出一个 [`PermissionDenied`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.PermissionDenied) 异常。当为 `False`（默认值）时，匿名用户会被重定向到登录页面。
+如果该属性被设为 `True`，当条件不满足时会抛出一个 [`PermissionDenied`](../../../ref/exceptions/index.md#django.core.exceptions.PermissionDenied) 异常。当为 `False`（默认值）时，匿名用户会被重定向到登录页面。
 
 **get_login_url()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/mixins.py#L21)**
 
-返回未通过测试的用户将被重定向到的 URL。如果设置了 [`login_url`](#django.contrib.auth.mixins.AccessMixin.login_url) 则返回它，否则返回 [`settings.LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL)。
+返回未通过测试的用户将被重定向到的 URL。如果设置了 [`login_url`](#django.contrib.auth.mixins.AccessMixin.login_url) 则返回它，否则返回 [`settings.LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL)。
 
 **get_permission_denied_message()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/mixins.py#L34)**
 
@@ -680,11 +680,11 @@ class MyView(PermissionRequiredMixin, View):
 
 **handle_no_permission()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/mixins.py#L47)**
 
-根据 `raise_exception` 的值，该方法要么抛出一个 [`PermissionDenied`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.PermissionDenied) 异常，要么把用户重定向到 `login_url`，并在设置了 `redirect_field_name` 时视情况把它包含进去。
+根据 `raise_exception` 的值，该方法要么抛出一个 [`PermissionDenied`](../../../ref/exceptions/index.md#django.core.exceptions.PermissionDenied) 异常，要么把用户重定向到 `login_url`，并在设置了 `redirect_field_name` 时视情况把它包含进去。
 
 #### 修改密码时使会话失效
 
-如果你的 [`AUTH_USER_MODEL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_USER_MODEL) 继承自 [`AbstractBaseUser`](../customizing/index.md#django.contrib.auth.models.AbstractBaseUser)，或者实现了自己的 [`get_session_auth_hash()`](../customizing/index.md#django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash) 方法，那么已认证的会话中会包含该函数返回的哈希值。在 [`AbstractBaseUser`](../customizing/index.md#django.contrib.auth.models.AbstractBaseUser) 的情况下，这是密码字段的 HMAC。Django 会在每个请求中校验会话中的哈希与请求期间计算出的哈希是否一致。这允许用户通过修改自己的密码来登出所有会话。
+如果你的 [`AUTH_USER_MODEL`](../../../ref/settings/index.md#std-setting-AUTH_USER_MODEL) 继承自 [`AbstractBaseUser`](../customizing/index.md#django.contrib.auth.models.AbstractBaseUser)，或者实现了自己的 [`get_session_auth_hash()`](../customizing/index.md#django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash) 方法，那么已认证的会话中会包含该函数返回的哈希值。在 [`AbstractBaseUser`](../customizing/index.md#django.contrib.auth.models.AbstractBaseUser) 的情况下，这是密码字段的 HMAC。Django 会在每个请求中校验会话中的哈希与请求期间计算出的哈希是否一致。这允许用户通过修改自己的密码来登出所有会话。
 
 Django 内置的默认修改密码视图，即 [`PasswordChangeView`](#django.contrib.auth.views.PasswordChangeView) 和 [`django.contrib.auth`](../index.md#module-django.contrib.auth) 管理后台中的 `user_change_password` 视图，会用新的密码哈希更新会话，这样用户修改自己的密码时就不会把自己登出。如果你有自定义的修改密码视图并希望获得类似行为，请使用 [`update_session_auth_hash()`](#django.contrib.auth.update_session_auth_hash) 函数。
 
@@ -713,7 +713,7 @@ def password_change(request):
 
 > **备注**
 >
-> 由于 [`get_session_auth_hash()`](../customizing/index.md#django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash) 基于 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY)，在更新站点以使用新的密钥时，必须轮换密钥值，以免使已有会话失效。详情参见 [`SECRET_KEY_FALLBACKS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY_FALLBACKS)。
+> 由于 [`get_session_auth_hash()`](../customizing/index.md#django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash) 基于 [`SECRET_KEY`](../../../ref/settings/index.md#std-setting-SECRET_KEY)，在更新站点以使用新的密钥时，必须轮换密钥值，以免使已有会话失效。详情参见 [`SECRET_KEY_FALLBACKS`](../../../ref/settings/index.md#std-setting-SECRET_KEY_FALLBACKS)。
 
 ### 认证视图
 
@@ -787,7 +787,7 @@ urlpatterns = [
 
 **next_page**
 
-登录后重定向到的 URL。默认为 [`LOGIN_REDIRECT_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_REDIRECT_URL)。
+登录后重定向到的 URL。默认为 [`LOGIN_REDIRECT_URL`](../../../ref/settings/index.md#std-setting-LOGIN_REDIRECT_URL)。
 
 **redirect_field_name**
 
@@ -813,23 +813,23 @@ urlpatterns = [
 
 **success_url_allowed_hosts**
 
-一个主机 [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)，除 [`request.get_host()`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.get_host) 之外，其中的主机在登录后重定向时是安全的。默认为空 [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)。
+一个主机 [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)，除 [`request.get_host()`](../../../ref/request-response/index.md#django.http.HttpRequest.get_host) 之外，其中的主机在登录后重定向时是安全的。默认为空 [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)。
 
 **get_default_redirect_url()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/views.py#L99)**
 
-返回登录后重定向到的 URL。默认实现会在设置了 [`next_page`](#django.contrib.auth.views.LoginView.next_page) 时解析并返回它，否则返回 [`LOGIN_REDIRECT_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_REDIRECT_URL)。
+返回登录后重定向到的 URL。默认实现会在设置了 [`next_page`](#django.contrib.auth.views.LoginView.next_page) 时解析并返回它，否则返回 [`LOGIN_REDIRECT_URL`](../../../ref/settings/index.md#std-setting-LOGIN_REDIRECT_URL)。
 
 `LoginView` 所做的事情如下：
 
 - 如果通过 `GET` 调用，它会显示一个登录表单，该表单向同一个 URL 发送 POST 请求。稍后会详细说明。
-- 如果通过 `POST` 调用并带有用户提交的凭据，它会尝试让用户登录。如果登录成功，视图会重定向到 `next` 中指定的 URL。如果没有提供 `next`，则重定向到 [`settings.LOGIN_REDIRECT_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_REDIRECT_URL)（默认为 `/accounts/profile/`）。如果登录失败，它会重新显示登录表单。
+- 如果通过 `POST` 调用并带有用户提交的凭据，它会尝试让用户登录。如果登录成功，视图会重定向到 `next` 中指定的 URL。如果没有提供 `next`，则重定向到 [`settings.LOGIN_REDIRECT_URL`](../../../ref/settings/index.md#std-setting-LOGIN_REDIRECT_URL)（默认为 `/accounts/profile/`）。如果登录失败，它会重新显示登录表单。
 
 提供登录模板（默认名为 `registration/login.html`）的 HTML 是你的责任。这个模板会收到四个模板上下文变量：
 
-- `form`：一个表示 [`AuthenticationForm`](#django.contrib.auth.forms.AuthenticationForm) 的 [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 对象。
+- `form`：一个表示 [`AuthenticationForm`](#django.contrib.auth.forms.AuthenticationForm) 的 [`Form`](../../../ref/forms/api/index.md#django.forms.Form) 对象。
 - `next`：登录成功后重定向到的 URL。它也可能包含查询字符串。
-- `site`：根据 [`SITE_ID`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SITE_ID) 配置得到的当前 [`Site`](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#django.contrib.sites.models.Site)。如果你没有安装站点框架，它会被设为一个 [`RequestSite`](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#django.contrib.sites.requests.RequestSite) 实例，该实例从当前 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 推导出站点名和域名。
-- `site_name`：`site.name` 的别名。如果你没有安装站点框架，它会被设为 [`request.META['SERVER_NAME']`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.META) 的值。关于站点的更多内容，参见[“sites”框架](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/)。
+- `site`：根据 [`SITE_ID`](../../../ref/settings/index.md#std-setting-SITE_ID) 配置得到的当前 [`Site`](../../../ref/contrib/sites/index.md#django.contrib.sites.models.Site)。如果你没有安装站点框架，它会被设为一个 [`RequestSite`](../../../ref/contrib/sites/index.md#django.contrib.sites.requests.RequestSite) 实例，该实例从当前 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 推导出站点名和域名。
+- `site_name`：`site.name` 的别名。如果你没有安装站点框架，它会被设为 [`request.META['SERVER_NAME']`](../../../ref/request-response/index.md#django.http.HttpRequest.META) 的值。关于站点的更多内容，参见[“sites”框架](../../../ref/contrib/sites/index.md)。
 
 如果你不想把模板称为 `registration/login.html`，可以在 URLconf 中通过传给 `as_view` 方法的额外参数提供 `template_name` 参数。例如，下面这行 URLconf 会改用 `myapp/login.html`：
 
@@ -894,7 +894,7 @@ path("accounts/login/", auth_views.LoginView.as_view(template_name="myapp/login.
 
 **next_page**
 
-登出后重定向到的 URL。默认为 [`LOGOUT_REDIRECT_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGOUT_REDIRECT_URL)。
+登出后重定向到的 URL。默认为 [`LOGOUT_REDIRECT_URL`](../../../ref/settings/index.md#std-setting-LOGOUT_REDIRECT_URL)。
 
 **template_name**
 
@@ -910,13 +910,13 @@ path("accounts/login/", auth_views.LoginView.as_view(template_name="myapp/login.
 
 **success_url_allowed_hosts**
 
-一个主机 [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)，除 [`request.get_host()`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.get_host) 之外，其中的主机在登出后重定向时是安全的。默认为空 [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)。
+一个主机 [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)，除 [`request.get_host()`](../../../ref/request-response/index.md#django.http.HttpRequest.get_host) 之外，其中的主机在登出后重定向时是安全的。默认为空 [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)。
 
 **模板上下文：**
 
 - `title`：字符串“Logged out”，已本地化。
-- `site`：根据 [`SITE_ID`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SITE_ID) 配置得到的当前 [`Site`](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#django.contrib.sites.models.Site)。如果你没有安装站点框架，它会被设为一个 [`RequestSite`](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#django.contrib.sites.requests.RequestSite) 实例，该实例从当前 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 推导出站点名和域名。
-- `site_name`：`site.name` 的别名。如果你没有安装站点框架，它会被设为 [`request.META['SERVER_NAME']`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.META) 的值。关于站点的更多内容，参见[“sites”框架](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/)。
+- `site`：根据 [`SITE_ID`](../../../ref/settings/index.md#std-setting-SITE_ID) 配置得到的当前 [`Site`](../../../ref/contrib/sites/index.md#django.contrib.sites.models.Site)。如果你没有安装站点框架，它会被设为一个 [`RequestSite`](../../../ref/contrib/sites/index.md#django.contrib.sites.requests.RequestSite) 实例，该实例从当前 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 推导出站点名和域名。
+- `site_name`：`site.name` 的别名。如果你没有安装站点框架，它会被设为 [`request.META['SERVER_NAME']`](../../../ref/request-response/index.md#django.http.HttpRequest.META) 的值。关于站点的更多内容，参见[“sites”框架](../../../ref/contrib/sites/index.md)。
 
 **logout_then_login(*request*, *login_url=None*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/views.py#L176)**
 
@@ -926,7 +926,7 @@ path("accounts/login/", auth_views.LoginView.as_view(template_name="myapp/login.
 
 **可选参数：**
 
-- `login_url`：要重定向到的登录页面的 URL。如果未提供，默认为 [`settings.LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL)。
+- `login_url`：要重定向到的登录页面的 URL。如果未提供，默认为 [`settings.LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL)。
 
 **class PasswordChangeView[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/views.py#L357)**
 
@@ -982,7 +982,7 @@ path("accounts/login/", auth_views.LoginView.as_view(template_name="myapp/login.
 
 - 所提供的邮箱地址在系统中存在。
 - 请求的用户是活跃的（`User.is_active` 为 `True`）。
-- 请求的用户有一个可用的密码。被标记为密码不可用的用户（参见 [`set_unusable_password()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.set_unusable_password)）不允许请求密码重置，以防止在使用 LDAP 之类外部认证源时被滥用。
+- 请求的用户有一个可用的密码。被标记为密码不可用的用户（参见 [`set_unusable_password()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.set_unusable_password)）不允许请求密码重置，以防止在使用 LDAP 之类外部认证源时被滥用。
 
 如果其中任何一个条件*不*满足，就不会发送邮件，但用户也不会收到任何错误消息。这可以防止信息泄露给潜在攻击者。如果你想在这种情况下提供错误消息，可以派生 [`PasswordResetForm`](#django.contrib.auth.forms.PasswordResetForm) 的子类并使用 `form_class` 属性。
 
@@ -1018,7 +1018,7 @@ path("accounts/login/", auth_views.LoginView.as_view(template_name="myapp/login.
 
 **from_email**
 
-一个合法的邮箱地址。默认情况下 Django 使用 [`DEFAULT_FROM_EMAIL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_FROM_EMAIL)。
+一个合法的邮箱地址。默认情况下 Django 使用 [`DEFAULT_FROM_EMAIL`](../../../ref/settings/index.md#std-setting-DEFAULT_FROM_EMAIL)。
 
 **extra_context**
 
@@ -1039,8 +1039,8 @@ path("accounts/login/", auth_views.LoginView.as_view(template_name="myapp/login.
 **邮件模板上下文：**
 
 - `email`：`user.email` 的别名
-- `user`：根据 `email` 表单字段得到的当前 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User)。只有活跃用户才能重置自己的密码（`User.is_active is True`）。
-- `site_name`：`site.name` 的别名。如果你没有安装站点框架，它会被设为 [`request.META['SERVER_NAME']`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.META) 的值。关于站点的更多内容，参见[“sites”框架](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/)。
+- `user`：根据 `email` 表单字段得到的当前 [`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User)。只有活跃用户才能重置自己的密码（`User.is_active is True`）。
+- `site_name`：`site.name` 的别名。如果你没有安装站点框架，它会被设为 [`request.META['SERVER_NAME']`](../../../ref/request-response/index.md#django.http.HttpRequest.META) 的值。关于站点的更多内容，参见[“sites”框架](../../../ref/contrib/sites/index.md)。
 - `domain`：`site.domain` 的别名。如果你没有安装站点框架，它会被设为 `request.get_host()` 的值。
 - `protocol`：http 或 https
 - `uid`：以 base 64 编码的用户主键。
@@ -1102,7 +1102,7 @@ Someone asked for password reset for email {{ email }}. Follow the link below:
 
 **post_reset_login_backend**
 
-当 `post_reset_login` 为 `True` 时，认证用户所使用的认证后端的点分路径。仅在你配置了多个 [`AUTHENTICATION_BACKENDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTHENTICATION_BACKENDS) 时才需要。默认为 `None`。
+当 `post_reset_login` 为 `True` 时，认证用户所使用的认证后端的点分路径。仅在你配置了多个 [`AUTHENTICATION_BACKENDS`](../../../ref/settings/index.md#std-setting-AUTHENTICATION_BACKENDS) 时才需要。默认为 `None`。
 
 **form_class**
 
@@ -1153,7 +1153,7 @@ Someone asked for password reset for email {{ email }}. Follow the link below:
 
 **可选参数：**
 
-- `login_url`：要重定向到的登录页面的 URL。如果未提供，默认为 [`settings.LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL)。
+- `login_url`：要重定向到的登录页面的 URL。如果未提供，默认为 [`settings.LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL)。
 - `redirect_field_name`：包含登录后重定向到的 URL 的 `GET` 字段名。如果传入了给定的 `GET` 参数，它会覆盖 `next`。
 
 ### 内置表单
@@ -1166,7 +1166,7 @@ Someone asked for password reset for email {{ email }}. Follow the link below:
 
 **class AdminPasswordChangeForm[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/forms.py#L550)**
 
-管理界面中用于修改用户密码的表单，包括设置不可用密码的能力（通过 [`set_unusable_password()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.set_unusable_password)），这会阻止用户使用基于密码的认证登录。
+管理界面中用于修改用户密码的表单，包括设置不可用密码的能力（通过 [`set_unusable_password()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.set_unusable_password)），这会阻止用户使用基于密码的认证登录。
 
 把 `user` 作为第一个位置参数传入。
 
@@ -1174,7 +1174,7 @@ Someone asked for password reset for email {{ email }}. Follow the link below:
 
 管理界面中用于创建新用户的表单。它继承自 [`UserCreationForm`](#django.contrib.auth.forms.UserCreationForm)。
 
-它包含一个额外的 `usable_password` 字段，默认启用。如果 `usable_password` 启用，它会校验 `password1` 和 `password2` 非空且相同，用 [`validate_password()`](../passwords/index.md#django.contrib.auth.password_validation.validate_password) 校验密码，并用 [`set_password()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.set_password) 设置用户的密码。如果 `usable_password` 被禁用，就不做密码校验，并通过调用 [`set_unusable_password()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.set_unusable_password) 为该用户禁用基于密码的认证。
+它包含一个额外的 `usable_password` 字段，默认启用。如果 `usable_password` 启用，它会校验 `password1` 和 `password2` 非空且相同，用 [`validate_password()`](../passwords/index.md#django.contrib.auth.password_validation.validate_password) 校验密码，并用 [`set_password()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.set_password) 设置用户的密码。如果 `usable_password` 被禁用，就不做密码校验，并通过调用 [`set_unusable_password()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.set_unusable_password) 为该用户禁用基于密码的认证。
 
 **class AuthenticationForm[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/forms.py#L305)**
 
@@ -1184,7 +1184,7 @@ Someone asked for password reset for email {{ email }}. Follow the link below:
 
 **confirm_login_allowed(*user*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/forms.py#L359)**
 
-默认情况下，`AuthenticationForm` 会拒绝 `is_active` 标志被设为 `False` 的用户。你可以用自定义策略覆盖这一行为，以决定哪些用户可以登录。做法是定义一个继承 `AuthenticationForm` 并覆盖 `confirm_login_allowed()` 方法的自定义表单。如果给定的用户不允许登录，该方法应当抛出 [`ValidationError`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ValidationError)。
+默认情况下，`AuthenticationForm` 会拒绝 `is_active` 标志被设为 `False` 的用户。你可以用自定义策略覆盖这一行为，以决定哪些用户可以登录。做法是定义一个继承 `AuthenticationForm` 并覆盖 `confirm_login_allowed()` 方法的自定义表单。如果给定的用户不允许登录，该方法应当抛出 [`ValidationError`](../../../ref/exceptions/index.md#django.core.exceptions.ValidationError)。
 
 例如，要允许所有用户登录，不论其是否“活跃”：
 
@@ -1196,7 +1196,7 @@ class AuthenticationFormWithInactiveUsersOkay(AuthenticationForm):
         pass
 ```
 
-（在这种情况下，你还需要使用一个允许非活跃用户的认证后端，例如 [`AllowAllUsersModelBackend`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.backends.AllowAllUsersModelBackend)。）
+（在这种情况下，你还需要使用一个允许非活跃用户的认证后端，例如 [`AllowAllUsersModelBackend`](../../../ref/contrib/auth/index.md#django.contrib.auth.backends.AllowAllUsersModelBackend)。）
 
 或者只允许部分活跃用户登录：
 
@@ -1219,7 +1219,7 @@ class PickyAuthenticationForm(AuthenticationForm):
 
 用于创建新用户的 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm)。如果你需要自定义用户创建表单，这是推荐的基类。
 
-它有三个字段：`username`（来自用户模型）、`password1` 和 `password2`。它会校验 `password1` 和 `password2` 是否相同，用 [`validate_password()`](../passwords/index.md#django.contrib.auth.password_validation.validate_password) 校验密码，并用 [`set_password()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.set_password) 设置用户的密码。
+它有三个字段：`username`（来自用户模型）、`password1` 和 `password2`。它会校验 `password1` 和 `password2` 是否相同，用 [`validate_password()`](../passwords/index.md#django.contrib.auth.password_validation.validate_password) 校验密码，并用 [`set_password()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.set_password) 设置用户的密码。
 
 **class PasswordChangeForm[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/forms.py#L514)**
 
@@ -1258,15 +1258,15 @@ class PickyAuthenticationForm(AuthenticationForm):
 
 ### 模板中的认证数据
 
-当你使用 [`RequestContext`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.RequestContext) 时，当前登录的用户及其权限会在[模板上下文](https://docs.djangoproject.com/en/6.1/ref/templates/api/)中可用。
+当你使用 [`RequestContext`](../../../ref/templates/api/index.md#django.template.RequestContext) 时，当前登录的用户及其权限会在[模板上下文](../../../ref/templates/api/index.md)中可用。
 
 > **技术细节**
 >
-> 严格来说，这些变量只有在使用 [`RequestContext`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.RequestContext) 并且启用了 `'django.contrib.auth.context_processors.auth'` 上下文处理器时才会在模板上下文中可用。它位于默认生成的配置文件中。更多内容参见 [RequestContext 文档](https://docs.djangoproject.com/en/6.1/ref/templates/api/#subclassing-context-requestcontext)。
+> 严格来说，这些变量只有在使用 [`RequestContext`](../../../ref/templates/api/index.md#django.template.RequestContext) 并且启用了 `'django.contrib.auth.context_processors.auth'` 上下文处理器时才会在模板上下文中可用。它位于默认生成的配置文件中。更多内容参见 [RequestContext 文档](../../../ref/templates/api/index.md#subclassing-context-requestcontext)。
 
 #### 用户
 
-渲染模板 [`RequestContext`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.RequestContext) 时，当前登录的用户——要么是 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 实例，要么是 [`AnonymousUser`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.AnonymousUser) 实例——会保存在模板变量 `{{ user }}` 中：
+渲染模板 [`RequestContext`](../../../ref/templates/api/index.md#django.template.RequestContext) 时，当前登录的用户——要么是 [`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 实例，要么是 [`AnonymousUser`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.AnonymousUser) 实例——会保存在模板变量 `{{ user }}` 中：
 
 ```html+django
 {% if user.is_authenticated %}
@@ -1282,13 +1282,13 @@ class PickyAuthenticationForm(AuthenticationForm):
 
 当前登录用户的权限保存在模板变量 `{{ perms }}` 中。它是 `django.contrib.auth.context_processors.PermWrapper` 的实例，即一个对模板友好的权限代理对象。
 
-把 `{{ perms }}` 的单层属性查找作为布尔值求值，等同于调用 [`User.has_module_perms()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.has_module_perms)。例如，要检查已登录用户在 `foo` 应用中是否有任何权限：
+把 `{{ perms }}` 的单层属性查找作为布尔值求值，等同于调用 [`User.has_module_perms()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.has_module_perms)。例如，要检查已登录用户在 `foo` 应用中是否有任何权限：
 
 ```html+django
 {% if perms.foo %}
 ```
 
-把两层属性查找作为布尔值求值，等同于调用 [`User.has_perm()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.has_perm)。例如，要检查已登录用户是否拥有 `foo.add_vote` 权限：
+把两层属性查找作为布尔值求值，等同于调用 [`User.has_perm()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.has_perm)。例如，要检查已登录用户是否拥有 `foo.add_vote` 权限：
 
 ```html+django
 {% if perms.foo.add_vote %}

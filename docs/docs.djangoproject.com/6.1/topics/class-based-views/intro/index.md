@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/class-based-views/intro/
 source_hash: sha256:b5c1d0b6be80fd1cfe80d36c4fbdd08828f72354de6ceede983276fa869a5e58
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -14,7 +14,7 @@ translation_version: 1
 
 ## 通用视图、基于类的视图和基于类的通用视图之间的关系与历史
 
-最初只有视图函数约定，Django 把一个 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 传给你的函数，并期望返回一个 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)。这就是 Django 当时提供的全部内容。
+最初只有视图函数约定，Django 把一个 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 传给你的函数，并期望返回一个 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse)。这就是 Django 当时提供的全部内容。
 
 早期人们就意识到，视图开发中存在一些常见的惯用法和模式。于是引入了基于函数的通用视图，以抽象这些模式并简化常见情况下的视图开发。
 
@@ -53,7 +53,7 @@ class MyView(View):
         return HttpResponse("result")
 ```
 
-因为 Django 的 URL 解析器期望把请求和相关参数发送给一个可调用函数，而不是一个类，所以基于类的视图有一个 [`as_view()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.as_view) 类方法，它返回一个函数，当有请求到达与该模式匹配的 URL 时就可以调用这个函数。这个函数会创建该类的一个实例，调用 [`setup()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.setup) 来初始化它的属性，然后调用它的 [`dispatch()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.dispatch) 方法。`dispatch` 会检查请求以判断它是 `GET`、`POST` 还是别的，并在定义了匹配方法时把请求转发给它，否则抛出 [`HttpResponseNotAllowed`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseNotAllowed)：
+因为 Django 的 URL 解析器期望把请求和相关参数发送给一个可调用函数，而不是一个类，所以基于类的视图有一个 [`as_view()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.as_view) 类方法，它返回一个函数，当有请求到达与该模式匹配的 URL 时就可以调用这个函数。这个函数会创建该类的一个实例，调用 [`setup()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.setup) 来初始化它的属性，然后调用它的 [`dispatch()`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View.dispatch) 方法。`dispatch` 会检查请求以判断它是 `GET`、`POST` 还是别的，并在定义了匹配方法时把请求转发给它，否则抛出 [`HttpResponseNotAllowed`](../../../ref/request-response/index.md#django.http.HttpResponseNotAllowed)：
 
 ```python
 # urls.py
@@ -65,7 +65,7 @@ urlpatterns = [
 ]
 ```
 
-值得说明的是，你的方法返回的东西与从基于函数的视图中返回的东西完全相同，也就是某种形式的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)。这意味着在基于类的视图内部使用 [http 快捷函数](../../http/shortcuts/index.md)或 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse) 对象都是合法的。
+值得说明的是，你的方法返回的东西与从基于函数的视图中返回的东西完全相同，也就是某种形式的 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse)。这意味着在基于类的视图内部使用 [http 快捷函数](../../http/shortcuts/index.md)或 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse) 对象都是合法的。
 
 尽管一个最小的基于类的视图不需要任何类属性就能完成工作，但类属性在许多基于类的设计中很有用，而配置或设置类属性有两种方式。
 
@@ -105,7 +105,7 @@ urlpatterns = [
 
 mixin 是一种多重继承形式，可以把多个父类的行为和属性组合起来。
 
-例如，在基于类的通用视图中有一种叫 [`TemplateResponseMixin`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin) 的 mixin，它的主要目的是定义 [`render_to_response()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法。当它与 [`View`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View) 基类的行为组合起来时，结果就是一个 [`TemplateView`](../../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView) 类，它会把请求分派给相应的匹配方法（这一行为定义在 `View` 基类中），并且拥有一个 [`render_to_response()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法，该方法使用 [`template_name`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.template_name) 属性返回一个 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse) 对象（这一行为定义在 `TemplateResponseMixin` 中）。
+例如，在基于类的通用视图中有一种叫 [`TemplateResponseMixin`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin) 的 mixin，它的主要目的是定义 [`render_to_response()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法。当它与 [`View`](../../../ref/class-based-views/base/index.md#django.views.generic.base.View) 基类的行为组合起来时，结果就是一个 [`TemplateView`](../../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView) 类，它会把请求分派给相应的匹配方法（这一行为定义在 `View` 基类中），并且拥有一个 [`render_to_response()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法，该方法使用 [`template_name`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.template_name) 属性返回一个 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse) 对象（这一行为定义在 `TemplateResponseMixin` 中）。
 
 mixin 是在多个类之间复用代码的绝佳方式，但它们也有一些代价。你的代码越是分散在各个 mixin 中，就越难读懂一个子类究竟在做什么，如果你继承的东西有很深的继承树，也就越难知道该覆盖哪些 mixin 的哪些方法。
 

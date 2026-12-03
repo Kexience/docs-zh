@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/forms/
 source_hash: sha256:39bcaa75430eceae2938df20805dae5fb8b60e101ba505170ef0aa58926f437b
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -9,7 +9,7 @@ translation_version: 1
 
 > **关于本文档**
 >
-> 本文档介绍 Web 表单的基础知识以及在 Django 中如何处理它们。关于表单 API 中特定领域的更详细介绍，参见[表单 API](https://docs.djangoproject.com/en/6.1/ref/forms/api/)、[表单字段](https://docs.djangoproject.com/en/6.1/ref/forms/fields/)和[表单与字段验证](https://docs.djangoproject.com/en/6.1/ref/forms/validation/)。
+> 本文档介绍 Web 表单的基础知识以及在 Django 中如何处理它们。关于表单 API 中特定领域的更详细介绍，参见[表单 API](../../ref/forms/api/index.md)、[表单字段](../../ref/forms/fields/index.md)和[表单与字段验证](../../ref/forms/validation/index.md)。
 
 除非你打算构建只是发布内容、不接受访客输入的网站和应用程序，否则你就需要理解并使用表单。
 
@@ -44,7 +44,7 @@ Django 的登录表单使用 `POST` 方法返回，浏览器会把表单数据�
 
 任何可能被用于改变系统状态的请求——例如会在数据库中做出更改的请求——都应使用 `POST`。`GET` 只应用于不影响系统状态的请求。
 
-`GET` 也不适合用于 password 表单，因为 password 会出现在 URL 中，从而也以纯文本形式出现在浏览器历史和服务器日志中。它也不适合用于大量数据，或诸如图像之类的二进制数据。对管理表单使用 `GET` 请求的 Web 应用程序存在安全风险：攻击者很容易仿造表单的请求，以获取系统敏感部分的访问权限。`POST` 与 Django 的 [CSRF 防护](https://docs.djangoproject.com/en/6.1/ref/csrf/)等其他保护措施配合，可以提供对访问更多的控制。
+`GET` 也不适合用于 password 表单，因为 password 会出现在 URL 中，从而也以纯文本形式出现在浏览器历史和服务器日志中。它也不适合用于大量数据，或诸如图像之类的二进制数据。对管理表单使用 `GET` 请求的 Web 应用程序存在安全风险：攻击者很容易仿造表单的请求，以获取系统敏感部分的访问权限。`POST` 与 Django 的 [CSRF 防护](../../ref/csrf/index.md)等其他保护措施配合，可以提供对访问更多的控制。
 
 另一方面，`GET` 适合用于网页搜索表单之类的东西，因为表示 `GET` 请求的 URL 可以很容易地被加入书签、分享或重新提交。
 
@@ -70,17 +70,17 @@ Django 处理表单工作涉及的三个不同部分：
 
 我们已经简要描述了 HTML 表单，但 HTML 的 `<form>` 只是所需机制的一部分。
 
-在 Web 应用程序的语境中，“表单”可能指的是那个 HTML `<form>`，或者指生成它的 Django [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form)，或者指提交后返回的结构化数据，或者指这些部分端到端协作的整体。
+在 Web 应用程序的语境中，“表单”可能指的是那个 HTML `<form>`，或者指生成它的 Django [`Form`](../../ref/forms/api/index.md#django.forms.Form)，或者指提交后返回的结构化数据，或者指这些部分端到端协作的整体。
 
-### Django 的 [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 类
+### Django 的 [`Form`](../../ref/forms/api/index.md#django.forms.Form) 类
 
-这个组件系统的核心是 Django 的 [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 类。就像 Django 模型描述对象的逻辑结构、它的行为以及它的各个部分如何呈现给我们一样，[`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 类描述一个表单，并决定它如何工作以及如何显示。
+这个组件系统的核心是 Django 的 [`Form`](../../ref/forms/api/index.md#django.forms.Form) 类。就像 Django 模型描述对象的逻辑结构、它的行为以及它的各个部分如何呈现给我们一样，[`Form`](../../ref/forms/api/index.md#django.forms.Form) 类描述一个表单，并决定它如何工作以及如何显示。
 
-与模型类的字段映射到数据库字段类似，表单类的字段映射到 HTML 表单的 `<input>` 元素。（[`ModelForm`](modelforms/index.md#django.forms.ModelForm) 通过 [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 把模型类的字段映射到 HTML 表单的 `<input>` 元素；Django 管理后台正是以此为基础的。）
+与模型类的字段映射到数据库字段类似，表单类的字段映射到 HTML 表单的 `<input>` 元素。（[`ModelForm`](modelforms/index.md#django.forms.ModelForm) 通过 [`Form`](../../ref/forms/api/index.md#django.forms.Form) 把模型类的字段映射到 HTML 表单的 `<input>` 元素；Django 管理后台正是以此为基础的。）
 
-表单的字段本身也是类；它们管理表单数据，并在表单提交时执行验证。[`DateField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.DateField) 和 [`FileField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.FileField) 处理非常不同类型的数据，必须对数据做不同的事情。
+表单的字段本身也是类；它们管理表单数据，并在表单提交时执行验证。[`DateField`](../../ref/forms/fields/index.md#django.forms.DateField) 和 [`FileField`](../../ref/forms/fields/index.md#django.forms.FileField) 处理非常不同类型的数据，必须对数据做不同的事情。
 
-表单字段在浏览器中向用户呈现为一个 HTML“控件”——一部分用户界面机制。每种字段类型都有一个合适的默认[控件类](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/)，但这些都可以根据需要被覆盖。
+表单字段在浏览器中向用户呈现为一个 HTML“控件”——一部分用户界面机制。每种字段类型都有一个合适的默认[控件类](../../ref/forms/widgets/index.md)，但这些都可以根据需要被覆盖。
 
 ### 实例化、处理和渲染表单
 
@@ -134,7 +134,7 @@ Django 处理表单工作涉及的三个不同部分：
 
 ### 在 Django 中构建表单
 
-#### [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 类
+#### [`Form`](../../ref/forms/api/index.md#django.forms.Form) 类
 
 我们已经知道希望 HTML 表单长什么样。在 Django 中的起点是这样的：
 
@@ -147,14 +147,14 @@ class NameForm(forms.Form):
     your_name = forms.CharField(label="Your name", max_length=100)
 ```
 
-这定义了一个只有一个字段（`your_name`）的 [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 类。我们为该字段指定了一个对人类友好的标签，它会在渲染时出现在 `<label>` 中（不过在本例中，我们指定的 [`label`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.Field.label) 实际上与省略它时自动生成的标签相同）。
+这定义了一个只有一个字段（`your_name`）的 [`Form`](../../ref/forms/api/index.md#django.forms.Form) 类。我们为该字段指定了一个对人类友好的标签，它会在渲染时出现在 `<label>` 中（不过在本例中，我们指定的 [`label`](../../ref/forms/fields/index.md#django.forms.Field.label) 实际上与省略它时自动生成的标签相同）。
 
-该字段允许的最大长度由 [`max_length`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.CharField.max_length) 定义。这做了两件事。它在 HTML `<input>` 上放置了 `maxlength="100"`（这样浏览器就应当首先阻止用户输入超过该数量的字符）。它还意味着当 Django 从浏览器收到表单时，会验证数据的长度。
+该字段允许的最大长度由 [`max_length`](../../ref/forms/fields/index.md#django.forms.CharField.max_length) 定义。这做了两件事。它在 HTML `<input>` 上放置了 `maxlength="100"`（这样浏览器就应当首先阻止用户输入超过该数量的字符）。它还意味着当 Django 从浏览器收到表单时，会验证数据的长度。
 
-[`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 实例有一个 [`is_valid()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.is_valid) 方法，它会为所有字段运行验证例程。调用此方法时，如果所有字段都包含有效数据，它将：
+[`Form`](../../ref/forms/api/index.md#django.forms.Form) 实例有一个 [`is_valid()`](../../ref/forms/api/index.md#django.forms.Form.is_valid) 方法，它会为所有字段运行验证例程。调用此方法时，如果所有字段都包含有效数据，它将：
 
 - 返回 `True`
-- 把表单的数据放入其 [`cleaned_data`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.cleaned_data) 属性。
+- 把表单的数据放入其 [`cleaned_data`](../../ref/forms/api/index.md#django.forms.Form.cleaned_data) 属性。
 
 整个表单首次渲染时看起来会像这样：
 
@@ -223,19 +223,19 @@ NameForm(request.POST)` 这被称为“把数据绑定到表单”（现在它�
 
 > **表单与跨站请求伪造防护**
 >
-> Django 附带了一个易用的[跨站请求伪造防护](https://docs.djangoproject.com/en/6.1/ref/csrf/)。在启用 CSRF 防护的情况下通过 `POST` 提交表单时，你必须像前面的示例那样使用 [`csrf_token`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-csrf_token) 模板标签。不过，由于 CSRF 防护并不直接与模板中的表单绑定，本文档后续示例中省略了该标签。
+> Django 附带了一个易用的[跨站请求伪造防护](../../ref/csrf/index.md)。在启用 CSRF 防护的情况下通过 `POST` 提交表单时，你必须像前面的示例那样使用 [`csrf_token`](../../ref/templates/builtins/index.md#std-templatetag-csrf_token) 模板标签。不过，由于 CSRF 防护并不直接与模板中的表单绑定，本文档后续示例中省略了该标签。
 
 > **HTML5 输入类型与浏览器验证**
 >
-> 如果你的表单包含 [`URLField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.URLField)、[`EmailField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.EmailField) 或任何整数类型的字段，Django 将使用 `url`、`email` 和 `number` 这些 HTML5 输入类型。默认情况下，浏览器可能会对这些字段应用自己的验证，这可能比 Django 的验证更严格。如果你想禁用此行为，请在 `form` 标签上设置 `novalidate` 属性，或者为该字段指定不同的控件，例如 [`TextInput`](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/#django.forms.TextInput)。
+> 如果你的表单包含 [`URLField`](../../ref/forms/fields/index.md#django.forms.URLField)、[`EmailField`](../../ref/forms/fields/index.md#django.forms.EmailField) 或任何整数类型的字段，Django 将使用 `url`、`email` 和 `number` 这些 HTML5 输入类型。默认情况下，浏览器可能会对这些字段应用自己的验证，这可能比 Django 的验证更严格。如果你想禁用此行为，请在 `form` 标签上设置 `novalidate` 属性，或者为该字段指定不同的控件，例如 [`TextInput`](../../ref/forms/widgets/index.md#django.forms.TextInput)。
 
-现在我们有了一个可用的 Web 表单，它由一个 Django [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 描述，由视图处理，并渲染为 HTML `<form>`。
+现在我们有了一个可用的 Web 表单，它由一个 Django [`Form`](../../ref/forms/api/index.md#django.forms.Form) 描述，由视图处理，并渲染为 HTML `<form>`。
 
 这些就是入门所需的全部内容，但表单框架还为你提供了更多便利。一旦你理解了上述过程的基础，就应该能够理解表单系统的其他功能，并准备好进一步了解底层机制。
 
-## 关于 Django [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 类的更多内容
+## 关于 Django [`Form`](../../ref/forms/api/index.md#django.forms.Form) 类的更多内容
 
-所有表单类都作为 [`django.forms.Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 或 [`django.forms.ModelForm`](modelforms/index.md#django.forms.ModelForm) 的子类创建。你可以把 `ModelForm` 看作 `Form` 的子类。`Form` 和 `ModelForm` 实际上都从（私有的）`BaseForm` 类继承了通用功能，但这个实现细节很少重要。
+所有表单类都作为 [`django.forms.Form`](../../ref/forms/api/index.md#django.forms.Form) 或 [`django.forms.ModelForm`](modelforms/index.md#django.forms.ModelForm) 的子类创建。你可以把 `ModelForm` 看作 `Form` 的子类。`Form` 和 `ModelForm` 实际上都从（私有的）`BaseForm` 类继承了通用功能，但这个实现细节很少重要。
 
 > **模型与表单**
 >
@@ -243,12 +243,12 @@ NameForm(request.POST)` 这被称为“把数据绑定到表单”（现在它�
 
 ### 绑定与未绑定的表单实例
 
-[绑定与未绑定表单](https://docs.djangoproject.com/en/6.1/ref/forms/api/#ref-forms-api-bound-unbound)之间的区别很重要：
+[绑定与未绑定表单](../../ref/forms/api/index.md#ref-forms-api-bound-unbound)之间的区别很重要：
 
 - 未绑定的表单没有与之关联的数据。渲染给用户时，它将是空的，或者包含默认值。
 - 绑定的表单有已提交的数据，因此可用于判断该数据是否有效。如果渲染一个无效的绑定表单，它可以包含内联的错误消息，告诉用户需要更正哪些数据。
 
-表单的 [`is_bound`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.is_bound) 属性将告诉你表单是否绑定了数据。
+表单的 [`is_bound`](../../ref/forms/api/index.md#django.forms.Form.is_bound) 属性将告诉你表单是否绑定了数据。
 
 ### 关于字段的更多内容
 
@@ -266,14 +266,14 @@ class ContactForm(forms.Form):
     urgent = forms.BooleanField(required=False)
 ```
 
-我们之前的表单使用了一个字段 `your_name`，它是一个 [`CharField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.CharField)。在本例中，我们的表单有四个字段：`subject`、`message`、`contact_email` 和 `urgent`。[`CharField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.CharField)、[`EmailField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.EmailField) 和 [`BooleanField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.BooleanField) 只是可用字段类型中的三种；完整列表见[表单字段](https://docs.djangoproject.com/en/6.1/ref/forms/fields/)。
+我们之前的表单使用了一个字段 `your_name`，它是一个 [`CharField`](../../ref/forms/fields/index.md#django.forms.CharField)。在本例中，我们的表单有四个字段：`subject`、`message`、`contact_email` 和 `urgent`。[`CharField`](../../ref/forms/fields/index.md#django.forms.CharField)、[`EmailField`](../../ref/forms/fields/index.md#django.forms.EmailField) 和 [`BooleanField`](../../ref/forms/fields/index.md#django.forms.BooleanField) 只是可用字段类型中的三种；完整列表见[表单字段](../../ref/forms/fields/index.md)。
 
 #### 控件
 
-每个表单字段都有一个对应的[控件类](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/)，而控件类又对应一个 HTML 表单控件，例如 `<input
+每个表单字段都有一个对应的[控件类](../../ref/forms/widgets/index.md)，而控件类又对应一个 HTML 表单控件，例如 `<input
 type="text">`。
 
-在大多数情况下，字段会有一个合理的默认控件。例如，默认情况下 [`CharField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.CharField) 会有一个 [`TextInput`](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/#django.forms.TextInput) 控件，它在 HTML 中生成 `<input type="text">`。如果你需要 `<textarea>`，就要在定义表单字段时指定合适的控件，就像我们为 `message` 字段所做的那样。
+在大多数情况下，字段会有一个合理的默认控件。例如，默认情况下 [`CharField`](../../ref/forms/fields/index.md#django.forms.CharField) 会有一个 [`TextInput`](../../ref/forms/widgets/index.md#django.forms.TextInput) 控件，它在 HTML 中生成 `<input type="text">`。如果你需要 `<textarea>`，就要在定义表单字段时指定合适的控件，就像我们为 `message` 字段所做的那样。
 
 #### 字段数据
 
@@ -283,7 +283,7 @@ type="text">`。
 >
 > 此时你仍然可以直接从 `request.POST` 访问未验证的数据，但经过验证的数据更好。
 
-在上面的联系表单示例中，`urgent` 将是一个布尔值。同样，[`IntegerField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.IntegerField) 和 [`FloatField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.FloatField) 之类的字段会把值分别转换为 Python 的 `int` 和 `float`。
+在上面的联系表单示例中，`urgent` 将是一个布尔值。同样，[`IntegerField`](../../ref/forms/fields/index.md#django.forms.IntegerField) 和 [`FloatField`](../../ref/forms/fields/index.md#django.forms.FloatField) 之类的字段会把值分别转换为 Python 的 `int` 和 `float`。
 
 以下是处理这个表单的视图可以如何处理表单数据：
 
@@ -322,7 +322,7 @@ if form.is_valid():
 >
 > 关于在 Django 中发送邮件的更多内容，参见[发送邮件](../email/index.md)。
 
-有些字段类型需要一些额外处理。例如，通过表单上传的文件需要以不同方式处理（它们可以从 `request.FILES` 中获取，而不是 `request.POST`）。关于如何处理表单中的文件上传的细节，参见[把上传的文件绑定到表单](https://docs.djangoproject.com/en/6.1/ref/forms/api/#binding-uploaded-files)。
+有些字段类型需要一些额外处理。例如，通过表单上传的文件需要以不同方式处理（它们可以从 `request.FILES` 中获取，而不是 `request.POST`）。关于如何处理表单中的文件上传的细节，参见[把上传的文件绑定到表单](../../ref/forms/api/index.md#binding-uploaded-files)。
 
 ## 使用表单模板
 
@@ -334,7 +334,7 @@ if form.is_valid():
 
 ### 可复用的表单模板
 
-渲染表单时的 HTML 输出本身也是通过模板生成的。你可以通过创建一个合适的模板文件，并设置自定义的 [`FORM_RENDERER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FORM_RENDERER) 来在站点范围内使用该 [`form_template_name`](https://docs.djangoproject.com/en/6.1/ref/forms/renderers/#django.forms.renderers.BaseRenderer.form_template_name)，从而控制这一点。你也可以按表单进行定制，方法是覆盖表单的 [`template_name`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.template_name) 属性以使用自定义模板渲染表单，或者把模板名直接传给 [`Form.render()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.render)。
+渲染表单时的 HTML 输出本身也是通过模板生成的。你可以通过创建一个合适的模板文件，并设置自定义的 [`FORM_RENDERER`](../../ref/settings/index.md#std-setting-FORM_RENDERER) 来在站点范围内使用该 [`form_template_name`](../../ref/forms/renderers/index.md#django.forms.renderers.BaseRenderer.form_template_name)，从而控制这一点。你也可以按表单进行定制，方法是覆盖表单的 [`template_name`](../../ref/forms/api/index.md#django.forms.Form.template_name) 属性以使用自定义模板渲染表单，或者把模板名直接传给 [`Form.render()`](../../ref/forms/api/index.md#django.forms.Form.render)。
 
 下面的示例将使 `{{ form }}` 被渲染为 `form_snippet.html` 模板的输出。
 
@@ -353,7 +353,7 @@ if form.is_valid():
 {% endfor %}
 ```
 
-然后你可以配置 [`FORM_RENDERER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FORM_RENDERER) 配置：
+然后你可以配置 [`FORM_RENDERER`](../../ref/settings/index.md#std-setting-FORM_RENDERER) 配置：
 
 **settings.py**
 
@@ -374,7 +374,7 @@ class MyForm(forms.Form):
     ...
 ```
 
-……或者针对表单实例的单次渲染，把模板名传给 [`Form.render()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.render)。下面是在视图中使用它的示例：
+……或者针对表单实例的单次渲染，把模板名传给 [`Form.render()`](../../ref/forms/api/index.md#django.forms.Form.render)。下面是在视图中使用它的示例：
 
 ```python
 def index(request):
@@ -384,11 +384,11 @@ def index(request):
     return render(request, "index.html", context)
 ```
 
-更多细节参见[以 HTML 输出表单](https://docs.djangoproject.com/en/6.1/ref/forms/api/#ref-forms-api-outputting-html)。
+更多细节参见[以 HTML 输出表单](../../ref/forms/api/index.md#ref-forms-api-outputting-html)。
 
 ### 可复用的字段组模板
 
-每个字段都可以作为表单的属性访问，在模板中使用 `{{ form.name_of_field }}`。字段有一个 [`as_field_group()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.BoundField.as_field_group) 方法，它把该字段的相关元素渲染为一个组：它的标签、控件、错误和帮助文本。
+每个字段都可以作为表单的属性访问，在模板中使用 `{{ form.name_of_field }}`。字段有一个 [`as_field_group()`](../../ref/forms/api/index.md#django.forms.BoundField.as_field_group) 方法，它把该字段的相关元素渲染为一个组：它的标签、控件、错误和帮助文本。
 
 这使得可以编写通用模板，把每个字段的元素按所需布局排列。例如：
 
@@ -410,7 +410,7 @@ def index(request):
 
 默认情况下 Django 使用 `"django/forms/field.html"` 模板，它是为配合默认的 `"django/forms/div.html"` 表单样式而设计的。
 
-可以通过在项目级 [`FORM_RENDERER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FORM_RENDERER) 中设置 [`field_template_name`](https://docs.djangoproject.com/en/6.1/ref/forms/renderers/#django.forms.renderers.BaseRenderer.field_template_name) 来自定义默认模板：
+可以通过在项目级 [`FORM_RENDERER`](../../ref/settings/index.md#std-setting-FORM_RENDERER) 中设置 [`field_template_name`](../../ref/forms/renderers/index.md#django.forms.renderers.BaseRenderer.field_template_name) 来自定义默认模板：
 
 ```python
 from django.forms.renderers import TemplatesSetting
@@ -427,7 +427,7 @@ class MyForm(forms.Form):
     ...
 ```
 
-……或者按请求进行，调用 [`BoundField.render()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.BoundField.render) 并提供模板名：
+……或者按请求进行，调用 [`BoundField.render()`](../../ref/forms/api/index.md#django.forms.BoundField.render) 并提供模板名：
 
 ```python
 def index(request):
@@ -465,7 +465,7 @@ def index(request):
 </div>
 ```
 
-完整的 `<label>` 元素也可以使用 [`label_tag()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.BoundField.label_tag) 生成。例如：
+完整的 `<label>` 元素也可以使用 [`label_tag()`](../../ref/forms/api/index.md#django.forms.BoundField.label_tag) 生成。例如：
 
 ```html+django
 <div class="fieldWrapper">
@@ -507,7 +507,7 @@ def index(request):
 </ul>
 ```
 
-关于错误、样式以及在模板中处理表单属性的更多内容，参见[表单 API](https://docs.djangoproject.com/en/6.1/ref/forms/api/)。
+关于错误、样式以及在模板中处理表单属性的更多内容，参见[表单 API](../../ref/forms/api/index.md)。
 
 ### 遍历表单的字段
 
@@ -535,7 +535,7 @@ def index(request):
 
 **`{{ field.field }}`**
 
-表单类中的 [`Field`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.Field) 实例，也就是这个 [`BoundField`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.BoundField) 所包装的那个。你可以用它访问 [`Field`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.Field) 属性，例如 `{{ char_field.field.max_length }}`。
+表单类中的 [`Field`](../../ref/forms/fields/index.md#django.forms.Field) 实例，也就是这个 [`BoundField`](../../ref/forms/api/index.md#django.forms.BoundField) 所包装的那个。你可以用它访问 [`Field`](../../ref/forms/fields/index.md#django.forms.Field) 属性，例如 `{{ char_field.field.max_length }}`。
 
 **`{{ field.help_text }}`**
 
@@ -565,7 +565,7 @@ def index(request):
 
 **`{{ field.label_tag }}`**
 
-该字段的标签，包裹在合适的 HTML `<label>` 标签中。这包含表单的 [`label_suffix`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.label_suffix)。例如，默认的 `label_suffix` 是一个冒号：
+该字段的标签，包裹在合适的 HTML `<label>` 标签中。这包含表单的 [`label_suffix`](../../ref/forms/api/index.md#django.forms.Form.label_suffix)。例如，默认的 `label_suffix` 是一个冒号：
 
 ```html+django
 <label for="id_contact_email">Contact email:</label>
@@ -594,7 +594,7 @@ def index(request):
 
 字段的值，例如 `someone@example.com`。
 
-完整的属性和方法列表，参见 [`BoundField`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.BoundField) 的参考指南。
+完整的属性和方法列表，参见 [`BoundField`](../../ref/forms/api/index.md#django.forms.BoundField) 的参考指南。
 
 #### 遍历隐藏字段和可见字段
 
@@ -649,7 +649,7 @@ Django 在表单上提供了两个方法，让你可以独立地遍历隐藏字�
 
 > **另请参见**
 >
-> **[表单参考](https://docs.djangoproject.com/en/6.1/ref/forms/)**
+> **[表单参考](../../ref/forms/index.md)**
 >
 > 涵盖完整的 API 参考，包括表单字段、表单控件以及表单和字段验证。
 >

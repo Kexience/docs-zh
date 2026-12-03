@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-editing/
 source_hash: sha256:a7a4810343e5a24c48fedb5d12b412bfbef00b315b06c5a59db33e22e664c385
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -16,7 +16,7 @@ translation_version: 1
 
 > **参见**
 >
-> [messages 框架](https://docs.djangoproject.com/en/6.1/ref/contrib/messages/)包含 [`SuccessMessageMixin`](https://docs.djangoproject.com/en/6.1/ref/contrib/messages/#django.contrib.messages.views.SuccessMessageMixin)，它便于展示表单成功提交的消息。
+> [messages 框架](../../contrib/messages/index.md)包含 [`SuccessMessageMixin`](../../contrib/messages/index.md#django.contrib.messages.views.SuccessMessageMixin)，它便于展示表单成功提交的消息。
 
 > **说明**
 >
@@ -267,7 +267,7 @@ class AuthorUpdateView(UpdateView):
 
 **form_class**
 
-继承自 [`BaseDeleteView`](#django.views.generic.edit.BaseDeleteView)。用于确认请求的表单类。默认是 [`django.forms.Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form)，结果是一个始终有效的空表单。
+继承自 [`BaseDeleteView`](#django.views.generic.edit.BaseDeleteView)。用于确认请求的表单类。默认是 [`django.forms.Form`](../../forms/api/index.md#django.forms.Form)，结果是一个始终有效的空表单。
 
 通过提供你自己的 `Form` 子类，可以添加额外要求，例如一个确认复选框。
 

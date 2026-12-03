@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/checks/
 source_hash: sha256:c265c8dd7a85fd4a7c7d221c3e291b2a8dda00364e6c3735b236f13a4231b31e
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -9,9 +9,9 @@ translation_version: 1
 
 系统检查框架是一组用于校验 Django 项目的静态检查。它能发现常见问题，并为如何修复这些问题提供提示。这个框架是可扩展的，因此你可以轻松添加自己的检查。
 
-检查可以通过 [`check`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-check) 命令显式触发。在大多数命令（包括 [`runserver`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-runserver) 和 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate)）之前，检查会被隐式触发。出于性能考虑，部署时使用的 WSGI 栈不会运行检查。如果你需要在部署服务器上运行系统检查，请用 [`check`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-check) 显式触发它们。
+检查可以通过 [`check`](../../ref/django-admin/index.md#django-admin-check) 命令显式触发。在大多数命令（包括 [`runserver`](../../ref/django-admin/index.md#django-admin-runserver) 和 [`migrate`](../../ref/django-admin/index.md#django-admin-migrate)）之前，检查会被隐式触发。出于性能考虑，部署时使用的 WSGI 栈不会运行检查。如果你需要在部署服务器上运行系统检查，请用 [`check`](../../ref/django-admin/index.md#django-admin-check) 显式触发它们。
 
-严重错误会完全阻止 Django 命令（例如 [`runserver`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-runserver)）运行。轻微问题会被报告到控制台。如果你已检查过某个警告的原因并且乐意忽略它，可以在项目配置文件中用 [`SILENCED_SYSTEM_CHECKS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SILENCED_SYSTEM_CHECKS) 配置隐藏特定的警告。
+严重错误会完全阻止 Django 命令（例如 [`runserver`](../../ref/django-admin/index.md#django-admin-runserver)）运行。轻微问题会被报告到控制台。如果你已检查过某个警告的原因并且乐意忽略它，可以在项目配置文件中用 [`SILENCED_SYSTEM_CHECKS`](../../ref/settings/index.md#std-setting-SILENCED_SYSTEM_CHECKS) 配置隐藏特定的警告。
 
 Django 能抛出的所有检查的完整列表可以在[系统检查参考](../../ref/checks/index.md)中找到。
 
@@ -50,7 +50,7 @@ def example_check(app_configs, **kwargs):
 
 检查方法抛出的警告和错误必须是 [`CheckMessage`](../../ref/checks/index.md#django.core.checks.CheckMessage) 的实例。[`CheckMessage`](../../ref/checks/index.md#django.core.checks.CheckMessage) 的实例封装了单个可报告的错误或警告。它还提供适用于该消息的上下文和提示，以及一个用于过滤目的的唯一标识符。
 
-这个概念与[消息框架](https://docs.djangoproject.com/en/6.1/ref/contrib/messages/)或[日志框架](../logging/index.md)中的消息非常相似。消息会带有一个表示其严重程度的 `level` 标记。
+这个概念与[消息框架](../../ref/contrib/messages/index.md)或[日志框架](../logging/index.md)中的消息非常相似。消息会带有一个表示其严重程度的 `level` 标记。
 
 还有一些快捷方式，让创建常见级别的消息更容易。使用这些类时你可以省略 `level` 参数，因为它由类名隐含。
 
@@ -84,7 +84,7 @@ def my_check(app_configs, **kwargs):
 def my_check(app_configs, **kwargs): ...
 ```
 
-只有在使用 [`check --deploy`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-check-deploy) 选项时，这些检查才会运行。
+只有在使用 [`check --deploy`](../../ref/django-admin/index.md#cmdoption-check-deploy) 选项时，这些检查才会运行。
 
 你也可以把 `register` 当作函数而不是装饰器使用，方法是把一个可调用对象（通常是函数）作为第一个参数传给 `register`。
 
@@ -176,9 +176,9 @@ self.assertEqual(errors, expected_errors)
 
 #### 编写集成测试
 
-考虑到需要在应用加载时注册某些检查，检验它们在系统检查框架中的集成情况会很有用。这可以通过使用 [`call_command()`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django.core.management.call_command) 函数来实现。
+考虑到需要在应用加载时注册某些检查，检验它们在系统检查框架中的集成情况会很有用。这可以通过使用 [`call_command()`](../../ref/django-admin/index.md#django.core.management.call_command) 函数来实现。
 
-例如，下面这个测试演示了 [`SITE_ID`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SITE_ID) 配置必须是整数，这是一个来自 sites 框架的内置[检查](../../ref/checks/index.md#sites-system-checks)：
+例如，下面这个测试演示了 [`SITE_ID`](../../ref/settings/index.md#std-setting-SITE_ID) 配置必须是整数，这是一个来自 sites 框架的内置[检查](../../ref/checks/index.md#sites-system-checks)：
 
 ```python
 from django.core.management import call_command

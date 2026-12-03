@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/http/sessions/
 source_hash: sha256:a8fbac05d4af4ff73fa0dfc8b38acbaeb65856fdb9ef19bff10e25e98a0b012d
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,13 +11,13 @@ Django 完全支持匿名会话。会话框架让你可以按站点访客为单�
 
 ## 启用会话
 
-会话是通过一段[中间件](https://docs.djangoproject.com/en/6.1/ref/middleware/)实现的。
+会话是通过一段[中间件](../../../ref/middleware/index.md)实现的。
 
 要启用会话功能，请做以下事情：
 
-- 编辑 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置，确保它包含 `'django.contrib.sessions.middleware.SessionMiddleware'`。由 `django-admin startproject` 创建的默认 `settings.py` 已启用 `SessionMiddleware`。
+- 编辑 [`MIDDLEWARE`](../../../ref/settings/index.md#std-setting-MIDDLEWARE) 配置，确保它包含 `'django.contrib.sessions.middleware.SessionMiddleware'`。由 `django-admin startproject` 创建的默认 `settings.py` 已启用 `SessionMiddleware`。
 
-如果你不想使用会话，不妨把 `SessionMiddleware` 这一行从 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中移除，并把 `'django.contrib.sessions'` 从 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中移除。这会为你节省一点开销。
+如果你不想使用会话，不妨把 `SessionMiddleware` 这一行从 [`MIDDLEWARE`](../../../ref/settings/index.md#std-setting-MIDDLEWARE) 中移除，并把 `'django.contrib.sessions'` 从 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中移除。这会为你节省一点开销。
 
 ## 配置会话引擎
 
@@ -25,7 +25,7 @@ Django 完全支持匿名会话。会话框架让你可以按站点访客为单�
 
 ### 使用基于数据库的会话
 
-如果你想使用基于数据库的会话，需要在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中添加 `'django.contrib.sessions'`。
+如果你想使用基于数据库的会话，需要在 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 配置中添加 `'django.contrib.sessions'`。
 
 配置好你的安装之后，运行 `manage.py migrate` 来安装存储会话数据的那张数据库表。
 
@@ -39,31 +39,31 @@ Django 完全支持匿名会话。会话框架让你可以按站点访客为单�
 >
 > 只有在你使用 Memcached 或 Redis 缓存后端时才应当使用基于缓存的会话。本地内存缓存后端保留数据的时间不够长，不是好选择；而且直接使用文件或数据库会话，比把所有数据都经由文件缓存或数据库缓存后端传输更快。此外，本地内存缓存后端不是多进程安全的，因此很可能不适合生产环境。
 
-如果你在 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 中定义了多个缓存，Django 会使用默认缓存。要使用另一个缓存，把 [`SESSION_CACHE_ALIAS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_CACHE_ALIAS) 设为那个缓存的名字。
+如果你在 [`CACHES`](../../../ref/settings/index.md#std-setting-CACHES) 中定义了多个缓存，Django 会使用默认缓存。要使用另一个缓存，把 [`SESSION_CACHE_ALIAS`](../../../ref/settings/index.md#std-setting-SESSION_CACHE_ALIAS) 设为那个缓存的名字。
 
 缓存配置好之后，你需要在基于数据库的缓存与非持久化缓存之间做选择。
 
-带缓存的数据库后端（`cached_db`）使用写穿式（write-through）缓存——会话写入会按顺序同时应用到数据库和缓存。如果写入缓存失败，异常会被处理并记录到[会话日志器](https://docs.djangoproject.com/en/6.1/ref/logging/#django-contrib-sessions-logger)，以免原本成功的写操作失败。
+带缓存的数据库后端（`cached_db`）使用写穿式（write-through）缓存——会话写入会按顺序同时应用到数据库和缓存。如果写入缓存失败，异常会被处理并记录到[会话日志器](../../../ref/logging/index.md#django-contrib-sessions-logger)，以免原本成功的写操作失败。
 
-会话读取使用缓存，若数据已从缓存中被逐出则使用数据库。要使用这个后端，把 [`SESSION_ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_ENGINE) 设为 `"django.contrib.sessions.backends.cached_db"`，并按照[使用基于数据库的会话](#using-database-backed-sessions)的配置说明操作。
+会话读取使用缓存，若数据已从缓存中被逐出则使用数据库。要使用这个后端，把 [`SESSION_ENGINE`](../../../ref/settings/index.md#std-setting-SESSION_ENGINE) 设为 `"django.contrib.sessions.backends.cached_db"`，并按照[使用基于数据库的会话](#using-database-backed-sessions)的配置说明操作。
 
-缓存后端（`cache`）只把会话数据存储在你的缓存中。这更快，因为它避免了数据库持久化，但你必须考虑缓存数据被逐出时会发生什么。如果缓存填满或缓存服务器重启，就可能发生逐出，这意味着会话数据会丢失，包括把用户登出。要使用这个后端，把 [`SESSION_ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_ENGINE) 设为 `"django.contrib.sessions.backends.cache"`。
+缓存后端（`cache`）只把会话数据存储在你的缓存中。这更快，因为它避免了数据库持久化，但你必须考虑缓存数据被逐出时会发生什么。如果缓存填满或缓存服务器重启，就可能发生逐出，这意味着会话数据会丢失，包括把用户登出。要使用这个后端，把 [`SESSION_ENGINE`](../../../ref/settings/index.md#std-setting-SESSION_ENGINE) 设为 `"django.contrib.sessions.backends.cache"`。
 
 通过使用持久化缓存（例如经过适当配置的 Redis），可以让缓存后端变得持久。但除非你确定缓存的持久化配置足够，否则还是选择带缓存的数据库后端。这可以避免生产环境中数据存储不可靠所导致的边界情况。
 
 ### 使用基于文件的会话
 
-要使用基于文件的会话，把 [`SESSION_ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_ENGINE) 配置设为 `"django.contrib.sessions.backends.file"`。
+要使用基于文件的会话，把 [`SESSION_ENGINE`](../../../ref/settings/index.md#std-setting-SESSION_ENGINE) 配置设为 `"django.contrib.sessions.backends.file"`。
 
-你可能还想设置 [`SESSION_FILE_PATH`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_FILE_PATH) 配置（它默认取 `tempfile.gettempdir()` 的输出，很可能是 `/tmp`），以控制 Django 存储会话文件的位置。务必检查你的 web 服务器是否有权限读写该位置。
+你可能还想设置 [`SESSION_FILE_PATH`](../../../ref/settings/index.md#std-setting-SESSION_FILE_PATH) 配置（它默认取 `tempfile.gettempdir()` 的输出，很可能是 `/tmp`），以控制 Django 存储会话文件的位置。务必检查你的 web 服务器是否有权限读写该位置。
 
 ### 使用基于 cookie 的会话
 
-要使用基于 cookie 的会话，把 [`SESSION_ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_ENGINE) 配置设为 `"django.contrib.sessions.backends.signed_cookies"`。会话数据将使用 Django 的[密码学签名](../../signing/index.md)工具和 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY) 配置来存储。
+要使用基于 cookie 的会话，把 [`SESSION_ENGINE`](../../../ref/settings/index.md#std-setting-SESSION_ENGINE) 配置设为 `"django.contrib.sessions.backends.signed_cookies"`。会话数据将使用 Django 的[密码学签名](../../signing/index.md)工具和 [`SECRET_KEY`](../../../ref/settings/index.md#std-setting-SECRET_KEY) 配置来存储。
 
 > **注意**
 >
-> 建议让 [`SESSION_COOKIE_HTTPONLY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_HTTPONLY) 配置保持为 `True`，以防 JavaScript 访问所存储的数据。
+> 建议让 [`SESSION_COOKIE_HTTPONLY`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_HTTPONLY) 配置保持为 `True`，以防 JavaScript 访问所存储的数据。
 
 > **警告**
 >
@@ -75,7 +75,7 @@ Django 完全支持匿名会话。会话框架让你可以按站点访客为单�
 >
 > **没有新鲜性保证**
 >
-> 另请注意，虽然 MAC 可以保证数据的真实性（数据由你的站点生成，而不是别人），以及数据的完整性（数据全都在且正确），但它无法保证新鲜性，也就是说无法保证发回给你的确实是你最后一次发给客户端的内容。这意味着对于会话数据的某些用途，cookie 后端可能让你面临[重放攻击](https://en.wikipedia.org/wiki/Replay_attack)。与其他会话后端不同——它们在服务端记录每个会话，并在用户登出时使其失效——基于 cookie 的会话在用户登出时不会失效。因此，如果攻击者窃取了用户的 cookie，即使该用户登出，他们也能用那个 cookie 以该用户身份登录。只有当 cookie 比你设置的 [`SESSION_COOKIE_AGE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_AGE) 更旧时，它才会被视为“过期”。
+> 另请注意，虽然 MAC 可以保证数据的真实性（数据由你的站点生成，而不是别人），以及数据的完整性（数据全都在且正确），但它无法保证新鲜性，也就是说无法保证发回给你的确实是你最后一次发给客户端的内容。这意味着对于会话数据的某些用途，cookie 后端可能让你面临[重放攻击](https://en.wikipedia.org/wiki/Replay_attack)。与其他会话后端不同——它们在服务端记录每个会话，并在用户登出时使其失效——基于 cookie 的会话在用户登出时不会失效。因此，如果攻击者窃取了用户的 cookie，即使该用户登出，他们也能用那个 cookie 以该用户身份登录。只有当 cookie 比你设置的 [`SESSION_COOKIE_AGE`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_AGE) 更旧时，它才会被视为“过期”。
 >
 > **性能**
 >
@@ -83,7 +83,7 @@ Django 完全支持匿名会话。会话框架让你可以按站点访客为单�
 
 ## 在视图中使用会话
 
-当 `SessionMiddleware` 被启用时，每个 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest) 对象——即任何 Django 视图函数的第一个参数——都会有一个 `session` 属性，它是一个类字典对象。
+当 `SessionMiddleware` 被启用时，每个 [`HttpRequest`](../../../ref/request-response/index.md#django.http.HttpRequest) 对象——即任何 Django 视图函数的第一个参数——都会有一个 `session` 属性，它是一个类字典对象。
 
 你可以在视图中的任何时刻读取 `request.session` 并写入其中。你可以多次修改它。
 
@@ -219,7 +219,7 @@ if request.session:
 
 **get_session_cookie_age()**
 
-返回 [`SESSION_COOKIE_AGE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_AGE) 配置项的值。可以在自定义的会话后端中覆盖它。
+返回 [`SESSION_COOKIE_AGE`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_AGE) 配置项的值。可以在自定义的会话后端中覆盖它。
 
 **set_expiry(*value*)**
 
@@ -242,7 +242,7 @@ if request.session:
 
 *异步版本*：`aget_expiry_age()`
 
-返回会话过期前的秒数。对于没有自定义过期时间的会话（或设置为浏览器关闭时过期的会话），该值等于 [`SESSION_COOKIE_AGE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_AGE)。
+返回会话过期前的秒数。对于没有自定义过期时间的会话（或设置为浏览器关闭时过期的会话），该值等于 [`SESSION_COOKIE_AGE`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_AGE)。
 
 该函数接受两个可选的关键字参数：
 
@@ -265,7 +265,7 @@ if request.session:
 
 *异步版本*：`aget_expiry_date()`
 
-返回该会话过期的日期。对于没有自定义过期时间的会话（或设置为浏览器关闭时过期的会话），该值等于从当前时刻起 [`SESSION_COOKIE_AGE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_AGE) 秒后的日期。
+返回该会话过期的日期。对于没有自定义过期时间的会话（或设置为浏览器关闭时过期的会话），该值等于从当前时刻起 [`SESSION_COOKIE_AGE`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_AGE) 秒后的日期。
 
 该函数接受与 [`get_expiry_age()`](#django.contrib.sessions.backends.base.SessionBase.get_expiry_age) 相同的关键字参数，并且关于用法的类似注意事项同样适用。
 
@@ -283,7 +283,7 @@ if request.session:
 
 *异步版本*：`aclear_expired()`
 
-从会话存储中删除已过期的会话。这个类方法由 [`clearsessions`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-clearsessions) 调用。
+从会话存储中删除已过期的会话。这个类方法由 [`clearsessions`](../../../ref/django-admin/index.md#django-admin-clearsessions) 调用。
 
 **cycle_key()**
 
@@ -295,9 +295,9 @@ if request.session:
 
 ### 会话序列化
 
-默认情况下，Django 使用 JSON 序列化会话数据。你可以使用 [`SESSION_SERIALIZER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_SERIALIZER) 配置项自定义会话序列化格式。即使存在[编写你自己的序列化器](#custom-serializers)中描述的注意事项，我们仍强烈建议坚持使用 JSON 序列化，*尤其是当你使用 cookie 后端时*。
+默认情况下，Django 使用 JSON 序列化会话数据。你可以使用 [`SESSION_SERIALIZER`](../../../ref/settings/index.md#std-setting-SESSION_SERIALIZER) 配置项自定义会话序列化格式。即使存在[编写你自己的序列化器](#custom-serializers)中描述的注意事项，我们仍强烈建议坚持使用 JSON 序列化，*尤其是当你使用 cookie 后端时*。
 
-例如，如果你使用 [`pickle`](https://docs.python.org/3/library/pickle.html#module-pickle) 序列化会话数据，下面是一个攻击场景。如果你使用[签名 cookie 会话后端](#cookie-session-backend)，并且攻击者知道 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY)（或 [`SECRET_KEY_FALLBACKS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY_FALLBACKS) 中的任何密钥）（Django 中并不存在会导致它泄露的固有漏洞），那么攻击者就可以在自己的会话中插入一个字符串，该字符串在被反序列化时会在服务器上执行任意代码。这样做的技术很简单，而且可以轻易在互联网上找到。尽管 cookie 会话存储会对存储在 cookie 中的数据进行签名以防止篡改，但 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY) 一旦泄露，就会立即升级为远程代码执行漏洞。
+例如，如果你使用 [`pickle`](https://docs.python.org/3/library/pickle.html#module-pickle) 序列化会话数据，下面是一个攻击场景。如果你使用[签名 cookie 会话后端](#cookie-session-backend)，并且攻击者知道 [`SECRET_KEY`](../../../ref/settings/index.md#std-setting-SECRET_KEY)（或 [`SECRET_KEY_FALLBACKS`](../../../ref/settings/index.md#std-setting-SECRET_KEY_FALLBACKS) 中的任何密钥）（Django 中并不存在会导致它泄露的固有漏洞），那么攻击者就可以在自己的会话中插入一个字符串，该字符串在被反序列化时会在服务器上执行任意代码。这样做的技术很简单，而且可以轻易在互联网上找到。尽管 cookie 会话存储会对存储在 cookie 中的数据进行签名以防止篡改，但 [`SECRET_KEY`](../../../ref/settings/index.md#std-setting-SECRET_KEY) 一旦泄露，就会立即升级为远程代码执行漏洞。
 
 #### 内置序列化器
 
@@ -401,7 +401,7 @@ def login(request):
 
 > **注意**
 >
-> 本节中的示例直接从 `django.contrib.sessions.backends.db` 后端导入 `SessionStore` 对象。在你自己的代码中，你应该考虑如下所示，从 [`SESSION_ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_ENGINE) 指定的会话引擎中导入 `SessionStore`：
+> 本节中的示例直接从 `django.contrib.sessions.backends.db` 后端导入 `SessionStore` 对象。在你自己的代码中，你应该考虑如下所示，从 [`SESSION_ENGINE`](../../../ref/settings/index.md#std-setting-SESSION_ENGINE) 指定的会话引擎中导入 `SessionStore`：
 >
 > ```pycon
 > >>> from importlib import import_module
@@ -469,9 +469,9 @@ request.session["foo"]["bar"] = "baz"
 request.session.modified = True
 ```
 
-要改变这一默认行为，请将 [`SESSION_SAVE_EVERY_REQUEST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_SAVE_EVERY_REQUEST) 配置项设为 `True`。当设为 `True` 时，Django 会在每一次请求时都把会话保存到数据库。
+要改变这一默认行为，请将 [`SESSION_SAVE_EVERY_REQUEST`](../../../ref/settings/index.md#std-setting-SESSION_SAVE_EVERY_REQUEST) 配置项设为 `True`。当设为 `True` 时，Django 会在每一次请求时都把会话保存到数据库。
 
-请注意，只有在会话被创建或修改时才会发送会话 cookie。如果 [`SESSION_SAVE_EVERY_REQUEST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_SAVE_EVERY_REQUEST) 为 `True`，则每次请求都会发送会话 cookie。
+请注意，只有在会话被创建或修改时才会发送会话 cookie。如果 [`SESSION_SAVE_EVERY_REQUEST`](../../../ref/settings/index.md#std-setting-SESSION_SAVE_EVERY_REQUEST) 为 `True`，则每次请求都会发送会话 cookie。
 
 同样，会话 cookie 的 `expires` 部分也会在每次发送会话 cookie 时更新。
 
@@ -479,17 +479,17 @@ request.session.modified = True
 
 ## 浏览器生命周期会话与持久会话
 
-你可以用 [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 配置项控制会话框架使用浏览器生命周期会话还是持久会话。
+你可以用 [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](../../../ref/settings/index.md#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 配置项控制会话框架使用浏览器生命周期会话还是持久会话。
 
-默认情况下，[`SESSION_EXPIRE_AT_BROWSER_CLOSE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 设置为 `False`，这意味着会话 cookie 会在用户的浏览器中存储 [`SESSION_COOKIE_AGE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_AGE) 那么长的时间。如果你不希望人们每次打开浏览器都要登录，就使用这个设置。
+默认情况下，[`SESSION_EXPIRE_AT_BROWSER_CLOSE`](../../../ref/settings/index.md#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 设置为 `False`，这意味着会话 cookie 会在用户的浏览器中存储 [`SESSION_COOKIE_AGE`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_AGE) 那么长的时间。如果你不希望人们每次打开浏览器都要登录，就使用这个设置。
 
-如果 [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 设为 `True`，Django 将使用浏览器生命周期 cookie——即用户一关闭浏览器就过期的 cookie。如果你希望人们每次打开浏览器都要登录，就使用这个设置。
+如果 [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](../../../ref/settings/index.md#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 设为 `True`，Django 将使用浏览器生命周期 cookie——即用户一关闭浏览器就过期的 cookie。如果你希望人们每次打开浏览器都要登录，就使用这个设置。
 
 该设置是一个全局默认值，可以按会话级别覆盖：如上文[在视图中使用会话](#using-sessions-in-views)所述，显式调用 `request.session` 的 [`set_expiry()`](#django.contrib.sessions.backends.base.SessionBase.set_expiry) 方法即可。
 
 > **注意**
 >
-> 某些浏览器（例如 Chrome）提供的设置允许用户在关闭并重新打开浏览器后继续之前的浏览会话。在某些情况下，这会干扰 [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 设置，使会话在浏览器关闭时不会过期。在测试启用了 [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 设置的 Django 应用时，请留意这一点。
+> 某些浏览器（例如 Chrome）提供的设置允许用户在关闭并重新打开浏览器后继续之前的浏览会话。在某些情况下，这会干扰 [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](../../../ref/settings/index.md#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 设置，使会话在浏览器关闭时不会过期。在测试启用了 [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](../../../ref/settings/index.md#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE) 设置的 Django 应用时，请留意这一点。
 
 ## 清理会话存储
 
@@ -497,27 +497,27 @@ request.session.modified = True
 
 要理解这个问题，可以想想数据库后端会发生什么。当用户登录时，Django 会向 `django_session` 数据库表中添加一行。每次会话数据变化时，Django 都会更新这一行。如果用户手动登出，Django 会删除这一行。但如果用户*没有*登出，这一行就永远不会被删除。文件后端也会发生类似的过程。
 
-Django *不*提供过期会话的自动清理。因此，定期清理过期会话是你的职责。Django 为此提供了一个清理管理命令：[`clearsessions`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-clearsessions)。建议定期调用该命令，例如作为每日的 cron 任务。
+Django *不*提供过期会话的自动清理。因此，定期清理过期会话是你的职责。Django 为此提供了一个清理管理命令：[`clearsessions`](../../../ref/django-admin/index.md#django-admin-clearsessions)。建议定期调用该命令，例如作为每日的 cron 任务。
 
 请注意，缓存后端不存在这个问题，因为缓存会自动删除陈旧数据。cookie 后端也不存在，因为会话数据存储在用户的浏览器中。
 
 ## 配置
 
-有几个 [Django 配置项](https://docs.djangoproject.com/en/6.1/ref/settings/#settings-sessions)可以让你控制会话行为：
+有几个 [Django 配置项](../../../ref/settings/index.md#settings-sessions)可以让你控制会话行为：
 
-- [`SESSION_CACHE_ALIAS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_CACHE_ALIAS)
-- [`SESSION_COOKIE_AGE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_AGE)
-- [`SESSION_COOKIE_DOMAIN`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_DOMAIN)
-- [`SESSION_COOKIE_HTTPONLY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_HTTPONLY)
-- [`SESSION_COOKIE_NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_NAME)
-- [`SESSION_COOKIE_PATH`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_PATH)
-- [`SESSION_COOKIE_SAMESITE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_SAMESITE)
-- [`SESSION_COOKIE_SECURE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_SECURE)
-- [`SESSION_ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_ENGINE)
-- [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE)
-- [`SESSION_FILE_PATH`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_FILE_PATH)
-- [`SESSION_SAVE_EVERY_REQUEST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_SAVE_EVERY_REQUEST)
-- [`SESSION_SERIALIZER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_SERIALIZER)
+- [`SESSION_CACHE_ALIAS`](../../../ref/settings/index.md#std-setting-SESSION_CACHE_ALIAS)
+- [`SESSION_COOKIE_AGE`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_AGE)
+- [`SESSION_COOKIE_DOMAIN`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_DOMAIN)
+- [`SESSION_COOKIE_HTTPONLY`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_HTTPONLY)
+- [`SESSION_COOKIE_NAME`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_NAME)
+- [`SESSION_COOKIE_PATH`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_PATH)
+- [`SESSION_COOKIE_SAMESITE`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_SAMESITE)
+- [`SESSION_COOKIE_SECURE`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_SECURE)
+- [`SESSION_ENGINE`](../../../ref/settings/index.md#std-setting-SESSION_ENGINE)
+- [`SESSION_EXPIRE_AT_BROWSER_CLOSE`](../../../ref/settings/index.md#std-setting-SESSION_EXPIRE_AT_BROWSER_CLOSE)
+- [`SESSION_FILE_PATH`](../../../ref/settings/index.md#std-setting-SESSION_FILE_PATH)
+- [`SESSION_SAVE_EVERY_REQUEST`](../../../ref/settings/index.md#std-setting-SESSION_SAVE_EVERY_REQUEST)
+- [`SESSION_SERIALIZER`](../../../ref/settings/index.md#std-setting-SESSION_SERIALIZER)
 
 ## 会话安全性
 
@@ -525,7 +525,7 @@ Django *不*提供过期会话的自动清理。因此，定期清理过期会�
 
 例如，攻击者可以登录 `good.example.com` 并为其账户获得一个有效会话。如果攻击者控制着 `bad.example.com`，由于子域被允许在 `*.example.com` 上设置 cookie，他们就可以利用它把自己的会话键发送给你。当你访问 `good.example.com` 时，你会以攻击者的身份登录，并可能无意中把敏感的个人数据（例如信用卡信息）输入到攻击者的账户中。
 
-另一种可能的攻击是：`good.example.com` 把它的 [`SESSION_COOKIE_DOMAIN`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_DOMAIN) 设置为 `"example.com"`，这会导致来自该站点的会话 cookie 被发送到 `bad.example.com`。
+另一种可能的攻击是：`good.example.com` 把它的 [`SESSION_COOKIE_DOMAIN`](../../../ref/settings/index.md#std-setting-SESSION_COOKIE_DOMAIN) 设置为 `"example.com"`，这会导致来自该站点的会话 cookie 被发送到 `bad.example.com`。
 
 ## 技术细节
 
@@ -535,7 +535,7 @@ Django *不*提供过期会话的自动清理。因此，定期清理过期会�
 
 ### `SessionStore` 对象
 
-在内部处理会话时，Django 使用相应会话引擎中的会话存储对象。按照约定，会话存储对象类名为 `SessionStore`，位于 [`SESSION_ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_ENGINE) 指定的模块中。
+在内部处理会话时，Django 使用相应会话引擎中的会话存储对象。按照约定，会话存储对象类名为 `SessionStore`，位于 [`SESSION_ENGINE`](../../../ref/settings/index.md#std-setting-SESSION_ENGINE) 指定的模块中。
 
 Django 中所有可用的 `SessionStore` 子类都实现了以下数据操作方法：
 
@@ -563,7 +563,7 @@ Django 中所有可用的 `SessionStore` 子类都实现了以下数据操作方
 
 要基于 Django 内置的数据库会话引擎（即 `db` 和 `cached_db`）创建自定义的基于数据库的会话引擎，可以继承 [`AbstractBaseSession`](#django.contrib.sessions.base_session.AbstractBaseSession) 以及两个 `SessionStore` 类中的任意一个。
 
-`AbstractBaseSession` 和 `BaseSessionManager` 可以从 `django.contrib.sessions.base_session` 导入，因此不必把 `django.contrib.sessions` 加入 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 就能导入它们。
+`AbstractBaseSession` 和 `BaseSessionManager` 可以从 `django.contrib.sessions.base_session` 导入，因此不必把 `django.contrib.sessions` 加入 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 就能导入它们。
 
 **class base_session.AbstractBaseSession**
 
@@ -581,7 +581,7 @@ Django 中所有可用的 `SessionStore` 子类都实现了以下数据操作方
 
 指定会话何时过期的日期时间。
 
-过期会话对用户不可用，但在运行 [`clearsessions`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-clearsessions) 管理命令之前，它们可能仍存储在数据库中。
+过期会话对用户不可用，但在运行 [`clearsessions`](../../../ref/django-admin/index.md#django-admin-clearsessions) 管理命令之前，它们可能仍存储在数据库中。
 
 **classmethod get_session_store_class()**
 

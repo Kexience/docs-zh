@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/contrib/gis/deployment/
 source_hash: sha256:e4c6f53a5e9c7772367da1baf0e81f587f1380194da554d2cfba62ad9d31c52e
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

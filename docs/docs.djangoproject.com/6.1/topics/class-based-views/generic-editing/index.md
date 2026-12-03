@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/class-based-views/generic-editing/
 source_hash: sha256:0d7ca4e570dd721a5ea37b50384414523f2750629eb9a3cbaff2a28bb1bdc87a
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -68,7 +68,7 @@ class ContactFormView(FormView):
 
 模型表单视图提供了一个会自动保存模型的 [`form_valid()`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.ModelFormMixin.form_valid) 实现。如果你有特殊需求，可以覆盖它；示例见下文。
 
-你甚至不需要为 [`CreateView`](../../../ref/class-based-views/generic-editing/index.md#django.views.generic.edit.CreateView) 或 [`UpdateView`](../../../ref/class-based-views/generic-editing/index.md#django.views.generic.edit.UpdateView) 提供 `success_url`——如果模型对象上有 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url)，它们会使用它。
+你甚至不需要为 [`CreateView`](../../../ref/class-based-views/generic-editing/index.md#django.views.generic.edit.CreateView) 或 [`UpdateView`](../../../ref/class-based-views/generic-editing/index.md#django.views.generic.edit.UpdateView) 提供 `success_url`——如果模型对象上有 [`get_absolute_url()`](../../../ref/models/instances/index.md#django.db.models.Model.get_absolute_url)，它们会使用它。
 
 如果你想使用自定义的 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm)（例如添加额外的校验），请在视图上设置 [`form_class`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin.form_class)。
 
@@ -76,7 +76,7 @@ class ContactFormView(FormView):
 >
 > 指定自定义表单类时，你仍然必须指定模型，即使 [`form_class`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin.form_class) 可能就是一个 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm)。
 
-首先我们需要给 `Author` 类添加 [`get_absolute_url()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.get_absolute_url)：
+首先我们需要给 `Author` 类添加 [`get_absolute_url()`](../../../ref/models/instances/index.md#django.db.models.Model.get_absolute_url)：
 
 **models.py**
 
@@ -115,11 +115,11 @@ class AuthorDeleteView(DeleteView):
 
 > **注意**
 >
-> 我们必须使用 [`reverse_lazy()`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse_lazy) 而不是 `reverse()`，因为在导入该文件时 urls 还没有加载。
+> 我们必须使用 [`reverse_lazy()`](../../../ref/urlresolvers/index.md#django.urls.reverse_lazy) 而不是 `reverse()`，因为在导入该文件时 urls 还没有加载。
 
-`fields` 属性的工作方式与 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm) 内部 `Meta` 类上的 `fields` 属性相同。除非你以其他方式定义表单类，否则这个属性是必需的，若没有设置，视图会抛出 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
+`fields` 属性的工作方式与 [`ModelForm`](../../forms/modelforms/index.md#django.forms.ModelForm) 内部 `Meta` 类上的 `fields` 属性相同。除非你以其他方式定义表单类，否则这个属性是必需的，若没有设置，视图会抛出 [`ImproperlyConfigured`](../../../ref/exceptions/index.md#django.core.exceptions.ImproperlyConfigured) 异常。
 
-如果你同时指定了 [`fields`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.ModelFormMixin.fields) 和 [`form_class`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin.form_class) 两个属性，会抛出 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
+如果你同时指定了 [`fields`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.ModelFormMixin.fields) 和 [`form_class`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin.form_class) 两个属性，会抛出 [`ImproperlyConfigured`](../../../ref/exceptions/index.md#django.core.exceptions.ImproperlyConfigured) 异常。
 
 最后，我们把这两个新视图挂到 URLconf 中：
 
@@ -227,7 +227,7 @@ class AuthorCreateView(JsonableResponseMixin, CreateView):
 
 上面的例子假定只要客户端支持 `text/html`，它们就会优先选择它。然而，这并不总是成立。在请求 `.css` 文件时，许多浏览器会发送 `Accept: text/css,*/*;q=0.1` 头，表示它们更偏好 CSS，但别的什么也都可以。这意味着 `request.accepts("text/html")` 会返回 `True`。
 
-要考虑到客户端的偏好来确定正确的格式，请使用 [`django.http.HttpRequest.get_preferred_type()`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.get_preferred_type)：
+要考虑到客户端的偏好来确定正确的格式，请使用 [`django.http.HttpRequest.get_preferred_type()`](../../../ref/request-response/index.md#django.http.HttpRequest.get_preferred_type)：
 
 ```python
 class JsonableResponseMixin:

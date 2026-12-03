@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/testing/tools/
 source_hash: sha256:b8e7a9710affd9fb5d0d6e602991cf27a899f043b29f35fb43de58458b3e1812
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -64,7 +64,7 @@ b'<!DOCTYPE html...'
   ```
 
   测试客户端无法获取不由你的 Django 项目提供支持的网页。如果你需要获取其他网页，请使用 Python 标准库模块，例如 [`urllib`](https://docs.python.org/3/library/urllib.html#module-urllib)。
-- 为解析 URL，测试客户端使用由 [`ROOT_URLCONF`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ROOT_URLCONF) 设置所指向的那个 URLconf。
+- 为解析 URL，测试客户端使用由 [`ROOT_URLCONF`](../../../ref/settings/index.md#std-setting-ROOT_URLCONF) 设置所指向的那个 URLconf。
 - 尽管上面的示例在 Python 交互式解释器中可以运行，但测试客户端的某些功能，尤其是与模板相关的功能，只在*测试运行期间*可用。
 
   原因在于 Django 的测试运行器会施展一点黑魔法，以确定某个视图加载了哪个模板。这种黑魔法（本质上是在内存中对 Django 的模板系统打补丁）只在测试运行期间发生。
@@ -143,7 +143,7 @@ client = Client(SCRIPT_NAME="/app/")
 ... )
 ```
 
-……将向详情视图发送 HTTP 头 `HTTP_ACCEPT`，这是测试使用 [`django.http.HttpRequest.accepts()`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest.accepts) 方法的代码路径的好办法。
+……将向详情视图发送 HTTP 头 `HTTP_ACCEPT`，这是测试使用 [`django.http.HttpRequest.accepts()`](../../../ref/request-response/index.md#django.http.HttpRequest.accepts) 方法的代码路径的好办法。
 
 任意关键字参数用于设置 WSGI 的[**environ 变量**](https://peps.python.org/pep-3333/#environ-variables)。例如，用于设置 script name 的头：
 
@@ -208,7 +208,7 @@ name=fred&passwd=secret
 {"choices": ["a", "b", "d"]}
 ```
 
-提交文件是一种特殊情况。要 POST 一个文件，你只需把文件字段名作为键，把要上传的文件的文件句柄作为值。例如，如果你的表单有 `name` 和 `attachment` 两个字段，后者是一个 [`FileField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.FileField)：
+提交文件是一种特殊情况。要 POST 一个文件，你只需把文件字段名作为键，把要上传的文件的文件句柄作为值。例如，如果你的表单有 `name` 和 `attachment` 两个字段，后者是一个 [`FileField`](../../../ref/forms/fields/index.md#django.forms.FileField)：
 
 ```pycon
 >>> c = Client()
@@ -217,7 +217,7 @@ name=fred&passwd=secret
 ...
 ```
 
-你也可以提供任何类文件对象（例如 [`StringIO`](https://docs.python.org/3/library/io.html#io.StringIO) 或 [`BytesIO`](https://docs.python.org/3/library/io.html#io.BytesIO)）作为文件句柄。如果你要上传到 [`ImageField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ImageField)，该对象需要有一个能通过 [`validate_image_file_extension`](https://docs.djangoproject.com/en/6.1/ref/validators/#django.core.validators.validate_image_file_extension) 校验器的 `name` 属性。例如：
+你也可以提供任何类文件对象（例如 [`StringIO`](https://docs.python.org/3/library/io.html#io.StringIO) 或 [`BytesIO`](https://docs.python.org/3/library/io.html#io.BytesIO)）作为文件句柄。如果你要上传到 [`ImageField`](../../../ref/models/fields/index.md#django.db.models.ImageField)，该对象需要有一个能通过 [`validate_image_file_extension`](../../../ref/validators/index.md#django.core.validators.validate_image_file_extension) 校验器的 `name` 属性。例如：
 
 ```pycon
 >>> from io import BytesIO
@@ -300,7 +300,7 @@ name=fred&passwd=secret
 
 调用该方法后，测试客户端将拥有通过任何基于登录的测试所需的全部 cookie 和会话数据，这些测试可能是某个视图的一部分。
 
-`credentials` 参数的格式取决于你使用的[认证后端](../../auth/customizing/index.md#authentication-backends)（由 [`AUTHENTICATION_BACKENDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTHENTICATION_BACKENDS) 设置配置）。如果你使用 Django 提供的标准认证后端（`ModelBackend`），`credentials` 应当是用户的用户名和 password，以关键字参数形式提供：
+`credentials` 参数的格式取决于你使用的[认证后端](../../auth/customizing/index.md#authentication-backends)（由 [`AUTHENTICATION_BACKENDS`](../../../ref/settings/index.md#std-setting-AUTHENTICATION_BACKENDS) 设置配置）。如果你使用 Django 提供的标准认证后端（`ModelBackend`），`credentials` 应当是用户的用户名和 password，以关键字参数形式提供：
 
 ```pycon
 >>> c = Client()
@@ -313,7 +313,7 @@ name=fred&passwd=secret
 
 如果凭据被接受且登录成功，`login()` 返回 `True`。
 
-最后，你需要记住在使用此方法之前先创建用户账户。如我们上文所述，测试运行器使用测试数据库执行，而该数据库默认不包含任何用户。因此，在你生产站点上有效的用户账户在测试条件下无法使用。你需要作为测试套件的一部分创建用户——可以手动创建（使用 Django 模型 API），也可以使用测试 fixture。记住，如果你希望测试用户拥有 password，你不能通过直接设置 password 属性来设置用户的 password——你必须使用 [`set_password()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.set_password) 函数来存储正确哈希后的 password。或者，你可以使用 [`create_user()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.UserManager.create_user) 辅助方法来创建一个带有正确哈希 password 的新用户。
+最后，你需要记住在使用此方法之前先创建用户账户。如我们上文所述，测试运行器使用测试数据库执行，而该数据库默认不包含任何用户。因此，在你生产站点上有效的用户账户在测试条件下无法使用。你需要作为测试套件的一部分创建用户——可以手动创建（使用 Django 模型 API），也可以使用测试 fixture。记住，如果你希望测试用户拥有 password，你不能通过直接设置 password 属性来设置用户的 password——你必须使用 [`set_password()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.set_password) 函数来存储正确哈希后的 password。或者，你可以使用 [`create_user()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.UserManager.create_user) 辅助方法来创建一个带有正确哈希 password 的新用户。
 
 **force_login(*user*, *backend=None*)**
 
@@ -323,7 +323,7 @@ name=fred&passwd=secret
 
 如果你的站点使用 Django 的[认证系统](../../auth/index.md)，可以用 `force_login()` 方法模拟用户登录站点的效果。当测试要求某个用户处于登录状态、而用户如何登录的细节并不重要时，请使用此方法代替 [`login()`](#django.test.Client.login)。
 
-与 `login()` 不同，该方法跳过身份验证和校验步骤：非活跃用户（[`is_active=False`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.is_active)）也允许登录，也不需要提供用户的凭据。
+与 `login()` 不同，该方法跳过身份验证和校验步骤：非活跃用户（[`is_active=False`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.is_active)）也允许登录，也不需要提供用户的凭据。
 
 用户的 `backend` 属性会被设为 `backend` 参数的值（应当是一个 Python 点分路径字符串），如果未提供值则设为 `settings.AUTHENTICATION_BACKENDS[0]`。由 [`login()`](#django.test.Client.login) 调用的 [`authenticate()`](../../auth/default/index.md#django.contrib.auth.authenticate) 函数通常就是这样标注用户的。
 
@@ -337,7 +337,7 @@ name=fred&passwd=secret
 
 如果你的站点使用 Django 的[认证系统](../../auth/index.md)，可以用 `logout()` 方法模拟用户退出站点的效果。
 
-调用该方法后，测试客户端的所有 cookie 和会话数据都会被清空为默认值。后续请求看起来会来自一个 [`AnonymousUser`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.AnonymousUser)。
+调用该方法后，测试客户端的所有 cookie 和会话数据都会被清空为默认值。后续请求看起来会来自一个 [`AnonymousUser`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.AnonymousUser)。
 
 ### 测试响应
 
@@ -371,7 +371,7 @@ name=fred&passwd=secret
 
 > **没有使用 Django 模板？**
 >
-> 该属性只在使用 [`DjangoTemplates`](../../templates/index.md#django.template.backends.django.DjangoTemplates) 后端时才有值。如果你使用其他模板引擎，在带有相应属性的响应上，[`context_data`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.SimpleTemplateResponse.context_data) 可能是一个合适的替代。
+> 该属性只在使用 [`DjangoTemplates`](../../templates/index.md#django.template.backends.django.DjangoTemplates) 后端时才有值。如果你使用其他模板引擎，在带有相应属性的响应上，[`context_data`](../../../ref/template-response/index.md#django.template.response.SimpleTemplateResponse.context_data) 可能是一个合适的替代。
 
 **exc_info**
 
@@ -415,11 +415,11 @@ name=fred&passwd=secret
 
 > **没有使用 Django 模板？**
 >
-> 该属性只在使用 [`DjangoTemplates`](../../templates/index.md#django.template.backends.django.DjangoTemplates) 后端时才有值。如果你使用其他模板引擎，而你只需要用于渲染的模板名称，[`template_name`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.SimpleTemplateResponse.template_name) 可能是一个合适的替代。
+> 该属性只在使用 [`DjangoTemplates`](../../templates/index.md#django.template.backends.django.DjangoTemplates) 后端时才有值。如果你使用其他模板引擎，而你只需要用于渲染的模板名称，[`template_name`](../../../ref/template-response/index.md#django.template.response.SimpleTemplateResponse.template_name) 可能是一个合适的替代。
 
 **resolver_match**
 
-该响应对应的 [`ResolverMatch`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.ResolverMatch) 实例。例如，你可以使用 [`func`](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.ResolverMatch.func) 属性来验证提供该响应的视图：
+该响应对应的 [`ResolverMatch`](../../../ref/urlresolvers/index.md#django.urls.ResolverMatch) 实例。例如，你可以使用 [`func`](../../../ref/urlresolvers/index.md#django.urls.ResolverMatch.func) 属性来验证提供该响应的视图：
 
 ```python
 # my_view here is a function based view.
@@ -430,15 +430,15 @@ self.assertEqual(response.resolver_match.func, my_view)
 self.assertIs(response.resolver_match.func.view_class, MyView)
 ```
 
-如果找不到给定的 URL，访问该属性会抛出 [`Resolver404`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.urls.Resolver404) 异常。
+如果找不到给定的 URL，访问该属性会抛出 [`Resolver404`](../../../ref/exceptions/index.md#django.urls.Resolver404) 异常。
 
-与普通响应一样，你也可以通过 [`HttpResponse.headers`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse.headers) 访问头。例如，你可以用 `response.headers['Content-Type']` 确定响应的内容类型。
+与普通响应一样，你也可以通过 [`HttpResponse.headers`](../../../ref/request-response/index.md#django.http.HttpResponse.headers) 访问头。例如，你可以用 `response.headers['Content-Type']` 确定响应的内容类型。
 
 ### 异常
 
 如果你让测试客户端访问一个会抛出异常的视图，且 `Client.raise_request_exception` 为 `True`，那么该异常在测试用例中可见。你随后可以使用标准的 `try ... except` 块或 [`assertRaises()`](https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertRaises) 来测试异常。
 
-测试客户端唯一看不到的异常是 [`Http404`](../../http/views/index.md#django.http.Http404)、[`PermissionDenied`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.PermissionDenied)、[`SystemExit`](https://docs.python.org/3/builtins/exceptions.html#SystemExit) 和 [`SuspiciousOperation`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.SuspiciousOperation)。Django 会在内部捕获这些异常并把它们转换为相应的 HTTP 响应码。在这些情况下，你可以在测试中检查 `response.status_code`。
+测试客户端唯一看不到的异常是 [`Http404`](../../http/views/index.md#django.http.Http404)、[`PermissionDenied`](../../../ref/exceptions/index.md#django.core.exceptions.PermissionDenied)、[`SystemExit`](https://docs.python.org/3/builtins/exceptions.html#SystemExit) 和 [`SuspiciousOperation`](../../../ref/exceptions/index.md#django.core.exceptions.SuspiciousOperation)。Django 会在内部捕获这些异常并把它们转换为相应的 HTTP 响应码。在这些情况下，你可以在测试中检查 `response.status_code`。
 
 如果 `Client.raise_request_exception` 为 `False`，测试客户端会返回一个 500 响应，就像返回给浏览器的那样。该响应带有 [`exc_info`](#django.test.Response.exc_info) 属性，用于提供关于未处理异常的信息。
 
@@ -473,9 +473,9 @@ def test_something(self):
 
 ### 设置语言
 
-在测试支持国际化和本地化的应用时，你可能想为测试客户端请求设置语言。具体方法取决于是否启用了 [`LocaleMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.locale.LocaleMiddleware)。
+在测试支持国际化和本地化的应用时，你可能想为测试客户端请求设置语言。具体方法取决于是否启用了 [`LocaleMiddleware`](../../../ref/middleware/index.md#django.middleware.locale.LocaleMiddleware)。
 
-如果启用了该中间件，可以通过创建一个名称为 [`LANGUAGE_COOKIE_NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_COOKIE_NAME)、值为语言代码的 cookie 来设置语言：
+如果启用了该中间件，可以通过创建一个名称为 [`LANGUAGE_COOKIE_NAME`](../../../ref/settings/index.md#std-setting-LANGUAGE_COOKIE_NAME)、值为语言代码的 cookie 来设置语言：
 
 ```python
 from django.conf import settings
@@ -505,7 +505,7 @@ def test_language_using_header(self):
 
 更多细节参见[ Django 如何发现语言偏好](../../i18n/translation/index.md#how-django-discovers-language-preference)。
 
-如果没有启用该中间件，可以使用 [`translation.override()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.override) 设置活动语言：
+如果没有启用该中间件，可以使用 [`translation.override()`](../../../ref/utils/index.md#django.utils.translation.override) 设置活动语言：
 
 ```python
 from django.utils import translation
@@ -616,7 +616,7 @@ Django 单元测试类的层级
 - 基于数据库后端特性[跳过测试](#skipping-tests)。
 - 其余专门的 [`assert*`](#django.test.TransactionTestCase.assertQuerySetEqual) 方法。
 
-Django 的 [`TestCase`](#django.test.TestCase) 类是 `TransactionTestCase` 更常用的子类，它利用数据库事务机制来加速在每个测试结束时把数据库重置到已知状态的过程。然而这样带来的一个后果是：某些数据库行为无法在 Django `TestCase` 类中测试。例如，你无法测试某段代码是否在事务中执行，而在使用 [`select_for_update()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.select_for_update) 时这正是必需的。在这些情况下，你应当使用 `TransactionTestCase`。
+Django 的 [`TestCase`](#django.test.TestCase) 类是 `TransactionTestCase` 更常用的子类，它利用数据库事务机制来加速在每个测试结束时把数据库重置到已知状态的过程。然而这样带来的一个后果是：某些数据库行为无法在 Django `TestCase` 类中测试。例如，你无法测试某段代码是否在事务中执行，而在使用 [`select_for_update()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.select_for_update) 时这正是必需的。在这些情况下，你应当使用 `TransactionTestCase`。
 
 `TransactionTestCase` 与 `TestCase` 除了在把数据库重置到已知状态的方式上、以及测试代码能否测试提交和回滚的效果上不同之外，其余完全相同：
 
@@ -722,7 +722,7 @@ $ python -m pip install "selenium >= 4.23.0"
 ...\> py -m pip install "selenium >= 4.23.0"
 ```
 
-然后，在应用 tests 模块（例如 `myapp/tests.py`）中添加一个基于 `LiveServerTestCase` 的测试。在这个示例中，我们假设你使用了 [`staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) 应用，并且希望在你测试执行期间提供静态文件，就像开发时在 `DEBUG=True` 下得到的效果那样，也就是不必先用 [`collectstatic`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#django-admin-collectstatic) 收集它们。我们将使用提供该功能的 [`StaticLiveServerTestCase`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#django.contrib.staticfiles.testing.StaticLiveServerTestCase) 子类。如果你不需要该功能，请把它换成 `django.test.LiveServerTestCase`。
+然后，在应用 tests 模块（例如 `myapp/tests.py`）中添加一个基于 `LiveServerTestCase` 的测试。在这个示例中，我们假设你使用了 [`staticfiles`](../../../ref/contrib/staticfiles/index.md#module-django.contrib.staticfiles) 应用，并且希望在你测试执行期间提供静态文件，就像开发时在 `DEBUG=True` 下得到的效果那样，也就是不必先用 [`collectstatic`](../../../ref/contrib/staticfiles/index.md#django-admin-collectstatic) 收集它们。我们将使用提供该功能的 [`StaticLiveServerTestCase`](../../../ref/contrib/staticfiles/index.md#django.contrib.staticfiles.testing.StaticLiveServerTestCase) 子类。如果你不需要该功能，请把它换成 `django.test.LiveServerTestCase`。
 
 这个测试的代码可能如下所示：
 
@@ -867,10 +867,10 @@ class MyTest(TestCase):
 
 fixture 是一组 Django 知道如何导入数据库的数据的集合。例如，如果你的站点有用户账户，你可以准备一份假用户账户的 fixture，以便在测试期间填充数据库。
 
-创建 fixture 最直接的方式是使用 [`manage.py dumpdata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-dumpdata) 命令。这假定你的数据库中已有一些数据。更多细节请参见 [`dumpdata
-文档`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-dumpdata)。
+创建 fixture 最直接的方式是使用 [`manage.py dumpdata`](../../../ref/django-admin/index.md#django-admin-dumpdata) 命令。这假定你的数据库中已有一些数据。更多细节请参见 [`dumpdata
+文档`](../../../ref/django-admin/index.md#django-admin-dumpdata)。
 
-创建好 fixture 并把它放到某个 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 应用的 `fixtures` 目录中之后，你就可以通过在 [`django.test.TestCase`](#django.test.TestCase) 子类上指定 `fixtures` 类属性来在单元测试中使用它：
+创建好 fixture 并把它放到某个 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 应用的 `fixtures` 目录中之后，你就可以通过在 [`django.test.TestCase`](#django.test.TestCase) 子类上指定 `fixtures` 类属性来在单元测试中使用它：
 
 ```python
 from django.test import TestCase
@@ -894,7 +894,7 @@ class AnimalTestCase(TestCase):
 
 对于大多数使用 [`TestCase`](#django.test.TestCase) 的单元测试，Django 不需要做其他事情，因为出于性能考虑，事务被用来在每个测试之后清理数据库。但对于 [`TransactionTestCase`](#django.test.TransactionTestCase)，会发生以下动作：
 
-- 在每个测试结束时，Django 会清空数据库，把数据库恢复到刚调用完 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 之后的状态。
+- 在每个测试结束时，Django 会清空数据库，把数据库恢复到刚调用完 [`migrate`](../../../ref/django-admin/index.md#django-admin-migrate) 之后的状态。
 - 对于之后的每个测试，fixture 会在 `setUp()` 运行之前被重新装载。
 
 无论如何，你都可以确信某个测试的结果不会受另一个测试或测试执行顺序的影响。
@@ -909,7 +909,7 @@ class AnimalTestCase(TestCase):
 
 **TransactionTestCase.databases**
 
-Django 会为在设置中 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 定义里定义的、且被至少一个测试通过 `databases` 引用的每个数据库，建立一个对应的测试数据库。
+Django 会为在设置中 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 定义里定义的、且被至少一个测试通过 `databases` 引用的每个数据库，建立一个对应的测试数据库。
 
 然而，运行 Django `TestCase` 所花时间的一大部分都消耗在调用 `flush` 上，该调用确保你在每次测试运行结束时拥有一个干净的数据库。如果你有多个数据库，就需要多次 flush（每个数据库一次），这可能是一件很耗时的活动——尤其是在你的测试并不需要测试多数据库活动的情况下。
 
@@ -973,7 +973,7 @@ class LoginTestCase(TestCase):
             self.assertRedirects(response, "/other/login/?next=/sekrit/")
 ```
 
-这个示例会为 `with` 块中的代码覆盖 [`LOGIN_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LOGIN_URL) 设置，并在之后把它的值重置为之前的状态。
+这个示例会为 `with` 块中的代码覆盖 [`LOGIN_URL`](../../../ref/settings/index.md#std-setting-LOGIN_URL) 设置，并在之后把它的值重置为之前的状态。
 
 **SimpleTestCase.modify_settings()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/test/testcases.py#L401)**
 
@@ -1071,7 +1071,7 @@ class MiddlewareTestCase(TestCase):
 >
 > 设置文件中包含一些只在 Django 内部初始化期间才会被读取的设置。如果你用 `override_settings` 修改它们，当你通过 `django.conf.settings` 模块访问时该设置确实被修改了，然而 Django 内部是以另一种方式访问它的。实际上，对这类设置使用 [`override_settings()`](#django.test.override_settings) 或 [`modify_settings()`](#django.test.modify_settings) 大概不会达到你期望的效果。
 >
-> 我们不建议修改 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 设置。修改 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 设置是可行的，但如果你使用的是利用缓存的内部实现（例如 [`django.contrib.sessions`](../../http/sessions/index.md#module-django.contrib.sessions)），那会有点棘手。例如，在使用缓存会话并覆盖 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 的测试中，你将不得不重新初始化会话后端。
+> 我们不建议修改 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 设置。修改 [`CACHES`](../../../ref/settings/index.md#std-setting-CACHES) 设置是可行的，但如果你使用的是利用缓存的内部实现（例如 [`django.contrib.sessions`](../../http/sessions/index.md#module-django.contrib.sessions)），那会有点棘手。例如，在使用缓存会话并覆盖 [`CACHES`](../../../ref/settings/index.md#std-setting-CACHES) 的测试中，你将不得不重新初始化会话后端。
 >
 > 最后，避免把你的设置别名成模块级常量，因为 `override_settings()` 对这样的值不起作用，它们只在模块第一次被导入时求值一次。
 
@@ -1084,7 +1084,7 @@ def test_something(self):
     ...
 ```
 
-覆盖设置时，务必处理这样一种情况：应用代码使用了缓存或类似特性，即使设置被修改也仍然保留着状态。Django 提供了 [`django.test.signals.setting_changed`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.test.signals.setting_changed) 信号，让你可以注册回调，在设置变更时清理或重置状态。
+覆盖设置时，务必处理这样一种情况：应用代码使用了缓存或类似特性，即使设置被修改也仍然保留着状态。Django 提供了 [`django.test.signals.setting_changed`](../../../ref/signals/index.md#django.test.signals.setting_changed) 信号，让你可以注册回调，在设置变更时清理或重置状态。
 
 Django 自身就使用这个信号来重置各种数据：
 
@@ -1217,9 +1217,9 @@ self.assertFieldOutput(
 
 断言表单上的某个字段会抛出提供的错误列表。
 
-`form` 是一个 `Form` 实例。该表单必须是[已绑定的](https://docs.djangoproject.com/en/6.1/ref/forms/api/#ref-forms-api-bound-unbound)，但不一定已校验（`assertFormError()` 会自动对表单调用 `full_clean()`）。
+`form` 是一个 `Form` 实例。该表单必须是[已绑定的](../../../ref/forms/api/index.md#ref-forms-api-bound-unbound)，但不一定已校验（`assertFormError()` 会自动对表单调用 `full_clean()`）。
 
-`field` 是要检查的表单字段名。要检查表单的[`非字段错误`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.non_field_errors)，请使用 `field=None`。
+`field` 是要检查的表单字段名。要检查表单的[`非字段错误`](../../../ref/forms/api/index.md#django.forms.Form.non_field_errors)，请使用 `field=None`。
 
 `errors` 是该字段预期具有的所有错误字符串组成的列表。如果你只期望一个错误，也可以传入单个错误字符串，这意味着 `errors='error message'` 与 `errors=['error message']` 相同。
 
@@ -1235,13 +1235,13 @@ self.assertFieldOutput(
 
 **SimpleTestCase.assertContains(*response*, *text*, *count=None*, *status_code=200*, *msg_prefix=''*, *html=False*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/test/testcases.py#L596)**
 
-断言某个 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 产生了给定的 [`status_code`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse.status_code)，并且 `text` 出现在它的 [`content`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse.content) 中。如果提供了 `count`，则 `text` 必须在响应中恰好出现 `count` 次。
+断言某个 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 产生了给定的 [`status_code`](../../../ref/request-response/index.md#django.http.HttpResponse.status_code)，并且 `text` 出现在它的 [`content`](../../../ref/request-response/index.md#django.http.HttpResponse.content) 中。如果提供了 `count`，则 `text` 必须在响应中恰好出现 `count` 次。
 
 把 `html` 设为 `True` 以把 `text` 当作 HTML 处理。与响应内容的比较将基于 HTML 语义而不是逐字符相等。大多数情况下空白会被忽略，属性的顺序也不重要。更多细节参见 [`assertHTMLEqual()`](#django.test.SimpleTestCase.assertHTMLEqual)。
 
 **SimpleTestCase.assertNotContains(*response*, *text*, *status_code=200*, *msg_prefix=''*, *html=False*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/test/testcases.py#L630)**
 
-断言某个 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 产生了给定的 [`status_code`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse.status_code)，并且 `text` *不*出现在它的 [`content`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse.content) 中。
+断言某个 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 产生了给定的 [`status_code`](../../../ref/request-response/index.md#django.http.HttpResponse.status_code)，并且 `text` *不*出现在它的 [`content`](../../../ref/request-response/index.md#django.http.HttpResponse.content) 中。
 
 把 `html` 设为 `True` 以把 `text` 当作 HTML 处理。与响应内容的比较将基于 HTML 语义而不是逐字符相等。大多数情况下空白会被忽略，属性的顺序也不重要。更多细节参见 [`assertHTMLEqual()`](#django.test.SimpleTestCase.assertHTMLEqual)。
 
@@ -1276,7 +1276,7 @@ with self.assertTemplateUsed(template_name="index.html"):
 
 **SimpleTestCase.assertRedirects(*response*, *expected_url*, *status_code=302*, *target_status_code=200*, *msg_prefix=''*, *fetch_redirect_response=True*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/test/testcases.py#L408)**
 
-断言 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 返回了一个带重定向状态的响应（依据其 [`status_code`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse.status_code)），重定向到 `expected_url`（包括任何 `GET` 数据），并且最终响应是以 `target_status_code` 收到的。
+断言 [`HttpResponse`](../../../ref/request-response/index.md#django.http.HttpResponse) 返回了一个带重定向状态的响应（依据其 [`status_code`](../../../ref/request-response/index.md#django.http.HttpResponse.status_code)），重定向到 `expected_url`（包括任何 `GET` 数据），并且最终响应是以 `target_status_code` 收到的。
 
 如果你的请求使用了 `follow` 参数，`expected_url` 和 `target_status_code` 将是重定向链终点的 url 和状态码。
 
@@ -1475,7 +1475,7 @@ $ ./manage.py test --tag=core --exclude-tag=slow
 ...\> manage.py test --tag=core --exclude-tag=slow
 ```
 
-[`test --exclude-tag`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-test-exclude-tag) 的优先级高于 [`test --tag`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-test-tag)，因此如果一个测试有两个标签，你选择了其中一个而排除了另一个，该测试就不会运行。
+[`test --exclude-tag`](../../../ref/django-admin/index.md#cmdoption-test-exclude-tag) 的优先级高于 [`test --tag`](../../../ref/django-admin/index.md#cmdoption-test-tag)，因此如果一个测试有两个标签，你选择了其中一个而排除了另一个，该测试就不会运行。
 
 ## 测试异步代码
 
@@ -1530,7 +1530,7 @@ async def test_my_thing(self):
 
 如果你的任何代码使用 [Django 的邮件功能](../../email/index.md)发送邮件，你大概不希望每次运行检验该代码的测试时都真的发送邮件。为此，Django 的测试运行器会自动把所有由 Django 发送的邮件重定向到一个内存发件箱。这让你可以测试发送邮件的方方面面——从发送的消息数量到每条消息的内容——而无需真的发送消息。
 
-测试运行器实现这一点的方式是：把每个已配置的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 别名的 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS-BACKEND) 透明地替换为 `'locmem'` [内存邮件后端](../../email/index.md#topic-email-memory-backend)。（不用担心——这对 Django 之外的其他任何邮件发送者（例如你机器上运行的邮件服务器）没有任何影响。）
+测试运行器实现这一点的方式是：把每个已配置的 [`MAILERS`](../../../ref/settings/index.md#std-setting-MAILERS) 别名的 [`BACKEND`](../../../ref/settings/index.md#std-setting-MAILERS-BACKEND) 透明地替换为 `'locmem'` [内存邮件后端](../../email/index.md#topic-email-memory-backend)。（不用担心——这对 Django 之外的其他任何邮件发送者（例如你机器上运行的邮件服务器）没有任何影响。）
 
 **django.core.mail.outbox**
 
@@ -1577,7 +1577,7 @@ mail.outbox = []
 
 ## 管理命令
 
-管理命令可以用 [`call_command()`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django.core.management.call_command) 函数来测试。输出可以被重定向到一个 `StringIO` 实例中：
+管理命令可以用 [`call_command()`](../../../ref/django-admin/index.md#django.core.management.call_command) 函数来测试。输出可以被重定向到一个 `StringIO` 实例中：
 
 ```python
 from io import StringIO

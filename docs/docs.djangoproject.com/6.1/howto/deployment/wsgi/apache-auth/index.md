@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/apache-auth/
 source_hash: sha256:9c05cda0c073fac27d3abcd53b68f6229295a550c8fbc9074a2bad3a5d888635
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

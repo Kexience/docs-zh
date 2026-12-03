@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/contrib/admin/actions/
 source_hash: sha256:8b1f656d2aa3d8d196b63fe6a7e5e2ae4b476b2467cbfc2d6dabfa8a341f528c
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -17,9 +17,9 @@ translation_version: 1
 
 > **警告**
 >
-> “删除所选对象”动作出于效率考虑使用了 [`QuerySet.delete()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.delete)，这有一个重要的注意事项：你的模型的 `delete()` 方法不会被调用。
+> “删除所选对象”动作出于效率考虑使用了 [`QuerySet.delete()`](../../../models/querysets/index.md#django.db.models.query.QuerySet.delete)，这有一个重要的注意事项：你的模型的 `delete()` 方法不会被调用。
 >
-> 如果你希望覆盖这种行为，可以覆盖 [`ModelAdmin.delete_queryset()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.delete_queryset)，或者编写一个按你偏好方式执行删除的自定义动作——例如对每个选中项调用 `Model.delete()`。
+> 如果你希望覆盖这种行为，可以覆盖 [`ModelAdmin.delete_queryset()`](../index.md#django.contrib.admin.ModelAdmin.delete_queryset)，或者编写一个按你偏好方式执行删除的自定义动作——例如对每个选中项调用 `Model.delete()`。
 >
 > 关于批量删除的更多背景，请参阅[对象删除](../../../../topics/db/queries/index.md#topics-db-queries-delete)文档。
 
@@ -55,11 +55,11 @@ class Article(models.Model):
 
 首先，我们需要编写一个在管理后台触发动作时被调用的函数。动作函数是普通函数，接收三个参数：
 
-- 当前的 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin)
-- 表示当前请求的 [`HttpRequest`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpRequest)，
-- 包含用户所选对象集合的 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet)。
+- 当前的 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin)
+- 表示当前请求的 [`HttpRequest`](../../../request-response/index.md#django.http.HttpRequest)，
+- 包含用户所选对象集合的 [`QuerySet`](../../../models/querysets/index.md#django.db.models.query.QuerySet)。
 
-我们的“发布这些文章”函数不需要 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 或请求对象，但我们会用到查询集：
+我们的“发布这些文章”函数不需要 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin) 或请求对象，但我们会用到查询集：
 
 ```python
 def make_published(modeladmin, request, queryset):
@@ -89,11 +89,11 @@ def make_published(modeladmin, request, queryset):
 
 > **注意**
 >
-> 这看起来可能很熟悉；管理后台的 [`list_display`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.list_display) 选项也用类似的技术，通过 [`display()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.display) 装饰器为在那里注册的回调函数提供人类可读的描述。
+> 这看起来可能很熟悉；管理后台的 [`list_display`](../index.md#django.contrib.admin.ModelAdmin.list_display) 选项也用类似的技术，通过 [`display()`](../index.md#django.contrib.admin.display) 装饰器为在那里注册的回调函数提供人类可读的描述。
 
-### 把动作添加到 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin)
+### 把动作添加到 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin)
 
-接下来，我们需要让 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 知道这个动作。这和其他任何配置选项的用法一样。因此，包含动作及其注册的完整 `admin.py` 会是这样的：
+接下来，我们需要让 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin) 知道这个动作。这和其他任何配置选项的用法一样。因此，包含动作及其注册的完整 `admin.py` 会是这样的：
 
 ```python
 from django.contrib import admin
@@ -119,13 +119,13 @@ admin.site.register(Article, ArticleAdmin)
 
 ### 处理动作中的错误
 
-如果在运行动作时可能出现可预见的错误情况，你应该优雅地把问题告知用户。这意味着要处理异常，并使用 [`django.contrib.admin.ModelAdmin.message_user()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.message_user) 在响应中显示对问题的友好描述。
+如果在运行动作时可能出现可预见的错误情况，你应该优雅地把问题告知用户。这意味着要处理异常，并使用 [`django.contrib.admin.ModelAdmin.message_user()`](../index.md#django.contrib.admin.ModelAdmin.message_user) 在响应中显示对问题的友好描述。
 
 ## 高级动作技巧
 
 你还可以利用一些额外的选项和可能性来实现更高级的做法。
 
-### 把动作作为 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 的方法
+### 把动作作为 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin) 的方法
 
 上面的示例把 `make_published` 动作定义为一个函数。这完全没问题，但从代码设计的角度看并不完美：由于该动作与 `Article` 对象紧密耦合，把它挂到 `ArticleAdmin` 对象本身上更合理。
 
@@ -142,9 +142,9 @@ class ArticleAdmin(admin.ModelAdmin):
         queryset.update(status="p")
 ```
 
-首先注意，我们把 `make_published` 移到了方法中，并把 `modeladmin` 参数改名为 `self`；其次注意，我们现在在 `actions` 中放的是字符串 `'make_published'`，而不是直接的函数引用。这告诉 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 把该动作当作方法来查找。
+首先注意，我们把 `make_published` 移到了方法中，并把 `modeladmin` 参数改名为 `self`；其次注意，我们现在在 `actions` 中放的是字符串 `'make_published'`，而不是直接的函数引用。这告诉 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin) 把该动作当作方法来查找。
 
-把动作定义为方法，使动作能以更符合习惯的方式访问 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 本身，从而可以调用管理后台提供的任何方法。
+把动作定义为方法，使动作能以更符合习惯的方式访问 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin) 本身，从而可以调用管理后台提供的任何方法。
 
 例如，我们可以用 `self` 给用户闪现一条消息，告知动作已成功：
 
@@ -177,7 +177,7 @@ class ArticleAdmin(admin.ModelAdmin):
 
 默认情况下，动作执行后用户会被重定向回原来的修改列表页面。然而，有些动作（尤其是更复杂的动作）需要返回中间页面。例如，内置的删除动作会在删除所选对象之前请求确认。
 
-要提供中间页面，请从动作中返回一个 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)（或其子类）。例如，你可以编写一个导出函数，使用 Django 的[序列化函数](../../../../topics/serialization/index.md)把一些选中的对象导出为 JSON：
+要提供中间页面，请从动作中返回一个 [`HttpResponse`](../../../request-response/index.md#django.http.HttpResponse)（或其子类）。例如，你可以编写一个导出函数，使用 Django 的[序列化函数](../../../../topics/serialization/index.md)把一些选中的对象导出为 JSON：
 
 ```python
 from django.core import serializers
@@ -189,7 +189,7 @@ def export_as_json(modeladmin, request, queryset):
     return response
 ```
 
-一般来说，像上面这样的做法并不被认为是好主意。大多数情况下，最佳实践是返回一个 [`HttpResponseRedirect`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponseRedirect)，把用户重定向到你编写的视图，并在 GET 查询字符串中传入所选对象列表。这样你就可以在中间页面上提供复杂的交互逻辑。例如，如果你想提供一个更完整的导出功能，你会希望让用户选择格式，可能还要选择导出中包含哪些字段。最好的做法是编写一个小动作，重定向到你的自定义导出视图：
+一般来说，像上面这样的做法并不被认为是好主意。大多数情况下，最佳实践是返回一个 [`HttpResponseRedirect`](../../../request-response/index.md#django.http.HttpResponseRedirect)，把用户重定向到你编写的视图，并在 GET 查询字符串中传入所选对象列表。这样你就可以在中间页面上提供复杂的交互逻辑。例如，如果你想提供一个更完整的导出功能，你会希望让用户选择格式，可能还要选择导出中包含哪些字段。最好的做法是编写一个小动作，重定向到你的自定义导出视图：
 
 ```python
 from django.contrib.contenttypes.models import ContentType
@@ -264,16 +264,16 @@ class AnotherModelAdmin(admin.ModelAdmin):
     ...
 ```
 
-#### 为特定 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 禁用所有动作
+#### 为特定 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin) 禁用所有动作
 
-如果你希望某个 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) *没有*任何可用的批量动作，请把 [`ModelAdmin.actions`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.actions) 设为 `None`：
+如果你希望某个 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin) *没有*任何可用的批量动作，请把 [`ModelAdmin.actions`](../index.md#django.contrib.admin.ModelAdmin.actions) 设为 `None`：
 
 ```python
 class MyModelAdmin(admin.ModelAdmin):
     actions = None
 ```
 
-这告诉 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 不显示也不允许任何动作，包括任何[站点范围的动作](#adminsite-actions)。
+这告诉 [`ModelAdmin`](../index.md#django.contrib.admin.ModelAdmin) 不显示也不允许任何动作，包括任何[站点范围的动作](#adminsite-actions)。
 
 #### 有条件地启用或禁用动作
 
@@ -311,16 +311,16 @@ def make_published(modeladmin, request, queryset):
     queryset.update(status="p")
 ```
 
-`make_published()` 动作只对在以 `obj=None` 调用时通过 [`ModelAdmin.has_change_permission()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.has_change_permission) 检查的用户可用。
+`make_published()` 动作只对在以 `obj=None` 调用时通过 [`ModelAdmin.has_change_permission()`](../index.md#django.contrib.admin.ModelAdmin.has_change_permission) 检查的用户可用。
 
 如果 `permissions` 包含不止一个权限，只要用户通过其中至少一项检查，该动作就可用。
 
 `permissions` 的可用值及对应的方法检查为：
 
-- `'add'`：[`ModelAdmin.has_add_permission()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.has_add_permission)
-- `'change'`：[`ModelAdmin.has_change_permission()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.has_change_permission)
-- `'delete'`：[`ModelAdmin.has_delete_permission()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.has_delete_permission)
-- `'view'`：[`ModelAdmin.has_view_permission()`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.has_view_permission)
+- `'add'`：[`ModelAdmin.has_add_permission()`](../index.md#django.contrib.admin.ModelAdmin.has_add_permission)
+- `'change'`：[`ModelAdmin.has_change_permission()`](../index.md#django.contrib.admin.ModelAdmin.has_change_permission)
+- `'delete'`：[`ModelAdmin.has_delete_permission()`](../index.md#django.contrib.admin.ModelAdmin.has_delete_permission)
+- `'view'`：[`ModelAdmin.has_view_permission()`](../index.md#django.contrib.admin.ModelAdmin.has_view_permission)
 
 你可以指定任何其他值，只要在 `ModelAdmin` 上实现对应的 `has_<value>_permission(self, request)` 方法。
 
@@ -393,7 +393,7 @@ def make_published(modeladmin, request, queryset): ...
 
 **action(***, *permissions=None*, *description=None*, *description_plural=None*, *location=ActionLocation.CHANGE_LIST*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/admin/decorators.py#L4)**
 
-这个装饰器可用于在自定义动作函数上设置特定属性，这些函数可与 [`actions`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin.actions) 一起使用：
+这个装饰器可用于在自定义动作函数上设置特定属性，这些函数可与 [`actions`](../index.md#django.contrib.admin.ModelAdmin.actions) 一起使用：
 
 ```python
 @admin.action(
@@ -433,7 +433,7 @@ def make_inactive(self, request, queryset):
 
 > **动作描述的 `%` 格式化支持**
 >
-> 动作描述支持 `%` 格式化，可以包含 `'%(verbose_name)s'` 和 `'%(verbose_name_plural)s'` 占位符。它们会被替换为模型的 [`verbose_name`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.verbose_name) 和 [`verbose_name_plural`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.verbose_name_plural)。
+> 动作描述支持 `%` 格式化，可以包含 `'%(verbose_name)s'` 和 `'%(verbose_name_plural)s'` 占位符。它们会被替换为模型的 [`verbose_name`](../../../models/options/index.md#django.db.models.Options.verbose_name) 和 [`verbose_name_plural`](../../../models/options/index.md#django.db.models.Options.verbose_name_plural)。
 
 Django 6.1 中的变更：
 

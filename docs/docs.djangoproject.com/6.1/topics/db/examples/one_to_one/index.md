@@ -1,13 +1,13 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/examples/one_to_one/
 source_hash: sha256:cc9f8d08c1fe324c4be05f517e9801aed7c68a9b11614d787a1fc40c40798882
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
 # 一对一关系
 
-要定义一对一关系，使用 [`OneToOneField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.OneToOneField)。
+要定义一对一关系，使用 [`OneToOneField`](../../../../ref/models/fields/index.md#django.db.models.OneToOneField)。
 
 在这个例子中，一个 `Place` 可以选择性地是一个 `Restaurant`：
 
@@ -161,7 +161,7 @@ Place.objects.all() 返回所有 Place，无论它们是否有 Restaurant：
 <Place: Demon Dogs the place>
 ```
 
-如果你删除一个 place，其 restaurant 也会被删除（假定该 `OneToOneField` 定义时将 [`on_delete`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey.on_delete) 设为 `CASCADE`，这也是默认值）：
+如果你删除一个 place，其 restaurant 也会被删除（假定该 `OneToOneField` 定义时将 [`on_delete`](../../../../ref/models/fields/index.md#django.db.models.ForeignKey.on_delete) 设为 `CASCADE`，这也是默认值）：
 
 ```pycon
 >>> p2.delete()

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/uwsgi/
 source_hash: sha256:f1d17dab66bd1c93c149f5cece3c8df2d74a40608f450ad2613a62a5bd88d0f1
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -52,7 +52,7 @@ uwsgi --chdir=/path/to/your/project \
 这里与 Django 相关的选项有：
 
 - `chdir`：需要位于 Python 导入路径上的目录路径——即包含 `mysite` 包的目录。
-- `module`：要使用的 WSGI 模块——大概是 [`startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 创建的 `mysite.wsgi` 模块。
+- `module`：要使用的 WSGI 模块——大概是 [`startproject`](../../../../ref/django-admin/index.md#django-admin-startproject) 创建的 `mysite.wsgi` 模块。
 - `env`：大概至少应包含 [`DJANGO_SETTINGS_MODULE`](../../../../topics/settings/index.md#envvar-DJANGO_SETTINGS_MODULE)。
 - `home`：你的项目虚拟环境的可选路径。
 
@@ -83,6 +83,6 @@ uwsgi --ini uwsgi.ini
 > env = LANG=en_US.UTF-8
 > ```
 >
-> 详情参见 Unicode 参考指南的[文件](https://docs.djangoproject.com/en/6.1/ref/unicode/#unicode-files)一节。
+> 详情参见 Unicode 参考指南的[文件](../../../../ref/unicode/index.md#unicode-files)一节。
 
 关于启动、停止和重新加载 uWSGI worker 的信息，参见 uWSGI 文档中[管理 uWSGI 进程](https://uwsgi-docs.readthedocs.io/en/latest/Management.html)的部分。

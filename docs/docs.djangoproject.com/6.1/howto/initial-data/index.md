@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/initial-data/
 source_hash: sha256:bce4d0b4277f3477b1436e0b94f41b096be1bb1916a6c230145cd80326ea781d
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -17,7 +17,7 @@ translation_version: 1
 
 你也可以用[夹具](../../topics/db/fixtures/index.md#fixtures-explanation)提供数据，不过这些数据不会自动加载，除非你使用 [`TransactionTestCase.fixtures`](../../topics/testing/tools/index.md#django.test.TransactionTestCase.fixtures)。
 
-夹具是一组数据，Django 知道如何把它们导入数据库。如果你已经有一些数据，创建夹具最直接的方式是使用 [`manage.py dumpdata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-dumpdata) 命令。或者，你也可以手工编写夹具；夹具可以写成 JSON、XML 或 YAML（需安装 [PyYAML](https://pyyaml.org/)）文档。[序列化文档](../../topics/serialization/index.md)对每种受支持的[序列化格式](../../topics/serialization/index.md#serialization-formats)有更多细节。
+夹具是一组数据，Django 知道如何把它们导入数据库。如果你已经有一些数据，创建夹具最直接的方式是使用 [`manage.py dumpdata`](../../ref/django-admin/index.md#django-admin-dumpdata) 命令。或者，你也可以手工编写夹具；夹具可以写成 JSON、XML 或 YAML（需安装 [PyYAML](https://pyyaml.org/)）文档。[序列化文档](../../topics/serialization/index.md)对每种受支持的[序列化格式](../../topics/serialization/index.md#serialization-formats)有更多细节。
 
 作为示例，下面是一个 `Person` 模型的夹具在 JSON 中可能的样子：
 
@@ -59,13 +59,13 @@ translation_version: 1
 
 你会把这些数据存放在应用内的 `fixtures` 目录中。
 
-你可以通过调用 [`manage.py loaddata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-loaddata) `<fixturename>` 来加载数据，其中 `<fixturename>` 是你创建的夹具文件名。每次运行 [`loaddata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-loaddata) 时，数据都会从夹具中读出并重新加载到数据库。注意这意味着，如果你修改了某个夹具创建的某一行，然后再次运行 [`loaddata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-loaddata)，你做的修改就会被抹掉。
+你可以通过调用 [`manage.py loaddata`](../../ref/django-admin/index.md#django-admin-loaddata) `<fixturename>` 来加载数据，其中 `<fixturename>` 是你创建的夹具文件名。每次运行 [`loaddata`](../../ref/django-admin/index.md#django-admin-loaddata) 时，数据都会从夹具中读出并重新加载到数据库。注意这意味着，如果你修改了某个夹具创建的某一行，然后再次运行 [`loaddata`](../../ref/django-admin/index.md#django-admin-loaddata)，你做的修改就会被抹掉。
 
 ### 告诉 Django 去哪里查找夹具文件
 
 默认情况下，Django 在每个应用内部的 `fixtures` 目录中查找夹具，因此命令 `loaddata sample` 会找到文件 `my_app/fixtures/sample.json`。这对相对路径同样有效，因此 `loaddata my_app/sample` 会找到文件 `my_app/fixtures/my_app/sample.json`。
 
-Django 还会在 [`FIXTURE_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FIXTURE_DIRS) 配置中提供的目录列表里查找夹具。
+Django 还会在 [`FIXTURE_DIRS`](../../ref/settings/index.md#std-setting-FIXTURE_DIRS) 配置中提供的目录列表里查找夹具。
 
 要完全阻止默认的搜索行为，请用绝对路径指定夹具文件的位置，例如 `loaddata /path/to/sample`。
 

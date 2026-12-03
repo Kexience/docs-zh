@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/managers/
 source_hash: sha256:a4fe50fbc5be2f6957a0be3fffa8cda081c215521e2499cfe0160395e5237281
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -133,9 +133,9 @@ class Person(models.Model):
 
 **Model._default_manager**
 
-如果你使用自定义 `Manager` 对象，请注意 Django 遇到的第一个 `Manager`（按它们在模型中定义的顺序）具有特殊地位。Django 把类中定义的第一个 `Manager` 解释为"默认" `Manager`，Django 的多个部分（包括 [`dumpdata`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-dumpdata)）会专门为该模型使用那个 `Manager`。因此，在选择默认管理器时最好谨慎一些，以免出现重写 `get_queryset()` 后反而无法获取你想使用的对象的情况。
+如果你使用自定义 `Manager` 对象，请注意 Django 遇到的第一个 `Manager`（按它们在模型中定义的顺序）具有特殊地位。Django 把类中定义的第一个 `Manager` 解释为"默认" `Manager`，Django 的多个部分（包括 [`dumpdata`](../../../ref/django-admin/index.md#django-admin-dumpdata)）会专门为该模型使用那个 `Manager`。因此，在选择默认管理器时最好谨慎一些，以免出现重写 `get_queryset()` 后反而无法获取你想使用的对象的情况。
 
-你可以使用 [`Meta.default_manager_name`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.default_manager_name) 指定自定义的默认管理器。
+你可以使用 [`Meta.default_manager_name`](../../../ref/models/options/index.md#django.db.models.Options.default_manager_name) 指定自定义的默认管理器。
 
 如果你在编写必须处理未知模型的代码，例如在实现通用视图的第三方应用中，请使用这个管理器（或 [`_base_manager`](#django.db.models.Model._base_manager)），而不要假定模型有一个 `objects` 管理器。
 
@@ -147,7 +147,7 @@ class Person(models.Model):
 
 默认情况下，Django 在访问关联对象（例如 `choice.question`）时使用的是 `Model._base_manager` 管理器类的实例，而不是关联对象上的 `_default_manager`。这是因为 Django 需要能够获取该关联对象，即使它原本会被默认管理器过滤掉（从而无法访问）。
 
-如果常规的基础管理器类（[`django.db.models.Manager`](#django.db.models.Manager)）不适合你的情况，你可以通过设置 [`Meta.base_manager_name`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.base_manager_name) 告诉 Django 使用哪个类。
+如果常规的基础管理器类（[`django.db.models.Manager`](#django.db.models.Manager)）不适合你的情况，你可以通过设置 [`Meta.base_manager_name`](../../../ref/models/options/index.md#django.db.models.Options.base_manager_name) 告诉 Django 使用哪个类。
 
 在查询关联模型时，或在[访问一对多或多对多关系](../queries/index.md#backwards-related-objects)时，不会使用基础管理器。例如，如果[教程中的](../../../intro/tutorial02/index.md#creating-models) `Question` 模型有一个 `deleted` 字段以及一个过滤掉 `deleted=True` 实例的基础管理器，那么像 `Choice.objects.filter(question__name__startswith='What')` 这样的查询集仍会包含与已删除问题关联的选项。
 
@@ -190,7 +190,7 @@ class Person(models.Model):
 
 ### 用 `QuerySet` 方法创建管理器
 
-上述做法需要在 `QuerySet` 和 `Manager` 上重复定义方法，作为替代，可以用 [`QuerySet.as_manager()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.as_manager) 创建一个携带自定义 `QuerySet` 方法副本的 `Manager` 实例：
+上述做法需要在 `QuerySet` 和 `Manager` 上重复定义方法，作为替代，可以用 [`QuerySet.as_manager()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.as_manager) 创建一个携带自定义 `QuerySet` 方法副本的 `Manager` 实例：
 
 ```python
 class Person(models.Model):
@@ -198,9 +198,9 @@ class Person(models.Model):
     people = PersonQuerySet.as_manager()
 ```
 
-由 [`QuerySet.as_manager()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.as_manager) 创建的 `Manager` 实例与上一个例子中的 `PersonManager` 几乎完全相同。
+由 [`QuerySet.as_manager()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.as_manager) 创建的 `Manager` 实例与上一个例子中的 `PersonManager` 几乎完全相同。
 
-并非每个 `QuerySet` 方法在 `Manager` 层面都有意义；例如，我们有意识地阻止 [`QuerySet.delete()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.delete) 方法被复制到 `Manager` 类上。
+并非每个 `QuerySet` 方法在 `Manager` 层面都有意义；例如，我们有意识地阻止 [`QuerySet.delete()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.delete) 方法被复制到 `Manager` 类上。
 
 方法的复制遵循以下规则：
 
@@ -268,7 +268,7 @@ Django 处理自定义管理器和[模型继承](../models/index.md#model-inheri
 
 1. 基类中的管理器总是被子类继承，遵循 Python 正常的名称解析顺序（子类上的名称覆盖其他所有名称；然后是第一个父类上的名称，依此类推）。
 2. 如果模型和/或其父类没有声明任何管理器，Django 会自动创建 `objects` 管理器。
-3. 类上的默认管理器要么是用 [`Meta.default_manager_name`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.default_manager_name) 选定的那个，要么是模型上声明的第一个管理器，要么是第一个父模型的默认管理器。
+3. 类上的默认管理器要么是用 [`Meta.default_manager_name`](../../../ref/models/options/index.md#django.db.models.Options.default_manager_name) 选定的那个，要么是模型上声明的第一个管理器，要么是第一个父模型的默认管理器。
 
 如果你想通过抽象基类为一组模型安装一批自定义管理器，同时又能自定义默认管理器，这些规则提供了必要的灵活性。例如，假设你有这个基类：
 

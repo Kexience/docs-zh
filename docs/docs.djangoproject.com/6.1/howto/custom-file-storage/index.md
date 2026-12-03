@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/custom-file-storage/
 source_hash: sha256:c9168270ff12f081a21889575f58824f9c417d130ad65284973ead6dafbc9ce1
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -35,11 +35,11 @@ translation_version: 1
 
 默认情况下，以下方法会抛出 `NotImplementedError`，通常必须被覆盖：
 
-- [`Storage.delete()`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.Storage.delete)
-- [`Storage.exists()`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.Storage.exists)
-- [`Storage.listdir()`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.Storage.listdir)
-- [`Storage.size()`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.Storage.size)
-- [`Storage.url()`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.Storage.url)
+- [`Storage.delete()`](../../ref/files/storage/index.md#django.core.files.storage.Storage.delete)
+- [`Storage.exists()`](../../ref/files/storage/index.md#django.core.files.storage.Storage.exists)
+- [`Storage.listdir()`](../../ref/files/storage/index.md#django.core.files.storage.Storage.listdir)
+- [`Storage.size()`](../../ref/files/storage/index.md#django.core.files.storage.Storage.size)
+- [`Storage.url()`](../../ref/files/storage/index.md#django.core.files.storage.Storage.url)
 
 不过请注意，这些方法并非全都必需，可能会被有意省略。事实上，可以让每个方法都不实现，存储仍然能工作。
 
@@ -77,15 +77,15 @@ translation_version: 1
 
 返回一个在存储机制中可用的文件名，可能会参考所提供的文件名。传给该方法的 `name` 参数已经按上文所述的 `get_valid_name()` 方法清理为对存储系统有效的文件名。
 
-如果提供了 `max_length`，文件名长度将不超过它。如果找不到可用的唯一文件名，则抛出 [`SuspiciousFileOperation`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.SuspiciousOperation) 异常。
+如果提供了 `max_length`，文件名长度将不超过它。如果找不到可用的唯一文件名，则抛出 [`SuspiciousFileOperation`](../../ref/exceptions/index.md#django.core.exceptions.SuspiciousOperation) 异常。
 
 如果已存在名为 `name` 的文件，则会调用 `get_alternative_name()` 来获取替代名称。
 
 ## 使用你的自定义存储引擎
 
-在 Django 中使用自定义存储的第一步，是告诉 Django 你将使用的文件存储后端。这通过 [`STORAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STORAGES) 配置完成。该配置把存储别名（一种在整个 Django 中引用特定存储的方式）映射到该特定存储后端的配置字典。内部字典中的配置项在 [`STORAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STORAGES) 文档中有完整说明。
+在 Django 中使用自定义存储的第一步，是告诉 Django 你将使用的文件存储后端。这通过 [`STORAGES`](../../ref/settings/index.md#std-setting-STORAGES) 配置完成。该配置把存储别名（一种在整个 Django 中引用特定存储的方式）映射到该特定存储后端的配置字典。内部字典中的配置项在 [`STORAGES`](../../ref/settings/index.md#std-setting-STORAGES) 文档中有完整说明。
 
-之后即可通过别名从 [`django.core.files.storage.storages`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.storages) 字典访问存储：
+之后即可通过别名从 [`django.core.files.storage.storages`](../../ref/files/storage/index.md#django.core.files.storage.storages) 字典访问存储：
 
 ```python
 from django.core.files.storage import storages

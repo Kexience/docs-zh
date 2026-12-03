@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-editing/
 source_hash: sha256:86db953c9dded2617c5fd647b32a16f5ef5159e764001f36ae72f01e044983d7
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -44,7 +44,7 @@ translation_version: 1
 
 **prefix**
 
-生成的表单的 [`prefix`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.prefix)。
+生成的表单的 [`prefix`](../../forms/api/index.md#django.forms.Form.prefix)。
 
 **get_initial()**
 
@@ -66,7 +66,7 @@ translation_version: 1
 
 **get_prefix()**
 
-确定生成的表单的 [`prefix`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.prefix)。默认返回 [`prefix`](#django.views.generic.edit.FormMixin.prefix)。
+确定生成的表单的 [`prefix`](../../forms/api/index.md#django.forms.Form.prefix)。默认返回 [`prefix`](#django.views.generic.edit.FormMixin.prefix)。
 
 **get_success_url()**
 
@@ -92,7 +92,7 @@ translation_version: 1
 
 由于它是 [`SingleObjectMixin`](../mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin) 的子类，该 mixin 的实例可以访问 [`model`](../mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin.model) 和 [`queryset`](../mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin.queryset) 属性，它们描述了 `ModelForm` 所操作的对象类型。
 
-如果你同时指定 [`fields`](#django.views.generic.edit.ModelFormMixin.fields) 和 [`form_class`](#django.views.generic.edit.FormMixin.form_class) 属性，会引发 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
+如果你同时指定 [`fields`](#django.views.generic.edit.ModelFormMixin.fields) 和 [`form_class`](#django.views.generic.edit.FormMixin.form_class) 属性，会引发 [`ImproperlyConfigured`](../../exceptions/index.md#django.core.exceptions.ImproperlyConfigured) 异常。
 
 **混入**
 
@@ -109,7 +109,7 @@ translation_version: 1
 
 一个字段名称列表。它的解释方式与 [`ModelForm`](../../../topics/forms/modelforms/index.md#django.forms.ModelForm) 的 `Meta.fields` 属性相同。
 
-如果你要自动生成表单类（例如使用 `model`），这是必填属性。省略该属性会导致 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
+如果你要自动生成表单类（例如使用 `model`），这是必填属性。省略该属性会导致 [`ImproperlyConfigured`](../../exceptions/index.md#django.core.exceptions.ImproperlyConfigured) 异常。
 
 **success_url**
 

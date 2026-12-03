@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial03/
 source_hash: sha256:dc6cd78393cc4c0234eac1033e03b9536271fcc396dc9db45cb980f2504d10c0
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 > **在哪里寻求帮助：**
 >
-> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](https://docs.djangoproject.com/en/6.1/faq/help/)一节。
+> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](../../faq/help/index.md)一节。
 
 ## 概览
 
@@ -59,7 +59,7 @@ def vote(request, question_id):
     return HttpResponse("You're voting on question %s." % question_id)
 ```
 
-通过添加下面这些 [`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 调用，把这些新视图接入 `polls.urls` 模块：
+通过添加下面这些 [`path()`](../../ref/urls/index.md#django.urls.path) 调用，把这些新视图接入 `polls.urls` 模块：
 
 **polls/urls.py**
 
@@ -82,7 +82,7 @@ urlpatterns = [
 
 在浏览器里看看“/polls/34/”。它会运行 `detail()` 函数，并显示你在 URL 中提供的那个 ID。再试试“/polls/34/results/”和“/polls/34/vote/”——它们会显示占位的结果页和投票页。
 
-当有人向你的网站请求一个页面时——比如“/polls/34/”，Django 会加载 `mysite.urls` 这个 Python 模块，因为 [`ROOT_URLCONF`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ROOT_URLCONF) 配置指向它。它找到名为 `urlpatterns` 的变量，按顺序遍历其中的模式。在 `'polls/'` 处找到匹配后，它把匹配的文本（`"polls/"`）切掉，把剩下的文本——`"34/"`——送到 ‘polls.urls’ URLconf 继续处理。在那里它匹配 `'<int:question_id>/'`，从而像这样调用 `detail()` 视图：
+当有人向你的网站请求一个页面时——比如“/polls/34/”，Django 会加载 `mysite.urls` 这个 Python 模块，因为 [`ROOT_URLCONF`](../../ref/settings/index.md#std-setting-ROOT_URLCONF) 配置指向它。它找到名为 `urlpatterns` 的变量，按顺序遍历其中的模式。在 `'polls/'` 处找到匹配后，它把匹配的文本（`"polls/"`）切掉，把剩下的文本——`"34/"`——送到 ‘polls.urls’ URLconf 继续处理。在那里它匹配 `'<int:question_id>/'`，从而像这样调用 `detail()` 视图：
 
 ```pycon
 detail(request=<HttpRequest object>, question_id=34)
@@ -92,11 +92,11 @@ detail(request=<HttpRequest object>, question_id=34)
 
 ## 编写真正能干点事的视图
 
-每个视图负责做两件事之一：返回一个包含所请求页面内容的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象，或者抛出一个诸如 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 的异常。剩下的都随你。
+每个视图负责做两件事之一：返回一个包含所请求页面内容的 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse) 对象，或者抛出一个诸如 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 的异常。剩下的都随你。
 
 你的视图可以从数据库读记录，也可以不读。它可以用 Django 的模板系统，也可以用第三方 Python 模板系统，或者都不用。它可以生成 PDF 文件、输出 XML、即时创建 ZIP 文件，做任何你想做的事，用任何你想用的 Python 库。
 
-Django 只想要那个 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)。或者一个异常。
+Django 只想要那个 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse)。或者一个异常。
 
 为了方便，我们使用 Django 自带的数据库 API，这在[教程 2](../tutorial02/index.md)中已经讲过。下面是新版 `index()` 视图的一个尝试，它按发布日期显示系统中最近的 5 个投票问题，用逗号分隔：
 
@@ -119,7 +119,7 @@ def index(request):
 
 首先，在 `polls` 目录下创建一个名为 `templates` 的目录。Django 会在里面查找模板。
 
-项目的 [`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 配置描述了 Django 将如何加载和渲染模板。默认配置文件配置了一个 `DjangoTemplates` 后端，其 [`APP_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-APP_DIRS) 选项被设为 `True`。按约定，`DjangoTemplates` 会在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中的每一个应用里查找名为“templates”的子目录。
+项目的 [`TEMPLATES`](../../ref/settings/index.md#std-setting-TEMPLATES) 配置描述了 Django 将如何加载和渲染模板。默认配置文件配置了一个 `DjangoTemplates` 后端，其 [`APP_DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-APP_DIRS) 选项被设为 `True`。按约定，`DjangoTemplates` 会在 [`INSTALLED_APPS`](../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中的每一个应用里查找名为“templates”的子目录。
 
 在你刚创建的 `templates` 目录里，再创建一个名为 `polls` 的目录，并在其中创建一个名为 `index.html` 的文件。也就是说，你的模板应该位于 `polls/templates/polls/index.html`。由于上面描述的 `app_directories` 模板加载器的工作方式，你可以在 Django 中用 `polls/index.html` 引用这个模板。
 
@@ -170,7 +170,7 @@ def index(request):
 
 ### 一个捷径：[`render()`](../../topics/http/shortcuts/index.md#django.shortcuts.render)
 
-“加载模板、填充 context 并返回一个包含渲染结果的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象”是一种非常常见的惯用法。Django 为此提供了一个捷径。下面是重写后的完整 `index()` 视图：
+“加载模板、填充 context 并返回一个包含渲染结果的 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse) 对象”是一种非常常见的惯用法。Django 为此提供了一个捷径。下面是重写后的完整 `index()` 视图：
 
 **polls/views.py**
 
@@ -185,9 +185,9 @@ def index(request):
     return render(request, "polls/index.html", context)
 ```
 
-注意，一旦我们在所有这些视图里都这么做了，就不再需要导入 [`loader`](../../topics/templates/index.md#module-django.template.loader) 和 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)（如果你还保留着 `detail`、`results` 和 `vote` 的占位方法，那就还需要 `HttpResponse`）。
+注意，一旦我们在所有这些视图里都这么做了，就不再需要导入 [`loader`](../../topics/templates/index.md#module-django.template.loader) 和 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse)（如果你还保留着 `detail`、`results` 和 `vote` 的占位方法，那就还需要 `HttpResponse`）。
 
-[`render()`](../../topics/http/shortcuts/index.md#django.shortcuts.render) 函数把 request 对象作为第一个参数，把模板名作为第二个参数，把一个字典作为可选的第三个参数。它返回用给定 context 渲染给定模板得到的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象。
+[`render()`](../../topics/http/shortcuts/index.md#django.shortcuts.render) 函数把 request 对象作为第一个参数，把模板名作为第二个参数，把一个字典作为可选的第三个参数。它返回用给定 context 渲染给定模板得到的 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse) 对象。
 
 ## 抛出 404 错误
 
@@ -224,7 +224,7 @@ def detail(request, question_id):
 
 ### 一个捷径：[`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404)
 
-“使用 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get)，并在对象不存在时抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404)”是一种非常常见的惯用法。Django 为此提供了一个捷径。下面是重写后的 `detail()` 视图：
+“使用 [`get()`](../../ref/models/querysets/index.md#django.db.models.query.QuerySet.get)，并在对象不存在时抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404)”是一种非常常见的惯用法。Django 为此提供了一个捷径。下面是重写后的 `detail()` 视图：
 
 **polls/views.py**
 
@@ -239,15 +239,15 @@ def detail(request, question_id):
     return render(request, "polls/detail.html", {"question": question})
 ```
 
-[`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404) 函数把 Django 模型作为第一个参数，后面跟着任意数量的关键字参数，这些参数会传给模型管理器的 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get) 函数。如果对象不存在，它就抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404)。
+[`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404) 函数把 Django 模型作为第一个参数，后面跟着任意数量的关键字参数，这些参数会传给模型管理器的 [`get()`](../../ref/models/querysets/index.md#django.db.models.query.QuerySet.get) 函数。如果对象不存在，它就抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404)。
 
 > **设计哲学**
 >
-> 为什么我们要用 [`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404) 这个辅助函数，而不是在更高层自动捕获 [`ObjectDoesNotExist`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ObjectDoesNotExist) 异常，或者让模型 API 抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 而不是 [`ObjectDoesNotExist`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ObjectDoesNotExist)？
+> 为什么我们要用 [`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404) 这个辅助函数，而不是在更高层自动捕获 [`ObjectDoesNotExist`](../../ref/exceptions/index.md#django.core.exceptions.ObjectDoesNotExist) 异常，或者让模型 API 抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 而不是 [`ObjectDoesNotExist`](../../ref/exceptions/index.md#django.core.exceptions.ObjectDoesNotExist)？
 >
 > 因为那样会把模型层耦合到视图层。Django 最重要的设计目标之一就是保持松散耦合。一些受控的耦合被引入到了 [`django.shortcuts`](../../topics/http/shortcuts/index.md#module-django.shortcuts) 模块中。
 
-还有一个 [`get_list_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_list_or_404) 函数，它的工作方式与 [`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404) 一样——只是用 [`filter()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.filter) 而不是 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get)。如果列表为空，它就抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404)。
+还有一个 [`get_list_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_list_or_404) 函数，它的工作方式与 [`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404) 一样——只是用 [`filter()`](../../ref/models/querysets/index.md#django.db.models.query.QuerySet.filter) 而不是 [`get()`](../../ref/models/querysets/index.md#django.db.models.query.QuerySet.get)。如果列表为空，它就抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404)。
 
 ## 使用模板系统
 
@@ -266,7 +266,7 @@ def detail(request, question_id):
 
 模板系统使用点查找语法来访问变量属性。在 `{{ question.question_text }}` 这个例子里，Django 先对对象 `question` 做字典查找。如果失败，就尝试属性查找——在本例中，属性查找成功。如果属性查找也失败了，它还会尝试列表索引查找。
 
-方法调用发生在 [`{% for %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-for) 循环里：`question.choice_set.all` 被解释为 Python 代码 `question.choice_set.all()`，它返回一个 `Choice` 对象的可迭代对象，正好可以在 [`{% for %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-for) 标签中使用。
+方法调用发生在 [`{% for %}`](../../ref/templates/builtins/index.md#std-templatetag-for) 循环里：`question.choice_set.all` 被解释为 Python 代码 `question.choice_set.all()`，它返回一个 `Choice` 对象的可迭代对象，正好可以在 [`{% for %}`](../../ref/templates/builtins/index.md#std-templatetag-for) 标签中使用。
 
 关于模板的更多内容，请参阅[模板指南](../../topics/templates/index.md)。
 
@@ -278,7 +278,7 @@ def detail(request, question_id):
 <li><a href="/polls/{{ question.id }}/">{{ question.question_text }}</a></li>
 ```
 
-这种硬编码、紧耦合的做法的问题在于：在有大量模板的项目里，修改 URL 会变得很棘手。不过，由于你在 `polls.urls` 模块的 [`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 函数里定义了 `name` 参数，你可以用 `{% url %}` 模板标签来摆脱对 URL 配置中具体路径的依赖：
+这种硬编码、紧耦合的做法的问题在于：在有大量模板的项目里，修改 URL 会变得很棘手。不过，由于你在 `polls.urls` 模块的 [`path()`](../../ref/urls/index.md#django.urls.path) 函数里定义了 `name` 参数，你可以用 `{% url %}` 模板标签来摆脱对 URL 配置中具体路径的依赖：
 
 ```html+django
 <li><a href="{% url 'detail' question.id %}">{{ question.question_text }}</a></li>

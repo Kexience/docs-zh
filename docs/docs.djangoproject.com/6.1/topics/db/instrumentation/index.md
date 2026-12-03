@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/instrumentation/
 source_hash: sha256:9fdeed0723a7ea859e428c969860460d23009f8310d4c194910cbc5cbcef64d5
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

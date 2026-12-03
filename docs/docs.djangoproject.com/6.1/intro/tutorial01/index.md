@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial01/
 source_hash: sha256:7ccb96badcf794f489c569f0710356d36009c94b83466f8ad62dc2f23d0b193a
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -32,15 +32,15 @@ $ python -m django --version
 
 如果 Django 已安装，你应该会看到所装版本号。如果没有安装，你会得到一条错误信息：“No module named django”。
 
-本教程针对 Django 6.1 编写，它支持 Python 3.12 及更高版本。如果你的 Django 版本与此不符，可以通过本页右下角的版本切换器查看与你的 Django 版本对应的教程，或者把 Django 升级到最新版本。如果你使用的是较旧的 Python 版本，请查看[我该给 Django 配哪个 Python 版本？](https://docs.djangoproject.com/en/6.1/faq/install/#faq-python-version-support)，找出兼容的 Django 版本。
+本教程针对 Django 6.1 编写，它支持 Python 3.12 及更高版本。如果你的 Django 版本与此不符，可以通过本页右下角的版本切换器查看与你的 Django 版本对应的教程，或者把 Django 升级到最新版本。如果你使用的是较旧的 Python 版本，请查看[我该给 Django 配哪个 Python 版本？](../../faq/install/index.md#faq-python-version-support)，找出兼容的 Django 版本。
 
 > **在哪里寻求帮助：**
 >
-> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](https://docs.djangoproject.com/en/6.1/faq/help/)一节。
+> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](../../faq/help/index.md)一节。
 
 ## 创建项目
 
-如果你是第一次使用 Django，那么需要先做一些初始设置。具体来说，你需要自动生成一些代码，来建立一个 Django [项目](https://docs.djangoproject.com/en/6.1/glossary/#term-project)——它是某个 Django 实例的一组配置，包括数据库配置、Django 专属选项以及应用专属设置。
+如果你是第一次使用 Django，那么需要先做一些初始设置。具体来说，你需要自动生成一些代码，来建立一个 Django [项目](../../glossary/index.md#term-project)——它是某个 Django 实例的一组配置，包括数据库配置、Django 专属选项以及应用专属设置。
 
 在命令行中，`cd` 到你想存放代码的目录，然后运行下面的命令来初始化一个新的 Django 项目：
 
@@ -56,13 +56,13 @@ $ django-admin startproject mysite djangotutorial
 ...\> django-admin startproject mysite djangotutorial
 ```
 
-这会创建一个 `djangotutorial` 目录，里面是一个名为 `mysite` 的项目。目录名对 Django 来说无所谓，你可以随意改名。如果命令没跑通，请参阅[运行 django-admin 时的问题](https://docs.djangoproject.com/en/6.1/faq/troubleshooting/#troubleshooting-django-admin)。
+这会创建一个 `djangotutorial` 目录，里面是一个名为 `mysite` 的项目。目录名对 Django 来说无所谓，你可以随意改名。如果命令没跑通，请参阅[运行 django-admin 时的问题](../../faq/troubleshooting/index.md#troubleshooting-django-admin)。
 
 > **注意**
 >
 > 要避免用 Python 或 Django 内置组件的名字来命名项目。特别是不要使用 `django`（会与 Django 自身冲突）或 `test`（会与 Python 的内置包冲突）这样的名字。
 
-看看 [`startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 创建了什么：
+看看 [`startproject`](../../ref/django-admin/index.md#django-admin-startproject) 创建了什么：
 
 ```text
 djangotutorial/
@@ -77,7 +77,7 @@ djangotutorial/
 
 这些文件是：
 
-- `manage.py`：一个命令行工具，让你以各种方式与这个 Django 项目交互。关于 `manage.py` 的全部细节可以阅读 [django-admin 与 manage.py](https://docs.djangoproject.com/en/6.1/ref/django-admin/)。
+- `manage.py`：一个命令行工具，让你以各种方式与这个 Django 项目交互。关于 `manage.py` 的全部细节可以阅读 [django-admin 与 manage.py](../../ref/django-admin/index.md)。
 - `mysite/`：一个目录，它是你项目实际的 Python 包。它的名字就是你要导入其中内容时使用的 Python 包名（例如 `mysite.urls`）。
 - `mysite/__init__.py`：一个空文件，告诉 Python 这个目录应当被视为 Python 包。如果你是 Python 新手，可以读读官方 Python 文档中[关于包的更多内容](https://docs.python.org/3/tutorial/modules.html#tut-packages)。
 - `mysite/settings.py`：这个 Django 项目的设置/配置。[Django 配置](../../topics/settings/index.md)会详细告诉你配置是如何工作的。
@@ -130,9 +130,9 @@ For more information on production servers see: https://docs.djangoproject.com/e
 
 现在值得强调一句：**不要**把这个服务器用在任何类似生产环境的地方。它只打算供开发时使用。（我们做的是 Web 框架，不是 Web 服务器。）
 
-（要在其他端口上提供服务，请参阅 [`runserver`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-runserver) 参考。）
+（要在其他端口上提供服务，请参阅 [`runserver`](../../ref/django-admin/index.md#django-admin-runserver) 参考。）
 
-> **[`runserver`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-runserver) 的自动重载**
+> **[`runserver`](../../ref/django-admin/index.md#django-admin-runserver) 的自动重载**
 >
 > 开发服务器会按需为每个请求自动重载 Python 代码。代码改动后无需重启服务器即可生效。不过，像添加文件这类操作不会触发重启，这时你就得手动重启服务器。
 
@@ -222,7 +222,7 @@ polls/
     views.py
 ```
 
-下一步是在 `mysite` 项目中配置根 URLconf，把 `polls.urls` 中定义的 URLconf 包含进来。为此，在 `mysite/urls.py` 中导入 `django.urls.include`，并在 `urlpatterns` 列表中插入一个 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include)，于是就得到：
+下一步是在 `mysite` 项目中配置根 URLconf，把 `polls.urls` 中定义的 URLconf 包含进来。为此，在 `mysite/urls.py` 中导入 `django.urls.include`，并在 `urlpatterns` 列表中插入一个 [`include()`](../../ref/urls/index.md#django.urls.include)，于是就得到：
 
 **mysite/urls.py**
 
@@ -236,11 +236,11 @@ urlpatterns = [
 ]
 ```
 
-[`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 函数至少需要两个参数：`route` 和 `view`。[`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include) 函数允许引用其他 URLconf。每当 Django 遇到 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include)，它就会把 URL 中此前已匹配的那部分切掉，并把剩下的字符串交给被包含的 URLconf 继续处理。
+[`path()`](../../ref/urls/index.md#django.urls.path) 函数至少需要两个参数：`route` 和 `view`。[`include()`](../../ref/urls/index.md#django.urls.include) 函数允许引用其他 URLconf。每当 Django 遇到 [`include()`](../../ref/urls/index.md#django.urls.include)，它就会把 URL 中此前已匹配的那部分切掉，并把剩下的字符串交给被包含的 URLconf 继续处理。
 
-[`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include) 背后的想法，是让 URL 可以即插即用。因为投票应用的 URL 在它自己的 URLconf（`polls/urls.py`）里，所以它既可以放在“/polls/”下，也可以放在“/fun_polls/”下、“/content/polls/”下，或者任何其他路径根下，应用都能正常工作。
+[`include()`](../../ref/urls/index.md#django.urls.include) 背后的想法，是让 URL 可以即插即用。因为投票应用的 URL 在它自己的 URLconf（`polls/urls.py`）里，所以它既可以放在“/polls/”下，也可以放在“/fun_polls/”下、“/content/polls/”下，或者任何其他路径根下，应用都能正常工作。
 
-> **什么时候该用 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include)**
+> **什么时候该用 [`include()`](../../ref/urls/index.md#django.urls.include)**
 >
 > 包含其他 URL 模式时，始终应该使用 `include()`。唯一的例外是 `admin.site.urls`，那是 Django 为默认管理站点提供的现成 URLconf。
 

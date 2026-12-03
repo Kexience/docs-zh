@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/testing/overview/
 source_hash: sha256:888b06bd66ec19caf024ce4d7c8147c4fffcdaff0fc3607d2e0d7c422c31b0e8
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -43,7 +43,7 @@ class AnimalTestCase(TestCase):
 
 > **测试应该放在哪里？**
 >
-> 默认的 [`startapp`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startapp) 模板会在新应用中创建一个 `tests.py` 文件。如果你只有少量测试，这或许没问题；但随着测试套件不断增长，你很可能希望把它重构成一个 tests 包，从而可以把测试拆到不同的子模块中，例如 `test_models.py`、`test_views.py`、`test_forms.py` 等等。你可以随意选择自己喜欢的组织方式。
+> 默认的 [`startapp`](../../../ref/django-admin/index.md#django-admin-startapp) 模板会在新应用中创建一个 `tests.py` 文件。如果你只有少量测试，这或许没问题；但随着测试套件不断增长，你很可能希望把它重构成一个 tests 包，从而可以把测试拆到不同的子模块中，例如 `test_models.py`、`test_views.py`、`test_forms.py` 等等。你可以随意选择自己喜欢的组织方式。
 >
 > 另见[使用 Django 测试运行器测试可复用的应用](../advanced/index.md#testing-reusable-applications)。
 
@@ -55,7 +55,7 @@ class AnimalTestCase(TestCase):
 
 ## 运行测试
 
-写好测试之后，使用项目 `manage.py` 工具中的 [`test`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-test) 命令来运行它们：
+写好测试之后，使用项目 `manage.py` 工具中的 [`test`](../../../ref/django-admin/index.md#django-admin-test) 命令来运行它们：
 
 ```bash
 $ ./manage.py test
@@ -91,7 +91,7 @@ $ ./manage.py test animals/
 $ ./manage.py test --pattern="tests_*.py"
 ```
 
-如果在测试运行期间按下 `Ctrl-C`，测试运行器会等待当前正在运行的测试结束，然后正常退出。在正常退出过程中，测试运行器会输出任何测试失败的详细信息、报告运行了多少个测试以及遇到了多少错误和失败，并照常销毁所有测试数据库。因此，如果你忘了传 [`--failfast`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-test-failfast) 选项，发现有些测试意外失败，又想在不等待完整测试跑完的情况下获取失败详情，那么按 `Ctrl-C` 会非常有用。
+如果在测试运行期间按下 `Ctrl-C`，测试运行器会等待当前正在运行的测试结束，然后正常退出。在正常退出过程中，测试运行器会输出任何测试失败的详细信息、报告运行了多少个测试以及遇到了多少错误和失败，并照常销毁所有测试数据库。因此，如果你忘了传 [`--failfast`](../../../ref/django-admin/index.md#cmdoption-test-failfast) 选项，发现有些测试意外失败，又想在不等待完整测试跑完的情况下获取失败详情，那么按 `Ctrl-C` 会非常有用。
 
 如果你不想等待当前正在运行的测试结束，可以再按一次 `Ctrl-C`，测试运行会立即停止，但不是正常退出。中断之前已运行的测试的详情不会被报告，此次运行创建的测试数据库也不会被销毁。
 
@@ -105,18 +105,18 @@ $ ./manage.py test --pattern="tests_*.py"
 
 无论测试通过还是失败，所有测试执行完毕后测试数据库都会被销毁。
 
-你可以使用 [`test --keepdb`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-test-keepdb) 选项阻止测试数据库被销毁。这样会在多次运行之间保留测试数据库；如果数据库不存在，会先创建它。同时也会应用所有迁移，以使其保持最新。
+你可以使用 [`test --keepdb`](../../../ref/django-admin/index.md#cmdoption-test-keepdb) 选项阻止测试数据库被销毁。这样会在多次运行之间保留测试数据库；如果数据库不存在，会先创建它。同时也会应用所有迁移，以使其保持最新。
 
 如上一节所述，如果测试运行被强制中断，测试数据库可能不会被销毁。在下次运行时，系统会询问你是想复用还是销毁该数据库。使用 [`test
---noinput`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-test-noinput) 选项可以抑制该提示并自动销毁数据库。例如，在持续集成服务器上运行测试、而测试可能因超时被中断时，这会很有用。
+--noinput`](../../../ref/django-admin/index.md#cmdoption-test-noinput) 选项可以抑制该提示并自动销毁数据库。例如，在持续集成服务器上运行测试、而测试可能因超时被中断时，这会很有用。
 
-默认的测试数据库名称是在 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 中每个 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-NAME) 的值前面加上 `test_` 得到的。使用 SQLite 时，测试默认会使用内存数据库（也就是说，数据库完全在内存中创建，完全绕过文件系统！）。[`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 中的 [`TEST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-TEST) 字典提供了许多配置测试数据库的设置。例如，如果你想使用不同的数据库名，可以在 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 中给定数据库的 [`TEST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-TEST) 字典里指定 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_NAME)。
+默认的测试数据库名称是在 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 中每个 [`NAME`](../../../ref/settings/index.md#std-setting-NAME) 的值前面加上 `test_` 得到的。使用 SQLite 时，测试默认会使用内存数据库（也就是说，数据库完全在内存中创建，完全绕过文件系统！）。[`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 中的 [`TEST`](../../../ref/settings/index.md#std-setting-DATABASE-TEST) 字典提供了许多配置测试数据库的设置。例如，如果你想使用不同的数据库名，可以在 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 中给定数据库的 [`TEST`](../../../ref/settings/index.md#std-setting-DATABASE-TEST) 字典里指定 [`NAME`](../../../ref/settings/index.md#std-setting-TEST_NAME)。
 
-在 PostgreSQL 上，[`USER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USER) 还需要对内置的 `postgres` 数据库具有读访问权限。
+在 PostgreSQL 上，[`USER`](../../../ref/settings/index.md#std-setting-USER) 还需要对内置的 `postgres` 数据库具有读访问权限。
 
-除了使用独立的数据库之外，测试运行器在其他方面都会使用你配置文件中相同的数据库设置：[`ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-ENGINE)、[`USER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USER)、[`HOST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-HOST) 等。测试数据库由 [`USER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USER) 指定的用户创建，因此你需要确保该用户账户在系统上拥有创建新数据库的足够权限。
+除了使用独立的数据库之外，测试运行器在其他方面都会使用你配置文件中相同的数据库设置：[`ENGINE`](../../../ref/settings/index.md#std-setting-DATABASE-ENGINE)、[`USER`](../../../ref/settings/index.md#std-setting-USER)、[`HOST`](../../../ref/settings/index.md#std-setting-HOST) 等。测试数据库由 [`USER`](../../../ref/settings/index.md#std-setting-USER) 指定的用户创建，因此你需要确保该用户账户在系统上拥有创建新数据库的足够权限。
 
-如果要对测试数据库的字符编码进行细粒度控制，请使用 [`CHARSET`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_CHARSET) TEST 选项。如果你使用 MySQL，还可以使用 [`COLLATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_COLLATION) 选项来控制测试数据库使用的特定排序规则。这些设置及其他高级设置的细节请参见[设置文档](https://docs.djangoproject.com/en/6.1/ref/settings/)。
+如果要对测试数据库的字符编码进行细粒度控制，请使用 [`CHARSET`](../../../ref/settings/index.md#std-setting-TEST_CHARSET) TEST 选项。如果你使用 MySQL，还可以使用 [`COLLATION`](../../../ref/settings/index.md#std-setting-TEST_COLLATION) 选项来控制测试数据库使用的特定排序规则。这些设置及其他高级设置的细节请参见[设置文档](../../../ref/settings/index.md)。
 
 如果在 SQLite 上使用 SQLite 内存数据库，[共享缓存](https://www.sqlite.org/sharedcache.html)会被启用，因此你可以编写在线程之间共享数据库的测试。
 
@@ -146,23 +146,23 @@ $ ./manage.py test --pattern="tests_*.py"
 >
 > 加载测试时检测到的失败会排在上述所有内容之前，以便更快地获得反馈。这包括无法找到的测试模块，或因语法错误而无法加载的测试模块等。
 
-你可以使用 [`test --shuffle`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-test-shuffle) 和 [`--reverse`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-test-reverse) 选项来在组内随机化和/或反转执行顺序。这有助于确保你的测试彼此独立。
+你可以使用 [`test --shuffle`](../../../ref/django-admin/index.md#cmdoption-test-shuffle) 和 [`--reverse`](../../../ref/django-admin/index.md#cmdoption-test-reverse) 选项来在组内随机化和/或反转执行顺序。这有助于确保你的测试彼此独立。
 
 ### 回滚模拟
 
-迁移中加载的任何初始数据只在 `TestCase` 测试中可用，在 `TransactionTestCase` 测试中不可用，而且只在支持事务的后端上可用（最重要的例外是 MyISAM）。对于依赖 `TransactionTestCase` 的测试，例如 [`LiveServerTestCase`](../tools/index.md#django.test.LiveServerTestCase) 和 [`StaticLiveServerTestCase`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#django.contrib.staticfiles.testing.StaticLiveServerTestCase)，情况也是如此。
+迁移中加载的任何初始数据只在 `TestCase` 测试中可用，在 `TransactionTestCase` 测试中不可用，而且只在支持事务的后端上可用（最重要的例外是 MyISAM）。对于依赖 `TransactionTestCase` 的测试，例如 [`LiveServerTestCase`](../tools/index.md#django.test.LiveServerTestCase) 和 [`StaticLiveServerTestCase`](../../../ref/contrib/staticfiles/index.md#django.contrib.staticfiles.testing.StaticLiveServerTestCase)，情况也是如此。
 
 Django 可以按测试用例为你重新加载这些数据，方法是在 `TestCase` 或 `TransactionTestCase` 的类体中把 `serialized_rollback` 选项设为 `True`，但要注意这会使该测试套件变慢约 3 倍。
 
 第三方应用或针对 MyISAM 开发的代码需要设置此项；不过一般来说，你应该针对事务性数据库开发自己的项目，并在大多数测试中使用 `TestCase`，从而不需要这个设置。
 
-初始序列化通常非常快，但如果你希望把某些应用排除在此过程之外（并略微加快测试运行速度），可以把这些应用加入 [`TEST_NON_SERIALIZED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_NON_SERIALIZED_APPS)。
+初始序列化通常非常快，但如果你希望把某些应用排除在此过程之外（并略微加快测试运行速度），可以把这些应用加入 [`TEST_NON_SERIALIZED_APPS`](../../../ref/settings/index.md#std-setting-TEST_NON_SERIALIZED_APPS)。
 
-为了防止序列化数据被加载两次，设置 `serialized_rollback=True` 会在清空测试数据库时禁用 [`post_migrate`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.post_migrate) 信号。
+为了防止序列化数据被加载两次，设置 `serialized_rollback=True` 会在清空测试数据库时禁用 [`post_migrate`](../../../ref/signals/index.md#django.db.models.signals.post_migrate) 信号。
 
 ### 其他测试条件
 
-无论配置文件中的 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 设置取什么值，所有 Django 测试都在 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG)=False 下运行。这是为了确保你代码观察到的输出与在生产环境中看到的一致。
+无论配置文件中的 [`DEBUG`](../../../ref/settings/index.md#std-setting-DEBUG) 设置取什么值，所有 Django 测试都在 [`DEBUG`](../../../ref/settings/index.md#std-setting-DEBUG)=False 下运行。这是为了确保你代码观察到的输出与在生产环境中看到的一致。
 
 缓存不会在每个测试之后被清除，而且由于与数据库不同，不会使用单独的“测试缓存”，如果你在生产环境中运行测试，`manage.py test fooapp` 可能会把测试数据插入到线上系统的缓存中。这一行为[将来可能会改变](https://code.djangoproject.com/ticket/11505)。
 
@@ -212,11 +212,11 @@ FAILED (failures=1)
 
 #### 并行运行测试
 
-只要你的测试被正确隔离，就可以在多核硬件上并行运行它们以提速。参见 [`test --parallel`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-test-parallel)。
+只要你的测试被正确隔离，就可以在多核硬件上并行运行它们以提速。参见 [`test --parallel`](../../../ref/django-admin/index.md#cmdoption-test-parallel)。
 
 #### 密码哈希
 
-默认的 password 哈希器出于设计考虑相当慢。如果你在测试中要对许多用户进行认证，可能需要使用自定义的配置文件，并把 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS) 设置为更快的哈希算法：
+默认的 password 哈希器出于设计考虑相当慢。如果你在测试中要对许多用户进行认证，可能需要使用自定义的配置文件，并把 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS) 设置为更快的哈希算法：
 
 ```python
 PASSWORD_HASHERS = [
@@ -224,15 +224,15 @@ PASSWORD_HASHERS = [
 ]
 ```
 
-别忘了，如果 fixtures 中使用了任何哈希算法，也要把它们加入 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS)。
+别忘了，如果 fixtures 中使用了任何哈希算法，也要把它们加入 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS)。
 
 #### 保留测试数据库
 
-[`test --keepdb`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-test-keepdb) 选项会在多次测试运行之间保留测试数据库。它跳过创建和销毁操作，可以大幅缩短运行测试的时间。
+[`test --keepdb`](../../../ref/django-admin/index.md#cmdoption-test-keepdb) 选项会在多次测试运行之间保留测试数据库。它跳过创建和销毁操作，可以大幅缩短运行测试的时间。
 
 #### 避免媒体文件的磁盘访问
 
-[`InMemoryStorage`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.InMemoryStorage) 是避免媒体文件磁盘访问的一种便捷方式。所有数据都保存在内存中，测试运行后即被丢弃。
+[`InMemoryStorage`](../../../ref/files/storage/index.md#django.core.files.storage.InMemoryStorage) 是避免媒体文件磁盘访问的一种便捷方式。所有数据都保存在内存中，测试运行后即被丢弃。
 
 #### 使用 `setUpTestData` 创建测试数据
 

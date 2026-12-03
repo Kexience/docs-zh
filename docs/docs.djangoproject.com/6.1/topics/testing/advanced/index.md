@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/testing/advanced/
 source_hash: sha256:d73e1e3d0da0400f2bac687bb605e6b08dc55fa4f2b0015789e5ef48e9f3a14e
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -105,9 +105,9 @@ class HomePageTest(TestCase):
 
 ## 测试与多个主机名
 
-运行测试时会校验 [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ALLOWED_HOSTS) 配置。这使得测试客户端能够区分内部和外部 URL。
+运行测试时会校验 [`ALLOWED_HOSTS`](../../../ref/settings/index.md#std-setting-ALLOWED_HOSTS) 配置。这使得测试客户端能够区分内部和外部 URL。
 
-如果项目支持多租户，或以其他方式根据请求的主机改变业务逻辑，并在测试中使用自定义主机名，那么必须把这些主机加入 [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ALLOWED_HOSTS)。
+如果项目支持多租户，或以其他方式根据请求的主机改变业务逻辑，并在测试中使用自定义主机名，那么必须把这些主机加入 [`ALLOWED_HOSTS`](../../../ref/settings/index.md#std-setting-ALLOWED_HOSTS)。
 
 第一种做法是把这些主机添加到配置文件中。例如，docs.djangoproject.com 的测试套件包含以下内容：
 
@@ -129,7 +129,7 @@ class SearchFormTestCase(TestCase):
 ALLOWED_HOSTS = ["www.djangoproject.dev", "docs.djangoproject.dev", ...]
 ```
 
-另一种做法是使用 [`override_settings()`](../tools/index.md#django.test.override_settings) 或 [`modify_settings`](../tools/index.md#django.test.SimpleTestCase.modify_settings) 把所需主机加入 [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ALLOWED_HOSTS)。对于无法自带配置文件的独立应用，或者域名列表并非静态的项目（例如多租户的子域名），这种做法可能更可取。例如，你可以为域 `http://otherserver/` 编写如下测试：
+另一种做法是使用 [`override_settings()`](../tools/index.md#django.test.override_settings) 或 [`modify_settings`](../tools/index.md#django.test.SimpleTestCase.modify_settings) 把所需主机加入 [`ALLOWED_HOSTS`](../../../ref/settings/index.md#std-setting-ALLOWED_HOSTS)。对于无法自带配置文件的独立应用，或者域名列表并非静态的项目（例如多租户的子域名），这种做法可能更可取。例如，你可以为域 `http://otherserver/` 编写如下测试：
 
 ```python
 from django.test import TestCase, override_settings
@@ -140,7 +140,7 @@ class MultiDomainTestCase(TestCase):
         response = self.client.get("http://otherserver/foo/bar/")
 ```
 
-在运行测试时禁用 [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ALLOWED_HOSTS) 检查（`ALLOWED_HOSTS = ['*']`）会使得当你跟随重定向到外部 URL 时，测试客户端无法给出有用的错误信息。
+在运行测试时禁用 [`ALLOWED_HOSTS`](../../../ref/settings/index.md#std-setting-ALLOWED_HOSTS) 检查（`ALLOWED_HOSTS = ['*']`）会使得当你跟随重定向到外部 URL 时，测试客户端无法给出有用的错误信息。
 
 ## 测试与多个数据库
 
@@ -172,7 +172,7 @@ DATABASES = {
 
 在这个配置中，我们有两个数据库服务器：由数据库别名 `default` 描述的 `dbprimary`，以及由别名 `replica` 描述的 `dbreplica`。如你所料，数据库管理员已把 `dbreplica` 配置为 `dbprimary` 的只读副本，因此在正常活动中，任何对 `default` 的写入都会出现在 `replica` 上。
 
-如果 Django 创建两个独立的测试数据库，这就会破坏任何期望复制发生的测试。然而，`replica` 数据库已被配置为测试镜像（使用 [`MIRROR`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_MIRROR) 测试配置），表明在测试环境下 `replica` 应被视为 `default` 的镜像。
+如果 Django 创建两个独立的测试数据库，这就会破坏任何期望复制发生的测试。然而，`replica` 数据库已被配置为测试镜像（使用 [`MIRROR`](../../../ref/settings/index.md#std-setting-TEST_MIRROR) 测试配置），表明在测试环境下 `replica` 应被视为 `default` 的镜像。
 
 配置测试环境时，*不会*创建 `replica` 的测试版本。取而代之，到 `replica` 的连接会被重定向到指向 `default`。因此，对 `default` 的写入会出现在 `replica` 上 —— 但这并不表示两者之间发生了数据复制，因为它们实际上是同一个数据库。由于这依赖于事务，测试必须使用 [`TransactionTestCase`](../tools/index.md#django.test.TransactionTestCase) 而不是 [`TestCase`](../tools/index.md#django.test.TestCase)。
 
@@ -180,7 +180,7 @@ DATABASES = {
 
 默认情况下，Django 假定所有数据库都依赖于 `default` 数据库，因此总是先创建 `default` 数据库。然而，对于测试配置中的其他数据库，其创建顺序没有任何保证。
 
-如果你的数据库配置要求特定的创建顺序，可以使用 [`DEPENDENCIES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_DEPENDENCIES) 测试配置来指定存在的依赖关系。考虑下面这个（简化的）示例数据库配置：
+如果你的数据库配置要求特定的创建顺序，可以使用 [`DEPENDENCIES`](../../../ref/settings/index.md#std-setting-TEST_DEPENDENCIES) 测试配置来指定存在的依赖关系。考虑下面这个（简化的）示例数据库配置：
 
 ```python
 DATABASES = {
@@ -219,7 +219,7 @@ DATABASES = {
 
 在这个配置下，`diamonds` 数据库会最先被创建，因为它是唯一没有依赖的数据库别名。接下来会创建 `default` 和 `clubs` 别名（不过这一对的创建顺序没有保证），然后是 `hearts`，最后是 `spades`。
 
-如果 [`DEPENDENCIES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_DEPENDENCIES) 定义中存在任何循环依赖，会引发 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
+如果 [`DEPENDENCIES`](../../../ref/settings/index.md#std-setting-TEST_DEPENDENCIES) 定义中存在任何循环依赖，会引发 [`ImproperlyConfigured`](../../../ref/exceptions/index.md#django.core.exceptions.ImproperlyConfigured) 异常。
 
 ## `TransactionTestCase` 的高级特性
 
@@ -231,16 +231,16 @@ DATABASES = {
 >
 > 它被用来优化 Django 自有的测试套件，该套件包含数百个模型，但不同应用中的模型之间没有关系。
 
-默认情况下，`available_apps` 被设为 `None`。在每个测试之后，Django 会调用 [`flush`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-flush) 来重置数据库状态。这会清空所有表，并发出 [`post_migrate`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.post_migrate) 信号，该信号会为每个模型重新创建一个内容类型和四个权限。这个操作的开销与模型数量成正比地增长。
+默认情况下，`available_apps` 被设为 `None`。在每个测试之后，Django 会调用 [`flush`](../../../ref/django-admin/index.md#django-admin-flush) 来重置数据库状态。这会清空所有表，并发出 [`post_migrate`](../../../ref/signals/index.md#django.db.models.signals.post_migrate) 信号，该信号会为每个模型重新创建一个内容类型和四个权限。这个操作的开销与模型数量成正比地增长。
 
 把 `available_apps` 设为一个应用列表，会指示 Django 表现得好像只有这些应用中的模型可用。`TransactionTestCase` 的行为变化如下：
 
-- 在每个测试之前触发 [`post_migrate`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.post_migrate)，为可用应用中的每个模型创建内容类型和权限，以防它们缺失。
-- 在每个测试之后，Django 只清空可用应用中模型对应的表。然而在数据库层面，截断可能会级联到不可用应用中的相关模型。此外 [`post_migrate`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.post_migrate) 不会被触发；它将在下一个 `TransactionTestCase` 中、选定正确的应用集合之后被触发。
+- 在每个测试之前触发 [`post_migrate`](../../../ref/signals/index.md#django.db.models.signals.post_migrate)，为可用应用中的每个模型创建内容类型和权限，以防它们缺失。
+- 在每个测试之后，Django 只清空可用应用中模型对应的表。然而在数据库层面，截断可能会级联到不可用应用中的相关模型。此外 [`post_migrate`](../../../ref/signals/index.md#django.db.models.signals.post_migrate) 不会被触发；它将在下一个 `TransactionTestCase` 中、选定正确的应用集合之后被触发。
 
 由于数据库没有被完全清空，如果某个测试创建了未包含在 `available_apps` 中的模型实例，它们会残留下来，并可能导致不相关的测试失败。使用会话的测试要小心；默认的会话引擎把会话存储在数据库中。
 
-由于清空数据库之后不会发出 [`post_migrate`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.post_migrate)，`TransactionTestCase` 之后的状态与 `TestCase` 之后的状态并不相同：缺少由 [`post_migrate`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.post_migrate) 的监听器创建的那些行。考虑到 [测试的执行顺序](../overview/index.md#order-of-tests)，只要给定测试套件中的所有 `TransactionTestCase` 都声明了 `available_apps`，或者都没有声明，这就不是问题。
+由于清空数据库之后不会发出 [`post_migrate`](../../../ref/signals/index.md#django.db.models.signals.post_migrate)，`TransactionTestCase` 之后的状态与 `TestCase` 之后的状态并不相同：缺少由 [`post_migrate`](../../../ref/signals/index.md#django.db.models.signals.post_migrate) 的监听器创建的那些行。考虑到 [测试的执行顺序](../overview/index.md#order-of-tests)，只要给定测试套件中的所有 `TransactionTestCase` 都声明了 `available_apps`，或者都没有声明，这就不是问题。
 
 在 Django 自有的测试套件中，`available_apps` 是必需的。
 
@@ -350,13 +350,13 @@ INSTALLED_APPS = [
 
 同样，这是一个最小示例；你的测试可能需要额外的配置才能运行。
 
-由于运行测试时 *tests* 包被包含在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中，你可以在它的 `models.py` 文件中定义仅用于测试的模型。
+由于运行测试时 *tests* 包被包含在 [`INSTALLED_APPS`](../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中，你可以在它的 `models.py` 文件中定义仅用于测试的模型。
 
 ## 使用不同的测试框架
 
 显然，[`unittest`](https://docs.python.org/3/library/unittest.html#module-unittest) 并不是唯一的 Python 测试框架。虽然 Django 不为替代框架提供明确的支持，但它确实提供了一种方式，可以把为替代框架编写的测试当作普通的 Django 测试来调用。
 
-当你运行 `./manage.py test` 时，Django 会查看 [`TEST_RUNNER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_RUNNER) 配置来决定做什么。默认情况下，[`TEST_RUNNER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_RUNNER) 指向 `'django.test.runner.DiscoverRunner'`。这个类定义了 Django 默认的测试行为。该行为包括：
+当你运行 `./manage.py test` 时，Django 会查看 [`TEST_RUNNER`](../../../ref/settings/index.md#std-setting-TEST_RUNNER) 配置来决定做什么。默认情况下，[`TEST_RUNNER`](../../../ref/settings/index.md#std-setting-TEST_RUNNER) 指向 `'django.test.runner.DiscoverRunner'`。这个类定义了 Django 默认的测试行为。该行为包括：
 
 1. 执行全局的测试前准备工作。
 2. 在当前目录之下名称匹配 `test*.py` 模式的任何文件中查找测试。
@@ -367,7 +367,7 @@ INSTALLED_APPS = [
 7. 销毁测试数据库。
 8. 执行全局的测试后清理工作。
 
-如果你定义自己的测试运行器类，并把 [`TEST_RUNNER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEST_RUNNER) 指向该类，那么每次运行 `./manage.py test` 时 Django 都会执行你的测试运行器。通过这种方式，你可以使用任何能从 Python 代码执行的测试框架，也可以修改 Django 的测试执行过程以满足你可能有的一切测试需求。
+如果你定义自己的测试运行器类，并把 [`TEST_RUNNER`](../../../ref/settings/index.md#std-setting-TEST_RUNNER) 指向该类，那么每次运行 `./manage.py test` 时 Django 都会执行你的测试运行器。通过这种方式，你可以使用任何能从 Python 代码执行的测试框架，也可以修改 Django 的测试执行过程以满足你可能有的一切测试需求。
 
 ### 定义测试运行器
 
@@ -389,7 +389,7 @@ INSTALLED_APPS = [
 
 如果 `reverse` 为 `True`，测试用例将以相反的顺序执行。这对调试那些没有正确隔离、带有副作用的测试可能有用。使用此选项时，[按测试类分组](../overview/index.md#order-of-tests) 的做法会被保留。这个选项可以与 `--shuffle` 结合使用，以便针对某个特定的随机种子反转顺序。
 
-`debug_mode` 指定在运行测试之前 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 配置应设为什么值。
+`debug_mode` 指定在运行测试之前 [`DEBUG`](../../../ref/settings/index.md#std-setting-DEBUG) 配置应设为什么值。
 
 `parallel` 指定进程数。如果 `parallel` 大于 `1`，测试套件将在 `parallel` 个进程中运行。如果测试用例类的数量少于配置的进程数，Django 会相应地减少进程数。每个进程都有自己的数据库。这个选项需要第三方 `tblib` 包才能正确显示回溯信息。
 
@@ -397,7 +397,7 @@ INSTALLED_APPS = [
 
 `exclude_tags` 可用于指定一组 [用于排除测试的标签](../tools/index.md#topics-tagging-tests)。可与 `tags` 组合使用。
 
-如果 `debug_sql` 为 `True`，失败的测试用例除了输出回溯信息之外，还会输出记录到 [django.db.backends 日志器](https://docs.djangoproject.com/en/6.1/ref/logging/#django-db-logger) 的 SQL 查询。如果 `verbosity` 为 `2`，则会输出所有测试中的查询。
+如果 `debug_sql` 为 `True`，失败的测试用例除了输出回溯信息之外，还会输出记录到 [django.db.backends 日志器](../../../ref/logging/index.md#django-db-logger) 的 SQL 查询。如果 `verbosity` 为 `2`，则会输出所有测试中的查询。
 
 `test_name_patterns` 可用于指定一组模式，用于按名称筛选测试方法和测试类。
 
@@ -417,7 +417,7 @@ INSTALLED_APPS = [
 
 Django 可能会不时通过添加新参数来扩展测试运行器的能力。`**kwargs` 声明就是为这种扩展准备的。如果你继承 `DiscoverRunner` 或编写自己的测试运行器，请确保它接受 `**kwargs`。
 
-你的测试运行器还可以定义额外的命令行选项。创建或重写 `add_arguments(cls, parser)` 类方法，并在该方法内部调用 `parser.add_argument()` 添加自定义参数，这样 [`test`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-test) 命令就能使用这些参数。
+你的测试运行器还可以定义额外的命令行选项。创建或重写 `add_arguments(cls, parser)` 类方法，并在该方法内部调用 `parser.add_argument()` 添加自定义参数，这样 [`test`](../../../ref/django-admin/index.md#django-admin-test) 命令就能使用这些参数。
 
 #### 属性
 
@@ -445,11 +445,11 @@ Django 可能会不时通过添加新参数来扩展测试运行器的能力。`
 
 **classmethod DiscoverRunner.add_arguments(*parser*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/test/runner.py#L770)**
 
-重写这个类方法，可以添加 [`test`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-test) 管理命令接受的自定义参数。关于向解析器添加参数的细节，参见 [`argparse.ArgumentParser.add_argument()`](https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser.add_argument)。
+重写这个类方法，可以添加 [`test`](../../../ref/django-admin/index.md#django-admin-test) 管理命令接受的自定义参数。关于向解析器添加参数的细节，参见 [`argparse.ArgumentParser.add_argument()`](https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser.add_argument)。
 
 **DiscoverRunner.setup_test_environment(***kwargs*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/test/runner.py#L905)**
 
-通过调用 [`setup_test_environment()`](#django.test.utils.setup_test_environment) 并把 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 设为 `self.debug_mode`（默认为 `False`）来准备测试环境。
+通过调用 [`setup_test_environment()`](#django.test.utils.setup_test_environment) 并把 [`DEBUG`](../../../ref/settings/index.md#std-setting-DEBUG) 设为 `self.debug_mode`（默认为 `False`）来准备测试环境。
 
 **DiscoverRunner.build_suite(*test_labels=None*, ***kwargs*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/test/runner.py#L963)**
 
@@ -510,7 +510,7 @@ Django 可能会不时通过添加新参数来扩展测试运行器的能力。`
 
 执行全局的测试前准备工作，例如为模板渲染系统安装插桩，以及设置虚拟的发件箱。
 
-如果 `debug` 不是 `None`，[`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 配置会被更新为其值。
+如果 `debug` 不是 `None`，[`DEBUG`](../../../ref/settings/index.md#std-setting-DEBUG) 配置会被更新为其值。
 
 **teardown_test_environment()[[source]](https://github.com/django/django/blob/stable/6.1.x/django/test/utils.py#L167)**
 
@@ -522,7 +522,7 @@ Django 可能会不时通过添加新参数来扩展测试运行器的能力。`
 
 返回一个数据结构，其中记录了足够的信息以撤销已经做出的改动。这些数据将在测试结束时提供给 [`teardown_databases()`](#django.test.utils.teardown_databases) 函数。
 
-`aliases` 参数决定应为哪些 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 别名建立测试数据库。如果未提供，则默认为所有 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 别名。
+`aliases` 参数决定应为哪些 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 别名建立测试数据库。如果未提供，则默认为所有 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 别名。
 
 `serialized_aliases` 参数决定 `aliases` 中的哪个子集的测试数据库应序列化其状态，以支持 [serialized_rollback](../overview/index.md#test-case-serialized-rollback) 特性。如果未提供，则默认为 `aliases`。
 
@@ -551,13 +551,13 @@ Django 可能会不时通过添加新参数来扩展测试运行器的能力。`
 
 返回它创建的测试数据库的名称。
 
-`create_test_db()` 有一个副作用：它会修改 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 中 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-NAME) 的值，使其与测试数据库的名称一致。
+`create_test_db()` 有一个副作用：它会修改 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 中 [`NAME`](../../../ref/settings/index.md#std-setting-NAME) 的值，使其与测试数据库的名称一致。
 
 自 6.0 版起弃用：`serialize` 关键字参数已弃用。传入 `serialize=True` 会自动调用 [`serialize_db_to_string()`](#django.db.connection.creation.serialize_db_to_string)，但它已被弃用，因为序列化期间可能会对非测试数据库产生查询。
 
 **destroy_test_db(*old_database_name*, *verbosity=1*, *keepdb=False*)**
 
-销毁名称为 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 中 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-NAME) 的值所对应的数据库，并把 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-NAME) 设为 `old_database_name` 的值。
+销毁名称为 [`DATABASES`](../../../ref/settings/index.md#std-setting-DATABASES) 中 [`NAME`](../../../ref/settings/index.md#std-setting-NAME) 的值所对应的数据库，并把 [`NAME`](../../../ref/settings/index.md#std-setting-NAME) 设为 `old_database_name` 的值。
 
 `verbosity` 参数的行为与 [`DiscoverRunner`](#django.test.runner.DiscoverRunner) 中相同。
 

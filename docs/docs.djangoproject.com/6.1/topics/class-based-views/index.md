@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/class-based-views/
 source_hash: sha256:4072522e4cbde92f72150eaa1b1ce9a9f731c2368228254178d91b542cd9c047
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

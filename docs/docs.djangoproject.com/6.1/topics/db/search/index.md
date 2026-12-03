@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/search/
 source_hash: sha256:4bb3fa3fcf08b08a088710ef528579bf70982ebda13cd87c382beb402f314eda
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -22,24 +22,24 @@ Web 应用的一项常见任务是使用用户输入在数据库中搜索某些�
 [<Author: Terry Gilliam>, <Author: Terry Jones>]
 ```
 
-这是一个非常脆弱的方案，因为它要求用户知道作者名字中一个确切的子串。更好的做法可能是大小写不敏感的匹配（[`icontains`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#std-fieldlookup-icontains)），但这只是稍微好一点。
+这是一个非常脆弱的方案，因为它要求用户知道作者名字中一个确切的子串。更好的做法可能是大小写不敏感的匹配（[`icontains`](../../../ref/models/querysets/index.md#std-fieldlookup-icontains)），但这只是稍微好一点。
 
 ### 数据库更高级的比较函数
 
-如果你使用 PostgreSQL，Django 提供了[一系列数据库专用的工具](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/search/)，让你能够利用更复杂的查询选项。其他数据库也有各自不同的工具选择，可能通过插件或用户自定义函数提供。Django 目前尚未包含对它们的支持。我们将使用一些 PostgreSQL 的例子来演示数据库可能具备的功能。
+如果你使用 PostgreSQL，Django 提供了[一系列数据库专用的工具](../../../ref/contrib/postgres/search/index.md)，让你能够利用更复杂的查询选项。其他数据库也有各自不同的工具选择，可能通过插件或用户自定义函数提供。Django 目前尚未包含对它们的支持。我们将使用一些 PostgreSQL 的例子来演示数据库可能具备的功能。
 
 > **在其他数据库中搜索**
 >
-> [`django.contrib.postgres`](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/#module-django.contrib.postgres) 提供的所有搜索工具都完全建立在公开 API 之上，例如[自定义查找](https://docs.djangoproject.com/en/6.1/ref/models/lookups/)和[数据库函数](https://docs.djangoproject.com/en/6.1/ref/models/database-functions/)。根据你所使用的数据库，你应该能够构造出允许类似 API 的查询。如果有特定功能无法用这种方式实现，请提交工单。
+> [`django.contrib.postgres`](../../../ref/contrib/postgres/index.md#module-django.contrib.postgres) 提供的所有搜索工具都完全建立在公开 API 之上，例如[自定义查找](../../../ref/models/lookups/index.md)和[数据库函数](../../../ref/models/database-functions/index.md)。根据你所使用的数据库，你应该能够构造出允许类似 API 的查询。如果有特定功能无法用这种方式实现，请提交工单。
 
-在上面的例子中，我们确定大小写不敏感的查找会更有用。在处理非英文姓名时，进一步的改进是使用[去重音比较](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/lookups/#std-fieldlookup-unaccent)：
+在上面的例子中，我们确定大小写不敏感的查找会更有用。在处理非英文姓名时，进一步的改进是使用[去重音比较](../../../ref/contrib/postgres/lookups/index.md#std-fieldlookup-unaccent)：
 
 ```pycon
 >>> Author.objects.filter(name__unaccent__icontains="Helen")
 [<Author: Helen Mirren>, <Author: Helena Bonham Carter>, <Author: Hélène Joy>]
 ```
 
-这又暴露了另一个问题，即我们是在与名字的另一种拼写进行匹配。不过在这种情况下存在不对称性——搜索 `Helen` 会匹配到 `Helena` 或 `Hélène`，但反过来不行。另一种选择是使用 [`trigram_similar`](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/lookups/#std-fieldlookup-trigram_similar) 比较，它比较的是字母序列。
+这又暴露了另一个问题，即我们是在与名字的另一种拼写进行匹配。不过在这种情况下存在不对称性——搜索 `Helen` 会匹配到 `Helena` 或 `Hélène`，但反过来不行。另一种选择是使用 [`trigram_similar`](../../../ref/contrib/postgres/lookups/index.md#std-fieldlookup-trigram_similar) 比较，它比较的是字母序列。
 
 例如：
 
@@ -66,7 +66,7 @@ Web 应用的一项常见任务是使用用户输入在数据库中搜索某些�
 
 PostgreSQL 内置了自己的全文搜索实现。虽然它不如某些其他搜索引擎强大，但优点是位于你的数据库内部，因此可以很容易地与其他关系型查询（例如分类）结合使用。
 
-[`django.contrib.postgres`](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/#module-django.contrib.postgres) 模块提供了一些辅助工具来构造这类查询。例如，一个查询可以选出所有提到 “cheese” 的博客条目：
+[`django.contrib.postgres`](../../../ref/contrib/postgres/index.md#module-django.contrib.postgres) 模块提供了一些辅助工具来构造这类查询。例如，一个查询可以选出所有提到 “cheese” 的博客条目：
 
 ```pycon
 >>> Entry.objects.filter(body_text__search="cheese")
@@ -86,4 +86,4 @@ PostgreSQL 内置了自己的全文搜索实现。虽然它不如某些其他搜
 ]
 ```
 
-完整的细节请参阅 `contrib.postgres` 的[全文搜索](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/search/)文档。
+完整的细节请参阅 `contrib.postgres` 的[全文搜索](../../../ref/contrib/postgres/search/index.md)文档。

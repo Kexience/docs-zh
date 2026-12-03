@@ -1,13 +1,13 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/examples/many_to_one/
 source_hash: sha256:f425c7973db8c9bc63851ce9d80c651fc37e0d4217fa4036bcbd101985936f6d
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
 # 多对一关系
 
-要定义多对一关系，使用 [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey)。
+要定义多对一关系，使用 [`ForeignKey`](../../../../ref/models/fields/index.md#django.db.models.ForeignKey)。
 
 在这个例子中，一个 `Reporter` 可以关联多个 `Article` 对象，但一个 `Article` 只能有一个 `Reporter` 对象：
 
@@ -224,7 +224,7 @@ TypeError: 'Article' instance expected, got <Reporter: Paul Jones>
 <QuerySet [<Reporter: John Smith>]>
 ```
 
-如果你删除一个 reporter，其文章也会被删除（假定该 ForeignKey 定义时将 [`django.db.models.ForeignKey.on_delete`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey.on_delete) 设为 `CASCADE`，这也是默认值）：
+如果你删除一个 reporter，其文章也会被删除（假定该 ForeignKey 定义时将 [`django.db.models.ForeignKey.on_delete`](../../../../ref/models/fields/index.md#django.db.models.ForeignKey.on_delete) 设为 `CASCADE`，这也是默认值）：
 
 ```pycon
 >>> Article.objects.all()

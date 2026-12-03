@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/checks/
 source_hash: sha256:e52c85e748bd5115706181edcc0647c48e4f46d39aa0c6cc7645b0c6253741a4
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -62,15 +62,15 @@ Django 的系统检查使用以下标签组织：
 - `caches`：检查与缓存相关的配置。
 - `compatibility`：标记版本升级可能带来的问题。
 - `commands`：检查自定义管理命令相关的配置。
-- `database`：检查与数据库相关的配置问题。数据库检查默认不运行，因为它们做的不仅仅是静态代码分析，而大多数常规检查只做静态分析。只有在执行 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 命令时，或在调用 [`check`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-check) 命令时用 `--database` 选项指定已配置的数据库别名时，它们才会运行。
+- `database`：检查与数据库相关的配置问题。数据库检查默认不运行，因为它们做的不仅仅是静态代码分析，而大多数常规检查只做静态分析。只有在执行 [`migrate`](../django-admin/index.md#django-admin-migrate) 命令时，或在调用 [`check`](../django-admin/index.md#django-admin-check) 命令时用 `--database` 选项指定已配置的数据库别名时，它们才会运行。
 - `files`：检查与文件相关的配置。
 - `gis`：检查 [`django.contrib.gis`](../contrib/gis/index.md#module-django.contrib.gis) 配置。
 - `mail`：检查与电子邮件相关的配置。
 - `models`：检查模型、字段和管理器定义。
 - `security`：检查与安全相关的配置。
 - `signals`：检查信号声明和处理器注册。
-- `sites`：检查 [`django.contrib.sites`](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#module-django.contrib.sites) 配置。
-- `staticfiles`：检查 [`django.contrib.staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) 配置。
+- `sites`：检查 [`django.contrib.sites`](../contrib/sites/index.md#module-django.contrib.sites) 配置。
+- `staticfiles`：检查 [`django.contrib.staticfiles`](../contrib/staticfiles/index.md#module-django.contrib.staticfiles) 配置。
 - `templates`：检查与模板相关的配置。
 - `translation`：检查与翻译相关的配置。
 - `urls`：检查 URL 配置。
@@ -93,16 +93,16 @@ Django 5.2.19 中变更：
 
 兼容性检查会警告升级 Django 后可能出现的潜在问题。
 
-- **2_0.W001**：你的 URL 模式 `<pattern>` 的 `route` 包含 `(?P<`、以 `^` 开头或以 `$` 结尾。这很可能是从 `url()` 迁移到 [`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 时的疏忽。
-- **4_0.E001**：自 Django 4.0 起，[`CSRF_TRUSTED_ORIGINS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CSRF_TRUSTED_ORIGINS) 配置中的值必须以协议方案（通常是 `http://` 或 `https://`）开头，但发现的是 `<hostname>`。
+- **2_0.W001**：你的 URL 模式 `<pattern>` 的 `route` 包含 `(?P<`、以 `^` 开头或以 `$` 结尾。这很可能是从 `url()` 迁移到 [`path()`](../urls/index.md#django.urls.path) 时的疏忽。
+- **4_0.E001**：自 Django 4.0 起，[`CSRF_TRUSTED_ORIGINS`](../settings/index.md#std-setting-CSRF_TRUSTED_ORIGINS) 配置中的值必须以协议方案（通常是 `http://` 或 `https://`）开头，但发现的是 `<hostname>`。
 
 ### 缓存
 
-以下检查校验你的 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置是否正确：
+以下检查校验你的 [`CACHES`](../settings/index.md#std-setting-CACHES) 配置是否正确：
 
-- **caches.E001**：你必须在 [`CACHES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES) 配置中定义一个 `'default'` 缓存。
-- **caches.W002**：你的 `<cache>` 配置可能暴露你的缓存或导致数据损坏，因为它的 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION) 与 [`MEDIA_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_ROOT)/[`STATIC_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_ROOT)/[`STATICFILES_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATICFILES_DIRS) 相同/位于其内部/包含它们。
-- **caches.W003**：你的 `<cache>` 缓存的 [`LOCATION`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CACHES-LOCATION) 是相对路径。请改用绝对路径。
+- **caches.E001**：你必须在 [`CACHES`](../settings/index.md#std-setting-CACHES) 配置中定义一个 `'default'` 缓存。
+- **caches.W002**：你的 `<cache>` 配置可能暴露你的缓存或导致数据损坏，因为它的 [`LOCATION`](../settings/index.md#std-setting-CACHES-LOCATION) 与 [`MEDIA_ROOT`](../settings/index.md#std-setting-MEDIA_ROOT)/[`STATIC_ROOT`](../settings/index.md#std-setting-STATIC_ROOT)/[`STATICFILES_DIRS`](../settings/index.md#std-setting-STATICFILES_DIRS) 相同/位于其内部/包含它们。
+- **caches.W003**：你的 `<cache>` 缓存的 [`LOCATION`](../settings/index.md#std-setting-CACHES-LOCATION) 是相对路径。请改用绝对路径。
 
 ### 数据库
 
@@ -111,21 +111,21 @@ Django 5.2.19 中变更：
 如果你使用 MySQL 或 MariaDB，将执行以下检查：
 
 - **mysql.E001**：MySQL/MariaDB 不允许唯一 `CharField` 的 `max_length` > 255。*在 Django 3.1 中该检查被改为* `mysql.W003`，*因为真实的最大长度取决于许多因素。*
-- **mysql.W002**：数据库连接 `<alias>` 未设置 MySQL/MariaDB 严格模式。另请参见[设置 sql_mode](https://docs.djangoproject.com/en/6.1/ref/databases/#mysql-sql-mode)。
+- **mysql.W002**：数据库连接 `<alias>` 未设置 MySQL/MariaDB 严格模式。另请参见[设置 sql_mode](../databases/index.md#mysql-sql-mode)。
 - **mysql.W003**：MySQL/MariaDB 可能不允许唯一 `CharField` 的 `max_length` > 255。
 
 ### 邮件
 
-以下检查校验你的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置是否正确：
+以下检查校验你的 [`MAILERS`](../settings/index.md#std-setting-MAILERS) 配置是否正确：
 
-- **mail.E001**：你的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置在 `'default'` 条目中使用了仅用于开发的电子邮件后端（`<backend>`）。（仅在使用 [`check --deploy`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-check-deploy) 选项时检查。）
-- **mail.W001**：你的 [`MAILERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MAILERS) 配置没有 `'default'` 条目。在没有有效邮件发送器的情况下发送邮件将会失败。
+- **mail.E001**：你的 [`MAILERS`](../settings/index.md#std-setting-MAILERS) 配置在 `'default'` 条目中使用了仅用于开发的电子邮件后端（`<backend>`）。（仅在使用 [`check --deploy`](../django-admin/index.md#cmdoption-check-deploy) 选项时检查。）
+- **mail.W001**：你的 [`MAILERS`](../settings/index.md#std-setting-MAILERS) 配置没有 `'default'` 条目。在没有有效邮件发送器的情况下发送邮件将会失败。
 
 ### 管理文件
 
 以下检查校验你[管理文件](../../topics/files/index.md)的配置：
 
-- **files.E001**：[`FILE_UPLOAD_TEMP_DIR`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FILE_UPLOAD_TEMP_DIR) 配置指向了不存在的目录 `<path>`。
+- **files.E001**：[`FILE_UPLOAD_TEMP_DIR`](../settings/index.md#std-setting-FILE_UPLOAD_TEMP_DIR) 配置指向了不存在的目录 `<path>`。
 
 ### 模型字段
 
@@ -296,35 +296,35 @@ Django 5.2.19 中变更：
 
 安全检查并不会让你的站点变安全。它们不审计代码、不做入侵检测，也不做任何特别复杂的事情。它们只是帮助执行一份自动化的、门槛较低的检查清单，可以帮助你改进站点的安全性。
 
-其中一些检查可能不适合你的特定部署配置。例如，如果你在负载均衡器上做 HTTP 到 HTTPS 的重定向，那么不断收到未启用 [`SECURE_SSL_REDIRECT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_SSL_REDIRECT) 的警告会很烦人。可以使用 [`SILENCED_SYSTEM_CHECKS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SILENCED_SYSTEM_CHECKS) 来静默不需要的检查。
+其中一些检查可能不适合你的特定部署配置。例如，如果你在负载均衡器上做 HTTP 到 HTTPS 的重定向，那么不断收到未启用 [`SECURE_SSL_REDIRECT`](../settings/index.md#std-setting-SECURE_SSL_REDIRECT) 的警告会很烦人。可以使用 [`SILENCED_SYSTEM_CHECKS`](../settings/index.md#std-setting-SILENCED_SYSTEM_CHECKS) 来静默不需要的检查。
 
-如果你使用 [`check --deploy`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#cmdoption-check-deploy) 选项，将运行以下检查：
+如果你使用 [`check --deploy`](../django-admin/index.md#cmdoption-check-deploy) 选项，将运行以下检查：
 
-- **security.W001**：你的 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中没有 [`django.middleware.security.SecurityMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.security.SecurityMiddleware)，因此 [`SECURE_HSTS_SECONDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_HSTS_SECONDS)、[`SECURE_CONTENT_TYPE_NOSNIFF`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_CONTENT_TYPE_NOSNIFF)、[`SECURE_REFERRER_POLICY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_REFERRER_POLICY)、[`SECURE_CROSS_ORIGIN_OPENER_POLICY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_CROSS_ORIGIN_OPENER_POLICY) 和 [`SECURE_SSL_REDIRECT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_SSL_REDIRECT) 配置都不会生效。
-- **security.W002**：你的 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中没有 [`django.middleware.clickjacking.XFrameOptionsMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.clickjacking.XFrameOptionsMiddleware)，因此你的页面不会附带 `'x-frame-options'` 响应头。除非你的站点有充分理由需要被嵌入框架中，否则你应当考虑启用该响应头以帮助防止点击劫持攻击。
-- **security.W003**：你似乎没有通过中间件使用 Django 内置的跨站请求伪造防护（[`django.middleware.csrf.CsrfViewMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.csrf.CsrfViewMiddleware) 不在你的 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中）。启用该中间件是确保不留漏洞的最安全做法。
-- **security.W004**：你尚未为 [`SECURE_HSTS_SECONDS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_HSTS_SECONDS) 配置设置值。如果你的整个站点只通过 SSL 提供服务，你可能需要考虑设置一个值并启用 [HTTP 严格传输安全](https://docs.djangoproject.com/en/6.1/ref/middleware/#http-strict-transport-security)。请务必先阅读文档；草率地启用 HSTS 可能导致严重且不可逆的问题。
-- **security.W005**：你尚未把 [`SECURE_HSTS_INCLUDE_SUBDOMAINS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_HSTS_INCLUDE_SUBDOMAINS) 配置设为 `True`。若不设置，你的站点可能因通过不安全连接访问某个子域名而受到攻击。只有在你确定域名的所有子域名都应仅通过 SSL 提供服务时，才把它设为 `True`。
-- **security.W006**：你的 [`SECURE_CONTENT_TYPE_NOSNIFF`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_CONTENT_TYPE_NOSNIFF) 配置未设为 `True`，因此你的页面不会附带 `'X-Content-Type-Options: nosniff'` 响应头。你应当考虑启用该响应头，以防止浏览器错误地识别内容类型。
+- **security.W001**：你的 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 中没有 [`django.middleware.security.SecurityMiddleware`](../middleware/index.md#django.middleware.security.SecurityMiddleware)，因此 [`SECURE_HSTS_SECONDS`](../settings/index.md#std-setting-SECURE_HSTS_SECONDS)、[`SECURE_CONTENT_TYPE_NOSNIFF`](../settings/index.md#std-setting-SECURE_CONTENT_TYPE_NOSNIFF)、[`SECURE_REFERRER_POLICY`](../settings/index.md#std-setting-SECURE_REFERRER_POLICY)、[`SECURE_CROSS_ORIGIN_OPENER_POLICY`](../settings/index.md#std-setting-SECURE_CROSS_ORIGIN_OPENER_POLICY) 和 [`SECURE_SSL_REDIRECT`](../settings/index.md#std-setting-SECURE_SSL_REDIRECT) 配置都不会生效。
+- **security.W002**：你的 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 中没有 [`django.middleware.clickjacking.XFrameOptionsMiddleware`](../middleware/index.md#django.middleware.clickjacking.XFrameOptionsMiddleware)，因此你的页面不会附带 `'x-frame-options'` 响应头。除非你的站点有充分理由需要被嵌入框架中，否则你应当考虑启用该响应头以帮助防止点击劫持攻击。
+- **security.W003**：你似乎没有通过中间件使用 Django 内置的跨站请求伪造防护（[`django.middleware.csrf.CsrfViewMiddleware`](../middleware/index.md#django.middleware.csrf.CsrfViewMiddleware) 不在你的 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 中）。启用该中间件是确保不留漏洞的最安全做法。
+- **security.W004**：你尚未为 [`SECURE_HSTS_SECONDS`](../settings/index.md#std-setting-SECURE_HSTS_SECONDS) 配置设置值。如果你的整个站点只通过 SSL 提供服务，你可能需要考虑设置一个值并启用 [HTTP 严格传输安全](../middleware/index.md#http-strict-transport-security)。请务必先阅读文档；草率地启用 HSTS 可能导致严重且不可逆的问题。
+- **security.W005**：你尚未把 [`SECURE_HSTS_INCLUDE_SUBDOMAINS`](../settings/index.md#std-setting-SECURE_HSTS_INCLUDE_SUBDOMAINS) 配置设为 `True`。若不设置，你的站点可能因通过不安全连接访问某个子域名而受到攻击。只有在你确定域名的所有子域名都应仅通过 SSL 提供服务时，才把它设为 `True`。
+- **security.W006**：你的 [`SECURE_CONTENT_TYPE_NOSNIFF`](../settings/index.md#std-setting-SECURE_CONTENT_TYPE_NOSNIFF) 配置未设为 `True`，因此你的页面不会附带 `'X-Content-Type-Options: nosniff'` 响应头。你应当考虑启用该响应头，以防止浏览器错误地识别内容类型。
 - **security.W007**：你的 `SECURE_BROWSER_XSS_FILTER` 配置未设为 `True`，因此你的页面不会附带 `'X-XSS-Protection: 1; mode=block'` 响应头。你应当考虑启用该响应头以激活浏览器的 XSS 过滤并帮助防止 XSS 攻击。*该检查在 Django 3.0 中移除，因为现代浏览器不再支持* `X-XSS-Protection` *响应头。*
-- **security.W008**：你的 [`SECURE_SSL_REDIRECT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_SSL_REDIRECT) 配置未设为 `True`。除非你的站点需要同时通过 SSL 和非 SSL 连接访问，否则你可能想把该配置设为 `True`，或者配置负载均衡器或反向代理服务器把所有连接重定向到 HTTPS。
-- **security.W009**：你的 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY) 少于 50 个字符、少于 5 个不同字符，或以 `'django-insecure-'` 开头（表明它是由 Django 自动生成的）。请生成一个长且随机的值，否则 Django 的许多安全关键功能都将容易受到攻击。
-- **security.W010**：你的 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中有 [`django.contrib.sessions`](../../topics/http/sessions/index.md#module-django.contrib.sessions)，但你尚未把 [`SESSION_COOKIE_SECURE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_SECURE) 设为 `True`。使用仅限安全连接的会话 cookie 会让网络流量嗅探者更难劫持用户会话。
-- **security.W011**：你的 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中有 [`django.contrib.sessions.middleware.SessionMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.sessions.middleware.SessionMiddleware)，但你尚未把 [`SESSION_COOKIE_SECURE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_SECURE) 设为 `True`。使用仅限安全连接的会话 cookie 会让网络流量嗅探者更难劫持用户会话。
-- **security.W012**：[`SESSION_COOKIE_SECURE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_SECURE) 未设为 `True`。使用仅限安全连接的会话 cookie 会让网络流量嗅探者更难劫持用户会话。
-- **security.W013**：你的 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中有 [`django.contrib.sessions`](../../topics/http/sessions/index.md#module-django.contrib.sessions)，但你尚未把 [`SESSION_COOKIE_HTTPONLY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_HTTPONLY) 设为 `True`。使用 `HttpOnly` 会话 cookie 会让跨站脚本攻击更难劫持用户会话。
-- **security.W014**：你的 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中有 [`django.contrib.sessions.middleware.SessionMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.sessions.middleware.SessionMiddleware)，但你尚未把 [`SESSION_COOKIE_HTTPONLY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_HTTPONLY) 设为 `True`。使用 `HttpOnly` 会话 cookie 会让跨站脚本攻击更难劫持用户会话。
-- **security.W015**：[`SESSION_COOKIE_HTTPONLY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SESSION_COOKIE_HTTPONLY) 未设为 `True`。使用 `HttpOnly` 会话 cookie 会让跨站脚本攻击更难劫持用户会话。
-- **security.W016**：[`CSRF_COOKIE_SECURE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CSRF_COOKIE_SECURE) 未设为 `True`。使用仅限安全连接的 CSRF cookie 会让网络流量嗅探者更难窃取 CSRF 令牌。
-- **security.W017**：[`CSRF_COOKIE_HTTPONLY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CSRF_COOKIE_HTTPONLY) 未设为 `True`。使用 `HttpOnly` CSRF cookie 会让跨站脚本攻击更难窃取 CSRF 令牌。*该检查在 Django 1.11 中移除，因为* [`CSRF_COOKIE_HTTPONLY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CSRF_COOKIE_HTTPONLY) *配置没有实际好处。*
-- **security.W018**：在部署中你不应把 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 设为 `True`。
-- **security.W019**：你的 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中有 [`django.middleware.clickjacking.XFrameOptionsMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.clickjacking.XFrameOptionsMiddleware)，但 [`X_FRAME_OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-X_FRAME_OPTIONS) 未设为 `'DENY'`。除非你的站点有充分理由需要把自身其他部分嵌入框架中，否则应把它改为 `'DENY'`。
-- **security.W020**：在部署中 [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ALLOWED_HOSTS) 不能为空。
-- **security.W021**：你尚未把 [`SECURE_HSTS_PRELOAD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_HSTS_PRELOAD) 配置设为 `True`。若不设置，你的站点将无法提交到浏览器预加载列表。
-- **security.W022**：你尚未设置 [`SECURE_REFERRER_POLICY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_REFERRER_POLICY) 配置。若不设置，你的站点将不会发送 Referrer-Policy 响应头。你应当考虑启用该响应头以保护用户隐私。
-- **security.E023**：你把 [`SECURE_REFERRER_POLICY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_REFERRER_POLICY) 配置设为了无效值。
-- **security.E024**：你把 [`SECURE_CROSS_ORIGIN_OPENER_POLICY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECURE_CROSS_ORIGIN_OPENER_POLICY) 配置设为了无效值。
-- **security.W025**：你的 [`SECRET_KEY_FALLBACKS[n]`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY_FALLBACKS) 少于 50 个字符、少于 5 个不同字符，或以 `'django-insecure-'` 开头（表明它是由 Django 自动生成的）。请生成一个长且随机的值，否则 Django 的许多安全关键功能都将容易受到攻击。
+- **security.W008**：你的 [`SECURE_SSL_REDIRECT`](../settings/index.md#std-setting-SECURE_SSL_REDIRECT) 配置未设为 `True`。除非你的站点需要同时通过 SSL 和非 SSL 连接访问，否则你可能想把该配置设为 `True`，或者配置负载均衡器或反向代理服务器把所有连接重定向到 HTTPS。
+- **security.W009**：你的 [`SECRET_KEY`](../settings/index.md#std-setting-SECRET_KEY) 少于 50 个字符、少于 5 个不同字符，或以 `'django-insecure-'` 开头（表明它是由 Django 自动生成的）。请生成一个长且随机的值，否则 Django 的许多安全关键功能都将容易受到攻击。
+- **security.W010**：你的 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 中有 [`django.contrib.sessions`](../../topics/http/sessions/index.md#module-django.contrib.sessions)，但你尚未把 [`SESSION_COOKIE_SECURE`](../settings/index.md#std-setting-SESSION_COOKIE_SECURE) 设为 `True`。使用仅限安全连接的会话 cookie 会让网络流量嗅探者更难劫持用户会话。
+- **security.W011**：你的 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 中有 [`django.contrib.sessions.middleware.SessionMiddleware`](../middleware/index.md#django.contrib.sessions.middleware.SessionMiddleware)，但你尚未把 [`SESSION_COOKIE_SECURE`](../settings/index.md#std-setting-SESSION_COOKIE_SECURE) 设为 `True`。使用仅限安全连接的会话 cookie 会让网络流量嗅探者更难劫持用户会话。
+- **security.W012**：[`SESSION_COOKIE_SECURE`](../settings/index.md#std-setting-SESSION_COOKIE_SECURE) 未设为 `True`。使用仅限安全连接的会话 cookie 会让网络流量嗅探者更难劫持用户会话。
+- **security.W013**：你的 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 中有 [`django.contrib.sessions`](../../topics/http/sessions/index.md#module-django.contrib.sessions)，但你尚未把 [`SESSION_COOKIE_HTTPONLY`](../settings/index.md#std-setting-SESSION_COOKIE_HTTPONLY) 设为 `True`。使用 `HttpOnly` 会话 cookie 会让跨站脚本攻击更难劫持用户会话。
+- **security.W014**：你的 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 中有 [`django.contrib.sessions.middleware.SessionMiddleware`](../middleware/index.md#django.contrib.sessions.middleware.SessionMiddleware)，但你尚未把 [`SESSION_COOKIE_HTTPONLY`](../settings/index.md#std-setting-SESSION_COOKIE_HTTPONLY) 设为 `True`。使用 `HttpOnly` 会话 cookie 会让跨站脚本攻击更难劫持用户会话。
+- **security.W015**：[`SESSION_COOKIE_HTTPONLY`](../settings/index.md#std-setting-SESSION_COOKIE_HTTPONLY) 未设为 `True`。使用 `HttpOnly` 会话 cookie 会让跨站脚本攻击更难劫持用户会话。
+- **security.W016**：[`CSRF_COOKIE_SECURE`](../settings/index.md#std-setting-CSRF_COOKIE_SECURE) 未设为 `True`。使用仅限安全连接的 CSRF cookie 会让网络流量嗅探者更难窃取 CSRF 令牌。
+- **security.W017**：[`CSRF_COOKIE_HTTPONLY`](../settings/index.md#std-setting-CSRF_COOKIE_HTTPONLY) 未设为 `True`。使用 `HttpOnly` CSRF cookie 会让跨站脚本攻击更难窃取 CSRF 令牌。*该检查在 Django 1.11 中移除，因为* [`CSRF_COOKIE_HTTPONLY`](../settings/index.md#std-setting-CSRF_COOKIE_HTTPONLY) *配置没有实际好处。*
+- **security.W018**：在部署中你不应把 [`DEBUG`](../settings/index.md#std-setting-DEBUG) 设为 `True`。
+- **security.W019**：你的 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 中有 [`django.middleware.clickjacking.XFrameOptionsMiddleware`](../middleware/index.md#django.middleware.clickjacking.XFrameOptionsMiddleware)，但 [`X_FRAME_OPTIONS`](../settings/index.md#std-setting-X_FRAME_OPTIONS) 未设为 `'DENY'`。除非你的站点有充分理由需要把自身其他部分嵌入框架中，否则应把它改为 `'DENY'`。
+- **security.W020**：在部署中 [`ALLOWED_HOSTS`](../settings/index.md#std-setting-ALLOWED_HOSTS) 不能为空。
+- **security.W021**：你尚未把 [`SECURE_HSTS_PRELOAD`](../settings/index.md#std-setting-SECURE_HSTS_PRELOAD) 配置设为 `True`。若不设置，你的站点将无法提交到浏览器预加载列表。
+- **security.W022**：你尚未设置 [`SECURE_REFERRER_POLICY`](../settings/index.md#std-setting-SECURE_REFERRER_POLICY) 配置。若不设置，你的站点将不会发送 Referrer-Policy 响应头。你应当考虑启用该响应头以保护用户隐私。
+- **security.E023**：你把 [`SECURE_REFERRER_POLICY`](../settings/index.md#std-setting-SECURE_REFERRER_POLICY) 配置设为了无效值。
+- **security.E024**：你把 [`SECURE_CROSS_ORIGIN_OPENER_POLICY`](../settings/index.md#std-setting-SECURE_CROSS_ORIGIN_OPENER_POLICY) 配置设为了无效值。
+- **security.W025**：你的 [`SECRET_KEY_FALLBACKS[n]`](../settings/index.md#std-setting-SECRET_KEY_FALLBACKS) 少于 50 个字符、少于 5 个不同字符，或以 `'django-insecure-'` 开头（表明它是由 Django 自动生成的）。请生成一个长且随机的值，否则 Django 的许多安全关键功能都将容易受到攻击。
 
 以下检查校验你的安全相关配置是否正确：
 
@@ -332,7 +332,7 @@ Django 5.2.19 中变更：
 - **security.E101**：CSRF 失败视图 `'path.to.view'` 没有接受正确数量的参数。
 - **security.E102**：CSRF 失败视图 `'path.to.view'` 无法被导入。
 - **security.E026**：CSP 配置 `<SETTING_NAME>` 必须是字典（实际得到的是 `<value>`）。
-- **security.W027**：你的内容安全策略包含 `CSP.NONCE`，且已启用 [`ContentSecurityPolicyMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.middleware.csp.ContentSecurityPolicyMiddleware)，但未配置 `django.template.context_processors.csp`。
+- **security.W027**：你的内容安全策略包含 `CSP.NONCE`，且已启用 [`ContentSecurityPolicyMiddleware`](../middleware/index.md#django.middleware.csp.ContentSecurityPolicyMiddleware)，但未配置 `django.template.context_processors.csp`。
 
 ### 信号
 
@@ -340,10 +340,10 @@ Django 5.2.19 中变更：
 
 ### 模板
 
-以下检查校验你的 [`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 配置是否正确：
+以下检查校验你的 [`TEMPLATES`](../settings/index.md#std-setting-TEMPLATES) 配置是否正确：
 
-- **templates.E001**：你的 [`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 中有 `'APP_DIRS': True`，但也在 `OPTIONS` 中指定了 `'loaders'`。要么移除 `APP_DIRS`，要么移除 `'loaders'` 选项。*该检查在 Django 5.1 中移除，因为系统检查现在可能改为抛出* `ImproperlyConfigured`。
-- **templates.E002**：[`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 的 [`OPTIONS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-OPTIONS) 中的 `string_if_invalid` 必须是字符串，但得到的是：`{value}`（`{type}`）。
+- **templates.E001**：你的 [`TEMPLATES`](../settings/index.md#std-setting-TEMPLATES) 中有 `'APP_DIRS': True`，但也在 `OPTIONS` 中指定了 `'loaders'`。要么移除 `APP_DIRS`，要么移除 `'loaders'` 选项。*该检查在 Django 5.1 中移除，因为系统检查现在可能改为抛出* `ImproperlyConfigured`。
+- **templates.E002**：[`TEMPLATES`](../settings/index.md#std-setting-TEMPLATES) 的 [`OPTIONS`](../settings/index.md#std-setting-TEMPLATES-OPTIONS) 中的 `string_if_invalid` 必须是字符串，但得到的是：`{value}`（`{type}`）。
 - **templates.E003**：`<name>` 被多个模板标签模块使用：`<module list>`。*该检查在 Django 4.1.2 中被改为* `templates.W003`。
 - **templates.W003**：`<name>` 被多个模板标签模块使用：`<module list>`。
 
@@ -351,21 +351,21 @@ Django 5.2.19 中变更：
 
 对你的翻译配置执行以下检查：
 
-- **translation.E001**：你为 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE) 配置提供了无效值：`<value>`。
-- **translation.E002**：你在 [`LANGUAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGES) 配置中提供了无效的语言代码：`<value>`。
-- **translation.E003**：你在 [`LANGUAGES_BIDI`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGES_BIDI) 配置中提供了无效的语言代码：`<value>`。
-- **translation.E004**：你为 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE) 配置提供的值不在 [`LANGUAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGES) 配置中。
+- **translation.E001**：你为 [`LANGUAGE_CODE`](../settings/index.md#std-setting-LANGUAGE_CODE) 配置提供了无效值：`<value>`。
+- **translation.E002**：你在 [`LANGUAGES`](../settings/index.md#std-setting-LANGUAGES) 配置中提供了无效的语言代码：`<value>`。
+- **translation.E003**：你在 [`LANGUAGES_BIDI`](../settings/index.md#std-setting-LANGUAGES_BIDI) 配置中提供了无效的语言代码：`<value>`。
+- **translation.E004**：你为 [`LANGUAGE_CODE`](../settings/index.md#std-setting-LANGUAGE_CODE) 配置提供的值不在 [`LANGUAGES`](../settings/index.md#std-setting-LANGUAGES) 配置中。
 
 ### URL
 
 对你的 URL 配置执行以下检查：
 
-- **urls.W001**：你的 URL 模式 `<pattern>` 使用了 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include)，而其 `route` 以 `$` 结尾。请从 `route` 中移除美元符号，以避免包含 URL 时出现问题。
-- **urls.W002**：你的 URL 模式 `<pattern>` 的 `route` 以 `/` 开头。这个斜杠是多余的，请移除它。如果该模式被某个 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include) 指向，请确保该 [`include()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.include) 模式以 `/` 结尾。
+- **urls.W001**：你的 URL 模式 `<pattern>` 使用了 [`include()`](../urls/index.md#django.urls.include)，而其 `route` 以 `$` 结尾。请从 `route` 中移除美元符号，以避免包含 URL 时出现问题。
+- **urls.W002**：你的 URL 模式 `<pattern>` 的 `route` 以 `/` 开头。这个斜杠是多余的，请移除它。如果该模式被某个 [`include()`](../urls/index.md#django.urls.include) 指向，请确保该 [`include()`](../urls/index.md#django.urls.include) 模式以 `/` 结尾。
 - **urls.W003**：你的 URL 模式 `<pattern>` 的 `name` 包含 `:`。请移除冒号，以避免命名空间引用出现歧义。
-- **urls.E004**：你的 URL 模式 `<pattern>` 无效。请确保 `urlpatterns` 是由 [`path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.path) 和/或 [`re_path()`](https://docs.djangoproject.com/en/6.1/ref/urls/#django.urls.re_path) 实例组成的列表。
+- **urls.E004**：你的 URL 模式 `<pattern>` 无效。请确保 `urlpatterns` 是由 [`path()`](../urls/index.md#django.urls.path) 和/或 [`re_path()`](../urls/index.md#django.urls.re_path) 实例组成的列表。
 - **urls.W005**：URL 命名空间 `<namespace>` 不唯一。你可能无法反查该命名空间中的所有 URL。
-- **urls.E006**：[`MEDIA_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_URL)/ [`STATIC_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_URL) 配置必须以斜杠结尾。
+- **urls.E006**：[`MEDIA_URL`](../settings/index.md#std-setting-MEDIA_URL)/ [`STATIC_URL`](../settings/index.md#std-setting-STATIC_URL) 配置必须以斜杠结尾。
 - **urls.E007**：自定义 `handlerXXX` 视图 `'path.to.view'` 没有接受正确数量的参数（…）。
 - **urls.E008**：自定义 `handlerXXX` 视图 `'path.to.view'` 无法被导入。
 - **urls.E009**：你的 URL 模式 `<pattern>` 的视图无效，请传入 `<view>.as_view()` 而不是 `<view>`。
@@ -377,7 +377,7 @@ Django 5.2.19 中变更：
 
 管理后台检查全部作为 `admin` 标签的一部分执行。
 
-对任何注册到管理站点的 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin)（或其子类）执行以下检查：
+对任何注册到管理站点的 [`ModelAdmin`](../contrib/admin/index.md#django.contrib.admin.ModelAdmin)（或其子类）执行以下检查：
 
 - **admin.E001**：`raw_id_fields` 的值必须是列表或元组。
 - **admin.E002**：`raw_id_fields[n]` 的值引用了 `<field name>`，而它不是 `<model>` 的字段。
@@ -423,7 +423,7 @@ Django 5.2.19 中变更：
 
 #### `ModelAdmin`
 
-对任何注册到管理站点的 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 执行以下检查：
+对任何注册到管理站点的 [`ModelAdmin`](../contrib/admin/index.md#django.contrib.admin.ModelAdmin) 执行以下检查：
 
 - **admin.E101**：`save_as` 的值必须是布尔值。
 - **admin.E102**：`save_on_top` 的值必须是布尔值。
@@ -458,7 +458,7 @@ Django 5.2.19 中变更：
 
 #### `InlineModelAdmin`
 
-对任何作为内联注册在某个 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 上的 [`InlineModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.InlineModelAdmin) 执行以下检查。
+对任何作为内联注册在某个 [`ModelAdmin`](../contrib/admin/index.md#django.contrib.admin.ModelAdmin) 上的 [`InlineModelAdmin`](../contrib/admin/index.md#django.contrib.admin.InlineModelAdmin) 执行以下检查。
 
 - **admin.E201**：无法排除字段 `<field name>`，因为它是通往父模型 `<app_label>.<model>` 的外键。
 - **admin.E202**：`<model>` 没有指向 `<parent model>` 的 `ForeignKey`。/ `<model>` 有多个指向 `<parent model>` 的 `ForeignKey`。你必须指定 `fk_name` 属性。
@@ -469,7 +469,7 @@ Django 5.2.19 中变更：
 
 #### `GenericInlineModelAdmin`
 
-对任何作为内联注册在某个 [`ModelAdmin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.ModelAdmin) 上的 [`GenericInlineModelAdmin`](../contrib/contenttypes/index.md#django.contrib.contenttypes.admin.GenericInlineModelAdmin) 执行以下检查。
+对任何作为内联注册在某个 [`ModelAdmin`](../contrib/admin/index.md#django.contrib.admin.ModelAdmin) 上的 [`GenericInlineModelAdmin`](../contrib/contenttypes/index.md#django.contrib.contenttypes.admin.GenericInlineModelAdmin) 执行以下检查。
 
 - **admin.E301**：`<model>` 没有 `GenericForeignKey`。
 - **admin.E302**：`'ct_field'` 引用了 `<label>`，而它不是 `<model>` 上的字段。
@@ -478,18 +478,18 @@ Django 5.2.19 中变更：
 
 #### `AdminSite`
 
-对默认的 [`AdminSite`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#django.contrib.admin.AdminSite) 执行以下检查：
+对默认的 [`AdminSite`](../contrib/admin/index.md#django.contrib.admin.AdminSite) 执行以下检查：
 
-- **admin.E401**：[`django.contrib.contenttypes`](../contrib/contenttypes/index.md#module-django.contrib.contenttypes) 必须在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中，才能使用管理后台应用。
-- **admin.E402**：如果使用默认的认证后端，则必须在 [`DjangoTemplates`](../../topics/templates/index.md#django.template.backends.django.DjangoTemplates)（[`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES)）中启用 [`django.contrib.auth.context_processors.auth`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.contrib.auth.context_processors.auth)，才能使用管理后台应用。
-- **admin.E403**：必须在 [`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 中配置一个 [`django.template.backends.django.DjangoTemplates`](../../topics/templates/index.md#django.template.backends.django.DjangoTemplates) 实例，才能使用管理后台应用。
-- **admin.E404**：必须在 [`DjangoTemplates`](../../topics/templates/index.md#django.template.backends.django.DjangoTemplates)（[`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES)）中启用 `django.contrib.messages.context_processors.messages`，才能使用管理后台应用。
-- **admin.E405**：[`django.contrib.auth`](../../topics/auth/index.md#module-django.contrib.auth) 必须在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中，才能使用管理后台应用。
-- **admin.E406**：[`django.contrib.messages`](https://docs.djangoproject.com/en/6.1/ref/contrib/messages/#module-django.contrib.messages) 必须在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中，才能使用管理后台应用。
-- **admin.E408**：[`django.contrib.auth.middleware.AuthenticationMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.auth.middleware.AuthenticationMiddleware) 必须在 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中，才能使用管理后台应用。
-- **admin.E409**：[`django.contrib.messages.middleware.MessageMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.messages.middleware.MessageMiddleware) 必须在 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中，才能使用管理后台应用。
-- **admin.E410**：[`django.contrib.sessions.middleware.SessionMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.sessions.middleware.SessionMiddleware) 必须在 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 中，才能使用管理后台应用。
-- **admin.W411**：必须在 [`DjangoTemplates`](../../topics/templates/index.md#django.template.backends.django.DjangoTemplates)（[`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES)）中启用 `django.template.context_processors.request`，才能使用管理后台的导航侧栏。
+- **admin.E401**：[`django.contrib.contenttypes`](../contrib/contenttypes/index.md#module-django.contrib.contenttypes) 必须在 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 中，才能使用管理后台应用。
+- **admin.E402**：如果使用默认的认证后端，则必须在 [`DjangoTemplates`](../../topics/templates/index.md#django.template.backends.django.DjangoTemplates)（[`TEMPLATES`](../settings/index.md#std-setting-TEMPLATES)）中启用 [`django.contrib.auth.context_processors.auth`](../templates/api/index.md#django.contrib.auth.context_processors.auth)，才能使用管理后台应用。
+- **admin.E403**：必须在 [`TEMPLATES`](../settings/index.md#std-setting-TEMPLATES) 中配置一个 [`django.template.backends.django.DjangoTemplates`](../../topics/templates/index.md#django.template.backends.django.DjangoTemplates) 实例，才能使用管理后台应用。
+- **admin.E404**：必须在 [`DjangoTemplates`](../../topics/templates/index.md#django.template.backends.django.DjangoTemplates)（[`TEMPLATES`](../settings/index.md#std-setting-TEMPLATES)）中启用 `django.contrib.messages.context_processors.messages`，才能使用管理后台应用。
+- **admin.E405**：[`django.contrib.auth`](../../topics/auth/index.md#module-django.contrib.auth) 必须在 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 中，才能使用管理后台应用。
+- **admin.E406**：[`django.contrib.messages`](../contrib/messages/index.md#module-django.contrib.messages) 必须在 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 中，才能使用管理后台应用。
+- **admin.E408**：[`django.contrib.auth.middleware.AuthenticationMiddleware`](../middleware/index.md#django.contrib.auth.middleware.AuthenticationMiddleware) 必须在 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 中，才能使用管理后台应用。
+- **admin.E409**：[`django.contrib.messages.middleware.MessageMiddleware`](../middleware/index.md#django.contrib.messages.middleware.MessageMiddleware) 必须在 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 中，才能使用管理后台应用。
+- **admin.E410**：[`django.contrib.sessions.middleware.SessionMiddleware`](../middleware/index.md#django.contrib.sessions.middleware.SessionMiddleware) 必须在 [`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 中，才能使用管理后台应用。
+- **admin.W411**：必须在 [`DjangoTemplates`](../../topics/templates/index.md#django.template.backends.django.DjangoTemplates)（[`TEMPLATES`](../settings/index.md#std-setting-TEMPLATES)）中启用 `django.template.context_processors.request`，才能使用管理后台的导航侧栏。
 
 ### `auth`
 
@@ -499,13 +499,13 @@ Django 5.2.19 中变更：
 - **auth.W004**：`<field>` 被指定为 `USERNAME_FIELD`，但它不唯一。
 - **auth.E005**：代码名为 `<codename>` 的权限与模型 `<model>` 的内置权限冲突。
 - **auth.E006**：代码名为 `<codename>` 的权限在模型 `<model>` 中重复。
-- **auth.E007**：模型 `<model>` 的 [`verbose_name`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.verbose_name) 最多为 244 个字符，才能使其内置权限名称最多为 255 个字符。
+- **auth.E007**：模型 `<model>` 的 [`verbose_name`](../models/options/index.md#django.db.models.Options.verbose_name) 最多为 244 个字符，才能使其内置权限名称最多为 255 个字符。
 - **auth.E008**：模型 `<model>` 中名为 `<name>` 的权限超过 255 个字符。
 - **auth.C009**：`<User model>.is_anonymous` 必须是属性或 property，而不是方法。忽视这一点会带来安全问题，因为匿名用户将被当作已认证用户处理！
 - **auth.C010**：`<User model>.is_authenticated` 必须是属性或 property，而不是方法。忽视这一点会带来安全问题，因为匿名用户将被当作已认证用户处理！
 - **auth.E011**：模型 `<model>` 的名称最多为 93 个字符，才能使其内置权限名称最多为 100 个字符。
 - **auth.E012**：模型 `<model>` 中代码名为 `<codename>` 的权限超过 100 个字符。
-- **auth.E013**：要使用 [`django.contrib.auth.middleware.LoginRequiredMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.auth.middleware.LoginRequiredMiddleware)，必须在 MIDDLEWARE 中把它之前的 [`django.contrib.auth.middleware.AuthenticationMiddleware`](https://docs.djangoproject.com/en/6.1/ref/middleware/#django.contrib.auth.middleware.AuthenticationMiddleware) 定义好。
+- **auth.E013**：要使用 [`django.contrib.auth.middleware.LoginRequiredMiddleware`](../middleware/index.md#django.contrib.auth.middleware.LoginRequiredMiddleware)，必须在 MIDDLEWARE 中把它之前的 [`django.contrib.auth.middleware.AuthenticationMiddleware`](../middleware/index.md#django.contrib.auth.middleware.AuthenticationMiddleware) 定义好。
 
 ### `contenttypes`
 
@@ -526,7 +526,7 @@ Django 5.2.19 中变更：
 
 ### `postgres`
 
-对 [`django.contrib.postgres`](https://docs.djangoproject.com/en/6.1/ref/contrib/postgres/#module-django.contrib.postgres) 的模型字段、索引和约束执行以下检查：
+对 [`django.contrib.postgres`](../contrib/postgres/index.md#module-django.contrib.postgres) 的模型字段、索引和约束执行以下检查：
 
 - **postgres.E001**：数组的基础字段有错误：…
 - **postgres.E002**：数组的基础字段不能是关联字段。
@@ -536,21 +536,21 @@ Django 5.2.19 中变更：
 
 ### `sites`
 
-对任何使用 [`CurrentSiteManager`](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#django.contrib.sites.managers.CurrentSiteManager) 的模型执行以下检查：
+对任何使用 [`CurrentSiteManager`](../contrib/sites/index.md#django.contrib.sites.managers.CurrentSiteManager) 的模型执行以下检查：
 
 - **sites.E001**：`CurrentSiteManager` 找不到名为 `<field name>` 的字段。
 - **sites.E002**：`CurrentSiteManager` 不能使用 `<field>`，因为它不是外键或多对多字段。
 
-以下检查校验 [`django.contrib.sites`](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#module-django.contrib.sites) 配置是否正确：
+以下检查校验 [`django.contrib.sites`](../contrib/sites/index.md#module-django.contrib.sites) 配置是否正确：
 
-- **sites.E101**：[`SITE_ID`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SITE_ID) 配置的类型必须是 `<type>`。*或* [`SITE_ID`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SITE_ID) 配置校验失败：`<error>`。
+- **sites.E101**：[`SITE_ID`](../settings/index.md#std-setting-SITE_ID) 配置的类型必须是 `<type>`。*或* [`SITE_ID`](../settings/index.md#std-setting-SITE_ID) 配置校验失败：`<error>`。
 
 ### `staticfiles`
 
-以下检查校验 [`django.contrib.staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) 配置是否正确：
+以下检查校验 [`django.contrib.staticfiles`](../contrib/staticfiles/index.md#module-django.contrib.staticfiles) 配置是否正确：
 
-- **staticfiles.E001**：[`STATICFILES_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATICFILES_DIRS) 配置不是元组或列表。
-- **staticfiles.E002**：[`STATICFILES_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATICFILES_DIRS) 配置不应包含 [`STATIC_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_ROOT) 配置。
-- **staticfiles.E003**：[`STATICFILES_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATICFILES_DIRS) 配置中的前缀 `<prefix>` 不能以斜杠结尾。
-- **staticfiles.W004**：[`STATICFILES_DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATICFILES_DIRS) 中的目录 `<directory>` 不存在。
-- **staticfiles.E005**：[`STORAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STORAGES) 配置必须定义 `staticfiles` 存储。
+- **staticfiles.E001**：[`STATICFILES_DIRS`](../settings/index.md#std-setting-STATICFILES_DIRS) 配置不是元组或列表。
+- **staticfiles.E002**：[`STATICFILES_DIRS`](../settings/index.md#std-setting-STATICFILES_DIRS) 配置不应包含 [`STATIC_ROOT`](../settings/index.md#std-setting-STATIC_ROOT) 配置。
+- **staticfiles.E003**：[`STATICFILES_DIRS`](../settings/index.md#std-setting-STATICFILES_DIRS) 配置中的前缀 `<prefix>` 不能以斜杠结尾。
+- **staticfiles.W004**：[`STATICFILES_DIRS`](../settings/index.md#std-setting-STATICFILES_DIRS) 中的目录 `<directory>` 不存在。
+- **staticfiles.E005**：[`STORAGES`](../settings/index.md#std-setting-STORAGES) 配置必须定义 `staticfiles` 存储。

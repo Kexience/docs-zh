@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/install/
 source_hash: sha256:b296b40e039b4ab4ac86534518c5a3a5b78aaf884e851a2fa3a782f708b1d837
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 ## 安装 Python
 
-作为一个 Python Web 框架，Django 需要 Python。详情见[我该给 Django 配哪个 Python 版本？](https://docs.djangoproject.com/en/6.1/faq/install/#faq-python-version-support)。Python 自带一个轻量级数据库 [SQLite](https://www.sqlite.org/)，所以你现在还不需要配置数据库。
+作为一个 Python Web 框架，Django 需要 Python。详情见[我该给 Django 配哪个 Python 版本？](../../faq/install/index.md#faq-python-version-support)。Python 自带一个轻量级数据库 [SQLite](https://www.sqlite.org/)，所以你现在还不需要配置数据库。
 
 请从 [https://www.python.org/downloads/](https://www.python.org/downloads/) 或者你的操作系统包管理器获取最新版本的 Python。
 

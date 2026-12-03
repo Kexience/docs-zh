@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/applications/
 source_hash: sha256:fb4f280acb70b6c7c01fa17df4dfdcdf14f275408e1fad04b528f33b8543ba50
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -25,23 +25,23 @@ Django 包含一个已安装应用的注册表，它存储配置并提供内省�
 
 术语 **application**（应用）描述一个提供某组功能的 Python 包。应用可以[在各项目间复用](../../intro/reusable-apps/index.md)。
 
-应用包含模型、视图、模板、模板标签、静态文件、URL、中间件等的某种组合。它们通常通过 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置接入项目，也可选地通过其他机制接入，例如 URLconf、[`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置或模板继承。
+应用包含模型、视图、模板、模板标签、静态文件、URL、中间件等的某种组合。它们通常通过 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 配置接入项目，也可选地通过其他机制接入，例如 URLconf、[`MIDDLEWARE`](../settings/index.md#std-setting-MIDDLEWARE) 配置或模板继承。
 
 有一点很重要：Django 应用是一组与框架各个部分交互的代码。并不存在所谓的 `Application` 对象。不过，有几个地方 Django 需要与已安装的应用交互，主要用于配置以及内省。这就是应用注册表为每个已安装应用在 [`AppConfig`](#django.apps.AppConfig) 实例中维护元数据的原因。
 
-并没有限制说项目包不能被同时视为应用并拥有模型等（这需要把它加入 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS)）。
+并没有限制说项目包不能被同时视为应用并拥有模型等（这需要把它加入 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS)）。
 
 ## 配置应用
 
 要配置一个应用，在应用内创建 `apps.py` 模块，然后在其中定义 [`AppConfig`](#django.apps.AppConfig) 的子类。
 
-当 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 包含指向某个应用模块的点分路径时，默认情况下，如果 Django 在 `apps.py` 子模块中恰好找到一个 [`AppConfig`](#django.apps.AppConfig) 子类，它就会为应用使用该配置。可以通过把 [`AppConfig.default`](#django.apps.AppConfig.default) 设为 `False` 来禁用此行为。
+当 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 包含指向某个应用模块的点分路径时，默认情况下，如果 Django 在 `apps.py` 子模块中恰好找到一个 [`AppConfig`](#django.apps.AppConfig) 子类，它就会为应用使用该配置。可以通过把 [`AppConfig.default`](#django.apps.AppConfig.default) 设为 `False` 来禁用此行为。
 
 如果 `apps.py` 模块包含多个 [`AppConfig`](#django.apps.AppConfig) 子类，Django 会查找唯一一个 [`AppConfig.default`](#django.apps.AppConfig.default) 为 `True` 的子类。
 
 如果找不到任何 [`AppConfig`](#django.apps.AppConfig) 子类，则使用基类 [`AppConfig`](#django.apps.AppConfig)。
 
-另一种方式是，[`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 可以包含指向配置类的点分路径，以显式指定配置：
+另一种方式是，[`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 可以包含指向配置类的点分路径，以显式指定配置：
 
 ```python
 INSTALLED_APPS = [
@@ -65,13 +65,13 @@ class RockNRollConfig(AppConfig):
     verbose_name = "Rock ’n’ roll"
 ```
 
-当 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 包含 `'rock_n_roll'` 时，`RockNRollConfig` 会被自动加载。如果需要阻止这种行为，在类定义中把 [`default`](#django.apps.AppConfig.default) 设为 `False`。
+当 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 包含 `'rock_n_roll'` 时，`RockNRollConfig` 会被自动加载。如果需要阻止这种行为，在类定义中把 [`default`](#django.apps.AppConfig.default) 设为 `False`。
 
-你可以提供多个行为不同的 [`AppConfig`](#django.apps.AppConfig) 子类。要告诉 Django 默认使用哪一个，在其定义中把 [`default`](#django.apps.AppConfig.default) 设为 `True`。如果你的用户想选一个非默认配置，他们必须在自己的 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中把 `'rock_n_roll'` 替换为指向那个具体类的点分路径。
+你可以提供多个行为不同的 [`AppConfig`](#django.apps.AppConfig) 子类。要告诉 Django 默认使用哪一个，在其定义中把 [`default`](#django.apps.AppConfig.default) 设为 `True`。如果你的用户想选一个非默认配置，他们必须在自己的 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 配置中把 `'rock_n_roll'` 替换为指向那个具体类的点分路径。
 
 [`AppConfig.name`](#django.apps.AppConfig.name) 属性告诉 Django 该配置适用于哪个应用。你可以定义 [`AppConfig`](#django.apps.AppConfig) API 参考中记录的任何其他属性。
 
-[`AppConfig`](#django.apps.AppConfig) 子类可以定义在任何地方。`apps.py` 约定只是让 Django 在 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 包含指向应用模块的路径（而不是指向配置类的路径）时能够自动加载它们。
+[`AppConfig`](#django.apps.AppConfig) 子类可以定义在任何地方。`apps.py` 约定只是让 Django 在 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 包含指向应用模块的路径（而不是指向配置类的路径）时能够自动加载它们。
 
 > **注意**
 >
@@ -103,7 +103,7 @@ INSTALLED_APPS = [
 
 这个示例展示了位于名为 `apps.py` 的子模块中的项目专属配置类。这是一种约定，不是要求。[`AppConfig`](#django.apps.AppConfig) 子类可以定义在任何地方。
 
-在这种情况下，[`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 必须包含指向配置类的点分路径，因为它位于某个应用之外，因而无法被自动检测到。
+在这种情况下，[`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 必须包含指向配置类的点分路径，因为它位于某个应用之外，因而无法被自动检测到。
 
 ## 应用配置
 
@@ -157,15 +157,15 @@ INSTALLED_APPS = [
 
 添加到该应用内模型上的隐式主键类型。
 
-定义了模型的可复用应用**必须**设置该属性，以确保应用中包含的迁移与模型一致。否则，当用户使用不同的 [`DEFAULT_AUTO_FIELD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_AUTO_FIELD) 运行 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 时，会为该应用生成迁移，这可能与该应用日后发布的迁移冲突。
+定义了模型的可复用应用**必须**设置该属性，以确保应用中包含的迁移与模型一致。否则，当用户使用不同的 [`DEFAULT_AUTO_FIELD`](../settings/index.md#std-setting-DEFAULT_AUTO_FIELD) 运行 [`makemigrations`](../django-admin/index.md#django-admin-makemigrations) 时，会为该应用生成迁移，这可能与该应用日后发布的迁移冲突。
 
-例如，要继续使用 [`AutoField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.AutoField)：
+例如，要继续使用 [`AutoField`](../models/fields/index.md#django.db.models.AutoField)：
 
 ```python
 default_auto_field = "django.db.models.AutoField"
 ```
 
-默认情况下，该值为 [`DEFAULT_AUTO_FIELD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEFAULT_AUTO_FIELD) 的值。
+默认情况下，该值为 [`DEFAULT_AUTO_FIELD`](../settings/index.md#std-setting-DEFAULT_AUTO_FIELD) 的值。
 
 ### 只读属性
 
@@ -179,19 +179,19 @@ default_auto_field = "django.db.models.AutoField"
 包含模型的模块，例如 `<module 'django.contrib.admin.models'
 from 'django/contrib/admin/models.py'>`。
 
-如果应用不包含 `models` 模块，它可能是 `None`。注意，诸如 [`pre_migrate`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.pre_migrate) 和 [`post_migrate`](https://docs.djangoproject.com/en/6.1/ref/signals/#django.db.models.signals.post_migrate) 这类数据库相关信号，只会为拥有 `models` 模块的应用发出。
+如果应用不包含 `models` 模块，它可能是 `None`。注意，诸如 [`pre_migrate`](../signals/index.md#django.db.models.signals.pre_migrate) 和 [`post_migrate`](../signals/index.md#django.db.models.signals.post_migrate) 这类数据库相关信号，只会为拥有 `models` 模块的应用发出。
 
 ### 方法
 
 **AppConfig.get_models(*include_auto_created=False*, *include_swapped=False*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/apps/config.py#L241)**
 
-返回该应用的 [`Model`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model) 类的可迭代对象。
+返回该应用的 [`Model`](../models/instances/index.md#django.db.models.Model) 类的可迭代对象。
 
 要求应用注册表已完全填充。
 
 **AppConfig.get_model(*model_name*, *require_ready=True*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/apps/config.py#L224)**
 
-返回具有给定 `model_name` 的 [`Model`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model)。`model_name` 不区分大小写。
+返回具有给定 `model_name` 的 [`Model`](../models/instances/index.md#django.db.models.Model)。`model_name` 不区分大小写。
 
 如果该应用中不存在这样的模型，则抛出 [`LookupError`](https://docs.python.org/3/builtins/exceptions.html#LookupError)。
 
@@ -203,7 +203,7 @@ from 'django/contrib/admin/models.py'>`。
 
 虽然你无法在定义 [`AppConfig`](#django.apps.AppConfig) 类的模块层级导入模型，但可以在 `ready()` 中导入它们，使用 `import` 语句或 [`get_model()`](#django.apps.AppConfig.get_model) 皆可。
 
-如果你在注册[模型信号](https://docs.djangoproject.com/en/6.1/ref/signals/#module-django.db.models.signals)，可以用发送者的字符串 label 来引用它，而不必使用模型类本身。
+如果你在注册[模型信号](../signals/index.md#module-django.db.models.signals)，可以用发送者的字符串 label 来引用它，而不必使用模型类本身。
 
 示例：
 
@@ -226,7 +226,7 @@ class RockNRollConfig(AppConfig):
 
 > **警告**
 >
-> 虽然如上所述可以访问模型类，但请避免在 [`ready()`](#django.apps.AppConfig.ready) 实现中与数据库交互。这包括执行查询的模型方法（[`save()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.save)、[`delete()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.delete)、管理器方法等），也包括通过 `django.db.connection` 执行的原始 SQL 查询。你的 [`ready()`](#django.apps.AppConfig.ready) 方法会在每次启动管理命令时运行。例如，尽管测试数据库配置与生产配置是分开的，`manage.py test` 仍会对你的**生产**数据库执行一些查询！
+> 虽然如上所述可以访问模型类，但请避免在 [`ready()`](#django.apps.AppConfig.ready) 实现中与数据库交互。这包括执行查询的模型方法（[`save()`](../models/instances/index.md#django.db.models.Model.save)、[`delete()`](../models/instances/index.md#django.db.models.Model.delete)、管理器方法等），也包括通过 `django.db.connection` 执行的原始 SQL 查询。你的 [`ready()`](#django.apps.AppConfig.ready) 方法会在每次启动管理命令时运行。例如，尽管测试数据库配置与生产配置是分开的，`manage.py test` 仍会对你的**生产**数据库执行一些查询！
 
 > **注意**
 >
@@ -241,7 +241,7 @@ Django 应用需要一个单一的基础文件系统路径，Django 会在该路
 1. 该命名空间包实际上只有一个位置（即没有分散在多个目录中）。
 2. 用于配置该应用的 [`AppConfig`](#django.apps.AppConfig) 类拥有 [`path`](#django.apps.AppConfig.path) 类属性，它是 Django 将用作该应用单一基础路径的绝对目录路径。
 
-如果这两个条件都不满足，Django 会抛出 [`ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured)。
+如果这两个条件都不满足，Django 会抛出 [`ImproperlyConfigured`](../exceptions/index.md#django.core.exceptions.ImproperlyConfigured)。
 
 ## 应用注册表
 
@@ -267,13 +267,13 @@ Django 应用需要一个单一的基础文件系统路径，Django 会在该路
 
 **apps.get_model(*app_label*, *model_name*, *require_ready=True*)**
 
-返回具有给定 `app_label` 和 `model_name` 的 [`Model`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model)。作为快捷方式，该方法也接受形如 `app_label.model_name` 的单个参数。`model_name` 不区分大小写。
+返回具有给定 `app_label` 和 `model_name` 的 [`Model`](../models/instances/index.md#django.db.models.Model)。作为快捷方式，该方法也接受形如 `app_label.model_name` 的单个参数。`model_name` 不区分大小写。
 
 如果不存在这样的应用或模型，则抛出 [`LookupError`](https://docs.python.org/3/builtins/exceptions.html#LookupError)。当以单个参数调用且该参数不恰好包含一个点时，抛出 [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueError)。
 
 除非把 `require_ready` 参数设为 `False`，否则要求应用注册表已完全填充。
 
-把 `require_ready` 设为 `False`，可以在[应用注册表正在填充时](#app-loading-process)查找模型，具体来说是在导入模型的第二阶段。此时 `get_model()` 的效果与导入模型相同。主要用例是用配置来配置模型类，例如 [`AUTH_USER_MODEL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_USER_MODEL)。
+把 `require_ready` 设为 `False`，可以在[应用注册表正在填充时](#app-loading-process)查找模型，具体来说是在导入模型的第二阶段。此时 `get_model()` 的效果与导入模型相同。主要用例是用配置来配置模型类，例如 [`AUTH_USER_MODEL`](../settings/index.md#std-setting-AUTH_USER_MODEL)。
 
 当 `require_ready` 为 `False` 时，`get_model()` 返回的模型类在应用注册表完全填充之前可能无法完全正常工作（例如反向访问器可能缺失）。因此，只要可能，最好让 `require_ready` 保持默认值 `True`。
 
@@ -289,7 +289,7 @@ Django 应用需要一个单一的基础文件系统路径，Django 会在该路
 
 - 加载配置。
 - 设置日志。
-- 如果 `set_prefix` 为 True，则把 URL 解析器的脚本前缀设为 [`FORCE_SCRIPT_NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-FORCE_SCRIPT_NAME)（若已定义），否则设为 `/`。
+- 如果 `set_prefix` 为 True，则把 URL 解析器的脚本前缀设为 [`FORCE_SCRIPT_NAME`](../settings/index.md#std-setting-FORCE_SCRIPT_NAME)（若已定义），否则设为 `/`。
 - 初始化应用注册表。
 
 该函数会在以下情况下被自动调用：
@@ -299,9 +299,9 @@ Django 应用需要一个单一的基础文件系统路径，Django 会在该路
 
 在其他情况下必须显式调用它，例如在普通的 Python 脚本中。
 
-应用注册表分三个阶段初始化。每个阶段中，Django 都按 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 的顺序处理所有应用。
+应用注册表分三个阶段初始化。每个阶段中，Django 都按 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 的顺序处理所有应用。
 
-1. 首先，Django 导入 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中的每一项。
+1. 首先，Django 导入 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 中的每一项。
 
    如果它是应用配置类，Django 导入该应用的根包，根包由它的 [`name`](#django.apps.AppConfig.name) 属性定义。如果它是 Python 包，Django 会在 `apps.py` 子模块中查找应用配置，如果找不到，则创建一个默认的应用配置。
 
@@ -309,7 +309,7 @@ Django 应用需要一个单一的基础文件系统路径，Django 会在该路
 
    换句话说，应用的根包以及定义应用配置类的模块都不应导入任何模型，哪怕是间接导入也不行。
 
-   严格来说，Django 允许在应用配置加载后导入模型。但是，为了避免对 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 的顺序施加不必要的约束，强烈建议在这一阶段不要导入任何模型。
+   严格来说，Django 允许在应用配置加载后导入模型。但是，为了避免对 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 的顺序施加不必要的约束，强烈建议在这一阶段不要导入任何模型。
 
    这一阶段完成后，诸如 [`get_app_config()`](#django.apps.apps.get_app_config) 这类操作应用配置的 API 就可以使用了。
 2. 接着，Django 尝试导入每个应用的 `models` 子模块（如果存在的话）。
@@ -323,9 +323,9 @@ Django 应用需要一个单一的基础文件系统路径，Django 会在该路
 
 以下是初始化期间可能遇到的常见问题：
 
-- [`AppRegistryNotReady`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.AppRegistryNotReady)：当导入应用配置或模型模块时触发了依赖应用注册表的代码，就会出现该问题。
+- [`AppRegistryNotReady`](../exceptions/index.md#django.core.exceptions.AppRegistryNotReady)：当导入应用配置或模型模块时触发了依赖应用注册表的代码，就会出现该问题。
 
-  例如，[`gettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext) 使用应用注册表来查找应用中的翻译目录。要在导入时翻译，你需要改用 [`gettext_lazy()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext_lazy)。（使用 [`gettext()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.translation.gettext) 会是个 bug，因为那样翻译会在导入时发生，而不是在每次请求时根据当前激活的语言发生。）
+  例如，[`gettext()`](../utils/index.md#django.utils.translation.gettext) 使用应用注册表来查找应用中的翻译目录。要在导入时翻译，你需要改用 [`gettext_lazy()`](../utils/index.md#django.utils.translation.gettext_lazy)。（使用 [`gettext()`](../utils/index.md#django.utils.translation.gettext) 会是个 bug，因为那样翻译会在导入时发生，而不是在每次请求时根据当前激活的语言发生。）
 
   在模型模块中于导入时用 ORM 执行数据库查询也会触发该异常。在所有模型都可用之前，ORM 无法正常工作。
 
@@ -333,7 +333,7 @@ Django 应用需要一个单一的基础文件系统路径，Django 会在该路
 - `ImportError: cannot import name ...` 当导入顺序最终形成环路时，就会出现该问题。
 
   为消除这类问题，你应当尽量减少模型模块之间的依赖，并在导入时尽可能少做事。为避免在导入时执行代码，你可以把它移到函数中并缓存结果。代码会在你第一次需要其结果时执行。这个概念称为“延迟求值”。
-- `django.contrib.admin` 会自动对已安装应用中的 `admin` 模块执行自动发现。要阻止这一点，把 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中的 `'django.contrib.admin'` 改为 `'django.contrib.admin.apps.SimpleAdminConfig'`。
+- `django.contrib.admin` 会自动对已安装应用中的 `admin` 模块执行自动发现。要阻止这一点，把 [`INSTALLED_APPS`](../settings/index.md#std-setting-INSTALLED_APPS) 中的 `'django.contrib.admin'` 改为 `'django.contrib.admin.apps.SimpleAdminConfig'`。
 - `RuntimeWarning: Accessing the database during app initialization is
   discouraged.` 该警告会在应用就绪之前执行数据库查询时触发，例如在模块导入期间或在 [`AppConfig.ready()`](#django.apps.AppConfig.ready) 方法中。这类过早的数据库查询不受提倡，因为它们会在每次启动管理命令时运行，从而拖慢项目启动、可能缓存过期的数据，甚至在有待执行的迁移时直接失败。
 
@@ -344,7 +344,7 @@ Django 应用需要一个单一的基础文件系统路径，Django 会在该路
       country = forms.ChoiceField(choices=[c.name for c in Country.objects.all()])
   ```
 
-  在上面的示例中，`Country.objects.all()` 的查询在模块导入期间执行，因为对该 `QuerySet` 进行了迭代。要避免该警告，该表单可以改用 [`ModelChoiceField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.ModelChoiceField)：
+  在上面的示例中，`Country.objects.all()` 的查询在模块导入期间执行，因为对该 `QuerySet` 进行了迭代。要避免该警告，该表单可以改用 [`ModelChoiceField`](../forms/fields/index.md#django.forms.ModelChoiceField)：
 
   ```python
   class LocationForm(forms.Form):

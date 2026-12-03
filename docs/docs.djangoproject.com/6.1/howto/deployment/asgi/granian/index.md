@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/granian/
 source_hash: sha256:800072d60c93f9a5dcdb1c1b8734226ebb41aa7698999a25e29de8ca15cf3054
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

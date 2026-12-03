@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/forms/media/
 source_hash: sha256:dbd0cd091937c321600a8d83fc96fb07ec5c954ce09677f5cddb6dacd1588732
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -182,11 +182,11 @@ class CalendarWidget(forms.TextInput):
 
 ### 以字符串形式表示路径
 
-用于指定资源的字符串路径可以是相对路径，也可以是绝对路径。如果路径以 `/`、`http://` 或 `https://` 开头，它会被当作绝对路径，保持原样。所有其他路径都会在前面加上相应前缀的值。如果安装了 [`django.contrib.staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) 应用，它将被用来提供这些资源。
+用于指定资源的字符串路径可以是相对路径，也可以是绝对路径。如果路径以 `/`、`http://` 或 `https://` 开头，它会被当作绝对路径，保持原样。所有其他路径都会在前面加上相应前缀的值。如果安装了 [`django.contrib.staticfiles`](../../../ref/contrib/staticfiles/index.md#module-django.contrib.staticfiles) 应用，它将被用来提供这些资源。
 
-无论你是否使用 [`django.contrib.staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles)，渲染一个完整的网页都需要 [`STATIC_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_URL) 和 [`STATIC_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_ROOT) 配置。
+无论你是否使用 [`django.contrib.staticfiles`](../../../ref/contrib/staticfiles/index.md#module-django.contrib.staticfiles)，渲染一个完整的网页都需要 [`STATIC_URL`](../../../ref/settings/index.md#std-setting-STATIC_URL) 和 [`STATIC_ROOT`](../../../ref/settings/index.md#std-setting-STATIC_ROOT) 配置。
 
-为了找出应使用的前缀，Django 会检查 [`STATIC_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_URL) 配置是否为 `None`，并自动回退到使用 [`MEDIA_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_URL)。例如，如果你站点的 [`MEDIA_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_URL) 是 `'https://uploads.example.com/'` 而 [`STATIC_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_URL) 为 `None`：
+为了找出应使用的前缀，Django 会检查 [`STATIC_URL`](../../../ref/settings/index.md#std-setting-STATIC_URL) 配置是否为 `None`，并自动回退到使用 [`MEDIA_URL`](../../../ref/settings/index.md#std-setting-MEDIA_URL)。例如，如果你站点的 [`MEDIA_URL`](../../../ref/settings/index.md#std-setting-MEDIA_URL) 是 `'https://uploads.example.com/'` 而 [`STATIC_URL`](../../../ref/settings/index.md#std-setting-STATIC_URL) 为 `None`：
 
 ```pycon
 >>> from django import forms
@@ -205,7 +205,7 @@ class CalendarWidget(forms.TextInput):
 <script src="https://othersite.com/actions.js"></script>
 ```
 
-但如果 [`STATIC_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_URL) 是 `'https://static.example.com/'`：
+但如果 [`STATIC_URL`](../../../ref/settings/index.md#std-setting-STATIC_URL) 是 `'https://static.example.com/'`：
 
 ```pycon
 >>> w = CalendarWidget()
@@ -215,7 +215,7 @@ class CalendarWidget(forms.TextInput):
 <script src="https://othersite.com/actions.js"></script>
 ```
 
-或者如果 [`staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) 使用 [`ManifestStaticFilesStorage`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#django.contrib.staticfiles.storage.ManifestStaticFilesStorage) 进行配置：
+或者如果 [`staticfiles`](../../../ref/contrib/staticfiles/index.md#module-django.contrib.staticfiles) 使用 [`ManifestStaticFilesStorage`](../../../ref/contrib/staticfiles/index.md#django.contrib.staticfiles.storage.ManifestStaticFilesStorage) 进行配置：
 
 ```pycon
 >>> w = CalendarWidget()

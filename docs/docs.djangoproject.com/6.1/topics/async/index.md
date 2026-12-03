@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/async/
 source_hash: sha256:3d15a9d05a786abb99a744fe8a3c301a931da6589b7a98188e69213bcc9f7ce5
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -50,12 +50,12 @@ results = await sync_to_async(sync_function, thread_sensitive=True)(pk=123)
 - [`cache_control()`](../http/decorators/index.md#django.views.decorators.cache.cache_control)
 - [`never_cache()`](../http/decorators/index.md#django.views.decorators.cache.never_cache)
 - [`no_append_slash()`](../http/decorators/index.md#django.views.decorators.common.no_append_slash)
-- [`csp_override()`](https://docs.djangoproject.com/en/6.1/ref/csp/#django.views.decorators.csp.csp_override)
-- [`csp_report_only_override()`](https://docs.djangoproject.com/en/6.1/ref/csp/#django.views.decorators.csp.csp_report_only_override)
-- [`csrf_exempt()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.csrf_exempt)
-- [`csrf_protect()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.csrf_protect)
-- [`ensure_csrf_cookie()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.ensure_csrf_cookie)
-- [`requires_csrf_token()`](https://docs.djangoproject.com/en/6.1/ref/csrf/#django.views.decorators.csrf.requires_csrf_token)
+- [`csp_override()`](../../ref/csp/index.md#django.views.decorators.csp.csp_override)
+- [`csp_report_only_override()`](../../ref/csp/index.md#django.views.decorators.csp.csp_report_only_override)
+- [`csrf_exempt()`](../../ref/csrf/index.md#django.views.decorators.csrf.csrf_exempt)
+- [`csrf_protect()`](../../ref/csrf/index.md#django.views.decorators.csrf.csrf_protect)
+- [`ensure_csrf_cookie()`](../../ref/csrf/index.md#django.views.decorators.csrf.ensure_csrf_cookie)
+- [`requires_csrf_token()`](../../ref/csrf/index.md#django.views.decorators.csrf.requires_csrf_token)
 - [`sensitive_variables()`](../../howto/error-reporting/index.md#django.views.decorators.debug.sensitive_variables)
 - [`sensitive_post_parameters()`](../../howto/error-reporting/index.md#django.views.decorators.debug.sensitive_post_parameters)
 - [`gzip_page()`](../http/decorators/index.md#django.views.decorators.gzip.gzip_page)
@@ -85,7 +85,7 @@ def my_sync_view(request): ...
 async def my_async_view(request): ...
 ```
 
-[`method_decorator()`](https://docs.djangoproject.com/en/6.1/ref/utils/#django.utils.decorators.method_decorator) 可用于异步方法，包括 `async def` 视图处理器。但请注意，如果你要在带异步处理器的 `View` 上装饰 [`dispatch()`](../../ref/class-based-views/base/index.md#django.views.generic.base.View.dispatch)，就需要重写 `dispatch`，让它同样成为 `async def`：
+[`method_decorator()`](../../ref/utils/index.md#django.utils.decorators.method_decorator) 可用于异步方法，包括 `async def` 视图处理器。但请注意，如果你要在带异步处理器的 `View` 上装饰 [`dispatch()`](../../ref/class-based-views/base/index.md#django.views.generic.base.View.dispatch)，就需要重写 `dispatch`，让它同样成为 `async def`：
 
 ```python
 class MyClass(View):
@@ -128,7 +128,7 @@ async def make_book_with_tags(tags, *args, **kwargs):
 
 事务目前还不支持异步模式。如果你有一段代码需要事务行为，我们建议把那段代码写成单个同步函数，并用 [`sync_to_async()`](#asgiref.sync.sync_to_async) 调用它。
 
-通过 [`CONN_MAX_AGE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-CONN_MAX_AGE) 配置项设置的[持久数据库连接](https://docs.djangoproject.com/en/6.1/ref/databases/#persistent-database-connections)，在异步模式下也应禁用。请改用数据库后端内置的连接池（如果可用），或者根据需要调研第三方连接池方案。与同步 Django 一样，单个进程内的并发请求共享该连接池，因此请按目标并发查询数来设定其大小。
+通过 [`CONN_MAX_AGE`](../../ref/settings/index.md#std-setting-CONN_MAX_AGE) 配置项设置的[持久数据库连接](../../ref/databases/index.md#persistent-database-connections)，在异步模式下也应禁用。请改用数据库后端内置的连接池（如果可用），或者根据需要调研第三方连接池方案。与同步 Django 一样，单个进程内的并发请求共享该连接池，因此请按目标并发查询数来设定其大小。
 
 ### 性能
 
@@ -156,7 +156,7 @@ async def my_view(request):
         raise
 ```
 
-你也可以[在流式响应中处理客户端断开](https://docs.djangoproject.com/en/6.1/ref/request-response/#request-response-streaming-disconnect)。
+你也可以[在流式响应中处理客户端断开](../../ref/request-response/index.md#request-response-streaming-disconnect)。
 
 ## 异步安全
 
@@ -164,7 +164,7 @@ async def my_view(request):
 
 Django 的某些关键部分无法在异步环境中安全运行，因为它们拥有不感知协程的全局状态。这些部分被归类为“异步不安全”，并受到保护，不会在异步环境中执行。ORM 的同步 API 是主要例子，但还有其他部分也以这种方式受到保护。
 
-如果你尝试从存在*运行中事件循环*的线程运行其中任何一部分，就会得到 [`SynchronousOnlyOperation`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.SynchronousOnlyOperation) 错误。注意，你不必直接身处异步函数内部才会触发该错误。如果你从异步函数中直接调用了同步函数而没有使用 [`sync_to_async()`](#asgiref.sync.sync_to_async) 或类似手段，也可能发生这种情况。这是因为你的代码仍然运行在带有活跃事件循环的线程中，即使它并未被声明为异步代码。
+如果你尝试从存在*运行中事件循环*的线程运行其中任何一部分，就会得到 [`SynchronousOnlyOperation`](../../ref/exceptions/index.md#django.core.exceptions.SynchronousOnlyOperation) 错误。注意，你不必直接身处异步函数内部才会触发该错误。如果你从异步函数中直接调用了同步函数而没有使用 [`sync_to_async()`](#asgiref.sync.sync_to_async) 或类似手段，也可能发生这种情况。这是因为你的代码仍然运行在带有活跃事件循环的线程中，即使它并未被声明为异步代码。
 
 如果遇到该错误，你应该修改代码，不要在异步上下文中调用有问题的代码。反过来，把与异步不安全函数打交道的代码写在它自己的同步函数中，并用 [`asgiref.sync.sync_to_async()`](#asgiref.sync.sync_to_async)（或在独立线程中运行同步代码的其他任何方式）调用它。
 
@@ -176,7 +176,7 @@ Django 的某些关键部分无法在异步环境中安全运行，因为它们�
 %autoawait off
 ```
 
-这样可以让你运行同步代码而不产生 [`SynchronousOnlyOperation`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.SynchronousOnlyOperation) 错误；不过，你也就无法 `await` 异步 API 了。要重新打开事件循环，请运行：
+这样可以让你运行同步代码而不产生 [`SynchronousOnlyOperation`](../../ref/exceptions/index.md#django.core.exceptions.SynchronousOnlyOperation) 错误；不过，你也就无法 `await` 异步 API 了。要重新打开事件循环，请运行：
 
 ```bash
 %autoawait on

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/gunicorn/
 source_hash: sha256:5e7e0684c074c7b6a78f819687a758006783737b2c842ebb51a9e88bbdd95f72
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

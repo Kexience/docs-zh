@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-multiple-object/
 source_hash: sha256:99217ab4db82a92269d382872e9026f8b499556e3f88886e0a1c3a7745e3e156
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -62,11 +62,11 @@ Foo.objects.all()`，其中 `objects` 代表 `Foo` 的[默认管理器](../../..
 
 > **警告**
 >
-> `queryset` 是一个值可变（*mutable*）的类属性，因此直接使用它时必须小心。使用之前，请调用它的 [`all()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.all) 方法，或者用 [`get_queryset()`](#django.views.generic.list.MultipleObjectMixin.get_queryset) 获取它，后者会在后台处理克隆。
+> `queryset` 是一个值可变（*mutable*）的类属性，因此直接使用它时必须小心。使用之前，请调用它的 [`all()`](../../models/querysets/index.md#django.db.models.query.QuerySet.all) 方法，或者用 [`get_queryset()`](#django.views.generic.list.MultipleObjectMixin.get_queryset) 获取它，后者会在后台处理克隆。
 
 **ordering**
 
-一个字符串或字符串列表，指定要应用到 `queryset` 的排序。有效值与 [`order_by()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.order_by) 的有效值相同。
+一个字符串或字符串列表，指定要应用到 `queryset` 的排序。有效值与 [`order_by()`](../../models/querysets/index.md#django.db.models.query.QuerySet.order_by) 的有效值相同。
 
 **paginate_by**
 
@@ -82,7 +82,7 @@ Foo.objects.all()`，其中 `objects` 代表 `Foo` 的[默认管理器](../../..
 
 **paginator_class**
 
-用于分页的分页器类。默认使用 [`django.core.paginator.Paginator`](https://docs.djangoproject.com/en/6.1/ref/paginator/#django.core.paginator.Paginator)。如果自定义分页器类的构造函数接口与 [`django.core.paginator.Paginator`](https://docs.djangoproject.com/en/6.1/ref/paginator/#django.core.paginator.Paginator) 不同，你还需要为 [`get_paginator()`](#django.views.generic.list.MultipleObjectMixin.get_paginator) 提供实现。
+用于分页的分页器类。默认使用 [`django.core.paginator.Paginator`](../../paginator/index.md#django.core.paginator.Paginator)。如果自定义分页器类的构造函数接口与 [`django.core.paginator.Paginator`](../../paginator/index.md#django.core.paginator.Paginator) 不同，你还需要为 [`get_paginator()`](#django.views.generic.list.MultipleObjectMixin.get_paginator) 提供实现。
 
 **context_object_name**
 
@@ -132,14 +132,14 @@ Foo.objects.all()`，其中 `objects` 代表 `Foo` 的[默认管理器](../../..
 
 - `object_list`：该视图正在显示的对象列表。如果指定了 `context_object_name`，上下文中也会设置该变量，其值与 `object_list` 相同。
 - `is_paginated`：一个布尔值，表示结果是否已分页。具体来说，如果没有指定页面大小，或者可用对象不足多页，它会被设为 `False`。
-- `paginator`：一个 [`django.core.paginator.Paginator`](https://docs.djangoproject.com/en/6.1/ref/paginator/#django.core.paginator.Paginator) 实例。如果页面未分页，该上下文变量为 `None`。
-- `page_obj`：一个 [`django.core.paginator.Page`](https://docs.djangoproject.com/en/6.1/ref/paginator/#django.core.paginator.Page) 实例。如果页面未分页，该上下文变量为 `None`。
+- `paginator`：一个 [`django.core.paginator.Paginator`](../../paginator/index.md#django.core.paginator.Paginator) 实例。如果页面未分页，该上下文变量为 `None`。
+- `page_obj`：一个 [`django.core.paginator.Page`](../../paginator/index.md#django.core.paginator.Page) 实例。如果页面未分页，该上下文变量为 `None`。
 
 ## `MultipleObjectTemplateResponseMixin`
 
 **class django.views.generic.list.MultipleObjectTemplateResponseMixin**
 
-一个 mixin 类，为操作对象实例列表的视图执行基于模板的响应渲染。要求与之混合的视图提供 `self.object_list`，即该视图正在操作的对象实例列表。`self.object_list` 可以是 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet)，但并不要求如此。
+一个 mixin 类，为操作对象实例列表的视图执行基于模板的响应渲染。要求与之混合的视图提供 `self.object_list`，即该视图正在操作的对象实例列表。`self.object_list` 可以是 [`QuerySet`](../../models/querysets/index.md#django.db.models.query.QuerySet)，但并不要求如此。
 
 **继承自**
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/class-based-views/mixins/
 source_hash: sha256:3bacd5472e100fdfbe7a1ab8138b7e89b519fcc4170878fb74392e96d2f69d7c
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 >
 > 这是一个高级主题。在探索这些技巧之前，建议你已具备 [Django 基于类的视图](../index.md)的实用知识。
 
-Django 内置的基于类的视图提供了很多功能，但其中有些你可能想单独使用。例如，你可能想写一个渲染模板以生成 HTTP 响应的视图，但又不能用 [`TemplateView`](../../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView)；也许你只想在 `POST` 时渲染模板，而 `GET` 做完全不同的事。虽然你可以直接使用 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse)，但这很可能导致重复的代码。
+Django 内置的基于类的视图提供了很多功能，但其中有些你可能想单独使用。例如，你可能想写一个渲染模板以生成 HTTP 响应的视图，但又不能用 [`TemplateView`](../../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView)；也许你只想在 `POST` 时渲染模板，而 `GET` 做完全不同的事。虽然你可以直接使用 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse)，但这很可能导致重复的代码。
 
 因此，Django 还提供了许多提供更细粒度功能的 mixin。例如，模板渲染被封装在 [`TemplateResponseMixin`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin) 里。Django 参考文档中包含[所有 mixin 的完整文档](../../../ref/class-based-views/mixins/index.md)。
 
@@ -21,7 +21,7 @@ Django 内置的基于类的视图提供了很多功能，但其中有些你可�
 
 **[`TemplateResponseMixin`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin)**
 
-每个返回 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse) 的内置视图都会调用 `TemplateResponseMixin` 提供的 [`render_to_response()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法。大多数情况下这个方法会替你调用（例如，[`TemplateView`](../../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView) 和 [`DetailView`](../../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView) 实现的 `get()` 方法都会调用它）；同样，你也不太需要覆盖它，不过如果你希望响应返回的不是通过 Django 模板渲染的内容，那就会需要。这方面的一个例子参见 [JSONResponseMixin 示例](#jsonresponsemixin-example)。
+每个返回 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse) 的内置视图都会调用 `TemplateResponseMixin` 提供的 [`render_to_response()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.render_to_response) 方法。大多数情况下这个方法会替你调用（例如，[`TemplateView`](../../../ref/class-based-views/base/index.md#django.views.generic.base.TemplateView) 和 [`DetailView`](../../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView) 实现的 `get()` 方法都会调用它）；同样，你也不太需要覆盖它，不过如果你希望响应返回的不是通过 Django 模板渲染的内容，那就会需要。这方面的一个例子参见 [JSONResponseMixin 示例](#jsonresponsemixin-example)。
 
 `render_to_response()` 本身会调用 [`get_template_names()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.get_template_names)，默认情况下它会在基于类的视图上查找 [`template_name`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.template_name)；另外两个 mixin（[`SingleObjectTemplateResponseMixin`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin) 和 [`MultipleObjectTemplateResponseMixin`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectTemplateResponseMixin)）覆盖了它，以便在处理实际对象时提供更灵活的默认值。
 
@@ -37,21 +37,21 @@ Django 内置的基于类的视图提供了很多功能，但其中有些你可�
 
 ### `DetailView`：处理单个 Django 对象
 
-要展示某个对象的详情，我们基本上需要做两件事：查找该对象，然后用合适的模板和该对象作为上下文生成一个 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse)。
+要展示某个对象的详情，我们基本上需要做两件事：查找该对象，然后用合适的模板和该对象作为上下文生成一个 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse)。
 
 为了获取对象，[`DetailView`](../../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView) 依赖 [`SingleObjectMixin`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin)，它提供了一个 [`get_object()`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin.get_object) 方法，该方法根据请求的 URL 确定对象（它查找 URLConf 中声明的 `pk` 和 `slug` 关键字参数，然后从视图上的 [`model`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin.model) 属性、或者（如果提供了的话）[`queryset`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin.queryset) 属性中查找该对象）。`SingleObjectMixin` 还覆盖了 [`get_context_data()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.ContextMixin.get_context_data)，这个方法在 Django 所有内置的基于类的视图中都被用来为模板渲染提供上下文数据。
 
-为了生成 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse)，[`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 使用 [`SingleObjectTemplateResponseMixin`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin)，它扩展了 [`TemplateResponseMixin`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin)，并如上所述覆盖了 [`get_template_names()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.get_template_names)。它实际上提供了一套相当精巧的选项，但大多数人会用的主要是 `<app_label>/<model_name>_detail.html`。`_detail` 部分可以通过在子类上把 [`template_name_suffix`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin.template_name_suffix) 设为别的值来改变。（例如，[通用编辑视图](../generic-editing/index.md)对创建和更新视图使用 `_form`，对删除视图使用 `_confirm_delete`。）
+为了生成 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse)，[`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 使用 [`SingleObjectTemplateResponseMixin`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin)，它扩展了 [`TemplateResponseMixin`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin)，并如上所述覆盖了 [`get_template_names()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.TemplateResponseMixin.get_template_names)。它实际上提供了一套相当精巧的选项，但大多数人会用的主要是 `<app_label>/<model_name>_detail.html`。`_detail` 部分可以通过在子类上把 [`template_name_suffix`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin.template_name_suffix) 设为别的值来改变。（例如，[通用编辑视图](../generic-editing/index.md)对创建和更新视图使用 `_form`，对删除视图使用 `_confirm_delete`。）
 
 ### `ListView`：处理多个 Django 对象
 
-对象列表大致遵循同样的模式：我们需要一个（可能分页的）对象列表，通常是一个 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet)，然后用该对象列表和合适的模板生成一个 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse)。
+对象列表大致遵循同样的模式：我们需要一个（可能分页的）对象列表，通常是一个 [`QuerySet`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet)，然后用该对象列表和合适的模板生成一个 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse)。
 
 为了获取对象，[`ListView`](../../../ref/class-based-views/generic-display/index.md#django.views.generic.list.ListView) 使用 [`MultipleObjectMixin`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin)，它同时提供了 [`get_queryset()`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin.get_queryset) 和 [`paginate_queryset()`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin.paginate_queryset)。与 [`SingleObjectMixin`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin) 不同，这里不需要根据 URL 的各个部分来确定要处理哪个查询集，所以默认使用视图类上的 [`queryset`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin.queryset) 或 [`model`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin.model) 属性。在这里覆盖 [`get_queryset()`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin.get_queryset) 的一个常见原因，是动态地改变对象，比如根据当前用户，或者为博客排除未来的文章。
 
 [`MultipleObjectMixin`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin) 还会覆盖 [`get_context_data()`](../../../ref/class-based-views/mixins-simple/index.md#django.views.generic.base.ContextMixin.get_context_data)，以包含适用于分页的上下文变量（如果禁用分页则提供占位值）。它依赖以关键字参数传入的 `object_list`，而 [`ListView`](../../../ref/class-based-views/flattened-index/index.md#ListView) 会安排好传入它。
 
-为了生成 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse)，[`ListView`](../../../ref/class-based-views/flattened-index/index.md#ListView) 之后使用 [`MultipleObjectTemplateResponseMixin`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectTemplateResponseMixin)。和上面的 [`SingleObjectTemplateResponseMixin`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin) 一样，它覆盖了 [`get_template_names()`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectTemplateResponseMixin.get_template_names) 来提供一系列选项，其中最常用的是 `<app_label>/<model_name>_list.html`，`_list` 部分同样取自 [`template_name_suffix`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectTemplateResponseMixin.template_name_suffix) 属性。（基于日期的通用视图使用 `_archive`、`_archive_year` 之类的后缀，以便为各种专门的基于日期的列表视图使用不同的模板。）
+为了生成 [`TemplateResponse`](../../../ref/template-response/index.md#django.template.response.TemplateResponse)，[`ListView`](../../../ref/class-based-views/flattened-index/index.md#ListView) 之后使用 [`MultipleObjectTemplateResponseMixin`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectTemplateResponseMixin)。和上面的 [`SingleObjectTemplateResponseMixin`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectTemplateResponseMixin) 一样，它覆盖了 [`get_template_names()`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectTemplateResponseMixin.get_template_names) 来提供一系列选项，其中最常用的是 `<app_label>/<model_name>_list.html`，`_list` 部分同样取自 [`template_name_suffix`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectTemplateResponseMixin.template_name_suffix) 属性。（基于日期的通用视图使用 `_archive`、`_archive_year` 之类的后缀，以便为各种专门的基于日期的列表视图使用不同的模板。）
 
 ## 使用 Django 基于类视图的 mixin
 
@@ -204,15 +204,15 @@ class PublisherDetailView(SingleObjectMixin, ListView):
 >
 > 你的每个视图应该只使用来自通用基于类的视图某一组中的 mixin 或视图：[详情、列表](../generic-display/index.md)、[编辑](../generic-editing/index.md)和日期。例如，把 [`TemplateView`](../../../ref/class-based-views/flattened-index/index.md#TemplateView)（内置视图）与 [`MultipleObjectMixin`](../../../ref/class-based-views/mixins-multiple-object/index.md#django.views.generic.list.MultipleObjectMixin)（通用列表）组合是没问题的，但把 `SingleObjectMixin`（通用详情）与 `MultipleObjectMixin`（通用列表）组合起来很可能会出问题。
 
-为了展示当你试图变得更精巧时会发生什么，我们给出一个例子，它在有更简单解决方案的情况下牺牲了可读性和可维护性。首先，我们来看一个天真的尝试：把 [`DetailView`](../../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView) 与 [`FormMixin`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin) 组合起来，以便能把一个 Django [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) `POST` 到我们用 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 展示对象的同一个 URL。
+为了展示当你试图变得更精巧时会发生什么，我们给出一个例子，它在有更简单解决方案的情况下牺牲了可读性和可维护性。首先，我们来看一个天真的尝试：把 [`DetailView`](../../../ref/class-based-views/generic-display/index.md#django.views.generic.detail.DetailView) 与 [`FormMixin`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin) 组合起来，以便能把一个 Django [`Form`](../../../ref/forms/api/index.md#django.forms.Form) `POST` 到我们用 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 展示对象的同一个 URL。
 
 ### 将 `FormMixin` 与 `DetailView` 一起使用
 
 回想一下我们早先同时使用 [`View`](../../../ref/class-based-views/flattened-index/index.md#View) 和 [`SingleObjectMixin`](../../../ref/class-based-views/mixins-single-object/index.md#django.views.generic.detail.SingleObjectMixin) 的例子。当时我们在记录用户对某个特定作者的关注；现在假设我们想让他们留下一条消息，说明他们为什么喜欢这位作者。同样，我们假定不会把它存到关系数据库中，而是存到某种更奇特的东西里，这里就不操心了。
 
-这时候，很自然会想到用一个 [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 来封装用户浏览器发送给 Django 的信息。再假设我们大量投入于 [REST](https://en.wikipedia.org/wiki/Representational_state_transfer)，所以我们想用同一个 URL 既展示作者，也捕获用户发来的消息。让我们重写 `AuthorDetailView` 来实现这一点。
+这时候，很自然会想到用一个 [`Form`](../../../ref/forms/api/index.md#django.forms.Form) 来封装用户浏览器发送给 Django 的信息。再假设我们大量投入于 [REST](https://en.wikipedia.org/wiki/Representational_state_transfer)，所以我们想用同一个 URL 既展示作者，也捕获用户发来的消息。让我们重写 `AuthorDetailView` 来实现这一点。
 
-我们会保留 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 对 `GET` 的处理，不过我们得往上下文数据里加一个 [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form)，这样就能在模板里渲染它。我们还想引入 [`FormMixin`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin) 的表单处理，并写一点代码，让表单在 `POST` 时被恰当地调用。
+我们会保留 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 对 `GET` 的处理，不过我们得往上下文数据里加一个 [`Form`](../../../ref/forms/api/index.md#django.forms.Form)，这样就能在模板里渲染它。我们还想引入 [`FormMixin`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin) 的表单处理，并写一点代码，让表单在 `POST` 时被恰当地调用。
 
 > **注意**
 >
@@ -265,13 +265,13 @@ class AuthorDetailView(FormMixin, DetailView):
 
 [`FormMixin`](../../../ref/class-based-views/mixins-editing/index.md#django.views.generic.edit.FormMixin) 与 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 之间微妙的相互作用数量已经在考验我们管理事务的能力了。你不太可能会想自己写这种类。
 
-在这种情况下，你可以自己写 `post()` 方法，只把 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 作为唯一的通用功能，不过编写 [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 处理代码会涉及大量重复。
+在这种情况下，你可以自己写 `post()` 方法，只把 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 作为唯一的通用功能，不过编写 [`Form`](../../../ref/forms/api/index.md#django.forms.Form) 处理代码会涉及大量重复。
 
 另外，用一个单独的视图来处理表单，让它使用与 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView) 不同的 [`FormView`](../../../ref/class-based-views/generic-editing/index.md#django.views.generic.edit.FormView)，也不必担心这些问题，工作量仍会比上面的做法少。
 
 ### 另一个更好的解决方案
 
-我们真正想做的，是在同一个 URL 上使用两个不同的基于类的视图。那为什么不就这么做呢？我们这里有一个非常清晰的分工：`GET` 请求应该得到 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView)（并把 [`Form`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form) 加到上下文数据中），而 `POST` 请求应该得到 [`FormView`](../../../ref/class-based-views/flattened-index/index.md#FormView)。我们先设置好这些视图。
+我们真正想做的，是在同一个 URL 上使用两个不同的基于类的视图。那为什么不就这么做呢？我们这里有一个非常清晰的分工：`GET` 请求应该得到 [`DetailView`](../../../ref/class-based-views/flattened-index/index.md#DetailView)（并把 [`Form`](../../../ref/forms/api/index.md#django.forms.Form) 加到上下文数据中），而 `POST` 请求应该得到 [`FormView`](../../../ref/class-based-views/flattened-index/index.md#FormView)。我们先设置好这些视图。
 
 `AuthorDetailView` 视图与[我们第一次介绍 AuthorDetailView 时](../generic-display/index.md#generic-views-extra-work)几乎一样；我们必须自己写 `get_context_data()`，以便让模板能使用 `AuthorInterestForm`。为了清晰起见，我们省略之前的 `get_object()` 覆盖：
 

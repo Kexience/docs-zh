@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial05/
 source_hash: sha256:fdb8f3c7cd538f598ec6b4ca06171d373006dabc388c88497a772e8faa4c1fcb
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 > **在哪里寻求帮助：**
 >
-> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](https://docs.djangoproject.com/en/6.1/faq/help/)一节。
+> 如果你在学习本教程的过程中遇到困难，请前往 FAQ 的[获取帮助](../../faq/help/index.md)一节。
 
 ## 介绍自动化测试
 
@@ -19,7 +19,7 @@ translation_version: 1
 
 测试是检查你的代码运行情况的例程。
 
-测试可以在不同层次上进行。有些测试针对很小的细节（*某个模型方法是否按预期返回值？*），另一些则考察软件的整体运行（*在站点上的一系列用户输入是否产生预期结果？*）。这与你之前在[教程 2](../tutorial02/index.md)中用 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 检查某个方法的行为，或者运行应用并输入数据来观察其行为，并无不同。
+测试可以在不同层次上进行。有些测试针对很小的细节（*某个模型方法是否按预期返回值？*），另一些则考察软件的整体运行（*在站点上的一系列用户输入是否产生预期结果？*）。这与你之前在[教程 2](../tutorial02/index.md)中用 [`shell`](../../ref/django-admin/index.md#django-admin-shell) 检查某个方法的行为，或者运行应用并输入数据来观察其行为，并无不同。
 
 *自动化*测试的区别在于，测试工作由系统替你完成。你只需创建一次测试集，之后当你改动应用时，就可以检查代码是否仍按最初的意图工作，而不必再做那些耗时的手工测试。
 
@@ -77,7 +77,7 @@ translation_version: 1
 
 幸运的是，`polls` 应用里恰好有个小 bug 等着我们修：`Question.was_published_recently()` 方法在 `Question` 于最近一天内发布时返回 `True`（这是正确的），但当 `Question` 的 `pub_date` 位于未来时也返回 `True`（这显然不对）。
 
-用 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 在一个日期位于未来的问题上验证这个 bug：
+用 [`shell`](../../ref/django-admin/index.md#django-admin-shell) 在一个日期位于未来的问题上验证这个 bug：
 
 **Linux/macOS**
 
@@ -105,7 +105,7 @@ True
 
 ### 创建一个能暴露该 bug 的测试
 
-我们刚才在 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 中为测试这个问题所做的事，正是我们在自动化测试里可以做的事，所以把它变成一个自动化测试吧。
+我们刚才在 [`shell`](../../ref/django-admin/index.md#django-admin-shell) 中为测试这个问题所做的事，正是我们在自动化测试里可以做的事，所以把它变成一个自动化测试吧。
 
 应用测试的常规位置是应用里的 `tests.py` 文件；测试系统会自动在任何以 `test` 开头的文件中查找测试。
 
@@ -261,9 +261,9 @@ def test_was_published_recently_with_recent_question(self):
 
 ### Django 测试客户端
 
-Django 提供了一个测试用 [`Client`](../../topics/testing/tools/index.md#django.test.Client)，用来在视图层面模拟用户与代码的交互。我们可以在 `tests.py` 里使用它，甚至可以在 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 里使用。
+Django 提供了一个测试用 [`Client`](../../topics/testing/tools/index.md#django.test.Client)，用来在视图层面模拟用户与代码的交互。我们可以在 `tests.py` 里使用它，甚至可以在 [`shell`](../../ref/django-admin/index.md#django-admin-shell) 里使用。
 
-我们还是从 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 开始，这里有几件事在 `tests.py` 里是不需要的。第一件是在 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 中搭建测试环境：
+我们还是从 [`shell`](../../ref/django-admin/index.md#django-admin-shell) 开始，这里有几件事在 `tests.py` 里是不需要的。第一件是在 [`shell`](../../ref/django-admin/index.md#django-admin-shell) 中搭建测试环境：
 
 **Linux/macOS**
 
@@ -360,7 +360,7 @@ def get_queryset(self):
 
 ### 测试我们的新视图
 
-现在你可以启动 `runserver`、在浏览器中打开站点、创建几个日期在过去和未来的 `Question` 条目，然后确认只有已发布的那些被列出，以此让自己满意。你肯定不想*每次做出可能影响这一点的改动时*都这么做——所以我们还是基于上面的 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 会话创建一个测试。
+现在你可以启动 `runserver`、在浏览器中打开站点、创建几个日期在过去和未来的 `Question` 条目，然后确认只有已发布的那些被列出，以此让自己满意。你肯定不想*每次做出可能影响这一点的改动时*都这么做——所以我们还是基于上面的 [`shell`](../../ref/django-admin/index.md#django-admin-shell) 会话创建一个测试。
 
 把下面的内容加到 `polls/tests.py`：
 

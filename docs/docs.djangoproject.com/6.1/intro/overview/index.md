@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/overview/
 source_hash: sha256:b1353c0846b0f99f13d05ffa903e0f86efa417abb59e0ac46893e48f0c5dc5c1
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -56,7 +56,7 @@ $ python manage.py migrate
 ...\> py manage.py migrate
 ```
 
-[`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 命令会检查你所有可用的模型，并为尚不存在的表创建迁移。[`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 会执行这些迁移并在数据库中创建表，另外还可以提供[丰富得多的模式控制](../../topics/migrations/index.md)。
+[`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations) 命令会检查你所有可用的模型，并为尚不存在的表创建迁移。[`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 会执行这些迁移并在数据库中创建表，另外还可以提供[丰富得多的模式控制](../../topics/migrations/index.md)。
 
 ## 享用免费的 API
 
@@ -136,7 +136,7 @@ DoesNotExist: Reporter matching query does not exist.
 
 ## 动态管理界面：不只是脚手架，而是整座房子
 
-模型定义好之后，Django 可以自动创建一个专业的、可直接用于生产的[管理界面](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/)——一个让已认证用户添加、修改和删除对象的网站。你唯一需要做的，就是在管理站点中注册你的模型：
+模型定义好之后，Django 可以自动创建一个专业的、可直接用于生产的[管理界面](../../ref/contrib/admin/index.md)——一个让已认证用户添加、修改和删除对象的网站。你唯一需要做的，就是在管理站点中注册你的模型：
 
 **news/models.py**
 
@@ -195,7 +195,7 @@ year=2005, month=5, pk=39323)`。
 
 ## 编写你的视图
 
-每个视图负责做两件事之一：返回一个包含所请求页面内容的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象，或者抛出一个诸如 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 的异常。剩下的都随你。
+每个视图负责做两件事之一：返回一个包含所请求页面内容的 [`HttpResponse`](../../ref/request-response/index.md#django.http.HttpResponse) 对象，或者抛出一个诸如 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 的异常。剩下的都随你。
 
 一般来说，视图会根据参数取出数据，加载模板，再用取到的数据渲染模板。下面是上面那个 `year_archive` 的示例视图：
 
@@ -218,7 +218,7 @@ def year_archive(request, year):
 
 上面的代码加载了 `news/year_archive.html` 模板。
 
-Django 提供了模板搜索路径，可以帮你最大限度减少模板之间的重复。在 Django 配置中，你可以用 [`DIRS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-DIRS) 指定一个要查找模板的目录列表。如果第一个目录里没有这个模板，就检查第二个，依此类推。
+Django 提供了模板搜索路径，可以帮你最大限度减少模板之间的重复。在 Django 配置中，你可以用 [`DIRS`](../../ref/settings/index.md#std-setting-TEMPLATES-DIRS) 指定一个要查找模板的目录列表。如果第一个目录里没有这个模板，就检查第二个，依此类推。
 
 假定 `news/year_archive.html` 被找到了。它可能长这样：
 
@@ -276,7 +276,7 @@ Django 提供了模板搜索路径，可以帮你最大限度减少模板之间�
 以上只是对 Django 功能的一个快速概览。还有一些更有用的特性：
 
 - 一个可与 memcached 或其他后端集成的[缓存框架](../../topics/cache/index.md)。
-- 一个[聚合供稿框架](https://docs.djangoproject.com/en/6.1/ref/contrib/syndication/)，让你只需编写一个小小的 Python 类就能生成 RSS 和 Atom 供稿。
+- 一个[聚合供稿框架](../../ref/contrib/syndication/index.md)，让你只需编写一个小小的 Python 类就能生成 RSS 和 Atom 供稿。
 - 更多吸引人的自动生成管理功能——这份概览只是刚刚触及皮毛。
 
 接下来的事情就是：去[下载 Django](https://www.djangoproject.com/download/)、阅读[教程](../tutorial01/index.md)，并加入[社区](https://www.djangoproject.com/community/)。感谢你的关注！

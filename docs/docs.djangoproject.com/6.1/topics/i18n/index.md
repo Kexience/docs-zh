@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/i18n/
 source_hash: sha256:1faaae190b7715315e4e8cfeae72c75857751cad07909a784cfe9de8d02d3217
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -36,7 +36,7 @@ Django 完全支持[文本翻译](translation/index.md)、[日期、时间和数
 
 > **警告**
 >
-> 翻译由 [`USE_I18N`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USE_I18N) 配置项控制。不过，它涉及国际化和本地化。这个配置项的名称是 Django 历史遗留的不幸结果。
+> 翻译由 [`USE_I18N`](../../ref/settings/index.md#std-setting-USE_I18N) 配置项控制。不过，它涉及国际化和本地化。这个配置项的名称是 Django 历史遗留的不幸结果。
 
 以下是一些其他术语，有助于我们处理一门通用语言：
 

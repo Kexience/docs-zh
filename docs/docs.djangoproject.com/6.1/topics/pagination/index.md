@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/pagination/
 source_hash: sha256:6f502d8ae7f34bd3726a9e016cc123c43c9921cd0b9dc96e9c37d80372633e53
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,11 +11,11 @@ Django 提供了高层和低层两种方式来帮助你管理分页数据——�
 
 ## `Paginator` 类
 
-在底层，所有分页方法都使用 [`Paginator`](https://docs.djangoproject.com/en/6.1/ref/paginator/#django.core.paginator.Paginator) 类。真正把 `QuerySet` 拆分成 [`Page`](https://docs.djangoproject.com/en/6.1/ref/paginator/#django.core.paginator.Page) 对象的繁重工作都由它完成。
+在底层，所有分页方法都使用 [`Paginator`](../../ref/paginator/index.md#django.core.paginator.Paginator) 类。真正把 `QuerySet` 拆分成 [`Page`](../../ref/paginator/index.md#django.core.paginator.Page) 对象的繁重工作都由它完成。
 
 ## 示例
 
-给 [`Paginator`](https://docs.djangoproject.com/en/6.1/ref/paginator/#django.core.paginator.Paginator) 一个对象列表，再加上你希望每页放多少项，它就会为你提供访问每页内容的方法：
+给 [`Paginator`](../../ref/paginator/index.md#django.core.paginator.Paginator) 一个对象列表，再加上你希望每页放多少项，它就会为你提供访问每页内容的方法：
 
 ```pycon
 >>> from django.core.paginator import Paginator
@@ -115,7 +115,7 @@ class ContactListView(ListView):
 
 ## 在视图函数中使用 `Paginator`
 
-下面是一个在视图函数中使用 [`Paginator`](https://docs.djangoproject.com/en/6.1/ref/paginator/#django.core.paginator.Paginator) 对查询集进行分页的示例：
+下面是一个在视图函数中使用 [`Paginator`](../../ref/paginator/index.md#django.core.paginator.Paginator) 对查询集进行分页的示例：
 
 ```python
 from django.core.paginator import Paginator

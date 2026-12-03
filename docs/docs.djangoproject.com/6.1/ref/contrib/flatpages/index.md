@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/contrib/flatpages/
 source_hash: sha256:dc94cedf2a58ccb203abacbaaf18a371b2599e3e2dcc4229e192851463e15cfa
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -19,10 +19,10 @@ flatpage 可以使用自定义模板，也可以使用默认的、系统范围�
 
 要安装 flatpages 应用，请按以下步骤操作：
 
-1. 如果 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中还没有 `'django.contrib.sites'`，请添加它来安装 [sites 框架](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#module-django.contrib.sites)。
+1. 如果 [`INSTALLED_APPS`](../../settings/index.md#std-setting-INSTALLED_APPS) 配置中还没有 `'django.contrib.sites'`，请添加它来安装 [sites 框架](../sites/index.md#module-django.contrib.sites)。
 
-   同时确保已正确设置 [`SITE_ID`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SITE_ID)，使其为该配置文件所代表站点的 ID。这通常是 `1`（即 `SITE_ID = 1`），但如果你使用 sites 框架来管理多个站点，它也可能是其他站点的 ID。
-2. 把 `'django.contrib.flatpages'` 添加到 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 配置中。
+   同时确保已正确设置 [`SITE_ID`](../../settings/index.md#std-setting-SITE_ID)，使其为该配置文件所代表站点的 ID。这通常是 `1`（即 `SITE_ID = 1`），但如果你使用 sites 框架来管理多个站点，它也可能是其他站点的 ID。
+2. 把 `'django.contrib.flatpages'` 添加到 [`INSTALLED_APPS`](../../settings/index.md#std-setting-INSTALLED_APPS) 配置中。
 
 然后执行以下任一操作：
 
@@ -36,8 +36,8 @@ flatpage 可以使用自定义模板，也可以使用默认的、系统范围�
 
 或者：
 
-3. 把 `'django.contrib.flatpages.middleware.FlatpageFallbackMiddleware'` 添加到 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 配置中。
-4. 运行 [`manage.py migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 命令。
+3. 把 `'django.contrib.flatpages.middleware.FlatpageFallbackMiddleware'` 添加到 [`MIDDLEWARE`](../../settings/index.md#std-setting-MIDDLEWARE) 配置中。
+4. 运行 [`manage.py migrate`](../../django-admin/index.md#django-admin-migrate) 命令。
 
 ## 工作原理
 
@@ -66,7 +66,7 @@ urlpatterns += [
 
 > **警告**
 >
-> 如果你把 [`APPEND_SLASH`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-APPEND_SLASH) 设置为 `False`，你必须去掉全捕获模式中的斜杠，否则不带尾斜杠的 flatpages 将无法匹配。
+> 如果你把 [`APPEND_SLASH`](../../settings/index.md#std-setting-APPEND_SLASH) 设置为 `False`，你必须去掉全捕获模式中的斜杠，否则不带尾斜杠的 flatpages 将无法匹配。
 
 另一种常见设置是把 flatpages 用于一小组已知页面，并在 [URLconf](../../../topics/http/urls/index.md) 中硬编码它们的 URL：
 
@@ -81,7 +81,7 @@ urlpatterns += [
 
 `kwargs` 参数设置 flatpage 视图中用于 `FlatPage` 模型查找的 `url` 值。
 
-`name` 参数允许在模板中反解该 URL，例如使用 [`url`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-url) 模板标签。
+`name` 参数允许在模板中反解该 URL，例如使用 [`url`](../../templates/builtins/index.md#std-templatetag-url) 模板标签。
 
 ### 使用中间件
 
@@ -89,14 +89,14 @@ urlpatterns += [
 
 **class FlatpageFallbackMiddleware[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/flatpages/middleware.py#L7)**
 
-每当任何 Django 应用抛出 404 错误时，此中间件会作为最后的手段在 flatpages 数据库中查找所请求的 URL。具体来说，它会查找 URL 为给定值、且站点 ID 与 [`SITE_ID`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SITE_ID) 设置相对应的 flatpage。
+每当任何 Django 应用抛出 404 错误时，此中间件会作为最后的手段在 flatpages 数据库中查找所请求的 URL。具体来说，它会查找 URL 为给定值、且站点 ID 与 [`SITE_ID`](../../settings/index.md#std-setting-SITE_ID) 设置相对应的 flatpage。
 
 如果找到匹配项，它会遵循以下算法：
 
 - 如果该 flatpage 有自定义模板，则加载该模板。否则，加载模板 `flatpages/default.html`。
-- 它向该模板传递一个上下文变量 `flatpage`，即该 flatpage 对象。渲染模板时它使用 [`RequestContext`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.RequestContext)。
+- 它向该模板传递一个上下文变量 `flatpage`，即该 flatpage 对象。渲染模板时它使用 [`RequestContext`](../../templates/api/index.md#django.template.RequestContext)。
 
-只有当结果 URL 指向有效的 flatpage 时，中间件才会追加尾斜杠并重定向（通过查看 [`APPEND_SLASH`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-APPEND_SLASH) 设置）。重定向是永久的（301 状态码）。
+只有当结果 URL 指向有效的 flatpage 时，中间件才会追加尾斜杠并重定向（通过查看 [`APPEND_SLASH`](../../settings/index.md#std-setting-APPEND_SLASH) 设置）。重定向是永久的（301 状态码）。
 
 如果没有找到匹配项，请求会像平常一样继续处理。
 
@@ -106,7 +106,7 @@ urlpatterns += [
 >
 > 由于 `FlatpageFallbackMiddleware` 只在 URL 解析失败并产生 404 之后才被应用，它返回的响应不会应用任何[视图中间件](../../../topics/http/middleware/index.md#view-middleware)方法。只有通过正常 URL 解析成功路由到视图的请求才会应用视图中间件。
 
-注意 [`MIDDLEWARE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MIDDLEWARE) 的顺序很重要。通常，你可以把 [`FlatpageFallbackMiddleware`](#django.contrib.flatpages.middleware.FlatpageFallbackMiddleware) 放在列表的末尾。这意味着它在处理响应时最先运行，从而确保任何其他处理响应的中间件看到的是真正的 flatpage 响应，而不是 404。
+注意 [`MIDDLEWARE`](../../settings/index.md#std-setting-MIDDLEWARE) 的顺序很重要。通常，你可以把 [`FlatpageFallbackMiddleware`](#django.contrib.flatpages.middleware.FlatpageFallbackMiddleware) 放在列表的末尾。这意味着它在处理响应时最先运行，从而确保任何其他处理响应的中间件看到的是真正的 flatpage 响应，而不是 404。
 
 有关中间件的更多内容，请阅读[中间件文档](../../../topics/http/middleware/index.md)。
 
@@ -182,7 +182,7 @@ Flatpages 由标准的 [Django 模型](../../../topics/db/models/index.md)[`Flat
 
 **content**
 
-可选（[`blank=True`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.blank)）。一个 [`TextField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.TextField)，通常包含页面的 HTML 内容。
+可选（[`blank=True`](../../models/fields/index.md#django.db.models.Field.blank)）。一个 [`TextField`](../../models/fields/index.md#django.db.models.TextField)，通常包含页面的 HTML 内容。
 
 **enable_comments**
 
@@ -190,11 +190,11 @@ Flatpages 由标准的 [Django 模型](../../../topics/db/models/index.md)[`Flat
 
 **template_name**
 
-可选（[`blank=True`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.blank)）。不超过 70 个字符。指定用于渲染页面的模板。如果未提供，默认为 `flatpages/default.html`。
+可选（[`blank=True`](../../models/fields/index.md#django.db.models.Field.blank)）。不超过 70 个字符。指定用于渲染页面的模板。如果未提供，默认为 `flatpages/default.html`。
 
 **sites**
 
-与 [`Site`](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#django.contrib.sites.models.Site) 的多对多关系，它决定该 flatpage 在哪些[站点](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/)上可用。
+与 [`Site`](../sites/index.md#django.contrib.sites.models.Site) 的多对多关系，它决定该 flatpage 在哪些[站点](../sites/index.md)上可用。
 
 ### 方法
 
@@ -226,13 +226,13 @@ flatpage 模板会接收一个上下文变量 `flatpage`，即该 flatpage 对�
 </html>
 ```
 
-由于你已经在 flatpage 的管理页面中输入了原始 HTML，`flatpage.title` 和 `flatpage.content` 在模板中都被标记为**不**需要[自动 HTML 转义](https://docs.djangoproject.com/en/6.1/ref/templates/language/#automatic-html-escaping)。
+由于你已经在 flatpage 的管理页面中输入了原始 HTML，`flatpage.title` 和 `flatpage.content` 在模板中都被标记为**不**需要[自动 HTML 转义](../../templates/language/index.md#automatic-html-escaping)。
 
 ## 在模板中获取 [`FlatPage`](#django.contrib.flatpages.models.FlatPage) 对象列表
 
-flatpages 应用提供了一个模板标签，允许你遍历[当前站点](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#hooking-into-current-site-from-views)上所有可用的 flatpages。
+flatpages 应用提供了一个模板标签，允许你遍历[当前站点](../sites/index.md#hooking-into-current-site-from-views)上所有可用的 flatpages。
 
-与所有自定义模板标签一样，你需要先[加载其自定义标签库](https://docs.djangoproject.com/en/6.1/ref/templates/language/#loading-custom-template-libraries)才能使用它。加载该库之后，你可以通过 [`get_flatpages`](#std-templatetag-get_flatpages) 标签获取所有当前 flatpages：
+与所有自定义模板标签一样，你需要先[加载其自定义标签库](../../templates/language/index.md#loading-custom-template-libraries)才能使用它。加载该库之后，你可以通过 [`get_flatpages`](#std-templatetag-get_flatpages) 标签获取所有当前 flatpages：
 
 ```html+django
 {% load flatpages %}
@@ -268,11 +268,11 @@ flatpages 应用提供了一个模板标签，允许你遍历[当前站点](http
 {% get_flatpages '/about/' for someuser as about_pages %}
 ```
 
-## 与 [`django.contrib.sitemaps`](https://docs.djangoproject.com/en/6.1/ref/contrib/sitemaps/#module-django.contrib.sitemaps) 集成
+## 与 [`django.contrib.sitemaps`](../sitemaps/index.md#module-django.contrib.sitemaps) 集成
 
 **class FlatPageSitemap[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/flatpages/sitemaps.py#L6)**
 
-[`sitemaps.FlatPageSitemap`](#django.contrib.flatpages.sitemaps.FlatPageSitemap) 类会查看为当前 [`SITE_ID`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SITE_ID) 定义的所有公开可见的 [`flatpages`](#module-django.contrib.flatpages)（参见 [sites 文档](https://docs.djangoproject.com/en/6.1/ref/contrib/sites/#module-django.contrib.sites)），并在站点地图中创建条目。这些条目只包含 [`location`](https://docs.djangoproject.com/en/6.1/ref/contrib/sitemaps/#django.contrib.sitemaps.Sitemap.location) 属性——不包含 [`lastmod`](https://docs.djangoproject.com/en/6.1/ref/contrib/sitemaps/#django.contrib.sitemaps.Sitemap.lastmod)、[`changefreq`](https://docs.djangoproject.com/en/6.1/ref/contrib/sitemaps/#django.contrib.sitemaps.Sitemap.changefreq) 或 [`priority`](https://docs.djangoproject.com/en/6.1/ref/contrib/sitemaps/#django.contrib.sitemaps.Sitemap.priority)。
+[`sitemaps.FlatPageSitemap`](#django.contrib.flatpages.sitemaps.FlatPageSitemap) 类会查看为当前 [`SITE_ID`](../../settings/index.md#std-setting-SITE_ID) 定义的所有公开可见的 [`flatpages`](#module-django.contrib.flatpages)（参见 [sites 文档](../sites/index.md#module-django.contrib.sites)），并在站点地图中创建条目。这些条目只包含 [`location`](../sitemaps/index.md#django.contrib.sitemaps.Sitemap.location) 属性——不包含 [`lastmod`](../sitemaps/index.md#django.contrib.sitemaps.Sitemap.lastmod)、[`changefreq`](../sitemaps/index.md#django.contrib.sitemaps.Sitemap.changefreq) 或 [`priority`](../sitemaps/index.md#django.contrib.sitemaps.Sitemap.priority)。
 
 ### 示例
 

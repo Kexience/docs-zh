@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/settings/
 source_hash: sha256:380ece84f9d8b0e85f69b52fb2270f222b2dfb8093dcccd54b6680ca451897e8
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -23,7 +23,7 @@ DEFAULT_FROM_EMAIL = "webmaster@example.com"
 
 > **注意**
 >
-> 如果你把 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 设为 `False`，你还需要正确设置 [`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-ALLOWED_HOSTS) 配置。
+> 如果你把 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 设为 `False`，你还需要正确设置 [`ALLOWED_HOSTS`](../../ref/settings/index.md#std-setting-ALLOWED_HOSTS) 配置。
 
 因为配置文件是一个 Python 模块，所以以下规则适用：
 
@@ -45,7 +45,7 @@ DEFAULT_FROM_EMAIL = "webmaster@example.com"
 
 ### `django-admin` 工具
 
-使用 [django-admin](https://docs.djangoproject.com/en/6.1/ref/django-admin/) 时，你可以设置一次环境变量，也可以在每次运行该工具时显式传入配置模块。
+使用 [django-admin](../../ref/django-admin/index.md) 时，你可以设置一次环境变量，也可以在每次运行该工具时显式传入配置模块。
 
 示例（Unix Bash shell）：
 
@@ -94,7 +94,7 @@ os.environ["DJANGO_SETTINGS_MODULE"] = "mysite.settings"
 
 命令 `python manage.py diffsettings` 显示当前配置文件与 Django 默认配置之间的差异。
 
-更多内容请参见 [`diffsettings`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-diffsettings) 文档。
+更多内容请参见 [`diffsettings`](../../ref/django-admin/index.md#django-admin-diffsettings) 文档。
 
 ## 在 Python 代码中使用配置
 
@@ -134,7 +134,7 @@ settings.DEBUG = True  # Don't do this!
 
 ## 可用的配置
 
-完整可用配置列表请参见 [配置参考](https://docs.djangoproject.com/en/6.1/ref/settings/)。
+完整可用配置列表请参见 [配置参考](../../ref/settings/index.md)。
 
 ## 创建你自己的配置
 
@@ -165,13 +165,13 @@ settings.configure(DEBUG=True)
 
 以这种方式配置 Django 主要在——而且确实推荐在——你在一个更大的应用内使用框架的某一部分时才必要。
 
-因此，当通过 `settings.configure()` 配置时，Django 不会对进程环境变量做任何修改（关于通常为何会发生这种情况，请参见 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_ZONE) 的文档）。在这些情况下，我们假定你已经完全掌控自己的环境。
+因此，当通过 `settings.configure()` 配置时，Django 不会对进程环境变量做任何修改（关于通常为何会发生这种情况，请参见 [`TIME_ZONE`](../../ref/settings/index.md#std-setting-TIME_ZONE) 的文档）。在这些情况下，我们假定你已经完全掌控自己的环境。
 
 ### 自定义默认配置
 
 如果你希望默认值来自 `django.conf.global_settings` 之外的某处，你可以在调用 `configure()` 时传入一个提供默认配置的模块或类作为 `default_settings` 参数（或作为第一个位置参数）。
 
-在这个例子中，默认配置取自 `myapp_defaults`，而 [`DEBUG`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DEBUG) 配置被设为 `True`，无论它在 `myapp_defaults` 中的值是什么：
+在这个例子中，默认配置取自 `myapp_defaults`，而 [`DEBUG`](../../ref/settings/index.md#std-setting-DEBUG) 配置被设为 `True`，无论它在 `myapp_defaults` 中的值是什么：
 
 ```python
 from django.conf import settings
@@ -229,7 +229,7 @@ django.setup()
 from myapp import models
 ```
 
-注意只有你的代码确实是独立运行的，才需要调用 `django.setup()`。当由 Web 服务器调用，或通过 [django-admin](https://docs.djangoproject.com/en/6.1/ref/django-admin/) 调用时，Django 会为你处理这一点。
+注意只有你的代码确实是独立运行的，才需要调用 `django.setup()`。当由 Web 服务器调用，或通过 [django-admin](../../ref/django-admin/index.md) 调用时，Django 会为你处理这一点。
 
 > **`django.setup()` 只能被调用一次。**
 >
@@ -244,6 +244,6 @@ from myapp import models
 
 > **另请参阅**
 >
-> **[配置参考](https://docs.djangoproject.com/en/6.1/ref/settings/)**
+> **[配置参考](../../ref/settings/index.md)**
 >
 > 包含核心应用和 contrib 应用配置的完整列表。

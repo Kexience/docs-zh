@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/modwsgi/
 source_hash: sha256:6d1da802469a3f85e64649421ce85ca3f08c054105ebbf8581fa02e6dab0dbec
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -37,7 +37,7 @@ Require all granted
 
 `<Directory>` 部分确保 Apache 能访问你的 `wsgi.py` 文件。
 
-接下来我们需要确保这个带有 WSGI 应用对象的 `wsgi.py` 存在。从 Django 1.4 版起，[`startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 会为你创建一个；否则，你需要自己创建它。关于应该放进这个文件的默认内容以及还能添加什么，参见 [WSGI 概览文档](../index.md)。
+接下来我们需要确保这个带有 WSGI 应用对象的 `wsgi.py` 存在。从 Django 1.4 版起，[`startproject`](../../../../ref/django-admin/index.md#django-admin-startproject) 会为你创建一个；否则，你需要自己创建它。关于应该放进这个文件的默认内容以及还能添加什么，参见 [WSGI 概览文档](../index.md)。
 
 > **警告**
 >
@@ -72,7 +72,7 @@ Require all granted
 > WSGIDaemonProcess example.com lang='en_US.UTF-8' locale='en_US.UTF-8'
 > ```
 >
-> 详情参见 Unicode 参考指南的[文件](https://docs.djangoproject.com/en/6.1/ref/unicode/#unicode-files)一节。
+> 详情参见 Unicode 参考指南的[文件](../../../../ref/unicode/index.md#unicode-files)一节。
 
 ## 使用 `mod_wsgi` 守护模式
 
@@ -130,14 +130,14 @@ Require all granted
 
 ## 服务 admin 文件
 
-当 [`django.contrib.staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) 位于 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中时，Django 开发服务器会自动提供 admin 应用的静态文件（以及任何其它已安装应用的静态文件）。然而，当你使用其它任何服务器安排时并非如此。你需要负责设置 Apache 或你正在使用的任何 Web 服务器来提供 admin 文件。
+当 [`django.contrib.staticfiles`](../../../../ref/contrib/staticfiles/index.md#module-django.contrib.staticfiles) 位于 [`INSTALLED_APPS`](../../../../ref/settings/index.md#std-setting-INSTALLED_APPS) 中时，Django 开发服务器会自动提供 admin 应用的静态文件（以及任何其它已安装应用的静态文件）。然而，当你使用其它任何服务器安排时并非如此。你需要负责设置 Apache 或你正在使用的任何 Web 服务器来提供 admin 文件。
 
 admin 文件位于 Django 发行版的（[django/contrib/admin/static/admin](https://github.com/django/django/blob/main/django/contrib/admin/static/admin)）中。
 
-我们**强烈**建议使用 [`django.contrib.staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) 来处理 admin 文件（同时按照上一节所述使用一个 Web 服务器；这意味着使用 [`collectstatic`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#django-admin-collectstatic) 管理命令把静态文件收集到 [`STATIC_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_ROOT) 中，然后配置你的 Web 服务器在 [`STATIC_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_URL) 处提供 [`STATIC_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_ROOT)），不过这里还有三种其它方法：
+我们**强烈**建议使用 [`django.contrib.staticfiles`](../../../../ref/contrib/staticfiles/index.md#module-django.contrib.staticfiles) 来处理 admin 文件（同时按照上一节所述使用一个 Web 服务器；这意味着使用 [`collectstatic`](../../../../ref/contrib/staticfiles/index.md#django-admin-collectstatic) 管理命令把静态文件收集到 [`STATIC_ROOT`](../../../../ref/settings/index.md#std-setting-STATIC_ROOT) 中，然后配置你的 Web 服务器在 [`STATIC_URL`](../../../../ref/settings/index.md#std-setting-STATIC_URL) 处提供 [`STATIC_ROOT`](../../../../ref/settings/index.md#std-setting-STATIC_ROOT)），不过这里还有三种其它方法：
 
 1. 在你的文档根目录中为 admin 静态文件创建符号链接（这可能需要在 Apache 配置中使用 `+FollowSymLinks`）。
-2. 使用 `Alias` 指令，如上所示，把合适的 URL（大概是 [`STATIC_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STATIC_URL) + `admin/`）别名到 admin 文件的实际位置。
+2. 使用 `Alias` 指令，如上所示，把合适的 URL（大概是 [`STATIC_URL`](../../../../ref/settings/index.md#std-setting-STATIC_URL) + `admin/`）别名到 admin 文件的实际位置。
 3. 复制 admin 静态文件，让它们位于你的 Apache 文档根目录之内。
 
 ## 从 Apache 对 Django 的用户数据库进行认证

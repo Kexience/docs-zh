@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/mixins-simple/
 source_hash: sha256:e2305272748c1c87b1826f953b2cde6060783e910aeee3eb319e579da1b43d8e
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -40,27 +40,27 @@ def get_context_data(self, **kwargs):
 
 > **在合适的地方使用 `alters_data`**
 >
-> 请注意，把视图实例放进模板上下文可能会向模板作者暴露潜在危险的方法。要防止这类方法在模板中被调用，请在这些方法上设置 `alters_data=True`。更多信息请阅读[渲染模板上下文](https://docs.djangoproject.com/en/6.1/ref/templates/api/#alters-data-description)的文档。
+> 请注意，把视图实例放进模板上下文可能会向模板作者暴露潜在危险的方法。要防止这类方法在模板中被调用，请在这些方法上设置 `alters_data=True`。更多信息请阅读[渲染模板上下文](../../templates/api/index.md#alters-data-description)的文档。
 
 ## `TemplateResponseMixin`
 
 **class django.views.generic.base.TemplateResponseMixin**
 
-提供一种机制：在给定合适的上下文后构造一个 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse)。使用的模板是可配置的，子类还可以进一步定制它。
+提供一种机制：在给定合适的上下文后构造一个 [`TemplateResponse`](../../template-response/index.md#django.template.response.TemplateResponse)。使用的模板是可配置的，子类还可以进一步定制它。
 
 **属性**
 
 **template_name**
 
-要使用的模板的完整名称，以字符串定义。不定义 `template_name` 会引发 [`django.core.exceptions.ImproperlyConfigured`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ImproperlyConfigured) 异常。
+要使用的模板的完整名称，以字符串定义。不定义 `template_name` 会引发 [`django.core.exceptions.ImproperlyConfigured`](../../exceptions/index.md#django.core.exceptions.ImproperlyConfigured) 异常。
 
 **template_engine**
 
-用于加载模板的模板引擎的 [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES-NAME)。`template_engine` 会作为 `using` 关键字参数传给 `response_class`。默认是 `None`，这表示让 Django 在所有已配置的引擎中搜索模板。
+用于加载模板的模板引擎的 [`NAME`](../../settings/index.md#std-setting-TEMPLATES-NAME)。`template_engine` 会作为 `using` 关键字参数传给 `response_class`。默认是 `None`，这表示让 Django 在所有已配置的引擎中搜索模板。
 
 **response_class**
 
-由 `render_to_response` 方法返回的响应类。默认是 [`TemplateResponse`](https://docs.djangoproject.com/en/6.1/ref/template-response/#django.template.response.TemplateResponse)。`TemplateResponse` 实例的模板和上下文之后可以修改（例如在[模板响应中间件](../../../topics/http/middleware/index.md#template-response-middleware)中）。
+由 `render_to_response` 方法返回的响应类。默认是 [`TemplateResponse`](../../template-response/index.md#django.template.response.TemplateResponse)。`TemplateResponse` 实例的模板和上下文之后可以修改（例如在[模板响应中间件](../../../topics/http/middleware/index.md#template-response-middleware)中）。
 
 如果你需要自定义模板加载或自定义上下文对象实例化，请创建 `TemplateResponse` 的子类并把它赋给 `response_class`。
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/auth/passwords/
 source_hash: sha256:1912abb9f5e13f10d96f7271b9d0d39ab566c51e6b86524e30e584e3a2a0e9a7
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -17,7 +17,7 @@ translation_version: 1
 
 Django 提供了一套灵活的密码存储系统，并默认使用 PBKDF2。
 
-[`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 对象的 [`password`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.password) 属性是一个这种格式的字符串：
+[`User`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User) 对象的 [`password`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.password) 属性是一个这种格式的字符串：
 
 ```text
 <algorithm>$<iterations>$<salt>$<hash>
@@ -29,13 +29,13 @@ Django 提供了一套灵活的密码存储系统，并默认使用 PBKDF2。
 
 不过，取决于你的需求，你可能会选择别的算法，甚至使用自定义算法来匹配你特定的安全状况。再强调一次，大多数用户并不需要这样做——如果你不确定，那你大概不需要。如果你确实需要，请继续读下去：
 
-Django 通过查询 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS) 配置来选择要使用的算法。这是一个哈希算法类列表，即这个 Django 安装所支持的算法。
+Django 通过查询 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS) 配置来选择要使用的算法。这是一个哈希算法类列表，即这个 Django 安装所支持的算法。
 
-为了存储密码，Django 会使用 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS) 中的第一个哈希器。要用不同的算法存储新密码，请把你偏好的算法放在 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS) 的首位。
+为了存储密码，Django 会使用 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS) 中的第一个哈希器。要用不同的算法存储新密码，请把你偏好的算法放在 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS) 的首位。
 
-为了验证密码，Django 会在列表中找出与所存储密码中的算法名相匹配的哈希器。如果某个已存储的密码指定的算法在 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS) 中找不到，尝试验证它会抛出 `ValueError`。
+为了验证密码，Django 会在列表中找出与所存储密码中的算法名相匹配的哈希器。如果某个已存储的密码指定的算法在 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS) 中找不到，尝试验证它会抛出 `ValueError`。
 
-[`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS) 的默认值为：
+[`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS) 的默认值为：
 
 ```python
 PASSWORD_HASHERS = [
@@ -60,7 +60,7 @@ PASSWORD_HASHERS = [
 要使用 Argon2id 作为默认存储算法，请这样做：
 
 1. 安装 [argon2-cffi](https://pypi.org/project/argon2-cffi/) 包。可以运行 `python -m pip install django[argon2]` 来完成，这等价于 `python -m pip install argon2-cffi`（同时带上 Django 的 `pyproject.toml` 中的版本要求）。
-2. 修改 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS)，把 `Argon2PasswordHasher` 列在首位。也就是说，在你的配置文件中写入：
+2. 修改 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS)，把 `Argon2PasswordHasher` 列在首位。也就是说，在你的配置文件中写入：
 
    ```python
    PASSWORD_HASHERS = [
@@ -81,7 +81,7 @@ PASSWORD_HASHERS = [
 要使用 Bcrypt 作为默认存储算法，请这样做：
 
 1. 安装 [bcrypt](https://pypi.org/project/bcrypt/) 包。可以运行 `python -m pip install django[bcrypt]` 来完成，这等价于 `python -m pip install bcrypt`（同时带上 Django 的 `pyproject.toml` 中的版本要求）。
-2. 修改 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS)，把 `BCryptSHA256PasswordHasher` 列在首位。也就是说，在你的配置文件中写入：
+2. 修改 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS)，把 `BCryptSHA256PasswordHasher` 列在首位。也就是说，在你的配置文件中写入：
 
    ```python
    PASSWORD_HASHERS = [
@@ -103,7 +103,7 @@ PASSWORD_HASHERS = [
 
 要使用 [scrypt](https://en.wikipedia.org/wiki/Scrypt) 作为默认存储算法，请这样做：
 
-1. 修改 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS)，把 `ScryptPasswordHasher` 列在首位。也就是说，在你的配置文件中：
+1. 修改 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS)，把 `ScryptPasswordHasher` 列在首位。也就是说，在你的配置文件中：
 
    ```python
    PASSWORD_HASHERS = [
@@ -149,7 +149,7 @@ PBKDF2 和 bcrypt 算法使用一定次数的迭代或哈希轮次。这会有�
    ```
 
    把它保存在你项目中的某个地方。例如，你可能会把它放在像 `myproject/hashers.py` 这样的文件里。
-2. 把你的新哈希器添加为 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS) 的第一个条目：
+2. 把你的新哈希器添加为 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS) 的第一个条目：
 
    ```python
    PASSWORD_HASHERS = [
@@ -213,7 +213,7 @@ Argon2 有以下可自定义的属性：
 
 当用户登录时，如果他们的密码是用非首选算法存储的，Django 会自动把算法升级为首选算法。这意味着旧的 Django 安装会在用户登录的过程中自动变得更安全，也意味着当新的（更好的）存储算法被发明出来时，你可以切换到它们。
 
-不过，Django 只能升级使用 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS) 中提到的算法的密码，所以当你升级到新系统时，务必永远不要从这个列表中*删除*条目。如果删除了，使用未提及算法的用户将无法升级。在提高（或降低）PBKDF2 迭代次数、bcrypt 轮次或 argon2 属性时，哈希后的密码会被更新。
+不过，Django 只能升级使用 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS) 中提到的算法的密码，所以当你升级到新系统时，务必永远不要从这个列表中*删除*条目。如果删除了，使用未提及算法的用户将无法升级。在提高（或降低）PBKDF2 迭代次数、bcrypt 轮次或 argon2 属性时，哈希后的密码会被更新。
 
 请注意，如果你数据库中的所有密码并非都用默认哈希器的算法编码，你可能容易受到用户枚举计时攻击，因为为使用非默认算法编码密码的用户处理登录请求的耗时，与为不存在的用户处理登录请求（会运行默认哈希器）的耗时不同。你可以通过[升级旧的密码哈希](#wrapping-password-hashers)来缓解这个问题。
 
@@ -276,7 +276,7 @@ class Migration(migrations.Migration):
 
 请注意，这个迁移对于几千个用户会花上几分钟的量级，具体取决于你硬件的速度。
 
-最后，我们添加 [`PASSWORD_HASHERS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD_HASHERS) 配置：
+最后，我们添加 [`PASSWORD_HASHERS`](../../../ref/settings/index.md#std-setting-PASSWORD_HASHERS) 配置：
 
 **mysite/settings.py**
 
@@ -341,7 +341,7 @@ Django 内置的哈希器完整列表如下：
 
 **is_password_usable(*encoded*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/hashers.py#L31)**
 
-如果 `encoded` 是由 [`User.set_unusable_password()`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.set_unusable_password) 设置的不可用密码值，则返回 `False`。
+如果 `encoded` 是由 [`User.set_unusable_password()`](../../../ref/contrib/auth/index.md#django.contrib.auth.models.User.set_unusable_password) 设置的不可用密码值，则返回 `False`。
 
 ## 密码校验
 
@@ -349,9 +349,9 @@ Django 内置的哈希器完整列表如下：
 
 每个密码校验器都必须提供帮助文本，向用户解释相关要求；校验给定的密码，并在不满足要求时返回错误消息；还可以选择定义一个回调，在用户的密码被修改时收到通知。校验器也可以有可选配置来微调其行为。
 
-校验由 [`AUTH_PASSWORD_VALIDATORS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_PASSWORD_VALIDATORS) 配置控制。该配置的默认值是一个空列表，意味着不应用任何校验器。在使用默认 [`startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 模板创建的新项目中，会默认启用一组校验器。
+校验由 [`AUTH_PASSWORD_VALIDATORS`](../../../ref/settings/index.md#std-setting-AUTH_PASSWORD_VALIDATORS) 配置控制。该配置的默认值是一个空列表，意味着不应用任何校验器。在使用默认 [`startproject`](../../../ref/django-admin/index.md#django-admin-startproject) 模板创建的新项目中，会默认启用一组校验器。
 
-默认情况下，校验器用于重置或修改密码的表单，以及 [`createsuperuser`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-createsuperuser) 和 [`changepassword`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-changepassword) 管理命令。校验器不会在模型层面应用，例如在 `User.objects.create_user()` 和 `create_superuser()` 中，因为我们假定在那一层面与 Django 交互的是开发者而不是用户，也因为创建模型时并不会自动运行模型校验。
+默认情况下，校验器用于重置或修改密码的表单，以及 [`createsuperuser`](../../../ref/django-admin/index.md#django-admin-createsuperuser) 和 [`changepassword`](../../../ref/django-admin/index.md#django-admin-changepassword) 管理命令。校验器不会在模型层面应用，例如在 `User.objects.create_user()` 和 `create_superuser()` 中，因为我们假定在那一层面与 Django 交互的是开发者而不是用户，也因为创建模型时并不会自动运行模型校验。
 
 > **备注**
 >
@@ -359,7 +359,7 @@ Django 内置的哈希器完整列表如下：
 
 ### 启用密码校验
 
-密码校验在 [`AUTH_PASSWORD_VALIDATORS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_PASSWORD_VALIDATORS) 配置中进行配置：
+密码校验在 [`AUTH_PASSWORD_VALIDATORS`](../../../ref/settings/index.md#std-setting-AUTH_PASSWORD_VALIDATORS) 配置中进行配置：
 
 ```python
 AUTH_PASSWORD_VALIDATORS = [
@@ -390,7 +390,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 对于 `UserAttributeSimilarityValidator` 和 `CommonPasswordValidator`，在这个例子中我们使用的是默认配置。`NumericPasswordValidator` 没有配置项。
 
-帮助文本以及密码校验器产生的任何错误，始终按它们在 [`AUTH_PASSWORD_VALIDATORS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_PASSWORD_VALIDATORS) 中列出的顺序返回。
+帮助文本以及密码校验器产生的任何错误，始终按它们在 [`AUTH_PASSWORD_VALIDATORS`](../../../ref/settings/index.md#std-setting-AUTH_PASSWORD_VALIDATORS) 中列出的顺序返回。
 
 ### 内置的校验器
 
@@ -461,7 +461,7 @@ password can’t be entirely numeric."`。
 
 **validate_password(*password*, *user=None*, *password_validators=None*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/password_validation.py#L41)**
 
-校验一个密码。如果所有校验器都认为该密码有效，返回 `None`。如果一个或多个校验器拒绝该密码，则抛出一个带有这些校验器全部错误消息的 [`ValidationError`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ValidationError)。
+校验一个密码。如果所有校验器都认为该密码有效，返回 `None`。如果一个或多个校验器拒绝该密码，则抛出一个带有这些校验器全部错误消息的 [`ValidationError`](../../../ref/exceptions/index.md#django.core.exceptions.ValidationError)。
 
 `user` 对象是可选的：如果不提供它，某些校验器可能无法进行任何校验，会接受任何密码。
 
@@ -481,9 +481,9 @@ password can’t be entirely numeric."`。
 
 **get_password_validators(*validator_config*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/contrib/auth/password_validation.py#L25)**
 
-根据 `validator_config` 参数返回一组校验器对象。默认情况下，所有函数都使用 [`AUTH_PASSWORD_VALIDATORS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_PASSWORD_VALIDATORS) 中定义的校验器，但如果你用另一组校验器调用这个函数，再把结果传入其它函数的 `password_validators` 参数，就会改用你自定义的校验器集合。当你有大多数场景都用的一套典型校验器、同时又有需要自定义集合的特殊情况时，这很有用。如果你始终使用同一套校验器，就无需使用这个函数，因为默认会使用 [`AUTH_PASSWORD_VALIDATORS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_PASSWORD_VALIDATORS) 中的配置。
+根据 `validator_config` 参数返回一组校验器对象。默认情况下，所有函数都使用 [`AUTH_PASSWORD_VALIDATORS`](../../../ref/settings/index.md#std-setting-AUTH_PASSWORD_VALIDATORS) 中定义的校验器，但如果你用另一组校验器调用这个函数，再把结果传入其它函数的 `password_validators` 参数，就会改用你自定义的校验器集合。当你有大多数场景都用的一套典型校验器、同时又有需要自定义集合的特殊情况时，这很有用。如果你始终使用同一套校验器，就无需使用这个函数，因为默认会使用 [`AUTH_PASSWORD_VALIDATORS`](../../../ref/settings/index.md#std-setting-AUTH_PASSWORD_VALIDATORS) 中的配置。
 
-`validator_config` 的结构与 [`AUTH_PASSWORD_VALIDATORS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_PASSWORD_VALIDATORS) 的结构相同。这个函数的返回值可以传入上面列出的那些函数的 `password_validators` 参数。
+`validator_config` 的结构与 [`AUTH_PASSWORD_VALIDATORS`](../../../ref/settings/index.md#std-setting-AUTH_PASSWORD_VALIDATORS) 的结构相同。这个函数的返回值可以传入上面列出的那些函数的 `password_validators` 参数。
 
 注意，在把密码传给这些函数时，始终应当是明文密码——而不是哈希后的密码。
 
@@ -491,10 +491,10 @@ password can’t be entirely numeric."`。
 
 如果 Django 内置的校验器不够用，你可以编写自己的密码校验器。校验器的接口相当小。它们必须实现两个方法：
 
-- `validate(self, password, user=None)`：校验一个密码。如果密码有效则返回 `None`，如果密码无效则抛出一个带有错误消息的 [`ValidationError`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ValidationError)。你必须能够处理 `user` 为 `None` 的情况——如果这意味着你的校验器无法运行，就返回 `None` 表示没有错误。
+- `validate(self, password, user=None)`：校验一个密码。如果密码有效则返回 `None`，如果密码无效则抛出一个带有错误消息的 [`ValidationError`](../../../ref/exceptions/index.md#django.core.exceptions.ValidationError)。你必须能够处理 `user` 为 `None` 的情况——如果这意味着你的校验器无法运行，就返回 `None` 表示没有错误。
 - `get_help_text()`：提供帮助文本，向用户解释相关要求。
 
-你的校验器在 [`AUTH_PASSWORD_VALIDATORS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_PASSWORD_VALIDATORS) 的 `OPTIONS` 中的任何条目都会被传给构造函数。所有构造函数参数都应当有默认值。
+你的校验器在 [`AUTH_PASSWORD_VALIDATORS`](../../../ref/settings/index.md#std-setting-AUTH_PASSWORD_VALIDATORS) 的 `OPTIONS` 中的任何条目都会被传给构造函数。所有构造函数参数都应当有默认值。
 
 下面是一个校验器的基本示例，带有一个可选配置：
 

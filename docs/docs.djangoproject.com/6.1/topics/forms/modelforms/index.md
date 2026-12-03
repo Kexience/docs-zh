@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/forms/modelforms/
 source_hash: sha256:49d23f630ceba74f7a5c461cd4e81f92bbb708cf09fcb3c26881f086a5f3ebc1
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -44,37 +44,37 @@ translation_version: 1
 
 | 模型字段 | 表单字段 |
 |---|---|
-| [`AutoField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.AutoField) | 不在表单中表示 |
-| [`BigAutoField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.BigAutoField) | 不在表单中表示 |
-| [`BigIntegerField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.BigIntegerField) | [`IntegerField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.IntegerField)，其中 `min_value` 设为 -9223372036854775808、`max_value` 设为 9223372036854775807。 |
-| [`BinaryField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.BinaryField) | 若模型字段的 [`editable`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.editable) 设为 `True`，则为 [`CharField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.CharField)，否则不在表单中表示。 |
-| [`BooleanField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.BooleanField) | [`BooleanField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.BooleanField)；若 `null=True`，则为 [`NullBooleanField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.NullBooleanField)。 |
-| [`CharField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.CharField) | [`CharField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.CharField)，其 `max_length` 设为模型字段的 `max_length`；若 `null=True`，则 [`empty_value`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.CharField.empty_value) 设为 `None`。 |
-| [`DateField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateField) | [`DateField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.DateField) |
-| [`DateTimeField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DateTimeField) | [`DateTimeField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.DateTimeField) |
-| [`DecimalField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DecimalField) | [`DecimalField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.DecimalField) |
-| [`DurationField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.DurationField) | [`DurationField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.DurationField) |
-| [`EmailField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.EmailField) | [`EmailField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.EmailField) |
-| [`FileField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FileField) | [`FileField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.FileField) |
-| [`FilePathField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FilePathField) | [`FilePathField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.FilePathField) |
-| [`FloatField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FloatField) | [`FloatField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.FloatField) |
-| [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey) | [`ModelChoiceField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.ModelChoiceField)（见下文） |
-| [`ImageField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ImageField) | [`ImageField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.ImageField) |
-| [`IntegerField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.IntegerField) | [`IntegerField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.IntegerField) |
+| [`AutoField`](../../../ref/models/fields/index.md#django.db.models.AutoField) | 不在表单中表示 |
+| [`BigAutoField`](../../../ref/models/fields/index.md#django.db.models.BigAutoField) | 不在表单中表示 |
+| [`BigIntegerField`](../../../ref/models/fields/index.md#django.db.models.BigIntegerField) | [`IntegerField`](../../../ref/forms/fields/index.md#django.forms.IntegerField)，其中 `min_value` 设为 -9223372036854775808、`max_value` 设为 9223372036854775807。 |
+| [`BinaryField`](../../../ref/models/fields/index.md#django.db.models.BinaryField) | 若模型字段的 [`editable`](../../../ref/models/fields/index.md#django.db.models.Field.editable) 设为 `True`，则为 [`CharField`](../../../ref/forms/fields/index.md#django.forms.CharField)，否则不在表单中表示。 |
+| [`BooleanField`](../../../ref/models/fields/index.md#django.db.models.BooleanField) | [`BooleanField`](../../../ref/forms/fields/index.md#django.forms.BooleanField)；若 `null=True`，则为 [`NullBooleanField`](../../../ref/forms/fields/index.md#django.forms.NullBooleanField)。 |
+| [`CharField`](../../../ref/models/fields/index.md#django.db.models.CharField) | [`CharField`](../../../ref/forms/fields/index.md#django.forms.CharField)，其 `max_length` 设为模型字段的 `max_length`；若 `null=True`，则 [`empty_value`](../../../ref/forms/fields/index.md#django.forms.CharField.empty_value) 设为 `None`。 |
+| [`DateField`](../../../ref/models/fields/index.md#django.db.models.DateField) | [`DateField`](../../../ref/forms/fields/index.md#django.forms.DateField) |
+| [`DateTimeField`](../../../ref/models/fields/index.md#django.db.models.DateTimeField) | [`DateTimeField`](../../../ref/forms/fields/index.md#django.forms.DateTimeField) |
+| [`DecimalField`](../../../ref/models/fields/index.md#django.db.models.DecimalField) | [`DecimalField`](../../../ref/forms/fields/index.md#django.forms.DecimalField) |
+| [`DurationField`](../../../ref/models/fields/index.md#django.db.models.DurationField) | [`DurationField`](../../../ref/forms/fields/index.md#django.forms.DurationField) |
+| [`EmailField`](../../../ref/models/fields/index.md#django.db.models.EmailField) | [`EmailField`](../../../ref/forms/fields/index.md#django.forms.EmailField) |
+| [`FileField`](../../../ref/models/fields/index.md#django.db.models.FileField) | [`FileField`](../../../ref/forms/fields/index.md#django.forms.FileField) |
+| [`FilePathField`](../../../ref/models/fields/index.md#django.db.models.FilePathField) | [`FilePathField`](../../../ref/forms/fields/index.md#django.forms.FilePathField) |
+| [`FloatField`](../../../ref/models/fields/index.md#django.db.models.FloatField) | [`FloatField`](../../../ref/forms/fields/index.md#django.forms.FloatField) |
+| [`ForeignKey`](../../../ref/models/fields/index.md#django.db.models.ForeignKey) | [`ModelChoiceField`](../../../ref/forms/fields/index.md#django.forms.ModelChoiceField)（见下文） |
+| [`ImageField`](../../../ref/models/fields/index.md#django.db.models.ImageField) | [`ImageField`](../../../ref/forms/fields/index.md#django.forms.ImageField) |
+| [`IntegerField`](../../../ref/models/fields/index.md#django.db.models.IntegerField) | [`IntegerField`](../../../ref/forms/fields/index.md#django.forms.IntegerField) |
 | `IPAddressField` | `IPAddressField` |
-| [`GenericIPAddressField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.GenericIPAddressField) | [`GenericIPAddressField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.GenericIPAddressField) |
-| [`JSONField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.JSONField) | [`JSONField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.JSONField) |
-| [`ManyToManyField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField) | [`ModelMultipleChoiceField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.ModelMultipleChoiceField)（见下文） |
-| [`PositiveBigIntegerField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.PositiveBigIntegerField) | [`IntegerField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.IntegerField) |
-| [`PositiveIntegerField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.PositiveIntegerField) | [`IntegerField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.IntegerField) |
-| [`PositiveSmallIntegerField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.PositiveSmallIntegerField) | [`IntegerField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.IntegerField) |
-| [`SlugField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.SlugField) | [`SlugField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.SlugField) |
-| [`SmallAutoField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.SmallAutoField) | 不在表单中表示 |
-| [`SmallIntegerField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.SmallIntegerField) | [`IntegerField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.IntegerField) |
-| [`TextField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.TextField) | [`CharField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.CharField)，`widget=forms.Textarea` |
-| [`TimeField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.TimeField) | [`TimeField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.TimeField) |
-| [`URLField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.URLField) | [`URLField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.URLField) |
-| [`UUIDField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.UUIDField) | [`UUIDField`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.UUIDField) |
+| [`GenericIPAddressField`](../../../ref/models/fields/index.md#django.db.models.GenericIPAddressField) | [`GenericIPAddressField`](../../../ref/forms/fields/index.md#django.forms.GenericIPAddressField) |
+| [`JSONField`](../../../ref/models/fields/index.md#django.db.models.JSONField) | [`JSONField`](../../../ref/forms/fields/index.md#django.forms.JSONField) |
+| [`ManyToManyField`](../../../ref/models/fields/index.md#django.db.models.ManyToManyField) | [`ModelMultipleChoiceField`](../../../ref/forms/fields/index.md#django.forms.ModelMultipleChoiceField)（见下文） |
+| [`PositiveBigIntegerField`](../../../ref/models/fields/index.md#django.db.models.PositiveBigIntegerField) | [`IntegerField`](../../../ref/forms/fields/index.md#django.forms.IntegerField) |
+| [`PositiveIntegerField`](../../../ref/models/fields/index.md#django.db.models.PositiveIntegerField) | [`IntegerField`](../../../ref/forms/fields/index.md#django.forms.IntegerField) |
+| [`PositiveSmallIntegerField`](../../../ref/models/fields/index.md#django.db.models.PositiveSmallIntegerField) | [`IntegerField`](../../../ref/forms/fields/index.md#django.forms.IntegerField) |
+| [`SlugField`](../../../ref/models/fields/index.md#django.db.models.SlugField) | [`SlugField`](../../../ref/forms/fields/index.md#django.forms.SlugField) |
+| [`SmallAutoField`](../../../ref/models/fields/index.md#django.db.models.SmallAutoField) | 不在表单中表示 |
+| [`SmallIntegerField`](../../../ref/models/fields/index.md#django.db.models.SmallIntegerField) | [`IntegerField`](../../../ref/forms/fields/index.md#django.forms.IntegerField) |
+| [`TextField`](../../../ref/models/fields/index.md#django.db.models.TextField) | [`CharField`](../../../ref/forms/fields/index.md#django.forms.CharField)，`widget=forms.Textarea` |
+| [`TimeField`](../../../ref/models/fields/index.md#django.db.models.TimeField) | [`TimeField`](../../../ref/forms/fields/index.md#django.forms.TimeField) |
+| [`URLField`](../../../ref/models/fields/index.md#django.db.models.URLField) | [`URLField`](../../../ref/forms/fields/index.md#django.forms.URLField) |
+| [`UUIDField`](../../../ref/models/fields/index.md#django.db.models.UUIDField) | [`UUIDField`](../../../ref/forms/fields/index.md#django.forms.UUIDField) |
 
 如你所料，`ForeignKey` 和 `ManyToManyField` 这两种模型字段类型属于特殊情况：
 
@@ -149,12 +149,12 @@ class BookForm(forms.Form):
 
 校验一个 `ModelForm` 主要涉及两个步骤：
 
-1. [校验表单](https://docs.djangoproject.com/en/6.1/ref/forms/validation/)
-2. [校验模型实例](https://docs.djangoproject.com/en/6.1/ref/models/instances/#validating-objects)
+1. [校验表单](../../../ref/forms/validation/index.md)
+2. [校验模型实例](../../../ref/models/instances/index.md#validating-objects)
 
-与普通的表单校验一样，模型表单的校验在调用 [`is_valid()`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.is_valid) 或访问 [`errors`](https://docs.djangoproject.com/en/6.1/ref/forms/api/#django.forms.Form.errors) 属性时被隐式触发，在调用 `full_clean()` 时被显式触发，不过实践中你通常不会用到后一个方法。
+与普通的表单校验一样，模型表单的校验在调用 [`is_valid()`](../../../ref/forms/api/index.md#django.forms.Form.is_valid) 或访问 [`errors`](../../../ref/forms/api/index.md#django.forms.Form.errors) 属性时被隐式触发，在调用 `full_clean()` 时被显式触发，不过实践中你通常不会用到后一个方法。
 
-`Model` 的校验是在表单校验步骤内部、紧接在表单的 `clean()` 方法被调用之后触发的。首先会以 `validate_unique=False` 和 `validate_constraints=False` 调用模型的 [`full_clean()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.full_clean)，然后依次调用模型的 [`validate_unique()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.validate_unique) 和 [`validate_constraints()`](https://docs.djangoproject.com/en/6.1/ref/models/instances/#django.db.models.Model.validate_constraints) 方法。
+`Model` 的校验是在表单校验步骤内部、紧接在表单的 `clean()` 方法被调用之后触发的。首先会以 `validate_unique=False` 和 `validate_constraints=False` 调用模型的 [`full_clean()`](../../../ref/models/instances/index.md#django.db.models.Model.full_clean)，然后依次调用模型的 [`validate_unique()`](../../../ref/models/instances/index.md#django.db.models.Model.validate_unique) 和 [`validate_constraints()`](../../../ref/models/instances/index.md#django.db.models.Model.validate_constraints) 方法。
 
 > **警告**
 >
@@ -168,23 +168,23 @@ class BookForm(forms.Form):
 
 > **警告**
 >
-> `ModelForm.clean()` 方法会设置一些标志，让[模型校验](https://docs.djangoproject.com/en/6.1/ref/models/instances/#validating-objects)步骤去校验那些被标记为 `unique`、`unique_together` 或 `unique_for_date|month|year` 的模型字段的唯一性，以及各项约束。
+> `ModelForm.clean()` 方法会设置一些标志，让[模型校验](../../../ref/models/instances/index.md#validating-objects)步骤去校验那些被标记为 `unique`、`unique_together` 或 `unique_for_date|month|year` 的模型字段的唯一性，以及各项约束。
 >
 > 如果你想覆盖 `clean()` 方法又要保留这一校验，就必须调用父类的 `clean()` 方法。
 
 #### 与模型校验的交互
 
-作为校验过程的一部分，`ModelForm` 会为你模型上每个在表单中有对应字段的字段调用其 `clean()` 方法。如果你排除了某些模型字段，那么这些字段不会执行校验。关于字段清理与校验如何工作的更多内容，见[表单校验](https://docs.djangoproject.com/en/6.1/ref/forms/validation/)文档。
+作为校验过程的一部分，`ModelForm` 会为你模型上每个在表单中有对应字段的字段调用其 `clean()` 方法。如果你排除了某些模型字段，那么这些字段不会执行校验。关于字段清理与校验如何工作的更多内容，见[表单校验](../../../ref/forms/validation/index.md)文档。
 
-模型的 `clean()` 方法会在进行任何唯一性或约束检查之前被调用。关于模型的 `clean()` 钩子的更多信息，见[校验对象](https://docs.djangoproject.com/en/6.1/ref/models/instances/#validating-objects)。
+模型的 `clean()` 方法会在进行任何唯一性或约束检查之前被调用。关于模型的 `clean()` 钩子的更多信息，见[校验对象](../../../ref/models/instances/index.md#validating-objects)。
 
 #### 关于模型的 `error_messages` 的注意事项
 
-在表单字段级别（[`django.forms.Field.error_messages`](https://docs.djangoproject.com/en/6.1/ref/forms/fields/#django.forms.Field.error_messages)）或在[表单 Meta](#modelforms-overriding-default-fields) 级别定义的错误消息，始终优先于在模型字段级别（[`django.db.models.Field.error_messages`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.error_messages)）定义的错误消息。
+在表单字段级别（[`django.forms.Field.error_messages`](../../../ref/forms/fields/index.md#django.forms.Field.error_messages)）或在[表单 Meta](#modelforms-overriding-default-fields) 级别定义的错误消息，始终优先于在模型字段级别（[`django.db.models.Field.error_messages`](../../../ref/models/fields/index.md#django.db.models.Field.error_messages)）定义的错误消息。
 
-在模型字段上定义的错误消息（[`django.db.models.Field.error_messages`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.error_messages)）只在 `ValidationError` 于[模型校验](https://docs.djangoproject.com/en/6.1/ref/models/instances/#validating-objects)步骤中被抛出、且表单级别没有定义对应错误消息时才会使用。
+在模型字段上定义的错误消息（[`django.db.models.Field.error_messages`](../../../ref/models/fields/index.md#django.db.models.Field.error_messages)）只在 `ValidationError` 于[模型校验](../../../ref/models/instances/index.md#validating-objects)步骤中被抛出、且表单级别没有定义对应错误消息时才会使用。
 
-你可以通过把 [`NON_FIELD_ERRORS`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.NON_FIELD_ERRORS) 键添加到 `ModelForm` 内部 `Meta` 类的 `error_messages` 字典中，来覆盖模型校验抛出的 `NON_FIELD_ERRORS` 错误消息：
+你可以通过把 [`NON_FIELD_ERRORS`](../../../ref/exceptions/index.md#django.core.exceptions.NON_FIELD_ERRORS) 键添加到 `ModelForm` 内部 `Meta` 类的 `error_messages` 字典中，来覆盖模型校验抛出的 `NON_FIELD_ERRORS` 错误消息：
 
 ```python
 from django.core.exceptions import NON_FIELD_ERRORS
@@ -222,9 +222,9 @@ class ArticleForm(ModelForm):
 
 注意，如果表单[尚未经过校验](#validation-on-modelform)，调用 `save()` 会通过检查 `form.errors` 来执行校验。如果表单中的数据未通过校验（即 `form.errors` 求值为 `True`），就会抛出 `ValueError`。
 
-如果某个可选字段没有出现在表单数据中，生成的模型实例会为该字段使用模型字段的 [`default`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.default)（如果有的话）。此行为不适用于使用 [`CheckboxInput`](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/#django.forms.CheckboxInput)、[`CheckboxSelectMultiple`](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/#django.forms.CheckboxSelectMultiple) 或 [`SelectMultiple`](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/#django.forms.SelectMultiple) 的字段（也不适用于其 [`value_omitted_from_data()`](https://docs.djangoproject.com/en/6.1/ref/forms/widgets/#django.forms.Widget.value_omitted_from_data) 方法始终返回 `False` 的任何自定义部件），因为未勾选的复选框和未选中的 `<select multiple>` 不会出现在 HTML 表单提交的数据中。如果你在设计 API，并且希望使用这些部件之一的字段具有默认回退行为，请改用自定义表单字段或部件。
+如果某个可选字段没有出现在表单数据中，生成的模型实例会为该字段使用模型字段的 [`default`](../../../ref/models/fields/index.md#django.db.models.Field.default)（如果有的话）。此行为不适用于使用 [`CheckboxInput`](../../../ref/forms/widgets/index.md#django.forms.CheckboxInput)、[`CheckboxSelectMultiple`](../../../ref/forms/widgets/index.md#django.forms.CheckboxSelectMultiple) 或 [`SelectMultiple`](../../../ref/forms/widgets/index.md#django.forms.SelectMultiple) 的字段（也不适用于其 [`value_omitted_from_data()`](../../../ref/forms/widgets/index.md#django.forms.Widget.value_omitted_from_data) 方法始终返回 `False` 的任何自定义部件），因为未勾选的复选框和未选中的 `<select multiple>` 不会出现在 HTML 表单提交的数据中。如果你在设计 API，并且希望使用这些部件之一的字段具有默认回退行为，请改用自定义表单字段或部件。
 
-此 `save()` 方法接受一个可选的 `commit` 关键字参数，它可以是 `True` 或 `False`。如果你以 `commit=False` 调用 `save()`，它会返回一个尚未保存到数据库的对象。这种情况下，需要由你自行对得到的模型实例调用 `save()`。如果你想在保存对象之前对它做一些自定义处理，或者想使用某个专门的[模型保存选项](https://docs.djangoproject.com/en/6.1/ref/models/instances/#ref-models-force-insert)，这会很有用。`commit` 默认为 `True`。
+此 `save()` 方法接受一个可选的 `commit` 关键字参数，它可以是 `True` 或 `False`。如果你以 `commit=False` 调用 `save()`，它会返回一个尚未保存到数据库的对象。这种情况下，需要由你自行对得到的模型实例调用 `save()`。如果你想在保存对象之前对它做一些自定义处理，或者想使用某个专门的[模型保存选项](../../../ref/models/instances/index.md#ref-models-force-insert)，这会很有用。`commit` 默认为 `True`。
 
 使用 `commit=False` 的另一个副作用，体现在你的模型与另一个模型之间有多对多关系时。如果你的模型有多对多关系，而你在保存表单时指定了 `commit=False`，Django 无法立即保存多对多关系对应的表单数据。这是因为在实例存在于数据库中之前，无法为它保存多对多数据。
 
@@ -258,11 +258,11 @@ class ArticleForm(ModelForm):
 >>> new_author = f.save()
 ```
 
-除了 `save()` 和 `save_m2m()` 方法之外，`ModelForm` 的工作方式与任何其他 `forms` 表单完全相同。例如，`is_valid()` 方法用于检查有效性，`is_multipart()` 方法用于判断表单是否需要多部分文件上传（因此也判断是否必须把 `request.FILES` 传给表单），等等。更多信息见[将上传的文件绑定到表单](https://docs.djangoproject.com/en/6.1/ref/forms/api/#binding-uploaded-files)。
+除了 `save()` 和 `save_m2m()` 方法之外，`ModelForm` 的工作方式与任何其他 `forms` 表单完全相同。例如，`is_valid()` 方法用于检查有效性，`is_multipart()` 方法用于判断表单是否需要多部分文件上传（因此也判断是否必须把 `request.FILES` 传给表单），等等。更多信息见[将上传的文件绑定到表单](../../../ref/forms/api/index.md#binding-uploaded-files)。
 
 ### 选择要使用的字段
 
-强烈建议你使用 `fields` 属性显式设置表单中应当可编辑的所有字段。不这样做很容易引发安全问题，例如无意中暴露新添加的模型字段，或者在表单中包含可编辑的[`主键字段`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.Field.primary_key)时，允许用户改变哪个对象被更新。视表单的渲染方式而定，这个问题甚至可能在网页上根本看不出来。
+强烈建议你使用 `fields` 属性显式设置表单中应当可编辑的所有字段。不这样做很容易引发安全问题，例如无意中暴露新添加的模型字段，或者在表单中包含可编辑的[`主键字段`](../../../ref/models/fields/index.md#django.db.models.Field.primary_key)时，允许用户改变哪个对象被更新。视表单的渲染方式而定，这个问题甚至可能在网页上根本看不出来。
 
 另一种做法是自动包含所有字段，或者只移除其中某些字段。这种根本性的做法已知安全性要低得多，并且曾在各大网站上导致严重的漏洞利用（例如 [GitHub](https://github.blog/2012-03-04-public-key-security-vulnerability-and-mitigation/)）。
 
@@ -456,7 +456,7 @@ class ArticleForm(ModelForm):
 >
 > 你必须确保表单字段的类型可以用来设置对应模型字段的内容。当两者不兼容时，你会得到 `ValueError`，因为不会发生隐式转换。
 >
-> 关于字段及其参数的更多信息，见[表单字段文档](https://docs.djangoproject.com/en/6.1/ref/forms/fields/)。
+> 关于字段及其参数的更多信息，见[表单字段文档](../../../ref/forms/fields/index.md)。
 
 ### 启用字段的本地化
 
@@ -519,7 +519,7 @@ class ArticleForm(ModelForm):
 
 ### ModelForm 工厂函数
 
-你可以使用独立函数 [`modelform_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.modelform_factory) 从给定模型创建表单，而不必使用类定义。如果你没有太多定制要做，这可能更方便：
+你可以使用独立函数 [`modelform_factory()`](../../../ref/forms/models/index.md#django.forms.models.modelform_factory) 从给定模型创建表单，而不必使用类定义。如果你没有太多定制要做，这可能更方便：
 
 ```pycon
 >>> from django.forms import modelform_factory
@@ -577,7 +577,7 @@ class ArticleForm(ModelForm):
 
 > **注意**
 >
-> [`modelformset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.modelformset_factory) 使用 [`formset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/formsets/#django.forms.formsets.formset_factory) 来生成表单集。这意味着模型表单集是基本表单集的扩展，它知道如何与某个特定模型交互。
+> [`modelformset_factory()`](../../../ref/forms/models/index.md#django.forms.models.modelformset_factory) 使用 [`formset_factory()`](../../../ref/forms/formsets/index.md#django.forms.formsets.formset_factory) 来生成表单集。这意味着模型表单集是基本表单集的扩展，它知道如何与某个特定模型交互。
 
 > **注意**
 >
@@ -619,7 +619,7 @@ class BaseAuthorFormSet(BaseModelFormSet):
 
 ### 更改表单
 
-默认情况下，当你使用 `modelformset_factory` 时，会使用 [`modelform_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.modelform_factory) 创建一个模型表单。指定一个自定义模型表单常常很有用。例如，你可以创建一个带自定义校验的自定义模型表单：
+默认情况下，当你使用 `modelformset_factory` 时，会使用 [`modelform_factory()`](../../../ref/forms/models/index.md#django.forms.models.modelform_factory) 创建一个模型表单。指定一个自定义模型表单常常很有用。例如，你可以创建一个带自定义校验的自定义模型表单：
 
 ```python
 class AuthorForm(forms.ModelForm):
@@ -666,7 +666,7 @@ AuthorFormSet = modelformset_factory(Author, form=AuthorForm)
 
 ### 提供初始值
 
-与普通表单集一样，可以在实例化 [`modelformset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.modelformset_factory) 返回的模型表单集类时指定 `initial` 参数，从而为表单集中的表单[指定初始数据](../formsets/index.md#formsets-initial-data)。不过，对于模型表单集，初始值只适用于额外的表单，也就是那些未绑定到既有模型实例的表单。如果 `initial` 的长度超过了额外表单的数量，多余的初始数据会被忽略。如果带初始值的额外表单没有被用户修改，它们不会被校验，也不会被保存。
+与普通表单集一样，可以在实例化 [`modelformset_factory()`](../../../ref/forms/models/index.md#django.forms.models.modelformset_factory) 返回的模型表单集类时指定 `initial` 参数，从而为表单集中的表单[指定初始数据](../formsets/index.md#formsets-initial-data)。不过，对于模型表单集，初始值只适用于额外的表单，也就是那些未绑定到既有模型实例的表单。如果 `initial` 的长度超过了额外表单的数量，多余的初始数据会被忽略。如果带初始值的额外表单没有被用户修改，它们不会被校验，也不会被保存。
 
 ### 保存表单集中的对象
 
@@ -707,7 +707,7 @@ AuthorFormSet = modelformset_factory(Author, form=AuthorForm)
 
 ### 限制可编辑对象的数量
 
-与普通表单集一样，你可以用传给 [`modelformset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.modelformset_factory) 的 `max_num` 和 `extra` 参数来限制显示的额外表单数量。
+与普通表单集一样，你可以用传给 [`modelformset_factory()`](../../../ref/forms/models/index.md#django.forms.models.modelformset_factory) 的 `max_num` 和 `extra` 参数来限制显示的额外表单数量。
 
 `max_num` 不会阻止既有对象被显示：
 
@@ -917,11 +917,11 @@ class Book(models.Model):
 >>> formset = BookFormSet(instance=author)
 ```
 
-`BookFormSet` 的[前缀](../formsets/index.md#formset-prefix)是 `'book_set'`（`<model name>_set`）。如果 `Book` 指向 `Author` 的 `ForeignKey` 有 [`related_name`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey.related_name)，则改用那个。
+`BookFormSet` 的[前缀](../formsets/index.md#formset-prefix)是 `'book_set'`（`<model name>_set`）。如果 `Book` 指向 `Author` 的 `ForeignKey` 有 [`related_name`](../../../ref/models/fields/index.md#django.db.models.ForeignKey.related_name)，则改用那个。
 
 > **注意**
 >
-> [`inlineformset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.inlineformset_factory) 使用 [`modelformset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.modelformset_factory)，并把 `can_delete=True` 标记。
+> [`inlineformset_factory()`](../../../ref/forms/models/index.md#django.forms.models.inlineformset_factory) 使用 [`modelformset_factory()`](../../../ref/forms/models/index.md#django.forms.models.modelformset_factory)，并把 `can_delete=True` 标记。
 
 > **另见**
 >
@@ -977,7 +977,7 @@ class Friendship(models.Model):
     length_in_months = models.IntegerField()
 ```
 
-要解决这个问题，你可以把 `fk_name` 传给 [`inlineformset_factory()`](https://docs.djangoproject.com/en/6.1/ref/forms/models/#django.forms.models.inlineformset_factory)：
+要解决这个问题，你可以把 `fk_name` 传给 [`inlineformset_factory()`](../../../ref/forms/models/index.md#django.forms.models.inlineformset_factory)：
 
 ```pycon
 >>> FriendshipFormSet = inlineformset_factory(

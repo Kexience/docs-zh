@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/signing/
 source_hash: sha256:7bc48edd4e94f50eaa2da5cc74d52c2f455de24bdfc4754cdce8beb441681e92
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -19,9 +19,9 @@ Django 既提供了用于签名值的底层 API，也提供了用于设置和读
 
 ## 保护 `SECRET_KEY` 和 `SECRET_KEY_FALLBACKS`
 
-当你使用 [`startproject`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-startproject) 创建一个新的 Django 项目时，`settings.py` 文件会被自动生成，并获得一个随机的 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY) 值。这个值就是保护签名数据的关键 —— 你务必保证它的安全，否则攻击者可以用它生成自己的签名值。
+当你使用 [`startproject`](../../ref/django-admin/index.md#django-admin-startproject) 创建一个新的 Django 项目时，`settings.py` 文件会被自动生成，并获得一个随机的 [`SECRET_KEY`](../../ref/settings/index.md#std-setting-SECRET_KEY) 值。这个值就是保护签名数据的关键 —— 你务必保证它的安全，否则攻击者可以用它生成自己的签名值。
 
-[`SECRET_KEY_FALLBACKS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY_FALLBACKS) 可用于轮换密钥。这些值不会用来对数据签名，但如果指定了，它们会被用来验证签名数据，因此也必须妥善保管。
+[`SECRET_KEY_FALLBACKS`](../../ref/settings/index.md#std-setting-SECRET_KEY_FALLBACKS) 可用于轮换密钥。这些值不会用来对数据签名，但如果指定了，它们会被用来验证签名数据，因此也必须妥善保管。
 
 ## 使用底层 API
 
@@ -77,7 +77,7 @@ Django 的签名方法位于 `django.core.signing` 模块中。要对值签名�
 ...
 ```
 
-默认情况下，`Signer` 类使用 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY) 配置来生成签名。你可以通过向 `Signer` 构造函数传入另一个密钥来使用它：
+默认情况下，`Signer` 类使用 [`SECRET_KEY`](../../ref/settings/index.md#std-setting-SECRET_KEY) 配置来生成签名。你可以通过向 `Signer` 构造函数传入另一个密钥来使用它：
 
 ```pycon
 >>> signer = Signer(key="my-other-secret")
@@ -88,11 +88,11 @@ Django 的签名方法位于 `django.core.signing` 模块中。要对值签名�
 
 **class Signer(***, *key=None*, *sep=':'*, *salt=None*, *algorithm=None*, *fallback_keys=None*)[[source]](https://github.com/django/django/blob/stable/6.1.x/django/core/signing.py#L217)**
 
-返回一个签名器，它使用 `key` 生成签名，使用 `sep` 分隔值。`sep` 不能出现在 [**URL 安全的 base64 字母表**](https://datatracker.ietf.org/doc/html/rfc4648.html#section-5) 中。该字母表包含字母数字字符、连字符和下划线。`algorithm` 必须是 [`hashlib`](https://docs.python.org/3/library/hashlib.html#module-hashlib) 支持的算法，默认为 `'sha256'`。`fallback_keys` 是一个额外的值列表，用于验证签名数据，默认为 [`SECRET_KEY_FALLBACKS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY_FALLBACKS)。
+返回一个签名器，它使用 `key` 生成签名，使用 `sep` 分隔值。`sep` 不能出现在 [**URL 安全的 base64 字母表**](https://datatracker.ietf.org/doc/html/rfc4648.html#section-5) 中。该字母表包含字母数字字符、连字符和下划线。`algorithm` 必须是 [`hashlib`](https://docs.python.org/3/library/hashlib.html#module-hashlib) 支持的算法，默认为 `'sha256'`。`fallback_keys` 是一个额外的值列表，用于验证签名数据，默认为 [`SECRET_KEY_FALLBACKS`](../../ref/settings/index.md#std-setting-SECRET_KEY_FALLBACKS)。
 
 ### 使用 `salt` 参数
 
-如果你不希望某个特定字符串的每次出现都拥有相同的签名哈希，可以使用 `Signer` 类可选的 `salt` 参数。使用 salt 会用 salt 和你的 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY) 一起为签名哈希函数提供种子：
+如果你不希望某个特定字符串的每次出现都拥有相同的签名哈希，可以使用 `Signer` 类可选的 `salt` 参数。使用 salt 会用 salt 和你的 [`SECRET_KEY`](../../ref/settings/index.md#std-setting-SECRET_KEY) 一起为签名哈希函数提供种子：
 
 ```pycon
 >>> signer = Signer()
@@ -115,7 +115,7 @@ Django 的签名方法位于 `django.core.signing` 模块中。要对值签名�
 
 这样使用 salt 会把不同的签名放入不同的命名空间。来自某个命名空间（某个特定的 salt 值）的签名，不能用来在另一个使用不同 salt 配置的命名空间中验证相同的明文字符串。其结果就是防止攻击者把代码某一处生成的签名字符串，作为另一处使用不同 salt 生成（并验证）签名的代码的输入。
 
-与你的 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY) 不同，salt 参数不需要保密。
+与你的 [`SECRET_KEY`](../../ref/settings/index.md#std-setting-SECRET_KEY) 不同，salt 参数不需要保密。
 
 ### 验证带时间戳的值
 
@@ -158,7 +158,7 @@ SignatureExpired: Signature age 15.5289158821 > 10 seconds
 
 ### 保护复杂数据结构
 
-如果你希望保护列表、元组或字典，可以使用 `Signer.sign_object()` 和 `unsign_object()` 方法，或者签名模块的 `dumps()` 或 `loads()` 函数（它们是 `TimestampSigner(salt='django.core.signing').sign_object()/unsign_object()` 的快捷方式）。它们在底层使用 JSON 序列化。JSON 可以确保即使你的 [`SECRET_KEY`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-SECRET_KEY) 被盗，攻击者也无法利用 pickle 格式执行任意命令：
+如果你希望保护列表、元组或字典，可以使用 `Signer.sign_object()` 和 `unsign_object()` 方法，或者签名模块的 `dumps()` 或 `loads()` 函数（它们是 `TimestampSigner(salt='django.core.signing').sign_object()/unsign_object()` 的快捷方式）。它们在底层使用 JSON 序列化。JSON 可以确保即使你的 [`SECRET_KEY`](../../ref/settings/index.md#std-setting-SECRET_KEY) 被盗，攻击者也无法利用 pickle 格式执行任意命令：
 
 ```pycon
 >>> from django.core import signing

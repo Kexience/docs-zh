@@ -1,19 +1,19 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/contrib/admin/admindocs/
 source_hash: sha256:f6fc80bbc4968339286036307af8d8746098d49afb196cf39c229bb34461a876
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
 # Django 管理后台文档生成器
 
-Django 的 [`admindocs`](#module-django.contrib.admindocs) 应用会从 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中任意应用的模型、视图、模板标签和模板过滤器的文档字符串里提取文档，并让这些文档可以从 [`Django 管理后台`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#module-django.contrib.admin) 中访问。
+Django 的 [`admindocs`](#module-django.contrib.admindocs) 应用会从 [`INSTALLED_APPS`](../../../settings/index.md#std-setting-INSTALLED_APPS) 中任意应用的模型、视图、模板标签和模板过滤器的文档字符串里提取文档，并让这些文档可以从 [`Django 管理后台`](../index.md#module-django.contrib.admin) 中访问。
 
 ## 概览
 
 要启用 [`admindocs`](#module-django.contrib.admindocs)，你需要做以下几件事：
 
-- 把 [`django.contrib.admindocs`](#module-django.contrib.admindocs) 添加到 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中。
+- 把 [`django.contrib.admindocs`](#module-django.contrib.admindocs) 添加到 [`INSTALLED_APPS`](../../../settings/index.md#std-setting-INSTALLED_APPS) 中。
 - 把 `path('admin/doc/', include('django.contrib.admindocs.urls'))` 添加到你的 `urlpatterns` 中。请确保它被包含在 `'admin/'` 条目*之前*，这样对 `/admin/doc/` 的请求就不会由后者处理。
 - 安装 [docutils](https://pypi.org/project/docutils/) 0.22+ 包。
 - **可选：** 使用 admindocs 书签小工具需要安装 `django.contrib.admindocs.middleware.XViewMiddleware`。
@@ -96,11 +96,11 @@ def my_view(request, slug):
 
 ## 模板标签与过滤器参考
 
-`admindocs` 的**标签**和**过滤器**部分描述 Django 自带的所有标签和过滤器（事实上，[内置标签参考](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#ref-templates-builtins-tags) 和 [内置过滤器参考](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#ref-templates-builtins-filters) 文档正是直接来自这些页面）。你创建的或由第三方应用添加的任何标签或过滤器也会出现在这些部分中。
+`admindocs` 的**标签**和**过滤器**部分描述 Django 自带的所有标签和过滤器（事实上，[内置标签参考](../../../templates/builtins/index.md#ref-templates-builtins-tags) 和 [内置过滤器参考](../../../templates/builtins/index.md#ref-templates-builtins-filters) 文档正是直接来自这些页面）。你创建的或由第三方应用添加的任何标签或过滤器也会出现在这些部分中。
 
 ## 模板参考
 
-虽然 `admindocs` 并不包含单独记录模板的地方，但如果你在文档字符串中使用 `:template:`path/to/template.html`` 语法，生成的页面会通过 Django 的[模板加载器](https://docs.djangoproject.com/en/6.1/ref/templates/api/#template-loaders)验证该模板的路径。这是一种方便的办法，可以检查指定的模板是否存在，并显示该模板存储在文件系统中的位置。
+虽然 `admindocs` 并不包含单独记录模板的地方，但如果你在文档字符串中使用 `:template:`path/to/template.html`` 语法，生成的页面会通过 Django 的[模板加载器](../../../templates/api/index.md#template-loaders)验证该模板的路径。这是一种方便的办法，可以检查指定的模板是否存在，并显示该模板存储在文件系统中的位置。
 
 ## 内置书签小工具
 
@@ -110,4 +110,4 @@ def my_view(request, slug):
 
 把你从任意页面跳转到生成该页面的视图的文档。
 
-使用该书签小工具需要安装 `XViewMiddleware`，并且你已以 [`User`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User) 身份登录 [`Django 管理后台`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#module-django.contrib.admin)，且该用户的 [`is_staff`](https://docs.djangoproject.com/en/6.1/ref/contrib/auth/#django.contrib.auth.models.User.is_staff) 设为 `True`。
+使用该书签小工具需要安装 `XViewMiddleware`，并且你已以 [`User`](../../auth/index.md#django.contrib.auth.models.User) 身份登录 [`Django 管理后台`](../index.md#module-django.contrib.admin)，且该用户的 [`is_staff`](../../auth/index.md#django.contrib.auth.models.User.is_staff) 设为 `True`。

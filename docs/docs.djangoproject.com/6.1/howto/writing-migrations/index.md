@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/writing-migrations/
 source_hash: sha256:62fd0f95aa673c4db97f3ee5f003e2b110e88d66c0de30d812f821172402f14c
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -70,10 +70,10 @@ class Migration(migrations.Migration):
 
 对一个已有数据行的表应用“简单”迁移来添加一个唯一的非空字段时会报错，因为用于填充现有行的值只生成一次，从而违反唯一约束。
 
-因此，应当采取以下步骤。在这个例子中，我们要添加一个带默认值的非空 [`UUIDField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.UUIDField)。请根据你的需要修改相应的字段。
+因此，应当采取以下步骤。在这个例子中，我们要添加一个带默认值的非空 [`UUIDField`](../../ref/models/fields/index.md#django.db.models.UUIDField)。请根据你的需要修改相应的字段。
 
 - 在模型上添加该字段，参数为 `default=uuid.uuid4` 和 `unique=True`（为你所添加字段的类型选择合适的默认值）。
-- 运行 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 命令。这应当生成一个包含 `AddField` 操作的迁移。
+- 运行 [`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations) 命令。这应当生成一个包含 `AddField` 操作的迁移。
 - 通过运行两次 `makemigrations myapp --empty`，为同一个应用生成两个空的迁移文件。在下面的示例中，我们重命名了迁移文件，以给它们起有意义的名字。
 - 把 `AddField` 操作从自动生成的迁移（三个新文件中的第一个）复制到最后一个迁移，把 `AddField` 改为 `AlterField`，并添加 `uuid` 和 `models` 的导入。例如：
 
@@ -117,7 +117,7 @@ class Migration(migrations.Migration):
   ```
 
   把 `unique=True` 改为 `null=True`——这会创建中间的、允许为空的字段，并把创建唯一约束推迟到我们为所有行填充了唯一值之后。
-- 在第一个空的迁移文件中，添加一个 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 或 [`RunSQL`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunSQL) 操作，为每个现有行生成一个唯一值（示例中是 UUID）。同时添加 `uuid` 的导入。例如：
+- 在第一个空的迁移文件中，添加一个 [`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 或 [`RunSQL`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunSQL) 操作，为每个现有行生成一个唯一值（示例中是 UUID）。同时添加 `uuid` 的导入。例如：
 
   **0005_populate_uuid_values.py**
 
@@ -142,7 +142,7 @@ class Migration(migrations.Migration):
           migrations.RunPython(gen_uuid, reverse_code=migrations.RunPython.noop),
       ]
   ```
-- 现在你可以像往常一样用 [`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 命令应用这些迁移。
+- 现在你可以像往常一样用 [`migrate`](../../ref/django-admin/index.md#django-admin-migrate) 命令应用这些迁移。
 
   注意，如果允许在这个迁移运行期间创建对象，就会存在竞态条件。在 `AddField` 之后、`RunPython` 之前创建的对象，其原有的 `uuid` 会被覆盖。
 
@@ -188,7 +188,7 @@ class Migration(migrations.Migration):
 
 Django 决定迁移应用顺序的依据不是每个迁移的文件名，而是利用 `Migration` 类上的两个属性——`dependencies` 和 `run_before`——构建一张图。
 
-如果你用过 [`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 命令，大概已经见过 `dependencies` 在实际起作用了，因为自动创建的迁移会在创建过程中定义它。
+如果你用过 [`makemigrations`](../../ref/django-admin/index.md#django-admin-makemigrations) 命令，大概已经见过 `dependencies` 在实际起作用了，因为自动创建的迁移会在创建过程中定义它。
 
 `dependencies` 属性的声明方式如下：
 
@@ -201,7 +201,7 @@ class Migration(migrations.Migration):
     ]
 ```
 
-通常这样就够了，但有时你可能需要确保你的迁移在其他迁移*之前*运行。例如，让第三方应用的迁移在你的 [`AUTH_USER_MODEL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-AUTH_USER_MODEL) 替换*之后*运行，就属于这种情况。
+通常这样就够了，但有时你可能需要确保你的迁移在其他迁移*之前*运行。例如，让第三方应用的迁移在你的 [`AUTH_USER_MODEL`](../../ref/settings/index.md#std-setting-AUTH_USER_MODEL) 替换*之后*运行，就属于这种情况。
 
 为此，请把所有应当依赖于你的迁移的迁移，放进 `Migration` 类的 `run_before` 属性中：
 
@@ -256,11 +256,11 @@ class Migration(migrations.Migration):
         dependencies.append(("old_app", "0001_initial"))
 ```
 
-还要考虑迁移被撤销时你希望发生什么。你可以什么都不做（如上面的例子），也可以从新应用中删除部分或全部数据。相应地调整 [`RunPython`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.RunPython) 操作的第二个参数。
+还要考虑迁移被撤销时你希望发生什么。你可以什么都不做（如上面的例子），也可以从新应用中删除部分或全部数据。相应地调整 [`RunPython`](../../ref/migration-operations/index.md#django.db.migrations.operations.RunPython) 操作的第二个参数。
 
 ## 把 `ManyToManyField` 改为使用 `through` 模型
 
-如果你把 [`ManyToManyField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ManyToManyField) 改为使用 `through` 模型，默认生成的迁移会删除已有的表并新建一张表，从而丢失既有的关系。要避免这一点，你可以使用 [`SeparateDatabaseAndState`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.SeparateDatabaseAndState)，把已有的表重命名为新表名，同时告知迁移自动检测器新模型已经被创建。你可以通过 [`sqlmigrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-sqlmigrate) 或 [`dbshell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-dbshell) 查看已有的表名和约束名。你可以用 through 模型的 `_meta.db_table` 属性查到新表名。新的 `through` 模型应当为 `ForeignKey` 使用与 Django 相同的名称。此外，如果它需要任何额外的字段，这些字段应当在 [`SeparateDatabaseAndState`](https://docs.djangoproject.com/en/6.1/ref/migration-operations/#django.db.migrations.operations.SeparateDatabaseAndState) 之后的操作中添加。
+如果你把 [`ManyToManyField`](../../ref/models/fields/index.md#django.db.models.ManyToManyField) 改为使用 `through` 模型，默认生成的迁移会删除已有的表并新建一张表，从而丢失既有的关系。要避免这一点，你可以使用 [`SeparateDatabaseAndState`](../../ref/migration-operations/index.md#django.db.migrations.operations.SeparateDatabaseAndState)，把已有的表重命名为新表名，同时告知迁移自动检测器新模型已经被创建。你可以通过 [`sqlmigrate`](../../ref/django-admin/index.md#django-admin-sqlmigrate) 或 [`dbshell`](../../ref/django-admin/index.md#django-admin-dbshell) 查看已有的表名和约束名。你可以用 through 模型的 `_meta.db_table` 属性查到新表名。新的 `through` 模型应当为 `ForeignKey` 使用与 Django 相同的名称。此外，如果它需要任何额外的字段，这些字段应当在 [`SeparateDatabaseAndState`](../../ref/migration-operations/index.md#django.db.migrations.operations.SeparateDatabaseAndState) 之后的操作中添加。
 
 例如，如果我们有一个 `Book` 模型，其中有一个指向 `Author` 的 `ManyToManyField`，我们可以添加一个 through 模型 `AuthorBook`，并新增字段 `is_primary`，如下所示：
 
@@ -340,4 +340,4 @@ class Migration(migrations.Migration):
 
 ## 把非托管模型改为托管
 
-如果你想把非托管模型（[`managed=False`](https://docs.djangoproject.com/en/6.1/ref/models/options/#django.db.models.Options.managed)）改为托管，你必须先移除 `managed=False` 并生成一个迁移，然后再对该模型做其他与模式（schema）相关的改动，因为出现在包含修改 `Meta.managed` 操作的那个迁移中的模式改动可能不会被应用。
+如果你想把非托管模型（[`managed=False`](../../ref/models/options/index.md#django.db.models.Options.managed)）改为托管，你必须先移除 `managed=False` 并生成一个迁移，然后再对该模型做其他与模式（schema）相关的改动，因为出现在包含修改 `Meta.managed` 操作的那个迁移中的模式改动可能不会被应用。

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/windows/
 source_hash: sha256:c5a436d5f2390f9268181de86e0ad0d9fc852873846ac6403e67a324dc0fa4ab
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -73,7 +73,7 @@ Django 是一个 Python Web 框架，因此需要在你机器上安装 Python。
 
 ## 彩色终端输出
 
-一项改善使用体验的功能为终端增加了彩色（而非单色）输出。在现代终端中，这对 CMD 和 PowerShell 都应当有效。如果由于某种原因需要禁用它，请把环境变量 [`DJANGO_COLORS`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#envvar-DJANGO_COLORS) 设为 `nocolor`。
+一项改善使用体验的功能为终端增加了彩色（而非单色）输出。在现代终端中，这对 CMD 和 PowerShell 都应当有效。如果由于某种原因需要禁用它，请把环境变量 [`DJANGO_COLORS`](../../ref/django-admin/index.md#envvar-DJANGO_COLORS) 设为 `nocolor`。
 
 在较老的 Windows 版本或传统终端上，必须安装 [colorama](https://pypi.org/project/colorama/) 0.4.6 及以上版本才能启用语法着色：
 
@@ -81,7 +81,7 @@ Django 是一个 Python Web 框架，因此需要在你机器上安装 Python。
 ...\> py -m pip install "colorama >= 0.4.6"
 ```
 
-关于颜色设置的更多信息，参见[语法着色](https://docs.djangoproject.com/en/6.1/ref/django-admin/#syntax-coloring)。
+关于颜色设置的更多信息，参见[语法着色](../../ref/django-admin/index.md#syntax-coloring)。
 
 ## 常见陷阱
 

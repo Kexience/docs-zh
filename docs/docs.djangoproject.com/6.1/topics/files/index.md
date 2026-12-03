@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/files/
 source_hash: sha256:0103f044d97eb15afbc1345a0eeb3a9da31e9b0449f51d115b880e6898bd651d
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -9,15 +9,15 @@ translation_version: 1
 
 本文介绍 Django 针对文件（例如用户上传的文件）的文件访问 API。较底层的 API 足够通用，你也可以把它们用于其他目的。如果你想处理“静态文件”（JS、CSS 等），参见[如何管理静态文件（例如图片、JavaScript、CSS）](../../howto/static-files/index.md)。
 
-默认情况下，Django 使用 [`MEDIA_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_ROOT) 和 [`MEDIA_URL`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_URL) 配置在本地存储文件。下面的示例假定你使用的是这些默认值。
+默认情况下，Django 使用 [`MEDIA_ROOT`](../../ref/settings/index.md#std-setting-MEDIA_ROOT) 和 [`MEDIA_URL`](../../ref/settings/index.md#std-setting-MEDIA_URL) 配置在本地存储文件。下面的示例假定你使用的是这些默认值。
 
 不过，Django 提供了编写自定义[文件存储系统](#file-storage)的方式，让你可以完全定制 Django 存储文件的位置和方式。本文的后半部分介绍这些存储系统如何工作。
 
 ## 在模型中使用文件
 
-当你使用 [`FileField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FileField) 或 [`ImageField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ImageField) 时，Django 提供了一组可用于处理该文件的 API。
+当你使用 [`FileField`](../../ref/models/fields/index.md#django.db.models.FileField) 或 [`ImageField`](../../ref/models/fields/index.md#django.db.models.ImageField) 时，Django 提供了一组可用于处理该文件的 API。
 
-考虑以下模型，它使用 [`ImageField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ImageField) 来存储照片：
+考虑以下模型，它使用 [`ImageField`](../../ref/models/fields/index.md#django.db.models.ImageField) 来存储照片：
 
 ```python
 from django.db import models
@@ -49,7 +49,7 @@ class Car(models.Model):
 >
 > 文件是随模型保存到数据库的过程一起保存的，因此在模型保存完成之前，不能依赖磁盘上实际使用的文件名。
 
-例如，你可以把文件的 [`name`](https://docs.djangoproject.com/en/6.1/ref/files/file/#django.core.files.File.name) 设置为相对于文件存储位置（如果你使用默认的 [`FileSystemStorage`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.FileSystemStorage)，则为 [`MEDIA_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_ROOT)）的路径，从而更改文件名：
+例如，你可以把文件的 [`name`](../../ref/files/file/index.md#django.core.files.File.name) 设置为相对于文件存储位置（如果你使用默认的 [`FileSystemStorage`](../../ref/files/storage/index.md#django.core.files.storage.FileSystemStorage)，则为 [`MEDIA_ROOT`](../../ref/settings/index.md#std-setting-MEDIA_ROOT)）的路径，从而更改文件名：
 
 ```pycon
 >>> import os
@@ -66,7 +66,7 @@ class Car(models.Model):
 True
 ```
 
-要把磁盘上已有的文件保存到 [`FileField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FileField)：
+要把磁盘上已有的文件保存到 [`FileField`](../../ref/models/fields/index.md#django.db.models.FileField)：
 
 ```pycon
 >>> from pathlib import Path
@@ -81,7 +81,7 @@ True
 
 > **注意**
 >
-> 虽然 [`ImageField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ImageField) 的非图像数据属性（例如 `height`、`width` 和 `size`）在实例上可用，但如果不重新打开图像，就无法使用底层的图像数据。例如：
+> 虽然 [`ImageField`](../../ref/models/fields/index.md#django.db.models.ImageField) 的非图像数据属性（例如 `height`、`width` 和 `size`）在实例上可用，但如果不重新打开图像，就无法使用底层的图像数据。例如：
 >
 > ```pycon
 > >>> from PIL import Image
@@ -101,7 +101,7 @@ True
 
 ## `File` 对象
 
-在内部，Django 在需要表示文件时都会使用一个 [`django.core.files.File`](https://docs.djangoproject.com/en/6.1/ref/files/file/#django.core.files.File) 实例。
+在内部，Django 在需要表示文件时都会使用一个 [`django.core.files.File`](../../ref/files/file/index.md#django.core.files.File) 实例。
 
 大多数时候，你使用的是 Django 已经给你的 `File`（即上面附加到模型上的文件，或者可能是一个上传的文件）。
 
@@ -115,7 +115,7 @@ True
 >>> myfile = File(f)
 ```
 
-现在你就可以使用 [`File`](https://docs.djangoproject.com/en/6.1/ref/files/file/#django.core.files.File) 类文档中介绍的任何属性和方法了。
+现在你就可以使用 [`File`](../../ref/files/file/index.md#django.core.files.File) 类文档中介绍的任何属性和方法了。
 
 请注意，以这种方式创建的文件不会自动关闭。可以使用下面的做法来自动关闭文件：
 
@@ -143,7 +143,7 @@ OSError: [Errno 24] Too many open files
 
 在幕后，Django 把如何以及在哪里存储文件的决定委托给文件存储系统。这个对象才真正理解文件系统、打开和读取文件等事情。
 
-Django 的默认文件存储是 `'`[`django.core.files.storage.FileSystemStorage`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.FileSystemStorage)`'`。如果你没有在 [`STORAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STORAGES) 配置的 `default` 键中显式提供存储系统，就会使用这一个。
+Django 的默认文件存储是 `'`[`django.core.files.storage.FileSystemStorage`](../../ref/files/storage/index.md#django.core.files.storage.FileSystemStorage)`'`。如果你没有在 [`STORAGES`](../../ref/settings/index.md#std-setting-STORAGES) 配置的 `default` 键中显式提供存储系统，就会使用这一个。
 
 内置默认文件存储系统的细节见下文；关于编写自己的文件存储系统的信息，参见[如何编写自定义存储类](../../howto/custom-file-storage/index.md)。
 
@@ -169,13 +169,13 @@ b'new content'
 False
 ```
 
-文件存储 API 参见[文件存储 API](https://docs.djangoproject.com/en/6.1/ref/files/storage/)。
+文件存储 API 参见[文件存储 API](../../ref/files/storage/index.md)。
 
 ### 内置的文件系统存储类
 
-Django 附带一个 [`django.core.files.storage.FileSystemStorage`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.FileSystemStorage) 类，它实现了基本的本地文件系统文件存储。
+Django 附带一个 [`django.core.files.storage.FileSystemStorage`](../../ref/files/storage/index.md#django.core.files.storage.FileSystemStorage) 类，它实现了基本的本地文件系统文件存储。
 
-例如，无论你的 [`MEDIA_ROOT`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-MEDIA_ROOT) 配置是什么，以下代码都会把上传的文件存储在 `/media/photos` 下：
+例如，无论你的 [`MEDIA_ROOT`](../../ref/settings/index.md#std-setting-MEDIA_ROOT) 配置是什么，以下代码都会把上传的文件存储在 `/media/photos` 下：
 
 ```python
 from django.core.files.storage import FileSystemStorage
@@ -188,13 +188,13 @@ class Car(models.Model):
     photo = models.ImageField(storage=fs)
 ```
 
-[自定义存储系统](../../howto/custom-file-storage/index.md)的工作方式相同：你可以把它们作为 `storage` 参数传给 [`FileField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FileField)。
+[自定义存储系统](../../howto/custom-file-storage/index.md)的工作方式相同：你可以把它们作为 `storage` 参数传给 [`FileField`](../../ref/models/fields/index.md#django.db.models.FileField)。
 
 ### 使用可调用对象
 
-你可以把一个可调用对象用作 [`FileField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FileField) 或 [`ImageField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ImageField) 的 [`storage`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.FileField.storage) 参数。这让你可以在运行时修改所使用的存储，例如为不同环境选择不同的存储。
+你可以把一个可调用对象用作 [`FileField`](../../ref/models/fields/index.md#django.db.models.FileField) 或 [`ImageField`](../../ref/models/fields/index.md#django.db.models.ImageField) 的 [`storage`](../../ref/models/fields/index.md#django.db.models.FileField.storage) 参数。这让你可以在运行时修改所使用的存储，例如为不同环境选择不同的存储。
 
-你的可调用对象会在加载模型类时被求值，并且必须返回 [`Storage`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.Storage) 的实例。
+你的可调用对象会在加载模型类时被求值，并且必须返回 [`Storage`](../../ref/files/storage/index.md#django.core.files.storage.Storage) 的实例。
 
 例如：
 
@@ -210,7 +210,7 @@ class MyModel(models.Model):
     my_file = models.FileField(storage=select_storage)
 ```
 
-要设置 [`STORAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STORAGES) 配置中定义的存储，可以使用 [`storages`](https://docs.djangoproject.com/en/6.1/ref/files/storage/#django.core.files.storage.storages)：
+要设置 [`STORAGES`](../../ref/settings/index.md#std-setting-STORAGES) 配置中定义的存储，可以使用 [`storages`](../../ref/files/storage/index.md#django.core.files.storage.storages)：
 
 ```python
 from django.core.files.storage import storages
@@ -222,7 +222,7 @@ class MyModel(models.Model):
     upload = models.FileField(storage=select_storage)
 ```
 
-由于可调用对象会在加载模型类时被求值，如果你需要在测试中覆盖 [`STORAGES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-STORAGES) 配置，应该改用 `LazyObject` 子类：
+由于可调用对象会在加载模型类时被求值，如果你需要在测试中覆盖 [`STORAGES`](../../ref/settings/index.md#std-setting-STORAGES) 配置，应该改用 `LazyObject` 子类：
 
 ```python
 from django.core.files.storage import storages

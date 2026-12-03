@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/howto/custom-template-backend/
 source_hash: sha256:24cd2569994956b98352e4fd04004b100ecd0339ef5c4a05a9be5e732d150610
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -119,7 +119,7 @@ Django 调试页面有一些钩子，可在出现模板错误时提供详细信�
 
 ### Origin API 与第三方集成
 
-Django 模板有一个 [`Origin`](https://docs.djangoproject.com/en/6.1/ref/templates/api/#django.template.base.Origin) 对象，可通过 `template.origin` 属性获取。这使调试信息能够显示在[模板事后分析](#template-postmortem)中，也能显示在第三方库中，例如 [Django Debug Toolbar](https://pypi.org/project/django-debug-toolbar/)。
+Django 模板有一个 [`Origin`](../../ref/templates/api/index.md#django.template.base.Origin) 对象，可通过 `template.origin` 属性获取。这使调试信息能够显示在[模板事后分析](#template-postmortem)中，也能显示在第三方库中，例如 [Django Debug Toolbar](https://pypi.org/project/django-debug-toolbar/)。
 
 自定义引擎可以通过创建一个指定以下属性的对象，来提供自己的 `template.origin` 信息：
 

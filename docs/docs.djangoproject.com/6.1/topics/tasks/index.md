@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/tasks/
 source_hash: sha256:c6faf6d3d30ae57a3fe55aff9f2ceeee395dacf3a692a2b4a0756c12e105cce8
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -27,37 +27,37 @@ Worker 会在队列存储中查找要运行的新任务。当有新任务加入�
 
 ## 配置任务后端
 
-任务后端决定了任务如何以及在哪里被存储以供执行，以及它们如何被执行。不同的任务后端具有不同的特性和配置选项，这可能会影响应用的性能和可靠性。Django 自带 [内置后端](https://docs.djangoproject.com/en/6.1/ref/tasks/#task-available-backends)，但它们仅用于开发和测试。
+任务后端决定了任务如何以及在哪里被存储以供执行，以及它们如何被执行。不同的任务后端具有不同的特性和配置选项，这可能会影响应用的性能和可靠性。Django 自带 [内置后端](../../ref/tasks/index.md#task-available-backends)，但它们仅用于开发和测试。
 
 Django 负责任务的定义、校验、入队和结果处理，而不负责执行，因此生产环境的部署需要一个实际运行排队工作的后端或 Worker 进程。相关的选项列在 [社区生态](https://www.djangoproject.com/community/ecosystem/) 页面上。
 
-任务后端通过配置文件中的 [`TASKS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TASKS) 配置进行配置。虽然大多数应用只需要一个后端，但也支持多个后端。
+任务后端通过配置文件中的 [`TASKS`](../../ref/settings/index.md#std-setting-TASKS) 配置进行配置。虽然大多数应用只需要一个后端，但也支持多个后端。
 
 ### 立即执行
 
-如果你的配置文件中没有指定其他后端，这就是默认后端。[`ImmediateBackend`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.backends.immediate.ImmediateBackend) 会立即运行入队的任务，而不是在后台运行。这使得可以在所需基础设施就绪之前，逐步为应用添加后台任务功能。
+如果你的配置文件中没有指定其他后端，这就是默认后端。[`ImmediateBackend`](../../ref/tasks/index.md#django.tasks.backends.immediate.ImmediateBackend) 会立即运行入队的任务，而不是在后台运行。这使得可以在所需基础设施就绪之前，逐步为应用添加后台任务功能。
 
-要使用它，请把 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TASKS-BACKEND) 设为 `"django.tasks.backends.immediate.ImmediateBackend"`：
+要使用它，请把 [`BACKEND`](../../ref/settings/index.md#std-setting-TASKS-BACKEND) 设为 `"django.tasks.backends.immediate.ImmediateBackend"`：
 
 ```python
 TASKS = {"default": {"BACKEND": "django.tasks.backends.immediate.ImmediateBackend"}}
 ```
 
-[`ImmediateBackend`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.backends.immediate.ImmediateBackend) 在测试中也可能有用，这样可以免去在测试中运行真实后台 Worker 的需要。
+[`ImmediateBackend`](../../ref/tasks/index.md#django.tasks.backends.immediate.ImmediateBackend) 在测试中也可能有用，这样可以免去在测试中运行真实后台 Worker 的需要。
 
 ### 虚拟后端
 
-[`DummyBackend`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.backends.dummy.DummyBackend) 完全不执行入队的任务，而是把结果存起来以供之后使用。任务结果将永远停留在 [`READY`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.TaskResultStatus.READY) 状态。
+[`DummyBackend`](../../ref/tasks/index.md#django.tasks.backends.dummy.DummyBackend) 完全不执行入队的任务，而是把结果存起来以供之后使用。任务结果将永远停留在 [`READY`](../../ref/tasks/index.md#django.tasks.TaskResultStatus.READY) 状态。
 
 这个后端并不打算用于生产环境 —— 它只是作为便利工具提供，可用于开发和测试。
 
-要使用它，请把 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TASKS-BACKEND) 设为 `"django.tasks.backends.dummy.DummyBackend"`：
+要使用它，请把 [`BACKEND`](../../ref/settings/index.md#std-setting-TASKS-BACKEND) 设为 `"django.tasks.backends.dummy.DummyBackend"`：
 
 ```python
 TASKS = {"default": {"BACKEND": "django.tasks.backends.dummy.DummyBackend"}}
 ```
 
-入队任务的结果可以从后端的 [`results`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.backends.dummy.DummyBackend.results) 属性中获取：
+入队任务的结果可以从后端的 [`results`](../../ref/tasks/index.md#django.tasks.backends.dummy.DummyBackend.results) 属性中获取：
 
 ```pycon
 >>> from django.tasks import default_task_backend
@@ -66,7 +66,7 @@ TASKS = {"default": {"BACKEND": "django.tasks.backends.dummy.DummyBackend"}}
 1
 ```
 
-已存储的结果可以使用 [`clear()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.backends.dummy.DummyBackend.clear) 方法清除：
+已存储的结果可以使用 [`clear()`](../../ref/tasks/index.md#django.tasks.backends.dummy.DummyBackend.clear) 方法清除：
 
 ```pycon
 >>> default_task_backend.clear()
@@ -78,7 +78,7 @@ TASKS = {"default": {"BACKEND": "django.tasks.backends.dummy.DummyBackend"}}
 
 正如本节开头所提到的，Django 自带的后端仅适用于开发和测试。生产系统应当依赖那些提供 Worker 进程和持久化队列实现的后端。可用的第三方后端列在 [社区生态页面](https://www.djangoproject.com/community/ecosystem/#tasks) 和 [Django Packages 上的 Tasks 框架列表](https://djangopackages.org/grids/g/task-framework/) 中。
 
-要在 Django 中使用外部任务后端，请使用其 Python 导入路径作为 [`TASKS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TASKS) 配置的 [`BACKEND`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TASKS-BACKEND)，如下所示：
+要在 Django 中使用外部任务后端，请使用其 Python 导入路径作为 [`TASKS`](../../ref/settings/index.md#std-setting-TASKS) 配置的 [`BACKEND`](../../ref/settings/index.md#std-setting-TASKS-BACKEND)，如下所示：
 
 ```python
 TASKS = {
@@ -88,13 +88,13 @@ TASKS = {
 }
 ```
 
-任务后端是继承 [`BaseTaskBackend`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.backends.base.BaseTaskBackend) 的类。它至少必须实现 [`BaseTaskBackend.enqueue()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.backends.base.BaseTaskBackend.enqueue)。如果你要构建自己的后端，可以把内置的任务后端作为参考实现。你可以在 Django 源码的 [django/tasks/backends/](https://github.com/django/django/blob/main/django/tasks/backends/) 目录中找到这些代码。
+任务后端是继承 [`BaseTaskBackend`](../../ref/tasks/index.md#django.tasks.backends.base.BaseTaskBackend) 的类。它至少必须实现 [`BaseTaskBackend.enqueue()`](../../ref/tasks/index.md#django.tasks.backends.base.BaseTaskBackend.enqueue)。如果你要构建自己的后端，可以把内置的任务后端作为参考实现。你可以在 Django 源码的 [django/tasks/backends/](https://github.com/django/django/blob/main/django/tasks/backends/) 目录中找到这些代码。
 
 ### 异步支持
 
 Django 对异步任务后端的支持仍在发展中。
 
-[`BaseTaskBackend`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.backends.base.BaseTaskBackend) 的所有基础方法都有异步变体。按照约定，所有方法的异步版本都以 `a` 为前缀。两种变体的参数相同。
+[`BaseTaskBackend`](../../ref/tasks/index.md#django.tasks.backends.base.BaseTaskBackend) 的所有基础方法都有异步变体。按照约定，所有方法的异步版本都以 `a` 为前缀。两种变体的参数相同。
 
 ### 获取后端
 
@@ -115,7 +115,7 @@ from django.tasks import default_task_backend
 
 ## 定义任务
 
-任务通过在模块级函数上使用 [`django.tasks.task()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.task) 装饰器来定义：
+任务通过在模块级函数上使用 [`django.tasks.task()`](../../ref/tasks/index.md#django.tasks.task) 装饰器来定义：
 
 ```python
 from django.core.mail import send_mail
@@ -128,9 +128,9 @@ def email_users(emails, subject, message):
     )
 ```
 
-该装饰器的返回值是一个 [`Task`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task) 实例。
+该装饰器的返回值是一个 [`Task`](../../ref/tasks/index.md#django.tasks.Task) 实例。
 
-[`Task`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task) 的属性可以通过 `@task` 装饰器的参数自定义：
+[`Task`](../../ref/tasks/index.md#django.tasks.Task) 的属性可以通过 `@task` 装饰器的参数自定义：
 
 ```python
 from django.core.mail import send_mail
@@ -147,7 +147,7 @@ def email_users(emails, subject, message):
 
 ### 任务上下文
 
-有时，正在运行的 `Task` 可能需要知道关于它如何被入队、以及它正在如何被执行的上下文信息。这可以通过接收一个 `context` 参数来获得，该参数是 [`TaskContext`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.TaskContext) 的实例。
+有时，正在运行的 `Task` 可能需要知道关于它如何被入队、以及它正在如何被执行的上下文信息。这可以通过接收一个 `context` 参数来获得，该参数是 [`TaskContext`](../../ref/tasks/index.md#django.tasks.TaskContext) 的实例。
 
 要把任务上下文作为参数接收进任务函数，请在定义它时传入 `takes_context`：
 
@@ -172,7 +172,7 @@ def email_users(context, emails, subject, message):
 
 在入队任务之前，可能需要修改任务的某些参数。例如，给它比通常更高的优先级。
 
-`Task` 实例不能被直接修改。取而代之，可以用 [`using()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.using) 方法创建一个修改后的实例，而保持原实例不变。例如：
+`Task` 实例不能被直接修改。取而代之，可以用 [`using()`](../../ref/tasks/index.md#django.tasks.Task.using) 方法创建一个修改后的实例，而保持原实例不变。例如：
 
 ```pycon
 >>> email_users.priority
@@ -183,7 +183,7 @@ def email_users(context, emails, subject, message):
 
 ## 入队任务
 
-要把任务加入队列存储以便它被执行，请对任务调用 [`enqueue()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.enqueue) 方法。如果任务接收参数，可以原样传入。例如：
+要把任务加入队列存储以便它被执行，请对任务调用 [`enqueue()`](../../ref/tasks/index.md#django.tasks.Task.enqueue) 方法。如果任务接收参数，可以原样传入。例如：
 
 ```python
 result = email_users.enqueue(
@@ -193,9 +193,9 @@ result = email_users.enqueue(
 )
 ```
 
-它返回一个 [`TaskResult`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.TaskResult)，可用于在任务执行完毕后获取其结果。
+它返回一个 [`TaskResult`](../../ref/tasks/index.md#django.tasks.TaskResult)，可用于在任务执行完毕后获取其结果。
 
-要在 `async` 上下文中入队任务，可以使用 [`aenqueue()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.aenqueue)，它是 [`enqueue()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.enqueue) 的 `async` 变体。
+要在 `async` 上下文中入队任务，可以使用 [`aenqueue()`](../../ref/tasks/index.md#django.tasks.Task.aenqueue)，它是 [`enqueue()`](../../ref/tasks/index.md#django.tasks.Task.enqueue) 的 `async` 变体。
 
 由于任务的参数和返回值都会被序列化为 JSON，它们必须是可 JSON 序列化的：
 
@@ -246,7 +246,7 @@ with transaction.atomic():
     my_task.enqueue(thing_num=1)
 ```
 
-要避免 `my_task` 在 `Thing` 提交到数据库之前运行这种情形，请使用 [`transaction.on_commit()`](../db/transactions/index.md#django.db.transaction.on_commit)，通过 [`functools.partial()`](https://docs.python.org/3/library/functools.html#functools.partial) 把所有参数绑定到 [`enqueue()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.enqueue)：
+要避免 `my_task` 在 `Thing` 提交到数据库之前运行这种情形，请使用 [`transaction.on_commit()`](../db/transactions/index.md#django.db.transaction.on_commit)，通过 [`functools.partial()`](https://docs.python.org/3/library/functools.html#functools.partial) 把所有参数绑定到 [`enqueue()`](../../ref/tasks/index.md#django.tasks.Task.enqueue)：
 
 ```python
 from functools import partial
@@ -260,18 +260,18 @@ with transaction.atomic():
 
 ## 任务结果
 
-入队 `Task` 时，你会得到一个 [`TaskResult`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.TaskResult)，不过通常从别处（例如另一个请求或另一个任务）获取结果会更有用。
+入队 `Task` 时，你会得到一个 [`TaskResult`](../../ref/tasks/index.md#django.tasks.TaskResult)，不过通常从别处（例如另一个请求或另一个任务）获取结果会更有用。
 
-每个 `TaskResult` 都有一个唯一的 [`id`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.TaskResult.id)，在入队该任务的代码执行完毕后，可以用它来标识并获取结果。
+每个 `TaskResult` 都有一个唯一的 [`id`](../../ref/tasks/index.md#django.tasks.TaskResult.id)，在入队该任务的代码执行完毕后，可以用它来标识并获取结果。
 
-[`get_result()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.get_result) 方法可以根据 `id` 获取结果：
+[`get_result()`](../../ref/tasks/index.md#django.tasks.Task.get_result) 方法可以根据 `id` 获取结果：
 
 ```python
 # Later, somewhere else...
 result = email_users.get_result(result_id)
 ```
 
-要获取 `TaskResult`，无论它来自哪种 `Task`，都可以使用后端上的 [`get_result()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.get_result) 方法：
+要获取 `TaskResult`，无论它来自哪种 `Task`，都可以使用后端上的 [`get_result()`](../../ref/tasks/index.md#django.tasks.Task.get_result) 方法：
 
 ```python
 from django.tasks import default_task_backend
@@ -279,15 +279,15 @@ from django.tasks import default_task_backend
 result = default_task_backend.get_result(result_id)
 ```
 
-要在 `async` 上下文中获取结果，可以使用 [`aget_result()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.aget_result)，它是后端和 `Task` 上 [`get_result()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.get_result) 的 `async` 变体。
+要在 `async` 上下文中获取结果，可以使用 [`aget_result()`](../../ref/tasks/index.md#django.tasks.Task.aget_result)，它是后端和 `Task` 上 [`get_result()`](../../ref/tasks/index.md#django.tasks.Task.get_result) 的 `async` 变体。
 
 有些后端，例如内置的 `ImmediateBackend`，不支持 `get_result()`。在这些后端上调用 `get_result()` 会引发 [`NotImplementedError`](https://docs.python.org/3/builtins/exceptions.html#NotImplementedError)。
 
 ### 更新结果
 
-`TaskResult` 包含的是任务在被获取那一刻的执行状态。如果任务在调用 [`get_result()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.Task.get_result) 之后才结束，它不会更新。
+`TaskResult` 包含的是任务在被获取那一刻的执行状态。如果任务在调用 [`get_result()`](../../ref/tasks/index.md#django.tasks.Task.get_result) 之后才结束，它不会更新。
 
-要刷新这些值，请调用 [`django.tasks.TaskResult.refresh()`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.TaskResult.refresh) 方法：
+要刷新这些值，请调用 [`django.tasks.TaskResult.refresh()`](../../ref/tasks/index.md#django.tasks.TaskResult.refresh) 方法：
 
 ```pycon
 >>> result.status
@@ -299,7 +299,7 @@ SUCCESSFUL
 
 ### 返回值
 
-如果你的任务函数返回了内容，可以从 [`django.tasks.TaskResult.return_value`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.TaskResult.return_value) 属性中获取：
+如果你的任务函数返回了内容，可以从 [`django.tasks.TaskResult.return_value`](../../ref/tasks/index.md#django.tasks.TaskResult.return_value) 属性中获取：
 
 ```pycon
 >>> result.status
@@ -321,9 +321,9 @@ ValueError: Task has not finished yet
 
 ### 错误
 
-如果任务没有成功，而是引发了异常 —— 无论是任务自身的代码还是运行它的过程引发的 —— 该异常和回溯信息都会被保存到 [`django.tasks.TaskResult.errors`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.TaskResult.errors) 列表中。
+如果任务没有成功，而是引发了异常 —— 无论是任务自身的代码还是运行它的过程引发的 —— 该异常和回溯信息都会被保存到 [`django.tasks.TaskResult.errors`](../../ref/tasks/index.md#django.tasks.TaskResult.errors) 列表中。
 
-`errors` 中的每一项都是一个 [`TaskError`](https://docs.djangoproject.com/en/6.1/ref/tasks/#django.tasks.TaskError)，包含执行过程中引发的错误的相关信息：
+`errors` 中的每一项都是一个 [`TaskError`](../../ref/tasks/index.md#django.tasks.TaskError)，包含执行过程中引发的错误的相关信息：
 
 ```pycon
 >>> result.errors[0].exception_class

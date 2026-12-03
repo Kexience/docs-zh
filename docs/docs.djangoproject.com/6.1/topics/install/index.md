@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/install/
 source_hash: sha256:71f303331849feb2752d85b4e872e641f32fe7d00d6190dacd79b8c3fbc4c55a
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 ## 安装 Python
 
-Django 是一个 Python Web 框架。详情请参见[我可以配合 Django 使用哪个 Python 版本？](https://docs.djangoproject.com/en/6.1/faq/install/#faq-python-version-support)。
+Django 是一个 Python Web 框架。详情请参见[我可以配合 Django 使用哪个 Python 版本？](../../faq/install/index.md#faq-python-version-support)。
 
 请从 [https://www.python.org/downloads/](https://www.python.org/downloads/) 或通过操作系统的包管理器获取最新版本的 Python。
 
@@ -35,28 +35,28 @@ Django 是一个 Python Web 框架。详情请参见[我可以配合 Django 使�
 
 如果你在开发一个小项目，或者某个不打算部署到生产环境的东西，SQLite 通常是最佳选择，因为它不需要运行单独的服务器。不过，SQLite 与其他数据库有许多差异，因此如果你在做较为重要的项目，建议使用你计划在生产环境中使用的同一个数据库来开发。
 
-除了官方支持的数据库之外，还有[由第三方提供的后端](https://docs.djangoproject.com/en/6.1/ref/databases/#third-party-notes)，可让你在 Django 中使用其他数据库。
+除了官方支持的数据库之外，还有[由第三方提供的后端](../../ref/databases/index.md#third-party-notes)，可让你在 Django 中使用其他数据库。
 
 要使用 SQLite 之外的数据库，你需要确保安装了合适的 Python 数据库绑定：
 
-- 如果你使用 PostgreSQL，需要 [psycopg](https://www.psycopg.org/psycopg3/) 或 [psycopg2](https://www.psycopg.org/) 包。更多细节请参阅 [PostgreSQL 说明](https://docs.djangoproject.com/en/6.1/ref/databases/#postgresql-notes)。
-- 如果你使用 MySQL 或 MariaDB，需要一个 [DB API 驱动](https://docs.djangoproject.com/en/6.1/ref/databases/#mysql-db-api-drivers)，例如 `mysqlclient`。详情请参见 [MySQL 后端说明](https://docs.djangoproject.com/en/6.1/ref/databases/#mysql-notes)。
-- 如果你使用 SQLite，可能想读一读 [SQLite 后端说明](https://docs.djangoproject.com/en/6.1/ref/databases/#sqlite-notes)。
-- 如果你使用 Oracle，需要安装 [oracledb](https://oracle.github.io/python-oracledb/)，但请阅读 [Oracle 后端说明](https://docs.djangoproject.com/en/6.1/ref/databases/#oracle-notes)，了解 Oracle 与 `oracledb` 各自支持的版本。
+- 如果你使用 PostgreSQL，需要 [psycopg](https://www.psycopg.org/psycopg3/) 或 [psycopg2](https://www.psycopg.org/) 包。更多细节请参阅 [PostgreSQL 说明](../../ref/databases/index.md#postgresql-notes)。
+- 如果你使用 MySQL 或 MariaDB，需要一个 [DB API 驱动](../../ref/databases/index.md#mysql-db-api-drivers)，例如 `mysqlclient`。详情请参见 [MySQL 后端说明](../../ref/databases/index.md#mysql-notes)。
+- 如果你使用 SQLite，可能想读一读 [SQLite 后端说明](../../ref/databases/index.md#sqlite-notes)。
+- 如果你使用 Oracle，需要安装 [oracledb](https://oracle.github.io/python-oracledb/)，但请阅读 [Oracle 后端说明](../../ref/databases/index.md#oracle-notes)，了解 Oracle 与 `oracledb` 各自支持的版本。
 - 如果你使用非官方的第三方后端，请查阅其提供的文档以了解任何额外要求。
 
-并确保 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 字典中 `'default'` 项下的以下键与你的数据库连接配置一致：
+并确保 [`DATABASES`](../../ref/settings/index.md#std-setting-DATABASES) 字典中 `'default'` 项下的以下键与你的数据库连接配置一致：
 
-- [`ENGINE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASE-ENGINE) – 可以是 `'django.db.backends.sqlite3'`、`'django.db.backends.postgresql'`、`'django.db.backends.mysql'` 或 `'django.db.backends.oracle'`。其他后端也[可用](https://docs.djangoproject.com/en/6.1/ref/databases/#third-party-notes)。
-- [`NAME`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-NAME) – 你的数据库名称。如果你使用 SQLite，数据库将是计算机上的一个文件。这种情况下，`NAME` 应当是完整的绝对路径，包括该文件的文件名。你无需事先创建任何东西；数据库文件会在需要时自动创建。默认值 `BASE_DIR / 'db.sqlite3'` 会把该文件存放在你的项目目录中。
+- [`ENGINE`](../../ref/settings/index.md#std-setting-DATABASE-ENGINE) – 可以是 `'django.db.backends.sqlite3'`、`'django.db.backends.postgresql'`、`'django.db.backends.mysql'` 或 `'django.db.backends.oracle'`。其他后端也[可用](../../ref/databases/index.md#third-party-notes)。
+- [`NAME`](../../ref/settings/index.md#std-setting-NAME) – 你的数据库名称。如果你使用 SQLite，数据库将是计算机上的一个文件。这种情况下，`NAME` 应当是完整的绝对路径，包括该文件的文件名。你无需事先创建任何东西；数据库文件会在需要时自动创建。默认值 `BASE_DIR / 'db.sqlite3'` 会把该文件存放在你的项目目录中。
 
 > **适用于 SQLite 之外的数据库**
 >
-> 如果你不使用 SQLite 作为数据库，还必须添加 [`USER`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-USER)、[`PASSWORD`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-PASSWORD) 和 [`HOST`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-HOST) 等额外配置。更多细节请参见 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 的参考文档。
+> 如果你不使用 SQLite 作为数据库，还必须添加 [`USER`](../../ref/settings/index.md#std-setting-USER)、[`PASSWORD`](../../ref/settings/index.md#std-setting-PASSWORD) 和 [`HOST`](../../ref/settings/index.md#std-setting-HOST) 等额外配置。更多细节请参见 [`DATABASES`](../../ref/settings/index.md#std-setting-DATABASES) 的参考文档。
 >
 > 另外，请确保到这一步为止你已经创建了数据库。可以在数据库的交互式提示符中用 “`CREATE DATABASE database_name;`” 来完成。
 
-如果你打算使用 Django 的 `manage.py migrate` 命令为你的模型自动创建数据库表（前提是已先安装 Django 并创建了项目），就需要确保 Django 在你所使用的数据库中有创建和修改表的权限；如果你打算手动创建表，可以授予 Django `SELECT`、`INSERT`、`UPDATE` 和 `DELETE` 权限。创建具有这些权限的数据库用户后，你需要在项目的配置文件中填写相关细节，详情请参见 [`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES)。
+如果你打算使用 Django 的 `manage.py migrate` 命令为你的模型自动创建数据库表（前提是已先安装 Django 并创建了项目），就需要确保 Django 在你所使用的数据库中有创建和修改表的权限；如果你打算手动创建表，可以授予 Django `SELECT`、`INSERT`、`UPDATE` 和 `DELETE` 权限。创建具有这些权限的数据库用户后，你需要在项目的配置文件中填写相关细节，详情请参见 [`DATABASES`](../../ref/settings/index.md#std-setting-DATABASES)。
 
 如果你使用 Django 的[测试框架](../testing/index.md)来测试数据库查询，Django 还需要有创建测试数据库的权限。
 
@@ -69,7 +69,7 @@ Django 是一个 Python Web 框架。详情请参见[我可以配合 Django 使�
 这是安装 Django 的推荐方式。
 
 1. 安装 [pip](https://pip.pypa.io/)。最简单的方式是使用[独立的 pip 安装器](https://pip.pypa.io/en/latest/installation/)。如果你的发行版已经安装了 `pip`，若它已过时你可能需要更新它。如果它已过时，你会知道，因为安装将无法进行。
-2. 看看 [venv](https://docs.python.org/3/tutorial/venv.html)。这个工具提供隔离的 Python 环境，比在系统范围内安装包更实用。它还允许在没有管理员权限的情况下安装包。[贡献者教程](https://docs.djangoproject.com/en/6.1/intro/contributing/)演示了如何创建虚拟环境。
+2. 看看 [venv](https://docs.python.org/3/tutorial/venv.html)。这个工具提供隔离的 Python 环境，比在系统范围内安装包更实用。它还允许在没有管理员权限的情况下安装包。[贡献者教程](../../intro/contributing/index.md)演示了如何创建虚拟环境。
 3. 创建并激活虚拟环境后，输入命令：
 
    **Linux/macOS**
@@ -86,7 +86,7 @@ Django 是一个 Python Web 框架。详情请参见[我可以配合 Django 使�
 
 ### 安装发行版自带的包
 
-查看[特定发行版的说明](https://docs.djangoproject.com/en/6.1/misc/distributions/)，看看你的平台/发行版是否提供官方的 Django 包/安装器。发行版提供的包通常支持依赖项的自动安装和受支持的升级路径；不过，这些包很少会包含 Django 的最新发行版。
+查看[特定发行版的说明](../../misc/distributions/index.md)，看看你的平台/发行版是否提供官方的 Django 包/安装器。发行版提供的包通常支持依赖项的自动安装和受支持的升级路径；不过，这些包很少会包含 Django 的最新发行版。
 
 ### 安装开发版本
 
@@ -112,7 +112,7 @@ Django 是一个 Python Web 框架。详情请参见[我可以配合 Django 使�
    ```
 
    这会在你当前目录中创建一个 `django` 目录。
-3. 确保 Python 解释器能加载 Django 的代码。最方便的做法是使用虚拟环境和 [pip](https://pip.pypa.io/)。[贡献者教程](https://docs.djangoproject.com/en/6.1/intro/contributing/)演示了如何创建虚拟环境。
+3. 确保 Python 解释器能加载 Django 的代码。最方便的做法是使用虚拟环境和 [pip](https://pip.pypa.io/)。[贡献者教程](../../intro/contributing/index.md)演示了如何创建虚拟环境。
 4. 设置并激活虚拟环境后，运行以下命令：
 
    **Linux/macOS**

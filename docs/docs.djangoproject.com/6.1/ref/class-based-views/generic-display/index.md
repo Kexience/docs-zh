@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/generic-display/
 source_hash: sha256:610f28f19acf8043c53b46f2f865f95cf1881a9c267aa0763040f58f3e342e4b
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/ref/class-based-views/flattened-index/
 source_hash: sha256:4be0bd57fe25aae4c5b5bc4a65038fbad746b42a1ca73c0f2ee60a179d10472a
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 

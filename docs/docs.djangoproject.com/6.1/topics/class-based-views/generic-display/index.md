@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/class-based-views/generic-display/
 source_hash: sha256:7230a54ede38aa0785e667edd8b1ff1d427776aca69e36f7466aa4285b318185
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -100,7 +100,7 @@ urlpatterns = [
 
 > **注意**
 >
-> 因此，当（例如）`DjangoTemplates` 后端的 `APP_DIRS` 选项在 [`TEMPLATES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TEMPLATES) 中被设为 True 时，一个模板位置可能是：/path/to/project/books/templates/books/publisher_list.html
+> 因此，当（例如）`DjangoTemplates` 后端的 `APP_DIRS` 选项在 [`TEMPLATES`](../../../ref/settings/index.md#std-setting-TEMPLATES) 中被设为 True 时，一个模板位置可能是：/path/to/project/books/templates/books/publisher_list.html
 
 这个模板会使用一个包含所有 publisher 对象的、名为 `object_list` 的变量作为上下文来渲染。模板可能长这样：
 
@@ -180,7 +180,7 @@ class PublisherDetailView(DetailView):
 ```
 
 指定 `model = Publisher` 是 `queryset =
-Publisher.objects.all()` 的简写。不过，通过使用 `queryset` 定义一个经过过滤的对象列表，你可以更精确地指定视图中可见的对象（关于 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet) 对象的更多信息参见[执行查询](../../db/queries/index.md)，完整细节参见[基于类的视图参考](../../../ref/class-based-views/index.md)）。
+Publisher.objects.all()` 的简写。不过，通过使用 `queryset` 定义一个经过过滤的对象列表，你可以更精确地指定视图中可见的对象（关于 [`QuerySet`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet) 对象的更多信息参见[执行查询](../../db/queries/index.md)，完整细节参见[基于类的视图参考](../../../ref/class-based-views/index.md)）。
 
 举个例子，我们可能想按出版日期对图书列表排序，最新的排在最前面：
 

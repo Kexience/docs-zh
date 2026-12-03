@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/whatsnext/
 source_hash: sha256:ae69fd55c7b3a46ee3d39befbaf31fc0ead246e3b5b0dc95b0b61f1b9afc9774
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -33,10 +33,10 @@ Django 的主要文档被分成若干“块”，用来满足不同的需求：
   这大概是你想花大部分时间的地方；如果你把这些指南过一遍，出来时应该就掌握了关于 Django 的几乎所有知识。
 - Web 开发往往广而不深——问题横跨许多领域。我们写了一套[操作指南](../../howto/index.md)，回答常见的“我该怎么做……？”问题。在这里你能找到[用 Django 生成 PDF](../../howto/outputting-pdf/index.md)、[编写自定义模板标签](../../howto/custom-template-tags/index.md)等内容。
 
-  非常常见的问题的答案也能在 [FAQ](https://docs.djangoproject.com/en/6.1/faq/) 里找到。
+  非常常见的问题的答案也能在 [FAQ](../../faq/index.md) 里找到。
 - 指南和操作指南并不覆盖 Django 中的每一个类、函数和方法——在你学习的时候，那会让人不堪重负。关于各个类、函数、方法和模块的细节放在[参考](../../ref/index.md)里。想查某个函数的细节或者你需要的任何东西，就去那里找。
 - 如果你有兴趣把项目部署到公开使用，我们的文档里有针对各种部署方案的[若干指南](../../howto/deployment/index.md)，还有一份[部署检查清单](../../howto/deployment/checklist/index.md)，列出一些你需要考虑的事情。
-- 最后，还有一些通常与大多数开发者无关的“专门”文档，包括面向想给 Django 本身添加代码的人的[发布说明](https://docs.djangoproject.com/en/6.1/releases/)和[内部文档](https://docs.djangoproject.com/en/6.1/internals/)，以及[一些别处放不下的东西](https://docs.djangoproject.com/en/6.1/misc/)。
+- 最后，还有一些通常与大多数开发者无关的“专门”文档，包括面向想给 Django 本身添加代码的人的[发布说明](https://docs.djangoproject.com/en/6.1/releases/)和[内部文档](../../internals/index.md)，以及[一些别处放不下的东西](../../misc/index.md)。
 
 ## 文档是如何更新的
 
@@ -121,12 +121,12 @@ $ grep -r max_length /path/to/django/docs/
 
 ## 版本之间的差异
 
-Git 仓库 main 分支上的文本文档包含“最新最全”的改动和补充。这些改动包括为 Django 下一个[功能版本](https://docs.djangoproject.com/en/6.1/internals/release-process/#term-Feature-release)准备的新特性的文档。正因如此，有必要说明我们突出 Django 近期改动和补充的政策。
+Git 仓库 main 分支上的文本文档包含“最新最全”的改动和补充。这些改动包括为 Django 下一个[功能版本](../../internals/release-process/index.md#term-Feature-release)准备的新特性的文档。正因如此，有必要说明我们突出 Django 近期改动和补充的政策。
 
 我们遵循这样的政策：
 
 - [https://docs.djangoproject.com/en/dev/](https://docs.djangoproject.com/en/dev/) 上的开发文档来自 main 分支。这些文档对应最新的功能版本，外加此后框架中新增/变更的所有特性。
 - 当我们给 Django 开发版添加特性时，会在同一个 Git 提交中更新文档。
 - 为了区分文档中的特性改动/新增，对于尚未发布的 Django 版本，我们使用“New in Django Development version”这一说法；对于已发布的版本，则使用“New in version X.Y”。
-- 文档的修正和改进可能会由合并者酌情回溯到最后几个发布分支；不过，一旦某个 Django 版本[不再受支持](https://docs.djangoproject.com/en/6.1/internals/release-process/#supported-versions-policy)，该版本文档就不会再有任何更新。
+- 文档的修正和改进可能会由合并者酌情回溯到最后几个发布分支；不过，一旦某个 Django 版本[不再受支持](../../internals/release-process/index.md#supported-versions-policy)，该版本文档就不会再有任何更新。
 - [文档主页](https://docs.djangoproject.com/en/dev/)包含指向以往版本文档的链接。请务必使用与你在用的 Django 版本相对应的文档！

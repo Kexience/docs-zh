@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/aggregation/
 source_hash: sha256:5053953e49be8683a36bcee9b1123eefd167bf04e04278ee092ccf99eee5a42e
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -117,7 +117,7 @@ Django 提供两种生成聚合的方式。第一种是在整个 `QuerySet` 上�
 {'price__avg': 34.35}
 ```
 
-`aggregate()` 子句的参数描述了我们要计算的聚合值——在这个例子中，是 `Book` 模型上 `price` 字段的平均值。可用的聚合函数列表可在 [QuerySet 参考](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#aggregation-functions)中找到。
+`aggregate()` 子句的参数描述了我们要计算的聚合值——在这个例子中，是 `Book` 模型上 `price` 字段的平均值。可用的聚合函数列表可在 [QuerySet 参考](../../../ref/models/querysets/index.md#aggregation-functions)中找到。
 
 `aggregate()` 是 `QuerySet` 的终结子句，调用时返回一个名称-值对字典。名称是聚合值的标识符；值是计算出的聚合结果。名称由字段名和聚合函数名自动生成。如果你想手动为聚合值指定名称，可以在指定聚合子句时提供该名称：
 
@@ -136,11 +136,11 @@ Django 提供两种生成聚合的方式。第一种是在整个 `QuerySet` 上�
 
 ## 为 `QuerySet` 中的每一项生成聚合
 
-生成汇总值的第二种方式是为 [`QuerySet`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet) 中的每个对象生成独立的汇总。例如，如果你正在获取一个图书列表，可能想知道每本书有多少位作者参与。每本 Book 与 Author 之间是多对多关系；我们想为 `QuerySet` 中的每本书汇总这一关系。
+生成汇总值的第二种方式是为 [`QuerySet`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet) 中的每个对象生成独立的汇总。例如，如果你正在获取一个图书列表，可能想知道每本书有多少位作者参与。每本 Book 与 Author 之间是多对多关系；我们想为 `QuerySet` 中的每本书汇总这一关系。
 
-逐对象的汇总可以使用 [`annotate()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.annotate) 子句生成。指定 `annotate()` 子句时，`QuerySet` 中的每个对象都会被标注上指定的值。
+逐对象的汇总可以使用 [`annotate()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.annotate) 子句生成。指定 `annotate()` 子句时，`QuerySet` 中的每个对象都会被标注上指定的值。
 
-这些标注的语法与 [`aggregate()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.aggregate) 子句所用的语法完全相同。`annotate()` 的每个参数描述一个要计算的聚合。例如，为图书标注作者数量：
+这些标注的语法与 [`aggregate()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.aggregate) 子句所用的语法完全相同。`annotate()` 的每个参数描述一个要计算的聚合。例如，为图书标注作者数量：
 
 ```pycon
 # Build an annotated queryset
@@ -187,7 +187,7 @@ Django 提供两种生成聚合的方式。第一种是在整个 `QuerySet` 上�
 6
 ```
 
-对大多数聚合来说，无法避免这个问题，不过 [`Count`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.Count) 聚合有一个 `distinct` 参数可能会有所帮助：
+对大多数聚合来说，无法避免这个问题，不过 [`Count`](../../../ref/models/querysets/index.md#django.db.models.Count) 聚合有一个 `distinct` 参数可能会有所帮助：
 
 ```pycon
 >>> q = Book.objects.annotate(
@@ -305,7 +305,7 @@ Django 提供两种生成聚合的方式。第一种是在整个 `QuerySet` 上�
 >>> Author.objects.annotate(num_books=Count("book"), highly_rated_books=highly_rated)
 ```
 
-结果集中的每个 `Author` 都会带有 `num_books` 和 `highly_rated_books` 属性。另请参见[条件聚合](https://docs.djangoproject.com/en/6.1/ref/models/conditional-expressions/#conditional-aggregation)。
+结果集中的每个 `Author` 都会带有 `num_books` 和 `highly_rated_books` 属性。另请参见[条件聚合](../../../ref/models/conditional-expressions/index.md#conditional-aggregation)。
 
 > **在 `filter` 与 `QuerySet.filter()` 之间做选择**
 >
@@ -451,11 +451,11 @@ items.values("data").annotate(Count("id")).order_by()
 
 ……清除查询中的任何排序。你也可以按比如 `data` 排序而不会有害，因为它已经在查询中起作用了。
 
-这一行为与查询集文档中 [`distinct()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.distinct) 所述相同，通用规则也一样：通常你并不希望额外列参与到结果中，所以清除排序，或者至少确保它只限于那些你也在 `values()` 调用中选择的字段。
+这一行为与查询集文档中 [`distinct()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.distinct) 所述相同，通用规则也一样：通常你并不希望额外列参与到结果中，所以清除排序，或者至少确保它只限于那些你也在 `values()` 调用中选择的字段。
 
 > **注意**
 >
-> 你完全可以问，为什么 Django 不替你移除多余列。主要原因是与 `distinct()` 及其他地方保持一致：Django **从不**移除你*通过* `order_by()` *显式指定*的排序约束（而且我们无法改变其他方法的行为，因为那会违反我们的 [API 稳定性](https://docs.djangoproject.com/en/6.1/misc/api-stability/) 政策）。
+> 你完全可以问，为什么 Django 不替你移除多余列。主要原因是与 `distinct()` 及其他地方保持一致：Django **从不**移除你*通过* `order_by()` *显式指定*的排序约束（而且我们无法改变其他方法的行为，因为那会违反我们的 [API 稳定性](../../../misc/api-stability/index.md) 政策）。
 
 > **默认排序不应用于 GROUP BY**
 >
@@ -475,11 +475,11 @@ items.values("data").annotate(Count("id")).order_by()
 
 ### 在空查询集或空分组上聚合
 
-当聚合应用于空查询集或空分组时，结果默认为其 [default](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#aggregate-default) 参数，通常是 `None`。出现这种行为是因为当执行的查询不返回任何行时，聚合函数返回 `NULL`。
+当聚合应用于空查询集或空分组时，结果默认为其 [default](../../../ref/models/querysets/index.md#aggregate-default) 参数，通常是 `None`。出现这种行为是因为当执行的查询不返回任何行时，聚合函数返回 `NULL`。
 
-你可以通过为大多数聚合提供 [default](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#aggregate-default) 参数来指定返回值。然而，由于 [`Count`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.Count) 不支持 [default](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#aggregate-default) 参数，对于空查询集或空分组它始终返回 `0`。
+你可以通过为大多数聚合提供 [default](../../../ref/models/querysets/index.md#aggregate-default) 参数来指定返回值。然而，由于 [`Count`](../../../ref/models/querysets/index.md#django.db.models.Count) 不支持 [default](../../../ref/models/querysets/index.md#aggregate-default) 参数，对于空查询集或空分组它始终返回 `0`。
 
-例如，假设没有书名包含 *web*，计算这组图书的总价会返回 `None`，因为没有匹配的行可供计算 [`Sum`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.Sum) 聚合：
+例如，假设没有书名包含 *web*，计算这组图书的总价会返回 `None`，因为没有匹配的行可供计算 [`Sum`](../../../ref/models/querysets/index.md#django.db.models.Sum) 聚合：
 
 ```pycon
 >>> from django.db.models import Sum
@@ -487,18 +487,18 @@ items.values("data").annotate(Count("id")).order_by()
 {"price__sum": None}
 ```
 
-不过，在调用 [`Sum`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.Sum) 时可以设置 [default](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#aggregate-default) 参数，以便在找不到任何图书时返回不同的默认值：
+不过，在调用 [`Sum`](../../../ref/models/querysets/index.md#django.db.models.Sum) 时可以设置 [default](../../../ref/models/querysets/index.md#aggregate-default) 参数，以便在找不到任何图书时返回不同的默认值：
 
 ```pycon
 >>> Book.objects.filter(name__contains="web").aggregate(Sum("price", default=0))
 {"price__sum": Decimal("0")}
 ```
 
-在底层，[default](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#aggregate-default) 参数是通过用 [`Coalesce`](https://docs.djangoproject.com/en/6.1/ref/models/database-functions/#django.db.models.functions.Coalesce) 包裹聚合函数实现的。
+在底层，[default](../../../ref/models/querysets/index.md#aggregate-default) 参数是通过用 [`Coalesce`](../../../ref/models/database-functions/index.md#django.db.models.functions.Coalesce) 包裹聚合函数实现的。
 
 ### 在启用 MySQL `ONLY_FULL_GROUP_BY` 的情况下聚合
 
-在启用了 `ONLY_FULL_GROUP_BY` SQL 模式的 MySQL 中，使用 `values()` 子句为标注对查询结果分组时，如果标注中包含聚合表达式与非聚合表达式的混合，你可能需要应用 [`AnyValue`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.AnyValue)。
+在启用了 `ONLY_FULL_GROUP_BY` SQL 模式的 MySQL 中，使用 `values()` 子句为标注对查询结果分组时，如果标注中包含聚合表达式与非聚合表达式的混合，你可能需要应用 [`AnyValue`](../../../ref/models/querysets/index.md#django.db.models.AnyValue)。
 
 以下面的例子为例：
 
@@ -521,7 +521,7 @@ functionally dependent on columns in GROUP BY clause; this is incompatible
 with sql_mode=only_full_group_by")
 ```
 
-为避免这种情况，你可以用 [`AnyValue`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.AnyValue) 包裹非聚合表达式。
+为避免这种情况，你可以用 [`AnyValue`](../../../ref/models/querysets/index.md#django.db.models.AnyValue) 包裹非聚合表达式。
 
 ```pycon
 >>> from django.db.models import AnyValue, F, Count, Greatest
@@ -538,4 +538,4 @@ with sql_mode=only_full_group_by")
 
 在 Django 6.0 中变更：
 
-新增了 [`AnyValue`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.AnyValue) 聚合。
+新增了 [`AnyValue`](../../../ref/models/querysets/index.md#django.db.models.AnyValue) 聚合。

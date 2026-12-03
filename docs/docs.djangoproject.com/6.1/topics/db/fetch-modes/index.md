@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/topics/db/fetch-modes/
 source_hash: sha256:14877e51ddcbf472374cac7554c8a25333747be0986c3e639ad792e57f6f7fd7
-translated_at: 2026-12-03T17:49:39+08:00
+translated_at: 2026-12-03T18:24:39+08:00
 translation_version: 1
 ---
 
@@ -11,7 +11,7 @@ translation_version: 1
 
 当访问未作为原始查询一部分加载的模型字段时，Django 会从数据库中获取该字段的数据。你可以用**获取模式**自定义这种获取行为，使其更高效，甚至阻止它。
 
-使用 [`QuerySet.fetch_mode()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.fetch_mode) 为 `QuerySet` 获取的模型实例设置获取模式：
+使用 [`QuerySet.fetch_mode()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.fetch_mode) 为 `QuerySet` 获取的模型实例设置获取模式：
 
 ```python
 from django.db import models
@@ -21,9 +21,9 @@ books = Book.objects.fetch_mode(models.FETCH_PEERS)
 
 获取模式适用于：
 
-- [`ForeignKey`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.ForeignKey) 字段
-- [`OneToOneField`](https://docs.djangoproject.com/en/6.1/ref/models/fields/#django.db.models.OneToOneField) 字段及其反向访问器
-- 用 [`QuerySet.defer()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.defer) 或 [`QuerySet.only()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.only) 延迟加载的字段
+- [`ForeignKey`](../../../ref/models/fields/index.md#django.db.models.ForeignKey) 字段
+- [`OneToOneField`](../../../ref/models/fields/index.md#django.db.models.OneToOneField) 字段及其反向访问器
+- 用 [`QuerySet.defer()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.defer) 或 [`QuerySet.only()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.only) 延迟加载的字段
 - [通用关系](../../../ref/contrib/contenttypes/index.md#generic-relations)
 
 Django 会把实例的获取模式复制到它获取的任何关联对象上，因此该模式作用于整棵关系树，而不仅仅是初始 `QuerySet` 中的顶层模型。关联管理器也会进行这种复制，尽管获取模式并不影响这类管理器的查询。
@@ -75,13 +75,13 @@ for book in books:
 - 1 个查询来获取 `books`
 - 1 个查询来为这批图书获取所有缺失的 `author` 字段
 
-……总共 2 个查询。这个批量查询使该模式比 `FETCH_ONE` 高效得多，类似于按需调用 [`QuerySet.prefetch_related()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.prefetch_related) 或 [`prefetch_related_objects()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.prefetch_related_objects)。使用 `FETCH_PEERS` 可以毫不费力地把大多数“N+1 查询问题”减少到两个查询。
+……总共 2 个查询。这个批量查询使该模式比 `FETCH_ONE` 高效得多，类似于按需调用 [`QuerySet.prefetch_related()`](../../../ref/models/querysets/index.md#django.db.models.query.QuerySet.prefetch_related) 或 [`prefetch_related_objects()`](../../../ref/models/querysets/index.md#django.db.models.prefetch_related_objects)。使用 `FETCH_PEERS` 可以毫不费力地把大多数“N+1 查询问题”减少到两个查询。
 
 “同批”实例记录在一个弱引用列表中，以避免某些同批实例被丢弃而导致的内存泄漏。
 
 **FETCH_RAISE**
 
-引发 [`FieldFetchBlocked`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.FieldFetchBlocked) 异常。
+引发 [`FieldFetchBlocked`](../../../ref/exceptions/index.md#django.core.exceptions.FieldFetchBlocked) 异常。
 
 对上面的例子使用 `FETCH_RAISE` 会在访问 `book.author` 时引发异常，类似：
 
