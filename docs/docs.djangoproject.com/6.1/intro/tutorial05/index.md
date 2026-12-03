@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial05/
 source_hash: sha256:fdb8f3c7cd538f598ec6b4ca06171d373006dabc388c88497a772e8faa4c1fcb
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
@@ -132,7 +132,7 @@ class QuestionModelTests(TestCase):
         self.assertIs(future_question.was_published_recently(), False)
 ```
 
-这里我们创建了一个 [`django.test.TestCase`](https://docs.djangoproject.com/en/6.1/topics/testing/tools/#django.test.TestCase) 的子类，其中一个方法创建了一个 `pub_date` 位于未来的 `Question` 实例。然后我们检查 `was_published_recently()` 的输出——它*本应*是 False。
+这里我们创建了一个 [`django.test.TestCase`](../../topics/testing/tools/index.md#django.test.TestCase) 的子类，其中一个方法创建了一个 `pub_date` 位于未来的 `Question` 实例。然后我们检查 `was_published_recently()` 的输出——它*本应*是 False。
 
 ### 运行测试
 
@@ -178,7 +178,7 @@ Destroying test database for alias 'default'...
 发生的事情是这样的：
 
 - `manage.py test polls` 在 `polls` 应用里查找测试
-- 它找到了 [`django.test.TestCase`](https://docs.djangoproject.com/en/6.1/topics/testing/tools/#django.test.TestCase) 类的一个子类
+- 它找到了 [`django.test.TestCase`](../../topics/testing/tools/index.md#django.test.TestCase) 类的一个子类
 - 它为测试目的创建了一个专用的数据库
 - 它查找测试方法——即名称以 `test` 开头的方法
 - 在 `test_was_published_recently_with_future_question` 中，它创建了一个 `pub_date` 位于 30 天后的 `Question` 实例
@@ -261,7 +261,7 @@ def test_was_published_recently_with_recent_question(self):
 
 ### Django 测试客户端
 
-Django 提供了一个测试用 [`Client`](https://docs.djangoproject.com/en/6.1/topics/testing/tools/#django.test.Client)，用来在视图层面模拟用户与代码的交互。我们可以在 `tests.py` 里使用它，甚至可以在 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 里使用。
+Django 提供了一个测试用 [`Client`](../../topics/testing/tools/index.md#django.test.Client)，用来在视图层面模拟用户与代码的交互。我们可以在 `tests.py` 里使用它，甚至可以在 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 里使用。
 
 我们还是从 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 开始，这里有几件事在 `tests.py` 里是不需要的。第一件是在 [`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 中搭建测试环境：
 
@@ -282,9 +282,9 @@ $ python manage.py shell
 >>> setup_test_environment()
 ```
 
-[`setup_test_environment()`](https://docs.djangoproject.com/en/6.1/topics/testing/advanced/#django.test.utils.setup_test_environment) 会安装一个模板渲染器，让我们能够检查响应上一些本来无法访问的额外属性，比如 `response.context`。注意，这个方法*不会*建立测试数据库，所以下面的操作是针对现有数据库运行的，输出可能因你已创建的问题不同而略有差异。如果你的 `settings.py` 中 `TIME_ZONE` 不正确，可能会得到意外的结果。如果你不记得之前设置过它，继续之前先检查一下。
+[`setup_test_environment()`](../../topics/testing/advanced/index.md#django.test.utils.setup_test_environment) 会安装一个模板渲染器，让我们能够检查响应上一些本来无法访问的额外属性，比如 `response.context`。注意，这个方法*不会*建立测试数据库，所以下面的操作是针对现有数据库运行的，输出可能因你已创建的问题不同而略有差异。如果你的 `settings.py` 中 `TIME_ZONE` 不正确，可能会得到意外的结果。如果你不记得之前设置过它，继续之前先检查一下。
 
-接下来我们需要导入测试客户端类（稍后在 `tests.py` 中我们会用自带客户端的 [`django.test.TestCase`](https://docs.djangoproject.com/en/6.1/topics/testing/tools/#django.test.TestCase) 类，所以这里不需要这一步）：
+接下来我们需要导入测试客户端类（稍后在 `tests.py` 中我们会用自带客户端的 [`django.test.TestCase`](../../topics/testing/tools/index.md#django.test.TestCase) 类，所以这里不需要这一步）：
 
 ```pycon
 >>> from django.test import Client
@@ -446,7 +446,7 @@ class QuestionIndexViewTests(TestCase):
 
 首先是一个创建问题的快捷函数 `create_question`，用来消除创建问题过程中的一些重复。
 
-`test_no_questions` 不创建任何问题，而是检查提示信息“No polls are available.”，并验证 `latest_question_list` 为空。注意 [`django.test.TestCase`](https://docs.djangoproject.com/en/6.1/topics/testing/tools/#django.test.TestCase) 类提供了一些额外的断言方法。在这些例子里，我们用了 [`assertContains()`](https://docs.djangoproject.com/en/6.1/topics/testing/tools/#django.test.SimpleTestCase.assertContains) 和 [`assertQuerySetEqual()`](https://docs.djangoproject.com/en/6.1/topics/testing/tools/#django.test.TransactionTestCase.assertQuerySetEqual)。
+`test_no_questions` 不创建任何问题，而是检查提示信息“No polls are available.”，并验证 `latest_question_list` 为空。注意 [`django.test.TestCase`](../../topics/testing/tools/index.md#django.test.TestCase) 类提供了一些额外的断言方法。在这些例子里，我们用了 [`assertContains()`](../../topics/testing/tools/index.md#django.test.SimpleTestCase.assertContains) 和 [`assertQuerySetEqual()`](../../topics/testing/tools/index.md#django.test.TransactionTestCase.assertQuerySetEqual)。
 
 在 `test_past_question` 中，我们创建了一个问题，并验证它出现在列表中。
 
@@ -528,16 +528,16 @@ class QuestionDetailViewTests(TestCase):
 
 本教程只介绍了测试的一些基础。你还能做很多事，手头也有许多非常有用的工具，可以实现一些非常聪明的做法。
 
-例如，虽然这里的测试覆盖了模型的某些内部逻辑以及视图发布信息的方式，你可以使用 [Selenium](https://www.selenium.dev/) 这样的“浏览器内”框架来测试你的 HTML 在浏览器中实际的渲染效果。这些工具不仅能检查 Django 代码的行为，还能检查例如 JavaScript 的行为。看着测试启动浏览器、开始与你的站点交互，就好像有个人在操作一样，那感觉相当奇妙！Django 包含了 [`LiveServerTestCase`](https://docs.djangoproject.com/en/6.1/topics/testing/tools/#django.test.LiveServerTestCase)，便于与 Selenium 之类的工具集成。
+例如，虽然这里的测试覆盖了模型的某些内部逻辑以及视图发布信息的方式，你可以使用 [Selenium](https://www.selenium.dev/) 这样的“浏览器内”框架来测试你的 HTML 在浏览器中实际的渲染效果。这些工具不仅能检查 Django 代码的行为，还能检查例如 JavaScript 的行为。看着测试启动浏览器、开始与你的站点交互，就好像有个人在操作一样，那感觉相当奇妙！Django 包含了 [`LiveServerTestCase`](../../topics/testing/tools/index.md#django.test.LiveServerTestCase)，便于与 Selenium 之类的工具集成。
 
 如果你有一个复杂的应用，可能希望每次提交时都自动运行测试，以用于[持续集成](https://en.wikipedia.org/wiki/Continuous_integration)，这样质量控制本身——至少部分地——就是自动化的。
 
-找出应用中未测试部分的一个好办法是检查代码覆盖率。这也有助于发现脆弱甚至死掉的代码。如果你无法为某段代码写测试，通常意味着这段代码应该重构或删除。覆盖率有助于发现死代码。详情见[与 coverage.py 集成](https://docs.djangoproject.com/en/6.1/topics/testing/advanced/#topics-testing-code-coverage)。
+找出应用中未测试部分的一个好办法是检查代码覆盖率。这也有助于发现脆弱甚至死掉的代码。如果你无法为某段代码写测试，通常意味着这段代码应该重构或删除。覆盖率有助于发现死代码。详情见[与 coverage.py 集成](../../topics/testing/advanced/index.md#topics-testing-code-coverage)。
 
-[在 Django 中测试](https://docs.djangoproject.com/en/6.1/topics/testing/)提供了关于测试的全面信息。
+[在 Django 中测试](../../topics/testing/index.md)提供了关于测试的全面信息。
 
 ## 接下来是什么？
 
-关于测试的完整细节，请参阅[在 Django 中测试](https://docs.djangoproject.com/en/6.1/topics/testing/)。
+关于测试的完整细节，请参阅[在 Django 中测试](../../topics/testing/index.md)。
 
 当你对测试 Django 视图比较熟悉之后，请阅读[本教程的第 6 部分](../tutorial06/index.md)，了解静态文件管理。

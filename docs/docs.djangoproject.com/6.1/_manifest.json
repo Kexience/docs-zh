@@ -2,12 +2,12 @@
  "host": "docs.djangoproject.com",
  "doc_version": "6.1",
  "translation_version": 1,
- "updated_at": "2026-12-03T16:06:17+08:00",
- "scope": "站点入口页 + intro/ 入门部分（概览、快速安装、教程 1-8、接下来读什么、可复用应用）。尚未翻译：intro/contributing、ref/、topics/、howto/、internals/、faq/、misc/ 及 releases/（681 页中的 665 页）。",
+ "updated_at": "2026-12-03T17:37:38+08:00",
+ "scope": "已翻译：站点入口页 + intro/ 入门全套 + 本轮 topics/ 专题指南。未翻译（status=pending）：ref/、howto/、internals/、faq/、misc/、intro/contributing 与 releases/。",
  "counts": {
   "total": 681,
-  "translated": 14,
-  "pending": 667,
+  "translated": 83,
+  "pending": 598,
   "releases_pending": 402,
   "failed": 0
  },
@@ -81,7 +81,7 @@
   {
    "url": "https://docs.djangoproject.com/en/6.1/howto/",
    "local_path": "howto/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:42f5ce9bd4c1169a55251b5b372c6620dc22fbad86e8afe63e0533fc4320699f"
   },
   {
@@ -3693,409 +3693,409 @@
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/",
    "local_path": "topics/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:de60179182f79165921d4bf5341bfc06cc7d016d5f1cff6d23e6901d2e90e776"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/async/",
    "local_path": "topics/async/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:3d15a9d05a786abb99a744fe8a3c301a931da6589b7a98188e69213bcc9f7ce5"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/auth/",
    "local_path": "topics/auth/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:d7d689376284cd97b94b71b867c3616b560d8fead08f017ba2c0944f0a5bf664"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/auth/customizing/",
    "local_path": "topics/auth/customizing/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:a3d921bd363851f50df04d7ab2bfbbbcb132a0785027fb62cd9623d21a84f1fe"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/auth/default/",
    "local_path": "topics/auth/default/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:9c0dc3e9ac6b98828fc5f8f85d27206d2c91550aaeae4b7ae722a841ca026b02"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/auth/passwords/",
    "local_path": "topics/auth/passwords/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:1912abb9f5e13f10d96f7271b9d0d39ab566c51e6b86524e30e584e3a2a0e9a7"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/cache/",
    "local_path": "topics/cache/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:8611942c5ce301b3e7d01322fb31eff68b172e325092ebe3bccbd5df570d4c5c"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/checks/",
    "local_path": "topics/checks/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:c265c8dd7a85fd4a7c7d221c3e291b2a8dda00364e6c3735b236f13a4231b31e"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/",
    "local_path": "topics/class-based-views/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:4072522e4cbde92f72150eaa1b1ce9a9f731c2368228254178d91b542cd9c047"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/generic-display/",
    "local_path": "topics/class-based-views/generic-display/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:7230a54ede38aa0785e667edd8b1ff1d427776aca69e36f7466aa4285b318185"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/generic-editing/",
    "local_path": "topics/class-based-views/generic-editing/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:0d7ca4e570dd721a5ea37b50384414523f2750629eb9a3cbaff2a28bb1bdc87a"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/intro/",
    "local_path": "topics/class-based-views/intro/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:b5c1d0b6be80fd1cfe80d36c4fbdd08828f72354de6ceede983276fa869a5e58"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/class-based-views/mixins/",
    "local_path": "topics/class-based-views/mixins/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:3bacd5472e100fdfbe7a1ab8138b7e89b519fcc4170878fb74392e96d2f69d7c"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/composite-primary-key/",
    "local_path": "topics/composite-primary-key/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:23c31466ec265e979446d90089b99c34a3cf3387c4512dbd47f1c61d0785e148"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/conditional-view-processing/",
    "local_path": "topics/conditional-view-processing/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:16c9011997cd2def89f42fe9e9c3b13745f0dacaca6acf70218397a76a5a28fb"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/",
    "local_path": "topics/db/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:e65a7e9363f25db5c1ad20ab8af5aee541aa88c7a6b50857414efb52a1936f87"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/aggregation/",
    "local_path": "topics/db/aggregation/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:5053953e49be8683a36bcee9b1123eefd167bf04e04278ee092ccf99eee5a42e"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/examples/",
    "local_path": "topics/db/examples/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:a1e793d6bc75403616355b826ae5db937ba4fd01b8e71503fcc40fa15656f9a3"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/examples/many_to_many/",
    "local_path": "topics/db/examples/many_to_many/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:83b63c71b63bab05fa158925ecad50e8fa51821a70251b91494de0426b36f8ff"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/examples/many_to_one/",
    "local_path": "topics/db/examples/many_to_one/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:f425c7973db8c9bc63851ce9d80c651fc37e0d4217fa4036bcbd101985936f6d"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/examples/one_to_one/",
    "local_path": "topics/db/examples/one_to_one/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:cc9f8d08c1fe324c4be05f517e9801aed7c68a9b11614d787a1fc40c40798882"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/fetch-modes/",
    "local_path": "topics/db/fetch-modes/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:14877e51ddcbf472374cac7554c8a25333747be0986c3e639ad792e57f6f7fd7"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/fixtures/",
    "local_path": "topics/db/fixtures/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:bf7fd3631ab70d7244087f22fb89bb4a1bae894c571af85b27b0243b92297c91"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/instrumentation/",
    "local_path": "topics/db/instrumentation/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:9fdeed0723a7ea859e428c969860460d23009f8310d4c194910cbc5cbcef64d5"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/managers/",
    "local_path": "topics/db/managers/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:a4fe50fbc5be2f6957a0be3fffa8cda081c215521e2499cfe0160395e5237281"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/models/",
    "local_path": "topics/db/models/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:7544749e7015bbbf33e2f715fcb089f5a098aab5e696347ad5a10746c67c1850"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/multi-db/",
    "local_path": "topics/db/multi-db/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:80646260f094c8b3532eea8a0959fabe4b102b43114f1eadba310637ec8cda05"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/optimization/",
    "local_path": "topics/db/optimization/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:c7d684da15fd272138f7a183561720873200ee28000b002a011b9f1ecbab3dd4"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/queries/",
    "local_path": "topics/db/queries/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:204fad6eee544a37a4ae487c22a39250d8dcc0064f38b2ac2af7250218ad3b89"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/search/",
    "local_path": "topics/db/search/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:4bb3fa3fcf08b08a088710ef528579bf70982ebda13cd87c382beb402f314eda"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/sql/",
    "local_path": "topics/db/sql/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:6370394767f4355e061b8080a5f3979a9bbd5aae2a587c9b84e88b448f905f9a"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/tablespaces/",
    "local_path": "topics/db/tablespaces/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:2824a90c6c56e7627bbdfe3124f60e539378e951594be78103adb5b5cfb04ede"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/db/transactions/",
    "local_path": "topics/db/transactions/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:3533d0f24829232112901cc9ddd941968fe0ee87f526aa24ad10152ac6df86db"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/email/",
    "local_path": "topics/email/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:f01e73bb8d1358419e3f7cb6fce62a910fe6b8aa4ca4155c34c7d2fe23c147cd"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/files/",
    "local_path": "topics/files/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:0103f044d97eb15afbc1345a0eeb3a9da31e9b0449f51d115b880e6898bd651d"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/forms/",
    "local_path": "topics/forms/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:39bcaa75430eceae2938df20805dae5fb8b60e101ba505170ef0aa58926f437b"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/forms/formsets/",
    "local_path": "topics/forms/formsets/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:52f8e53a5da812195ae0e166b674b05e29ab98bab1d5540830e307d4016122bb"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/forms/media/",
    "local_path": "topics/forms/media/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:dbd0cd091937c321600a8d83fc96fb07ec5c954ce09677f5cddb6dacd1588732"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/forms/modelforms/",
    "local_path": "topics/forms/modelforms/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:49d23f630ceba74f7a5c461cd4e81f92bbb708cf09fcb3c26881f086a5f3ebc1"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/http/",
    "local_path": "topics/http/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:4d4f2f57dc3fc9209834afceb2c0f9f94a24bb2acf7f2d4d32a372853893b92b"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/http/decorators/",
    "local_path": "topics/http/decorators/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:e3d34b3a28f3e224ecef4aa8aeb9e16e0eece00a101d0bcff8a080a8402ae99e"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/http/file-uploads/",
    "local_path": "topics/http/file-uploads/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:310a8343270c969971df5ac70e49889eac2355db902922f8ee71106f60b849f5"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/http/generic-views/",
    "local_path": "topics/http/generic-views/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:c3ce7185f6ba77a073d52560830d97def9046a0f37761528c9b412adce05abce"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/http/middleware/",
    "local_path": "topics/http/middleware/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:5affa3b6369ec7308ff0b9e51a1a6e5c83861867d1fd3223ee21188ccb3438ea"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/http/sessions/",
    "local_path": "topics/http/sessions/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:a8fbac05d4af4ff73fa0dfc8b38acbaeb65856fdb9ef19bff10e25e98a0b012d"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/",
    "local_path": "topics/http/shortcuts/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:324ae48d8428cfb199c19ceee452826a482dc2e3db6167e4a380b1de52de995a"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/http/urls/",
    "local_path": "topics/http/urls/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:c112970b2b0eae2a1bfabdc77d65542e2aa24b9c8bd0096c02334a115d9e36c4"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/http/views/",
    "local_path": "topics/http/views/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:2743904c22baabf1784279ea86d4ac05f3b67eea92c58606553a76833789381a"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/i18n/",
    "local_path": "topics/i18n/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:1faaae190b7715315e4e8cfeae72c75857751cad07909a784cfe9de8d02d3217"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/i18n/formatting/",
    "local_path": "topics/i18n/formatting/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:e48716ae193eb02dcb8120b83e2fbc59a0a3f956cac380dffa555b3153ec65e1"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/i18n/timezones/",
    "local_path": "topics/i18n/timezones/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:fdac0824696f7b36da6687bf7bc9095c8d6d6d7638f29807e18fcf6944498b2a"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/i18n/translation/",
    "local_path": "topics/i18n/translation/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:d8e5c43cd65a4bcd09d6e951ab68e43349aa22d2b406b9c3382247fb3e2313f8"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/install/",
    "local_path": "topics/install/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:71f303331849feb2752d85b4e872e641f32fe7d00d6190dacd79b8c3fbc4c55a"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/logging/",
    "local_path": "topics/logging/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:bbb42b030fa8fa677134db08e1d295eac03df078929b01382242c55c23cf2d25"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/migrations/",
    "local_path": "topics/migrations/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:db15e9cb4c503299e60cadbfa0fd1efa801cc0e9a59c1380fd673461167753b0"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/pagination/",
    "local_path": "topics/pagination/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:6f502d8ae7f34bd3726a9e016cc123c43c9921cd0b9dc96e9c37d80372633e53"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/performance/",
    "local_path": "topics/performance/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:2dd6ce1c4079439e502ef8f1db5471461ef8bb40088a2311a1454bb73e4c5ee3"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/security/",
    "local_path": "topics/security/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:3e7039d6c879173c92e547a73f6dd34b5fcf2c8435df2a65de2574814db471ff"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/serialization/",
    "local_path": "topics/serialization/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:dd027e62617685b70746e25b2ca54b3ebf84a7aac0fbaa312d9df9a59e490bc3"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/settings/",
    "local_path": "topics/settings/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:380ece84f9d8b0e85f69b52fb2270f222b2dfb8093dcccd54b6680ca451897e8"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/signals/",
    "local_path": "topics/signals/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:566d94bce9b92527bf0e4d84d6632763d51459bf4f27116db1ed0636a05eb393"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/signing/",
    "local_path": "topics/signing/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:7bc48edd4e94f50eaa2da5cc74d52c2f455de24bdfc4754cdce8beb441681e92"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/tasks/",
    "local_path": "topics/tasks/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:c6faf6d3d30ae57a3fe55aff9f2ceeee395dacf3a692a2b4a0756c12e105cce8"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/templates/",
    "local_path": "topics/templates/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:9662354bedd20e15c20f9639fbd91fc5d43533c34eebf88d35e659de7465aad6"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/testing/",
    "local_path": "topics/testing/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:b3870d161f53bce10c8ec1c549e5e50566d7c7b0a3244a006167c479cd4ed56e"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/testing/advanced/",
    "local_path": "topics/testing/advanced/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:d73e1e3d0da0400f2bac687bb605e6b08dc55fa4f2b0015789e5ef48e9f3a14e"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/testing/overview/",
    "local_path": "topics/testing/overview/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:888b06bd66ec19caf024ce4d7c8147c4fffcdaff0fc3607d2e0d7c422c31b0e8"
   },
   {
    "url": "https://docs.djangoproject.com/en/6.1/topics/testing/tools/",
    "local_path": "topics/testing/tools/index.md",
-   "status": "pending",
+   "status": "translated",
    "source_hash": "sha256:b8e7a9710affd9fb5d0d6e602991cf27a899f043b29f35fb43de58458b3e1812"
   }
  ]

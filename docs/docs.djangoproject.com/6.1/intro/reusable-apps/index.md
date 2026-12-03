@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/reusable-apps/
 source_hash: sha256:460b563785c77b71c078c8106a82b1f4f6ca0019cf7339595110217d2194223c
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
@@ -77,7 +77,7 @@ djangotutorial/
 
 ## 安装一些前置依赖
 
-Python 打包的现状在各种工具之间有点混乱。本教程中，我们将使用 [setuptools](https://pypi.org/project/setuptools/) 来构建我们的包。它是推荐的打包工具（已与 `distribute` 分支合并）。我们还会用 [pip](https://pypi.org/project/pip/) 来安装和卸载它。你现在就应该把这两个包装好。如果需要帮助，可以参考[如何用 pip 安装 Django](https://docs.djangoproject.com/en/6.1/topics/install/#installing-official-release)。`setuptools` 也可以用同样的方式安装。
+Python 打包的现状在各种工具之间有点混乱。本教程中，我们将使用 [setuptools](https://pypi.org/project/setuptools/) 来构建我们的包。它是推荐的打包工具（已与 `distribute` 分支合并）。我们还会用 [pip](https://pypi.org/project/pip/) 来安装和卸载它。你现在就应该把这两个包装好。如果需要帮助，可以参考[如何用 pip 安装 Django](../../topics/install/index.md#installing-official-release)。`setuptools` 也可以用同样的方式安装。
 
 ## 给你的应用打包
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial03/
 source_hash: sha256:dc6cd78393cc4c0234eac1033e03b9536271fcc396dc9db45cb980f2504d10c0
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
@@ -39,7 +39,7 @@ URL 模式就是 URL 的一般形式——例如：`/newsarchive/<year>/<month>/
 
 要从 URL 到视图，Django 使用了所谓的“URLconf”。URLconf 把 URL 模式映射到视图。
 
-本教程提供了使用 URLconf 的基础指导，更多信息可以参考 [URL 分发器](https://docs.djangoproject.com/en/6.1/topics/http/urls/)。
+本教程提供了使用 URLconf 的基础指导，更多信息可以参考 [URL 分发器](../../topics/http/urls/index.md)。
 
 ## 编写更多视图
 
@@ -92,7 +92,7 @@ detail(request=<HttpRequest object>, question_id=34)
 
 ## 编写真正能干点事的视图
 
-每个视图负责做两件事之一：返回一个包含所请求页面内容的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象，或者抛出一个诸如 [`Http404`](https://docs.djangoproject.com/en/6.1/topics/http/views/#django.http.Http404) 的异常。剩下的都随你。
+每个视图负责做两件事之一：返回一个包含所请求页面内容的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象，或者抛出一个诸如 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 的异常。剩下的都随你。
 
 你的视图可以从数据库读记录，也可以不读。它可以用 Django 的模板系统，也可以用第三方 Python 模板系统，或者都不用。它可以生成 PDF 文件、输出 XML、即时创建 ZIP 文件，做任何你想做的事，用任何你想用的 Python 库。
 
@@ -168,7 +168,7 @@ def index(request):
 
 在浏览器里访问“/polls/”加载这个页面，你应该会看到一个项目列表，其中包含[教程 2](../tutorial02/index.md)里那个“What’s up”问题。链接指向该问题的详情页。
 
-### 一个捷径：[`render()`](https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/#django.shortcuts.render)
+### 一个捷径：[`render()`](../../topics/http/shortcuts/index.md#django.shortcuts.render)
 
 “加载模板、填充 context 并返回一个包含渲染结果的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象”是一种非常常见的惯用法。Django 为此提供了一个捷径。下面是重写后的完整 `index()` 视图：
 
@@ -185,9 +185,9 @@ def index(request):
     return render(request, "polls/index.html", context)
 ```
 
-注意，一旦我们在所有这些视图里都这么做了，就不再需要导入 [`loader`](https://docs.djangoproject.com/en/6.1/topics/templates/#module-django.template.loader) 和 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)（如果你还保留着 `detail`、`results` 和 `vote` 的占位方法，那就还需要 `HttpResponse`）。
+注意，一旦我们在所有这些视图里都这么做了，就不再需要导入 [`loader`](../../topics/templates/index.md#module-django.template.loader) 和 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse)（如果你还保留着 `detail`、`results` 和 `vote` 的占位方法，那就还需要 `HttpResponse`）。
 
-[`render()`](https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/#django.shortcuts.render) 函数把 request 对象作为第一个参数，把模板名作为第二个参数，把一个字典作为可选的第三个参数。它返回用给定 context 渲染给定模板得到的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象。
+[`render()`](../../topics/http/shortcuts/index.md#django.shortcuts.render) 函数把 request 对象作为第一个参数，把模板名作为第二个参数，把一个字典作为可选的第三个参数。它返回用给定 context 渲染给定模板得到的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象。
 
 ## 抛出 404 错误
 
@@ -210,7 +210,7 @@ def detail(request, question_id):
     return render(request, "polls/detail.html", {"question": question})
 ```
 
-这里的新概念是：如果请求的 ID 对应的问题不存在，视图就抛出 [`Http404`](https://docs.djangoproject.com/en/6.1/topics/http/views/#django.http.Http404) 异常。
+这里的新概念是：如果请求的 ID 对应的问题不存在，视图就抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 异常。
 
 关于可以在那个 `polls/detail.html` 模板里放什么，我们稍后再讨论；但如果你想尽快让上面的例子跑起来，一个只包含下面内容的文件：
 
@@ -222,9 +222,9 @@ def detail(request, question_id):
 
 就可以先让你开始。
 
-### 一个捷径：[`get_object_or_404()`](https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/#django.shortcuts.get_object_or_404)
+### 一个捷径：[`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404)
 
-“使用 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get)，并在对象不存在时抛出 [`Http404`](https://docs.djangoproject.com/en/6.1/topics/http/views/#django.http.Http404)”是一种非常常见的惯用法。Django 为此提供了一个捷径。下面是重写后的 `detail()` 视图：
+“使用 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get)，并在对象不存在时抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404)”是一种非常常见的惯用法。Django 为此提供了一个捷径。下面是重写后的 `detail()` 视图：
 
 **polls/views.py**
 
@@ -239,15 +239,15 @@ def detail(request, question_id):
     return render(request, "polls/detail.html", {"question": question})
 ```
 
-[`get_object_or_404()`](https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/#django.shortcuts.get_object_or_404) 函数把 Django 模型作为第一个参数，后面跟着任意数量的关键字参数，这些参数会传给模型管理器的 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get) 函数。如果对象不存在，它就抛出 [`Http404`](https://docs.djangoproject.com/en/6.1/topics/http/views/#django.http.Http404)。
+[`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404) 函数把 Django 模型作为第一个参数，后面跟着任意数量的关键字参数，这些参数会传给模型管理器的 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get) 函数。如果对象不存在，它就抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404)。
 
 > **设计哲学**
 >
-> 为什么我们要用 [`get_object_or_404()`](https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/#django.shortcuts.get_object_or_404) 这个辅助函数，而不是在更高层自动捕获 [`ObjectDoesNotExist`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ObjectDoesNotExist) 异常，或者让模型 API 抛出 [`Http404`](https://docs.djangoproject.com/en/6.1/topics/http/views/#django.http.Http404) 而不是 [`ObjectDoesNotExist`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ObjectDoesNotExist)？
+> 为什么我们要用 [`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404) 这个辅助函数，而不是在更高层自动捕获 [`ObjectDoesNotExist`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ObjectDoesNotExist) 异常，或者让模型 API 抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 而不是 [`ObjectDoesNotExist`](https://docs.djangoproject.com/en/6.1/ref/exceptions/#django.core.exceptions.ObjectDoesNotExist)？
 >
-> 因为那样会把模型层耦合到视图层。Django 最重要的设计目标之一就是保持松散耦合。一些受控的耦合被引入到了 [`django.shortcuts`](https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/#module-django.shortcuts) 模块中。
+> 因为那样会把模型层耦合到视图层。Django 最重要的设计目标之一就是保持松散耦合。一些受控的耦合被引入到了 [`django.shortcuts`](../../topics/http/shortcuts/index.md#module-django.shortcuts) 模块中。
 
-还有一个 [`get_list_or_404()`](https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/#django.shortcuts.get_list_or_404) 函数，它的工作方式与 [`get_object_or_404()`](https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/#django.shortcuts.get_object_or_404) 一样——只是用 [`filter()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.filter) 而不是 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get)。如果列表为空，它就抛出 [`Http404`](https://docs.djangoproject.com/en/6.1/topics/http/views/#django.http.Http404)。
+还有一个 [`get_list_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_list_or_404) 函数，它的工作方式与 [`get_object_or_404()`](../../topics/http/shortcuts/index.md#django.shortcuts.get_object_or_404) 一样——只是用 [`filter()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.filter) 而不是 [`get()`](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#django.db.models.query.QuerySet.get)。如果列表为空，它就抛出 [`Http404`](../../topics/http/views/index.md#django.http.Http404)。
 
 ## 使用模板系统
 
@@ -268,7 +268,7 @@ def detail(request, question_id):
 
 方法调用发生在 [`{% for %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-for) 循环里：`question.choice_set.all` 被解释为 Python 代码 `question.choice_set.all()`，它返回一个 `Choice` 对象的可迭代对象，正好可以在 [`{% for %}`](https://docs.djangoproject.com/en/6.1/ref/templates/builtins/#std-templatetag-for) 标签中使用。
 
-关于模板的更多内容，请参阅[模板指南](https://docs.djangoproject.com/en/6.1/topics/templates/)。
+关于模板的更多内容，请参阅[模板指南](../../topics/templates/index.md)。
 
 ## 去掉模板中硬编码的 URL
 

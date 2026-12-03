@@ -1,13 +1,13 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/install/
 source_hash: sha256:b296b40e039b4ab4ac86534518c5a3a5b78aaf884e851a2fa3a782f708b1d837
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
 # 快速安装指南
 
-使用 Django 之前，你需要先把它装好。我们有一份[完整的安装指南](https://docs.djangoproject.com/en/6.1/topics/install/)，涵盖了所有可能的情况；而本指南会带你走一条最小化的安装路线，足够你在跟着入门部分学习时使用。
+使用 Django 之前，你需要先把它装好。我们有一份[完整的安装指南](../../topics/install/index.md)，涵盖了所有可能的情况；而本指南会带你走一条最小化的安装路线，足够你在跟着入门部分学习时使用。
 
 ## 安装 Python
 
@@ -26,15 +26,15 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 ## 配置数据库
 
-只有当你打算使用 PostgreSQL、MariaDB、MySQL 或 Oracle 这类“大型”数据库引擎时，才需要做这一步。要安装这类数据库，请参考[数据库安装信息](https://docs.djangoproject.com/en/6.1/topics/install/#database-installation)。
+只有当你打算使用 PostgreSQL、MariaDB、MySQL 或 Oracle 这类“大型”数据库引擎时，才需要做这一步。要安装这类数据库，请参考[数据库安装信息](../../topics/install/index.md#database-installation)。
 
 ## 安装 Django
 
 安装 Django 有三种方式：
 
-- [安装官方发行版](https://docs.djangoproject.com/en/6.1/topics/install/#installing-official-release)。对大多数用户来说，这是最好的选择。
-- 安装[由你的操作系统发行版提供的](https://docs.djangoproject.com/en/6.1/topics/install/#installing-distribution-package) Django 版本。
-- [安装最新的开发版](https://docs.djangoproject.com/en/6.1/topics/install/#installing-development-version)。这个选项适合那些想要最新最酷特性、也不怕运行全新代码的爱好者。开发版里可能会遇到新的 bug，但报告它们有助于 Django 的开发。另外，与最新稳定版相比，第三方包的新版本更可能与开发版不兼容。
+- [安装官方发行版](../../topics/install/index.md#installing-official-release)。对大多数用户来说，这是最好的选择。
+- 安装[由你的操作系统发行版提供的](../../topics/install/index.md#installing-distribution-package) Django 版本。
+- [安装最新的开发版](../../topics/install/index.md#installing-development-version)。这个选项适合那些想要最新最酷特性、也不怕运行全新代码的爱好者。开发版里可能会遇到新的 bug，但报告它们有助于 Django 的开发。另外，与最新稳定版相比，第三方包的新版本更可能与开发版不兼容。
 
 > **永远要以你所使用的 Django 版本对应的文档为准！**
 >

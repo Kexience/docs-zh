@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial07/
 source_hash: sha256:38295738d473a0b6aca11759e8eaeb9d7f5a88855bddbfa3ce845567dd8011b7
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
@@ -299,7 +299,7 @@ TEMPLATES = [
 
 我们的投票应用不是很复杂，不需要自定义管理模板。但如果它变得更复杂，并且为了某些功能需要修改 Django 的标准管理模板，那么修改*应用*的模板，而不是*项目*的模板，会更合理。这样，你就可以把投票应用放进任何新项目，并确信它能找到自己需要的自定义模板。
 
-关于 Django 如何查找模板的更多信息，请参阅[模板加载文档](https://docs.djangoproject.com/en/6.1/topics/templates/#template-loading)。
+关于 Django 如何查找模板的更多信息，请参阅[模板加载文档](../../topics/templates/index.md#template-loading)。
 
 ## 定制管理后台首页
 

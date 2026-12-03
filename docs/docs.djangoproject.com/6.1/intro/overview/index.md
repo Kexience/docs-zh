@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/overview/
 source_hash: sha256:b1353c0846b0f99f13d05ffa903e0f86efa417abb59e0ac46893e48f0c5dc5c1
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
@@ -9,13 +9,13 @@ translation_version: 1
 
 Django 诞生于节奏极快的新闻编辑室环境，因此它的设计目标就是让常见的 Web 开发任务变得又快又简单。下面是一份非正式的概览，介绍如何用 Django 编写一个数据库驱动的 Web 应用。
 
-本文的目的是给你足够的技术细节，让你理解 Django 是怎样工作的，但它既不是教程也不是参考——不过教程和参考我们都有！当你准备好开始一个项目时，可以从[教程开始](../tutorial01/index.md)，也可以[直接深入更详细的文档](https://docs.djangoproject.com/en/6.1/topics/)。
+本文的目的是给你足够的技术细节，让你理解 Django 是怎样工作的，但它既不是教程也不是参考——不过教程和参考我们都有！当你准备好开始一个项目时，可以从[教程开始](../tutorial01/index.md)，也可以[直接深入更详细的文档](../../topics/index.md)。
 
 ## 设计你的模型
 
 虽然不用数据库也能使用 Django，但它自带一个[对象关系映射器](https://en.wikipedia.org/wiki/Object-relational_mapping)，让你用 Python 代码描述数据库布局。
 
-[数据模型语法](https://docs.djangoproject.com/en/6.1/topics/db/models/)提供了许多丰富的方式来表达你的模型——到目前为止，它已经解决了多年来积累的各种数据库模式问题。下面是一个简单的例子：
+[数据模型语法](../../topics/db/models/index.md)提供了许多丰富的方式来表达你的模型——到目前为止，它已经解决了多年来积累的各种数据库模式问题。下面是一个简单的例子：
 
 **news/models.py**
 
@@ -56,11 +56,11 @@ $ python manage.py migrate
 ...\> py manage.py migrate
 ```
 
-[`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 命令会检查你所有可用的模型，并为尚不存在的表创建迁移。[`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 会执行这些迁移并在数据库中创建表，另外还可以提供[丰富得多的模式控制](https://docs.djangoproject.com/en/6.1/topics/migrations/)。
+[`makemigrations`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-makemigrations) 命令会检查你所有可用的模型，并为尚不存在的表创建迁移。[`migrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-migrate) 会执行这些迁移并在数据库中创建表，另外还可以提供[丰富得多的模式控制](../../topics/migrations/index.md)。
 
 ## 享用免费的 API
 
-做完上面这些，你就有了一个免费而丰富的 [Python API](https://docs.djangoproject.com/en/6.1/topics/db/queries/) 来访问数据。这个 API 是即时生成的，不需要任何代码生成：
+做完上面这些，你就有了一个免费而丰富的 [Python API](../../topics/db/queries/index.md) 来访问数据。这个 API 是即时生成的，不需要任何代码生成：
 
 ```pycon
 # Import the models we created from our "news" app
@@ -168,7 +168,7 @@ admin.site.register(models.Article)
 
 干净、优雅的 URL 方案是高质量 Web 应用的一个重要细节。Django 鼓励漂亮的 URL 设计，不会在 URL 里塞进 `.php` 或 `.asp` 这类多余的东西。
 
-要为应用设计 URL，你需要创建一个名为 [URLconf](https://docs.djangoproject.com/en/6.1/topics/http/urls/) 的 Python 模块。它是应用的路由表，包含 URL 模式与 Python 回调函数之间的映射。URLconf 还起到把 URL 与 Python 代码解耦的作用。
+要为应用设计 URL，你需要创建一个名为 [URLconf](../../topics/http/urls/index.md) 的 Python 模块。它是应用的路由表，包含 URL 模式与 Python 回调函数之间的映射。URLconf 还起到把 URL 与 Python 代码解耦的作用。
 
 上面 `Reporter`/`Article` 例子的 URLconf 大概长这样：
 
@@ -195,7 +195,7 @@ year=2005, month=5, pk=39323)`。
 
 ## 编写你的视图
 
-每个视图负责做两件事之一：返回一个包含所请求页面内容的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象，或者抛出一个诸如 [`Http404`](https://docs.djangoproject.com/en/6.1/topics/http/views/#django.http.Http404) 的异常。剩下的都随你。
+每个视图负责做两件事之一：返回一个包含所请求页面内容的 [`HttpResponse`](https://docs.djangoproject.com/en/6.1/ref/request-response/#django.http.HttpResponse) 对象，或者抛出一个诸如 [`Http404`](../../topics/http/views/index.md#django.http.Http404) 的异常。剩下的都随你。
 
 一般来说，视图会根据参数取出数据，加载模板，再用取到的数据渲染模板。下面是上面那个 `year_archive` 的示例视图：
 
@@ -212,7 +212,7 @@ def year_archive(request, year):
     return render(request, "news/year_archive.html", context)
 ```
 
-这个例子用到了 Django 的[模板系统](https://docs.djangoproject.com/en/6.1/topics/templates/)。它有几个强大的特性，同时力求保持简单，让非程序员也能用。
+这个例子用到了 Django 的[模板系统](../../topics/templates/index.md)。它有几个强大的特性，同时力求保持简单，让非程序员也能用。
 
 ## 设计你的模板
 
@@ -275,7 +275,7 @@ Django 提供了模板搜索路径，可以帮你最大限度减少模板之间�
 
 以上只是对 Django 功能的一个快速概览。还有一些更有用的特性：
 
-- 一个可与 memcached 或其他后端集成的[缓存框架](https://docs.djangoproject.com/en/6.1/topics/cache/)。
+- 一个可与 memcached 或其他后端集成的[缓存框架](../../topics/cache/index.md)。
 - 一个[聚合供稿框架](https://docs.djangoproject.com/en/6.1/ref/contrib/syndication/)，让你只需编写一个小小的 Python 类就能生成 RSS 和 Atom 供稿。
 - 更多吸引人的自动生成管理功能——这份概览只是刚刚触及皮毛。
 

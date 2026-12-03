@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial04/
 source_hash: sha256:7a36a08062a46542264349562c979f5af3dbbd095713681909f7417649ed9a8f
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
@@ -229,6 +229,6 @@ name>_list.html` 的默认模板；我们用 `template_name` 告诉 [`ListView`]
 
 运行服务器，用你基于通用视图的新投票应用试试。
 
-关于通用视图的完整细节，请参阅[通用视图文档](https://docs.djangoproject.com/en/6.1/topics/class-based-views/)。
+关于通用视图的完整细节，请参阅[通用视图文档](../../topics/class-based-views/index.md)。
 
 当你对表单和通用视图都比较熟悉之后，请阅读[本教程的第 5 部分](../tutorial05/index.md)，了解如何测试我们的投票应用。

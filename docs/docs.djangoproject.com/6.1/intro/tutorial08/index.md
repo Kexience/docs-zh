@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial08/
 source_hash: sha256:296d71c173203be6808571c5dbf6d16e7e1a75fda8c273ce11808645dd5b3aa9
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
@@ -19,7 +19,7 @@ translation_version: 1
 
 Django Debug Toolbar 是一个用于调试 Django Web 应用的有用工具。它是一个由社区组织 [Django Commons](https://github.com/django-commons) 维护的第三方包。这个工具栏通过提供展示当前请求与响应调试信息的面板，帮你理解应用是如何运作的，并找出问题所在。
 
-要安装工具栏这样的第三方应用，你需要在已激活的虚拟环境中运行下面的命令来安装这个包。这与我们之前[安装 Django](https://docs.djangoproject.com/en/6.1/topics/install/#installing-official-release)的步骤类似。
+要安装工具栏这样的第三方应用，你需要在已激活的虚拟环境中运行下面的命令来安装这个包。这与我们之前[安装 Django](../../topics/install/index.md#installing-official-release)的步骤类似。
 
 **Linux/macOS**
 

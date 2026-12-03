@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/tutorial02/
 source_hash: sha256:cf215446f9f30e1b4b862a57d8b92243cdb5075db6d5e6318279699dece20e48
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
@@ -19,7 +19,7 @@ translation_version: 1
 
 默认情况下，[`DATABASES`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-DATABASES) 配置使用 SQLite。如果你是数据库新手，或者只是想试试 Django，这是最简单的选择。SQLite 已包含在 Python 中，所以你不需要再安装别的东西来支持数据库。不过，在开始第一个真正的项目时，你可能想用 PostgreSQL 这类更具扩展性的数据库，以免日后为切换数据库而头疼。
 
-如果你想用别的数据库，请参阅[定制并让数据库运行起来的细节](https://docs.djangoproject.com/en/6.1/topics/install/#database-installation)。
+如果你想用别的数据库，请参阅[定制并让数据库运行起来的细节](../../topics/install/index.md#database-installation)。
 
 在编辑 `mysite/settings.py` 时，把 [`TIME_ZONE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-TIME_ZONE) 设成你所在的时区。
 
@@ -28,9 +28,9 @@ translation_version: 1
 默认情况下，[`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 包含下列应用，它们都由 Django 自带：
 
 - [`django.contrib.admin`](https://docs.djangoproject.com/en/6.1/ref/contrib/admin/#module-django.contrib.admin) —— 管理站点。你很快会用到它。
-- [`django.contrib.auth`](https://docs.djangoproject.com/en/6.1/topics/auth/#module-django.contrib.auth) —— 认证系统。
+- [`django.contrib.auth`](../../topics/auth/index.md#module-django.contrib.auth) —— 认证系统。
 - [`django.contrib.contenttypes`](https://docs.djangoproject.com/en/6.1/ref/contrib/contenttypes/#module-django.contrib.contenttypes) —— 内容类型框架。
-- [`django.contrib.sessions`](https://docs.djangoproject.com/en/6.1/topics/http/sessions/#module-django.contrib.sessions) —— 会话框架。
+- [`django.contrib.sessions`](../../topics/http/sessions/index.md#module-django.contrib.sessions) —— 会话框架。
 - [`django.contrib.messages`](https://docs.djangoproject.com/en/6.1/ref/contrib/messages/#module-django.contrib.messages) —— 消息框架。
 - [`django.contrib.staticfiles`](https://docs.djangoproject.com/en/6.1/ref/contrib/staticfiles/#module-django.contrib.staticfiles) —— 静态文件管理框架。
 
@@ -189,7 +189,7 @@ Running migrations:
 
 之所以要把创建迁移和应用迁移分成两个命令，是因为你要把迁移提交到版本控制系统并与应用一起发布；它们不仅让你的开发更轻松，其他开发者和生产环境也能用得上。
 
-完整细节见[迁移](https://docs.djangoproject.com/en/6.1/topics/migrations/)，其中包括如何用 [`sqlmigrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-sqlmigrate) 查看迁移将要执行的 SQL（见[执行 sqlmigrate](https://docs.djangoproject.com/en/6.1/topics/migrations/#executing-sqlmigrate)）。
+完整细节见[迁移](../../topics/migrations/index.md)，其中包括如何用 [`sqlmigrate`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-sqlmigrate) 查看迁移将要执行的 SQL（见[执行 sqlmigrate](../../topics/migrations/index.md#executing-sqlmigrate)）。
 
 关于 `manage.py` 工具能做什么的完整信息，请阅读 [django-admin 文档](https://docs.djangoproject.com/en/6.1/ref/django-admin/)。
 
@@ -209,9 +209,9 @@ $ python manage.py shell
 ...\> py manage.py shell
 ```
 
-我们用它而不是直接输入“python”，是因为 `manage.py` 会设置 [`DJANGO_SETTINGS_MODULE`](https://docs.djangoproject.com/en/6.1/topics/settings/#envvar-DJANGO_SETTINGS_MODULE) 环境变量，这个变量给 Django 提供了指向你的 `mysite/settings.py` 文件的 Python 导入路径。默认情况下，[`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 命令会自动导入 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中的模型。
+我们用它而不是直接输入“python”，是因为 `manage.py` 会设置 [`DJANGO_SETTINGS_MODULE`](../../topics/settings/index.md#envvar-DJANGO_SETTINGS_MODULE) 环境变量，这个变量给 Django 提供了指向你的 `mysite/settings.py` 文件的 Python 导入路径。默认情况下，[`shell`](https://docs.djangoproject.com/en/6.1/ref/django-admin/#django-admin-shell) 命令会自动导入 [`INSTALLED_APPS`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-INSTALLED_APPS) 中的模型。
 
-进入 shell 之后，来探索一下[数据库 API](https://docs.djangoproject.com/en/6.1/topics/db/queries/)：
+进入 shell 之后，来探索一下[数据库 API](../../topics/db/queries/index.md)：
 
 ```pycon
 # No questions are in the system yet.
@@ -284,7 +284,7 @@ class Question(models.Model):
 ```
 
 注意新增的 `import datetime` 和 `from django.utils import
-timezone`，它们分别引用了 Python 标准的 [`datetime`](https://docs.python.org/3/library/datetime.html#module-datetime) 模块和 Django 中与时区相关的工具 [`django.utils.timezone`](https://docs.djangoproject.com/en/6.1/ref/utils/#module-django.utils.timezone)。如果你不熟悉 Python 中的时区处理，可以在[时区支持文档](https://docs.djangoproject.com/en/6.1/topics/i18n/timezones/)中了解更多。
+timezone`，它们分别引用了 Python 标准的 [`datetime`](https://docs.python.org/3/library/datetime.html#module-datetime) 模块和 Django 中与时区相关的工具 [`django.utils.timezone`](https://docs.djangoproject.com/en/6.1/ref/utils/#module-django.utils.timezone)。如果你不熟悉 Python 中的时区处理，可以在[时区支持文档](../../topics/i18n/timezones/index.md)中了解更多。
 
 保存这些改动，然后重新启动一个 Python 交互式 shell。（如果提示符是三个尖括号（>>>），说明你还在 shell 里，需要先用 `exit()` 退出。）再次运行 `python manage.py shell` 以重新加载模型。
 
@@ -364,7 +364,7 @@ True
 >>> c.delete()
 ```
 
-关于模型关系的更多信息，请参阅[访问关联对象](https://docs.djangoproject.com/en/6.1/ref/models/relations/)。关于如何用双下划线通过 API 进行字段查找的更多内容，请参阅[字段查找](https://docs.djangoproject.com/en/6.1/topics/db/queries/#field-lookups-intro)。数据库 API 的完整细节见[数据库 API 参考](https://docs.djangoproject.com/en/6.1/topics/db/queries/)。
+关于模型关系的更多信息，请参阅[访问关联对象](https://docs.djangoproject.com/en/6.1/ref/models/relations/)。关于如何用双下划线通过 API 进行字段查找的更多内容，请参阅[字段查找](../../topics/db/queries/index.md#field-lookups-intro)。数据库 API 的完整细节见[数据库 API 参考](../../topics/db/queries/index.md)。
 
 ## 初识 Django 管理后台
 
@@ -434,7 +434,7 @@ $ python manage.py runserver
 
 ![Django 管理后台登录界面](https://docs.djangoproject.com/en/6.1/_images/admin01.png)
 
-由于[翻译](https://docs.djangoproject.com/en/6.1/topics/i18n/translation/)默认是开启的，如果你设置了 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE)，登录界面就会以指定的语言显示（前提是 Django 有相应的翻译）。
+由于[翻译](../../topics/i18n/translation/index.md)默认是开启的，如果你设置了 [`LANGUAGE_CODE`](https://docs.djangoproject.com/en/6.1/ref/settings/#std-setting-LANGUAGE_CODE)，登录界面就会以指定的语言显示（前提是 Django 有相应的翻译）。
 
 ### 进入管理站点
 
@@ -442,7 +442,7 @@ $ python manage.py runserver
 
 ![Django 管理后台首页](https://docs.djangoproject.com/en/6.1/_images/admin02.png)
 
-你应该会看到几类可编辑的内容：组和用户。它们由 [`django.contrib.auth`](https://docs.djangoproject.com/en/6.1/topics/auth/#module-django.contrib.auth) 提供，也就是 Django 自带的认证框架。
+你应该会看到几类可编辑的内容：组和用户。它们由 [`django.contrib.auth`](../../topics/auth/index.md#module-django.contrib.auth) 提供，也就是 Django 自带的认证框架。
 
 ### 让投票应用在管理后台中可编辑
 

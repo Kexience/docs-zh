@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.djangoproject.com/en/6.1/intro/whatsnext/
 source_hash: sha256:ae69fd55c7b3a46ee3d39befbaf31fc0ead246e3b5b0dc95b0b61f1b9afc9774
-translated_at: 2026-12-03T16:06:17+08:00
+translated_at: 2026-12-03T17:37:38+08:00
 translation_version: 1
 ---
 
@@ -28,10 +28,10 @@ Django 的文档*非常*多——将近 450,000 词，而且还在增加——�
 Django 的主要文档被分成若干“块”，用来满足不同的需求：
 
 - [入门材料](../index.md)面向 Django 新手——或者 Web 开发新手。它不深入讲任何东西，而是从较高层面展示“用 Django 开发是什么感觉”。
-- 另一方面，[专题指南](https://docs.djangoproject.com/en/6.1/topics/)深入 Django 的各个部分。其中有关于 Django [模型系统](https://docs.djangoproject.com/en/6.1/topics/db/)、[模板引擎](https://docs.djangoproject.com/en/6.1/topics/templates/)、[表单框架](https://docs.djangoproject.com/en/6.1/topics/forms/)等等的完整指南。
+- 另一方面，[专题指南](../../topics/index.md)深入 Django 的各个部分。其中有关于 Django [模型系统](../../topics/db/index.md)、[模板引擎](../../topics/templates/index.md)、[表单框架](../../topics/forms/index.md)等等的完整指南。
 
   这大概是你想花大部分时间的地方；如果你把这些指南过一遍，出来时应该就掌握了关于 Django 的几乎所有知识。
-- Web 开发往往广而不深——问题横跨许多领域。我们写了一套[操作指南](https://docs.djangoproject.com/en/6.1/howto/)，回答常见的“我该怎么做……？”问题。在这里你能找到[用 Django 生成 PDF](https://docs.djangoproject.com/en/6.1/howto/outputting-pdf/)、[编写自定义模板标签](https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/)等内容。
+- Web 开发往往广而不深——问题横跨许多领域。我们写了一套[操作指南](../../howto/index.md)，回答常见的“我该怎么做……？”问题。在这里你能找到[用 Django 生成 PDF](https://docs.djangoproject.com/en/6.1/howto/outputting-pdf/)、[编写自定义模板标签](https://docs.djangoproject.com/en/6.1/howto/custom-template-tags/)等内容。
 
   非常常见的问题的答案也能在 [FAQ](https://docs.djangoproject.com/en/6.1/faq/) 里找到。
 - 指南和操作指南并不覆盖 Django 中的每一个类、函数和方法——在你学习的时候，那会让人不堪重负。关于各个类、函数、方法和模块的细节放在[参考](https://docs.djangoproject.com/en/6.1/ref/)里。想查某个函数的细节或者你需要的任何东西，就去那里找。
