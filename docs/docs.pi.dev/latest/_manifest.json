@@ -1,0 +1,315 @@
+{
+ "host": "docs.pi.dev",
+ "doc_version": "latest",
+ "translation_version": 1,
+ "updated_at": "2026-12-03T10:53:52+08:00",
+ "source": "https://docs.pi.dev/latest",
+ "counts": {
+  "total": 43,
+  "translated": 43,
+  "failed": 0
+ },
+ "pages": [
+  {
+   "url": "https://docs.pi.dev/latest",
+   "local_path": "index.md",
+   "status": "translated",
+   "source_hash": "sha256:c107426e88eac570e9ecbea325cb45c2a6b778a324fd6e424bd032380a65614d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/quickstart",
+   "local_path": "quickstart.md",
+   "status": "translated",
+   "source_hash": "sha256:d3d2ca438dc2fff747bae69deccf2bb512027825fe1c9b3a7b7f478f3c889850",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/how-pi-works",
+   "local_path": "how-pi-works.md",
+   "status": "translated",
+   "source_hash": "sha256:7d43ab8e2b886cd1047dcee503588a1c828b92333dd4f177526b89e6db8aaa8b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/usage",
+   "local_path": "usage.md",
+   "status": "translated",
+   "source_hash": "sha256:6dfe7446c81d601d5ebef5769523115229f802da364fe90fcdf96e322ae9fbcd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/models",
+   "local_path": "models.md",
+   "status": "translated",
+   "source_hash": "sha256:dcadfb363070b794293c9a5d71b553808321ab6a17d42aa8ed9a0ed67ffba374",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/sessions",
+   "local_path": "sessions.md",
+   "status": "translated",
+   "source_hash": "sha256:9c2f3e11ec9ef40c404686f407aea4d7c60eb22848c3fa3ef26d6f79b2ee62cd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/security",
+   "local_path": "security.md",
+   "status": "translated",
+   "source_hash": "sha256:3b1e40a8d28b17c9eb7e496a7ba88fbe04665e3e6ae02873a58b943e325ad504",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/containerization",
+   "local_path": "containerization.md",
+   "status": "translated",
+   "source_hash": "sha256:e309fcb9a0a7592c0dba000ef8ee90f2d7ef1e01e6a1ac2f0cd9760dd63dee0c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/llama-cpp",
+   "local_path": "llama-cpp.md",
+   "status": "translated",
+   "source_hash": "sha256:7b7ba737750819e6bc279ba06eca64d75e590009cef5c24d11dfd1ea8efabece",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/nvidia-rtx-llama-cpp",
+   "local_path": "nvidia-rtx-llama-cpp.md",
+   "status": "translated",
+   "source_hash": "sha256:ebb5e1c1441aa27295447f09d566f9a5266be1ac78f3afd4eafc4da96c249843",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/terminal-setup",
+   "local_path": "terminal-setup.md",
+   "status": "translated",
+   "source_hash": "sha256:0fd10e0260b49e0c04b508d4b0eb4e9e0b8982311a0e5129927402d510614e3a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/shell-aliases",
+   "local_path": "shell-aliases.md",
+   "status": "translated",
+   "source_hash": "sha256:1c848606206e42fdc603d0d3f0bbba19919bd88b2ed5df4242b3c2ff562882e6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/tmux",
+   "local_path": "tmux.md",
+   "status": "translated",
+   "source_hash": "sha256:cba8048064e0f3322d5b693b5e7b50a0d17c2e0af2aabc59285eb6024775b7d4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/windows",
+   "local_path": "windows.md",
+   "status": "translated",
+   "source_hash": "sha256:65433b9fe5bb3186e8bd469c4e599d03cffdf4ec4f5534ad19cb972f5d4f3070",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/termux",
+   "local_path": "termux.md",
+   "status": "translated",
+   "source_hash": "sha256:1b0687157f2384385d07800ec23e6c225ef28fbf6648f55453cc7ce62f4c64ea",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/configuration",
+   "local_path": "configuration.md",
+   "status": "translated",
+   "source_hash": "sha256:fc48d1ce7d885c5253222415fb7a4b46d75f80e6431eb924174657ff775099eb",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/prompt-templates",
+   "local_path": "prompt-templates.md",
+   "status": "translated",
+   "source_hash": "sha256:3ca3033678cd7f762d8bf4fff40e52e6c7fce3e5c6f24716105fa7fcbca60267",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/skills",
+   "local_path": "skills.md",
+   "status": "translated",
+   "source_hash": "sha256:33ec6c9d030d08e738d94a5273bf0f2f0bee3f6d7cfb776b356a14c0dd04d89f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/themes",
+   "local_path": "themes.md",
+   "status": "translated",
+   "source_hash": "sha256:6f11eb43ca6dad4c71bcfa2fc72ac13c013e3cb9383688b88923e0139b2d097c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/packages",
+   "local_path": "packages.md",
+   "status": "translated",
+   "source_hash": "sha256:f03ce96224985c1b0daac643cb6edc97a58701c492243c8eda16a7d1633e9dac",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/mcp",
+   "local_path": "mcp.md",
+   "status": "translated",
+   "source_hash": "sha256:3b81eeec59f456b2d0bc0c26387a0525579a767e4b6e97fff47e5f8048a0a0e8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/extensions",
+   "local_path": "extensions.md",
+   "status": "translated",
+   "source_hash": "sha256:5e8bbad9900b17b7a0279263bb240994efcad41d49096e4e0824a8708d51e26a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/custom-provider",
+   "local_path": "custom-provider.md",
+   "status": "translated",
+   "source_hash": "sha256:78e01e866af7969e2d8e70937988bc0fb7b4a2a43bc25aab665c3549e169971f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/virtual-models",
+   "local_path": "virtual-models.md",
+   "status": "translated",
+   "source_hash": "sha256:5ab04dee3b3712b317522bb0784e28a3fef2e6b7fe1aeb1c1ca27778685a38f7",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/tui",
+   "local_path": "tui.md",
+   "status": "translated",
+   "source_hash": "sha256:5fecd255d262bb2bb0746f0256c36aa6bdf686f8832bc2e7df180b78bb3f8181",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/cli-integration",
+   "local_path": "cli-integration.md",
+   "status": "translated",
+   "source_hash": "sha256:edf8e723a70b4c3c40275db0391219e55d30597936212a9cfdef33963dd37f93",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/sdk",
+   "local_path": "sdk.md",
+   "status": "translated",
+   "source_hash": "sha256:30f78a074aee6ba2f60e534efcf1d1a7edd2a48b9e526662fd6aec82d13c5af1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/cli",
+   "local_path": "cli.md",
+   "status": "translated",
+   "source_hash": "sha256:e5fdf380a7de0e2ff8e46c2b5704c02d1357f69665df3bfb871594244cf41f14",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/codemode",
+   "local_path": "codemode.md",
+   "status": "translated",
+   "source_hash": "sha256:c3db14d1943ad5ccbf8a0c43951f3468ad03ed3e2dec49ece9e5a9224ccc1717",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/slash-commands",
+   "local_path": "slash-commands.md",
+   "status": "translated",
+   "source_hash": "sha256:8d44fc21253e7f0cdd468d0484e6a6ed50cc90f3e2b639d9e804a00f1ea93080",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/settings",
+   "local_path": "settings.md",
+   "status": "translated",
+   "source_hash": "sha256:802cb78dca8f38b39ee6ac98fdf53baaba80ae7226476ae453eba63a54fe1d04",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/models-configuration",
+   "local_path": "models-configuration.md",
+   "status": "translated",
+   "source_hash": "sha256:cfc99eab9eb60002b1384443ec86cf48f48d1bda09f9811cfd35ca4f305c4cf0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/environment-variables",
+   "local_path": "environment-variables.md",
+   "status": "translated",
+   "source_hash": "sha256:f31a9c291a16894350eafb8e9fc963d3361d18adf91ae15593031f060ed94de0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/keybindings",
+   "local_path": "keybindings.md",
+   "status": "translated",
+   "source_hash": "sha256:36cdf6bd70b027cd3333fe8254c6ebfb35d81684c7ddfc7d5435ebc16aeb45d2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/providers",
+   "local_path": "providers.md",
+   "status": "translated",
+   "source_hash": "sha256:078ce3e4de8b1e2295decdceef9a5ac39c36ed09f1fc52d02340f40e9b9c8b66",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/subscriptions",
+   "local_path": "subscriptions.md",
+   "status": "translated",
+   "source_hash": "sha256:91b3b81b9c12eabbc82734939d199463400ad6f312f2f5c4e1f38fa8a3e12bcb",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/session-format",
+   "local_path": "session-format.md",
+   "status": "translated",
+   "source_hash": "sha256:4f8fc42179b332bcf71fe4c85cc95d914853ff7486d68742954a45316b512a4a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/compaction",
+   "local_path": "compaction.md",
+   "status": "translated",
+   "source_hash": "sha256:b5b23d10bb86d8ab32b67f80a7e57febd953222c6da6fd422ae91d232ef28faf",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/json",
+   "local_path": "json.md",
+   "status": "translated",
+   "source_hash": "sha256:f103191816fdcf3627dfc98b89acad8a28eee737697130ddaeb2581131213543",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/rpc",
+   "local_path": "rpc.md",
+   "status": "translated",
+   "source_hash": "sha256:54e29df00e080c962df4fbb516dc441a9ce6805287bea61d45f3c99f92078446",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/rpc-commands",
+   "local_path": "rpc-commands.md",
+   "status": "translated",
+   "source_hash": "sha256:a9b930a96292138e3f06dc9d1346294814eb481b83d77ac705e5047ff7abc2b9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/rpc-extension-ui",
+   "local_path": "rpc-extension-ui.md",
+   "status": "translated",
+   "source_hash": "sha256:3c6f2c6edfc8b1ace6642343727aef97a7e9234c85509850921b52d6ff09a48e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.pi.dev/latest/message-types",
+   "local_path": "message-types.md",
+   "status": "translated",
+   "source_hash": "sha256:4dc1befb84d59716cfa561a52c3208cd7b9805409258ae296ecf507c3128e7c6",
+   "translation_version": 1
+  }
+ ]
+}

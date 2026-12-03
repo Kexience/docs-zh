@@ -10,7 +10,13 @@
 | opencode.ai | v2 | 4 | 2026-11-29T10:25+08:00 | 2026-11-29T10:25+08:00 | 74 | 已同步 | docs/opencode.ai/unversioned/README.md |
 | orca.dev | unversioned | 2 | 2026-12-03T09:35+08:00 | 2026-12-03T09:35+08:00 | 64 | 已同步 | docs/orca.dev/unversioned/index.md |
 | odoo.com | 19.0 | 1 | 2026-12-01T11:02+08:00 | 2026-12-01T11:02+08:00 | 148 | 已同步 | docs/odoo.com/19.0/index.md |
+| docs.pi.dev | latest | 1 | 2026-12-03T10:53+08:00 | 2026-12-03T10:53+08:00 | 43 | 已同步 | docs/docs.pi.dev/latest/index.md |
+| omp.sh | unversioned | 1 | 2026-12-03T11:01+08:00 | 2026-12-03T11:01+08:00 | 59 | 已同步 | docs/omp.sh/unversioned/index.md |
 
 > `github.com/awesome-opencode/awesome-opencode` 是精选清单仓库（README 由 `data/*.yaml` 自动生成，199 个条目），收录其中三页：`README.md` → `index.md`、`contributing.md`、`code-of-conduct.md`。路径镜像仓库地址，版本目录 `unversioned` 置于其下；上游按 commit `c125252`（2026-11-13）抓取。
 
 > `opencode.ai/docs/api` 是 OpenAPI 自动生成的参考页（约 170 个操作、500 个 schema），无 Markdown 源，未翻译；仓库里放的是占位说明页 `docs/opencode.ai/unversioned/api/index.md`，用于接住其他页面对它的 72 条链接。
+
+> `omp.sh/docs` 每页本身就提供 Markdown（`/docs/<slug>.md`），页面清单取自 `https://omp.sh/llms.txt`，共 59 页；本译文按该清单逐页抓取原始 Markdown，路径镜像线上 `/docs/<slug>`，`/docs` → `index.md`，站点无版本号故 `<version>` 取 `unversioned`。
+
+> `docs.pi.dev/latest` 是 Pi（终端 AI 智能体）的官方文档，共 43 页。上游 Markdown 源码在各页 “edit on GitHub” 指向的 `earendil-works/pi` 仓库 `packages/coding-agent/docs/`，本译文以该目录为准逐页抓取（GitHub API），页面路径镜像线上 `/latest/<slug>`，`/latest` → `index.md`；`<version>` 取 `latest`。页面导航分组来自同目录 `docs.json`。

@@ -33,6 +33,8 @@ translation_version: 1
 | [openspec.dev](docs/openspec.dev/unversioned/index.md) | unversioned（上游 2.0） | 21 | 已同步 |
 | [orca.dev](docs/orca.dev/unversioned/index.md) | unversioned | 64 | 已同步 |
 | [odoo.com](docs/odoo.com/19.0/index.md) | 19.0（开发者文档） | 148 | 已同步 |
+| [docs.pi.dev](docs/docs.pi.dev/latest/index.md) | latest | 43 | 已同步 |
+| [omp.sh](docs/omp.sh/unversioned/index.md) | unversioned | 59 | 已同步 |
 
 完整列表见 [INDEX.md](INDEX.md)。
 
