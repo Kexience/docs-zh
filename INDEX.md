@@ -13,6 +13,7 @@
 | docs.pi.dev | latest | 1 | 2026-12-03T10:53+08:00 | 2026-12-03T10:53+08:00 | 43 | 已同步 | docs/docs.pi.dev/latest/index.md |
 | omp.sh | unversioned | 1 | 2026-12-03T11:01+08:00 | 2026-12-03T11:01+08:00 | 59 | 已同步 | docs/omp.sh/unversioned/index.md |
 | docs.djangoproject.com | 6.1 | 1 | 2026-12-03T16:06+08:00 | 2026-12-03T16:06+08:00 | 14 | 部分翻译 | docs/docs.djangoproject.com/6.1/index.md |
+| zed.dev | unversioned | 1 | 2026-12-03T16:15+08:00 | 2026-12-03T16:15+08:00 | 191 | 已同步 | docs/zed.dev/unversioned/index.md |
 
 > `github.com/awesome-opencode/awesome-opencode` 是精选清单仓库（README 由 `data/*.yaml` 自动生成，199 个条目），收录其中三页：`README.md` → `index.md`、`contributing.md`、`code-of-conduct.md`。路径镜像仓库地址，版本目录 `unversioned` 置于其下；上游按 commit `c125252`（2026-11-13）抓取。
 
@@ -23,3 +24,5 @@
 > `docs.pi.dev/latest` 是 Pi（终端 AI 智能体）的官方文档，共 43 页。上游 Markdown 源码在各页 “edit on GitHub” 指向的 `earendil-works/pi` 仓库 `packages/coding-agent/docs/`，本译文以该目录为准逐页抓取（GitHub API），页面路径镜像线上 `/latest/<slug>`，`/latest` → `index.md`；`<version>` 取 `latest`。页面导航分组来自同目录 `docs.json`。
 
 > `docs.djangoproject.com/6.1` 是 Django 6.1 官方文档（英文 `en/6.1`，sitemap 共 681 页）。本轮先落盘「入门」部分：站点入口页 + `intro/`（概览、快速安装、教程 1–8、接下来读什么、可复用应用），共 14 页；`ref/`、`topics/`、`howto/`、`internals/`、`faq/`、`misc/`、`intro/contributing` 与 402 页 `releases/` 仍在 `_manifest.json` 中标为 `pending`，状态因此记作 `部分翻译`。译文由 Sphinx HTML 清洗成 Markdown 后翻译（`tools/fetch_django.py`、`tools/clean_django.py`、`tools/assemble_django.py`），源文件哈希取自清洗前的 HTML 快照。
+
+> `zed.dev/docs` 是 Zed 编辑器官网文档（mdBook），每页在 `/docs/<slug>.md` 直接提供原始 Markdown，页面清单取自 `https://zed.dev/docs/llms.txt`（与上游 `zed-industries/zed` 仓库 `docs/src/SUMMARY.md` 一致），共 190 页，另加站点根 `/docs/`（内容同 `getting-started`）共 191 页。路径镜像线上 `/docs/<path>`，站点无版本号故 `<version>` 取 `unversioned`；`all-actions`（8452 行操作清单）与 `reference/all-settings` 为超长生成页，翻译时按条目/小节切段后合并。译文流水线为 `tools/fetch_zed.py`、`tools/prep_zed.py`、`tools/qa_zed.py`、`tools/spec_zed.py`、`tools/assemble_zed.py`，`source_hash` 取自站点 `.md` 原文。

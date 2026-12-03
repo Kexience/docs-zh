@@ -36,6 +36,7 @@ translation_version: 1
 | [docs.pi.dev](docs/docs.pi.dev/latest/index.md) | latest | 43 | 已同步 |
 | [omp.sh](docs/omp.sh/unversioned/index.md) | unversioned | 59 | 已同步 |
 | [docs.djangoproject.com](docs/docs.djangoproject.com/6.1/index.md) | 6.1（入门部分 14/681 页） | 14 | 部分翻译 |
+| [zed.dev](docs/zed.dev/unversioned/index.md) | unversioned | 191 | 已同步 |
 
 完整列表见 [INDEX.md](INDEX.md)。
 

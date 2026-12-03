@@ -1,0 +1,1353 @@
+{
+ "host": "zed.dev",
+ "doc_version": "unversioned",
+ "translation_version": 1,
+ "updated_at": "2026-12-03T16:15:39+08:00",
+ "source": "https://zed.dev/docs",
+ "counts": {
+  "total": 191,
+  "translated": 191,
+  "written": 0,
+  "kept": 191,
+  "failed": 0
+ },
+ "pages": [
+  {
+   "url": "https://zed.dev/docs/",
+   "local_path": "index.md",
+   "status": "kept",
+   "source_hash": "sha256:fa7ff9e6c4579c63de9320479953e0fba81a519a5b0f84caa93a4a283ff5de5f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/getting-started",
+   "local_path": "getting-started.md",
+   "status": "kept",
+   "source_hash": "sha256:fa7ff9e6c4579c63de9320479953e0fba81a519a5b0f84caa93a4a283ff5de5f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/installation",
+   "local_path": "installation.md",
+   "status": "kept",
+   "source_hash": "sha256:ad85c41bf2b46d8a09fc1fe31609ea343efb48a9fbe93705251bcedabc9b47a8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/update",
+   "local_path": "update.md",
+   "status": "kept",
+   "source_hash": "sha256:b6c19924e72dde924ee919dcf1e89320ffc3519d0983316fbdc1030fbd9dba19",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/uninstall",
+   "local_path": "uninstall.md",
+   "status": "kept",
+   "source_hash": "sha256:758c92ad11a39ed77cd7300fdb70ff7bb03b31ac60330d37fb84cef1e6a0afb6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/troubleshooting",
+   "local_path": "troubleshooting.md",
+   "status": "kept",
+   "source_hash": "sha256:df5986ce84445d9b53a329e039e867d1182899e6c990161f3f2d20e7d4e90251",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/windows-and-projects",
+   "local_path": "windows-and-projects.md",
+   "status": "kept",
+   "source_hash": "sha256:4c46ac05a0e4baf6cdc2f0087741bcab0e916b4dec622a4cf49720255748c3dc",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/editing-code",
+   "local_path": "editing-code.md",
+   "status": "kept",
+   "source_hash": "sha256:068cc545cf24f37dbc3232eb45eeeaeef73d1b4e87c105593b8d7bfad824d8f4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/completions",
+   "local_path": "completions.md",
+   "status": "kept",
+   "source_hash": "sha256:45964b16c9fb3daa3d3e30d7d4431295f4e889c53e539c660df3bac77f0b0925",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/snippets",
+   "local_path": "snippets.md",
+   "status": "kept",
+   "source_hash": "sha256:0ae8a230b611a5bb35c0f74963b57e92fc1fa1144c019c01c842b78aa0f0658f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/diagnostics",
+   "local_path": "diagnostics.md",
+   "status": "kept",
+   "source_hash": "sha256:60bdfb44994eb92f38dd4d49b581965173e4783ffbda1f9169d03b628750cc2c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/multibuffers",
+   "local_path": "multibuffers.md",
+   "status": "kept",
+   "source_hash": "sha256:c329ff82d3670dba98ed9ff40cbea8b42d948b53644252d59e94b9086fb0ba33",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/finding-navigating",
+   "local_path": "finding-navigating.md",
+   "status": "kept",
+   "source_hash": "sha256:a9c410c1cfede16251f1a3a76fa852d6871d2d9693e1a11e248699f45d568757",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/command-palette",
+   "local_path": "command-palette.md",
+   "status": "kept",
+   "source_hash": "sha256:0d693ff6cb912e43baa176a32d12f824f268dc8db437f06ff2082be61f68f8c9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/outline-panel",
+   "local_path": "outline-panel.md",
+   "status": "kept",
+   "source_hash": "sha256:ab925c45b5700a9731d87f1452beaf601d2029be8c77aa189308952d5fa6e50a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/project-panel",
+   "local_path": "project-panel.md",
+   "status": "kept",
+   "source_hash": "sha256:5629c47dd0d397255ed74caa1eb01f19a8d2e1b8a54565a6f3f1a65617d01539",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/tab-switcher",
+   "local_path": "tab-switcher.md",
+   "status": "kept",
+   "source_hash": "sha256:c30881cd53a1e92985ae6832a047492057c1ede5889cc1e41e8cdabe8fb1ab00",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/running-testing",
+   "local_path": "running-testing.md",
+   "status": "kept",
+   "source_hash": "sha256:2774e4fb820935d305c5dd775dc656afe3b84e65b9a7fbcf7e02f373b3bdc192",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/terminal",
+   "local_path": "terminal.md",
+   "status": "kept",
+   "source_hash": "sha256:a271333cb1413f05e95710e495241b497f50c88db63e20e641215be1e8552eb3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/tasks",
+   "local_path": "tasks.md",
+   "status": "kept",
+   "source_hash": "sha256:d7b3f034a1df1c84bd557109a8a1cb15db3108d779a859b1e55eb1a4f6097e15",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/debugger",
+   "local_path": "debugger.md",
+   "status": "kept",
+   "source_hash": "sha256:3cffe0bdcd78f3a40b0687e2eb0832721163ad404040b819e03a881b77328c6b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/repl",
+   "local_path": "repl.md",
+   "status": "kept",
+   "source_hash": "sha256:2dd37a17024b41117600be21264588fdebcb28ae6845c16485086c34fffcafed",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/git",
+   "local_path": "git.md",
+   "status": "kept",
+   "source_hash": "sha256:c5a75f1f8b0512abc74e715b5dd19481dbb83454ab1446f0dd58d4bfa3a73679",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/modelines",
+   "local_path": "modelines.md",
+   "status": "kept",
+   "source_hash": "sha256:820ceb7d083adf7a57c77b05303efcfd43f2592e834c228ff39b473fc32b487f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/collaboration/overview",
+   "local_path": "collaboration/overview.md",
+   "status": "kept",
+   "source_hash": "sha256:4bd3786113055f346f2ff722c8200ced0dcace401452118064cb20b7f0c945c5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/collaboration/channels",
+   "local_path": "collaboration/channels.md",
+   "status": "kept",
+   "source_hash": "sha256:76309f241fd1efbb365fd03f76c1a554935e6e0a8fa36798a209c83d934f96fb",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/collaboration/contacts-and-private-calls",
+   "local_path": "collaboration/contacts-and-private-calls.md",
+   "status": "kept",
+   "source_hash": "sha256:32533d0a1eb504c3d55d45d95ab19da14bc21de6d7ad1772201cc626b1f2a314",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/remote-development",
+   "local_path": "remote-development.md",
+   "status": "kept",
+   "source_hash": "sha256:bb7f2febd3633082e5120b3dd7c09863dc3d45a6ff60c48e01a457fe0de62f90",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/environment",
+   "local_path": "environment.md",
+   "status": "kept",
+   "source_hash": "sha256:10ce443e5b5e85351b8506ba0e1df95ca8cab1e52aa49cba5bfda0ce7fed45cd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/dev-containers",
+   "local_path": "dev-containers.md",
+   "status": "kept",
+   "source_hash": "sha256:a06b941ebbcb493252da8b0615c660d628c91bddaae06dd376221d54af088295",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/overview",
+   "local_path": "ai/overview.md",
+   "status": "kept",
+   "source_hash": "sha256:cebd04ae5d014fb11ddcea6635a0bfc32912939691be0d88361ad627f4cd3176",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/quick-start",
+   "local_path": "ai/quick-start.md",
+   "status": "kept",
+   "source_hash": "sha256:2c35dee9b961e4578bc496396dc279d5f5b3701c040be5a9346abd1b5f93064f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/by-company",
+   "local_path": "ai/by-company.md",
+   "status": "kept",
+   "source_hash": "sha256:6e8b291b7af57563393797d7f40b26a750fe47cfbbb072ba59483214fe5e8f5e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/agents",
+   "local_path": "ai/agents.md",
+   "status": "kept",
+   "source_hash": "sha256:f8804bb470f2eebd270bec567e3c297f1ef3d9d7c97d5047cd2ef932151b2cc8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/zed-agent",
+   "local_path": "ai/zed-agent.md",
+   "status": "kept",
+   "source_hash": "sha256:929471a06d2ff86579f840cb30d7ce0abbfce482e495603c2e83e5d230dc2cca",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/external-agents",
+   "local_path": "ai/external-agents.md",
+   "status": "kept",
+   "source_hash": "sha256:a0683ce27a1e73d787c4bf0d80fd43f14eda1d21dca6b03c9d8282a7d1bd29fd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/terminal-threads",
+   "local_path": "ai/terminal-threads.md",
+   "status": "kept",
+   "source_hash": "sha256:2f0bc820cd0f21d7594fd9ce1a73ec18357a8b254feb940463470637236fb967",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/agent-panel",
+   "local_path": "ai/agent-panel.md",
+   "status": "kept",
+   "source_hash": "sha256:692bf57ee2fefd3e67c3a8afc29af142f8e1e93db41480d459fb146c9d75a91c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/agent-settings",
+   "local_path": "ai/agent-settings.md",
+   "status": "kept",
+   "source_hash": "sha256:a5b96c7ea901d66e189894f04811691e4f9cfc4a26daf92c506ebbe4cb62de90",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/agent-profiles",
+   "local_path": "ai/agent-profiles.md",
+   "status": "kept",
+   "source_hash": "sha256:d1e7b22e9c4220ab4b1cb8befe06cb6143fdd607c8dc6e36f39b2ebbfce8b98a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/tools",
+   "local_path": "ai/tools.md",
+   "status": "kept",
+   "source_hash": "sha256:7a1e8705e6605c20f02809e784514ccff47feb9344c8dc4c8c251ef01305d362",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/tool-permissions",
+   "local_path": "ai/tool-permissions.md",
+   "status": "kept",
+   "source_hash": "sha256:c27fe015ce56aff723892b75234677a529db3b3061d7bff8789285c39227b2f3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/sandboxing",
+   "local_path": "ai/sandboxing.md",
+   "status": "kept",
+   "source_hash": "sha256:0fa0834e9c8b8d8b118c5a7f1516d891aca1953eb3c0a0307963a8307b3a52f1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/mcp",
+   "local_path": "ai/mcp.md",
+   "status": "kept",
+   "source_hash": "sha256:4b63e4863aff99eac69af64220581c36f8becd856cb3d11fb811f038881615bf",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/skills",
+   "local_path": "ai/skills.md",
+   "status": "kept",
+   "source_hash": "sha256:7da0574013036d7ee20ca599db82608c4b9b5c6382a18235b46002f0d322fbf2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/instructions",
+   "local_path": "ai/instructions.md",
+   "status": "kept",
+   "source_hash": "sha256:7c63efe035bf063809fb9815d4ed4ce6bdde6adb718e56ecd245e025f8244ab9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/parallel-agents",
+   "local_path": "ai/parallel-agents.md",
+   "status": "kept",
+   "source_hash": "sha256:86ce3f4330b0771d39cc6028964ec2b00b4c1845284c8d35bef63a18beef6884",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/inline-assistant",
+   "local_path": "ai/inline-assistant.md",
+   "status": "kept",
+   "source_hash": "sha256:c732158a03fefbb7cd6be45ccd4b4089c529e042cfb5627ea9abcf6369d08905",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/llm-providers",
+   "local_path": "ai/llm-providers.md",
+   "status": "kept",
+   "source_hash": "sha256:cadc8ceca6189f9e8881606b844a1d70849d524b506a17d875890d1868e3e2ce",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/use-api-access",
+   "local_path": "ai/use-api-access.md",
+   "status": "kept",
+   "source_hash": "sha256:b164ec181d366233ab55bfef5968c6d0f4c068695e5ccd05b1680829108484b0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/use-an-existing-subscription",
+   "local_path": "ai/use-an-existing-subscription.md",
+   "status": "kept",
+   "source_hash": "sha256:ae45965c33f62da2bea4d1c3f63e138a6e0add0f074420b5675fa4fed9f1ee96",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/use-a-gateway",
+   "local_path": "ai/use-a-gateway.md",
+   "status": "kept",
+   "source_hash": "sha256:3d0fbccd4cbba349fc50d9cf2ed4df3dcaeb2f3c8834cd3a5d4eb31b215f753e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/use-a-local-model",
+   "local_path": "ai/use-a-local-model.md",
+   "status": "kept",
+   "source_hash": "sha256:f6045bc52ae2d417e103465270e31b0df0bfc31d0f14e5274be0f7987abd3ed3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/edit-prediction",
+   "local_path": "ai/edit-prediction.md",
+   "status": "kept",
+   "source_hash": "sha256:a0806b8d96ad0695aef672faf71762277862a8f23525d563c4a6756d81f9c24e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/privacy-and-security",
+   "local_path": "ai/privacy-and-security.md",
+   "status": "kept",
+   "source_hash": "sha256:3b242edc432843601fbed12847fc720cdb2a8c46453075abe237395ca590d377",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/ai/ai-improvement",
+   "local_path": "ai/ai-improvement.md",
+   "status": "kept",
+   "source_hash": "sha256:b1d87141deda6a769a5904b0dcdbe2e84f8b9b201f48eabdee81c4ec3530d608",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/authentication",
+   "local_path": "authentication.md",
+   "status": "kept",
+   "source_hash": "sha256:454cca4fa0192a06975fcb8a8c0711bb4eb42a24606207a8f0bfaed56c7a9a8a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/account/plans-and-pricing",
+   "local_path": "account/plans-and-pricing.md",
+   "status": "kept",
+   "source_hash": "sha256:a4a6ff3fe27706ee71c59ae4c2a00ca875b7819754948f6e090253917e937cbf",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/account/zed-hosted-models",
+   "local_path": "account/zed-hosted-models.md",
+   "status": "kept",
+   "source_hash": "sha256:a6da691c5e7efe223a6b22210d6bb85aaf1e768b0195216b14dbb92d1a1327b6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/account/billing",
+   "local_path": "account/billing.md",
+   "status": "kept",
+   "source_hash": "sha256:5d607a81bb49bf8d303b9667598f02d27376a3db6cedc49a153fd15e56bf7493",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/business/overview",
+   "local_path": "business/overview.md",
+   "status": "kept",
+   "source_hash": "sha256:a413fc5ebc6b61e54ec1aa0e7bd6dfa67e6da6bcc1755f47f714b0edc56d4053",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/business/organizations",
+   "local_path": "business/organizations.md",
+   "status": "kept",
+   "source_hash": "sha256:12a9a4ddbce8b888e02c4e0b1406b747c4688c4d52cb51c8d917fa142098eb35",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/roles",
+   "local_path": "roles.md",
+   "status": "kept",
+   "source_hash": "sha256:8bc0f673c9fd533aefd8bd208bde84e318a9ba1fe2606c88aa43edca75e30e4a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/business/admin-controls",
+   "local_path": "business/admin-controls.md",
+   "status": "kept",
+   "source_hash": "sha256:b1fe6dae2b2edd986e36b957becd84e2024887dafd61166a989f24de593c4d52",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/business/business-support",
+   "local_path": "business/business-support.md",
+   "status": "kept",
+   "source_hash": "sha256:982c13e03c699232e31d20152f49ceb8ecec5d4cae67e8375b779149bf6c3cb2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/worktree-trust",
+   "local_path": "worktree-trust.md",
+   "status": "kept",
+   "source_hash": "sha256:a51e0e046c37b4e90d3ccb5a2ffec5b25ec33d4efa8ea4b401430949d8713542",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/business/privacy",
+   "local_path": "business/privacy.md",
+   "status": "kept",
+   "source_hash": "sha256:13032a705a69bd93a18031359a36a6190f239603df66a80ea221690578556566",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/telemetry",
+   "local_path": "telemetry.md",
+   "status": "kept",
+   "source_hash": "sha256:e81a6f660bba35c6fdc2c9991ee36fcbf3dc017c62d381b82cec045a94a6b73d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/soc2",
+   "local_path": "soc2.md",
+   "status": "kept",
+   "source_hash": "sha256:c72fd00f892f9c00a4ab967567a5d965b5cc98715707020a579b2f8fe99a813f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/macos",
+   "local_path": "macos.md",
+   "status": "kept",
+   "source_hash": "sha256:3a5dbdc2f51d2a251560c10a7fe75ee759b18e499cd22b8b99577549bb7620ee",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/windows",
+   "local_path": "windows.md",
+   "status": "kept",
+   "source_hash": "sha256:0dfdebd6ffd1c810191b7e17f389ca15319acadad56c38848319cbda3cf6a935",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/linux",
+   "local_path": "linux.md",
+   "status": "kept",
+   "source_hash": "sha256:e2ea5e63609e27c6cceb34918e28d5653a4e7a4e25709d04663100c40d023d11",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/appearance",
+   "local_path": "appearance.md",
+   "status": "kept",
+   "source_hash": "sha256:18a934cfee023ca710058229253e6c1a8f6de92818f5fc357071e7b912269e8e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/themes",
+   "local_path": "themes.md",
+   "status": "kept",
+   "source_hash": "sha256:0e2513fad68eefac34914573a771e08c6207e6d252df317cf40f316242f77c69",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/icon-themes",
+   "local_path": "icon-themes.md",
+   "status": "kept",
+   "source_hash": "sha256:284d0f8186a62fbf9661eba9455568d3e273659985a1a3e36946c87cf12c74c2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/visual-customization",
+   "local_path": "visual-customization.md",
+   "status": "kept",
+   "source_hash": "sha256:1297f889967f640953d742ca3040f7baa120a2f250fdcbfc53d0e19c3474ba96",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/key-bindings",
+   "local_path": "key-bindings.md",
+   "status": "kept",
+   "source_hash": "sha256:b128ec2222c7d57495a6a3c9f24b324b8c1c238eefd6be35f08d9ef784fcb7bf",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/vim",
+   "local_path": "vim.md",
+   "status": "kept",
+   "source_hash": "sha256:57ff10f23619ba37616c3672b1f747a96eea2a5ae4dab800edc5cfb5caef040b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/helix",
+   "local_path": "helix.md",
+   "status": "kept",
+   "source_hash": "sha256:bc52d6880ffe6abd7d06a54dc12678711e88f6c194c3cbf8da549244f33639fe",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages",
+   "local_path": "languages.md",
+   "status": "kept",
+   "source_hash": "sha256:144f7ec96054453b6d25d090fc6b1a3f45f9b03097731850485ae12b81d0d4af",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/configuring-languages",
+   "local_path": "configuring-languages.md",
+   "status": "kept",
+   "source_hash": "sha256:d04af8198fa8cdf00824448a7b3682bea1617e9773d5f36ebb2cf9a7f829b569",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/toolchains",
+   "local_path": "toolchains.md",
+   "status": "kept",
+   "source_hash": "sha256:24f2cbd03588816023f00dcef2015035edbb61ce8d5e282fff7279c0c824f644",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/semantic-tokens",
+   "local_path": "semantic-tokens.md",
+   "status": "kept",
+   "source_hash": "sha256:caf336716a3de3f8eea3163ec66a713ae1c148512d2dad3a759e21263bc1e845",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/ansible",
+   "local_path": "languages/ansible.md",
+   "status": "kept",
+   "source_hash": "sha256:337455a72aa08786b9daded3d0aa3081d9d56170837754423bd64738844d8a35",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/asciidoc",
+   "local_path": "languages/asciidoc.md",
+   "status": "kept",
+   "source_hash": "sha256:b29d22fe94fb6f6c3487327d9a7f94d743e68f7093db063ae8a2fe3c324e3dda",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/astro",
+   "local_path": "languages/astro.md",
+   "status": "kept",
+   "source_hash": "sha256:034a8c76b9de34c36017fe3d8663afb943ec57d9adf1e248e5dc04051f777628",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/bash",
+   "local_path": "languages/bash.md",
+   "status": "kept",
+   "source_hash": "sha256:2f3f6325e09098c363508bf1c37ab12ace3ef07fcc179947d0457357918806ac",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/biome",
+   "local_path": "languages/biome.md",
+   "status": "kept",
+   "source_hash": "sha256:3cc5fe593ca6319dd6ee28c0de6619d6d669d0a6db57fbe134d19f29617001ed",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/c",
+   "local_path": "languages/c.md",
+   "status": "kept",
+   "source_hash": "sha256:0a0f0ef4dd3e22f0b2e4c9947616efe37b7beb61e3889177a5f844822bdead68",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/cpp",
+   "local_path": "languages/cpp.md",
+   "status": "kept",
+   "source_hash": "sha256:cef17ad7aa053bb70c0421072c6fb0187bb9c665d97b3e2647ce2988c813a698",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/csharp",
+   "local_path": "languages/csharp.md",
+   "status": "kept",
+   "source_hash": "sha256:61b7321c99141ccc502cb442dbf2833d2256e1a9f2f22533bdbb5ca0434f6980",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/clojure",
+   "local_path": "languages/clojure.md",
+   "status": "kept",
+   "source_hash": "sha256:8e0e5c0ee0338f4b9cad653503fcd23c589464669a1ce009125d4f1341050526",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/css",
+   "local_path": "languages/css.md",
+   "status": "kept",
+   "source_hash": "sha256:f2dfc70db2e32e8238df867f715f1281a80ef56035693cbb545831412284251a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/dart",
+   "local_path": "languages/dart.md",
+   "status": "kept",
+   "source_hash": "sha256:15807913d61b78bfb7c3a91f538f28817deaca105e1024fe45de58139c7c5c2c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/deno",
+   "local_path": "languages/deno.md",
+   "status": "kept",
+   "source_hash": "sha256:be2fa99db9cd8db40ec2a4af6fe40abf6c6acc81ca0c33e2dc33a6697890919e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/diff",
+   "local_path": "languages/diff.md",
+   "status": "kept",
+   "source_hash": "sha256:59f5f685c6a575fe08f143cb5764beb183bb4df92d3bc2f16616a1f5a9d122b6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/docker",
+   "local_path": "languages/docker.md",
+   "status": "kept",
+   "source_hash": "sha256:9bbf29822874585ed08f404c7fb54b3dbd466ebe50ecf7c55f32902ceb9686a3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/elixir",
+   "local_path": "languages/elixir.md",
+   "status": "kept",
+   "source_hash": "sha256:cb6dee412973bff1ff3d3bd69dbd1d1ee39d2cfe1bced913819151644d82b294",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/elm",
+   "local_path": "languages/elm.md",
+   "status": "kept",
+   "source_hash": "sha256:2952d0b8b1e215776772a1f49da56b2331c035ab9f0805ed83b8b18794fbd274",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/emmet",
+   "local_path": "languages/emmet.md",
+   "status": "kept",
+   "source_hash": "sha256:e430b3eb379318523065bb7d8348598c059aafbd7b67c9c291754e74d64173ec",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/env",
+   "local_path": "languages/env.md",
+   "status": "kept",
+   "source_hash": "sha256:ccb4f7e2d1b25dd23bae499697f45fae90cc2b1f6cc5669cf7bea94d73bdde37",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/erlang",
+   "local_path": "languages/erlang.md",
+   "status": "kept",
+   "source_hash": "sha256:2c4b5abbb22da4f69f9a489945907af69297b8f1c94a10d7c00f6f37c99c6e58",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/fish",
+   "local_path": "languages/fish.md",
+   "status": "kept",
+   "source_hash": "sha256:014564eebed7d76e2cd611c1988099b680966d40e824ee0aa6f289512503ec71",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/gdscript",
+   "local_path": "languages/gdscript.md",
+   "status": "kept",
+   "source_hash": "sha256:af592d7ca2b9d39cf7b9bc1983515e50baddbd3ae57affac9a26c180df3ad923",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/gleam",
+   "local_path": "languages/gleam.md",
+   "status": "kept",
+   "source_hash": "sha256:8a71ca4dea1c4cb6ca0aecab64dcde12b5d4baee3dd9addc5f212255d84021d5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/glsl",
+   "local_path": "languages/glsl.md",
+   "status": "kept",
+   "source_hash": "sha256:974673046f27516b595d65e428deaa3cea25d0b6e08d8d8c2197a57835893f92",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/go",
+   "local_path": "languages/go.md",
+   "status": "kept",
+   "source_hash": "sha256:49d9dbada0c59ae805a81b1a361faa2b107e4347f69520df65d293165ee408b4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/groovy",
+   "local_path": "languages/groovy.md",
+   "status": "kept",
+   "source_hash": "sha256:218fd8a058ecd1bcead03fa5b3cff521ae3a20f7b9e384598fc975fdcfc21870",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/haskell",
+   "local_path": "languages/haskell.md",
+   "status": "kept",
+   "source_hash": "sha256:85ab85c21e06168e7ef821a7596c98c1af8a9f9373cdea2fc6b9f9decb170b0b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/helm",
+   "local_path": "languages/helm.md",
+   "status": "kept",
+   "source_hash": "sha256:f85cb3486e707c3d3089a0a043a1910e6a1e3201c4a30749d534e36115ce764b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/html",
+   "local_path": "languages/html.md",
+   "status": "kept",
+   "source_hash": "sha256:86985affcc62cd2d254432882ad97209162dcb2931a31209eca80b9d24d2ccd7",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/java",
+   "local_path": "languages/java.md",
+   "status": "kept",
+   "source_hash": "sha256:aa9e6c014d84d95fcb861212ad75775af20abeb4d94a676c5b3e5024934ca896",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/javascript",
+   "local_path": "languages/javascript.md",
+   "status": "kept",
+   "source_hash": "sha256:df766c73f3afeec40b36454238ed161c737ecc1cda1aa4d058c75f42ef6424d8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/julia",
+   "local_path": "languages/julia.md",
+   "status": "kept",
+   "source_hash": "sha256:51869ff28f0ef00ae69a51ff01a6e1b1750d54f66ec6bc1067fa6428f6ac7ef7",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/json",
+   "local_path": "languages/json.md",
+   "status": "kept",
+   "source_hash": "sha256:d94504a87eed5b6c4077fca8c056b7687f921d26a8684818703a34eb76d95b46",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/jsonnet",
+   "local_path": "languages/jsonnet.md",
+   "status": "kept",
+   "source_hash": "sha256:02ac610eb12b6fe5b6e7288b9cb51a6f5a563af1b234ea3ec0a0df1b6b7ff2ae",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/kotlin",
+   "local_path": "languages/kotlin.md",
+   "status": "kept",
+   "source_hash": "sha256:9bf54f3a25f0ea81ece44c60da3cb9ede181d4152b79d1b1b74404f9b6bfcc08",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/lua",
+   "local_path": "languages/lua.md",
+   "status": "kept",
+   "source_hash": "sha256:99cce81d2955851e5d9d5971e74d6db440afd13af254208d4ebbb4cee03044c3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/luau",
+   "local_path": "languages/luau.md",
+   "status": "kept",
+   "source_hash": "sha256:08a78a4c05622a7ce04825a7e73dcd0a4294dabe939b97bb058818703291acef",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/makefile",
+   "local_path": "languages/makefile.md",
+   "status": "kept",
+   "source_hash": "sha256:08aa2b6fe6dbe9a6b26cacf649d4181ff8bc70e3c54dd0b87705afda5608e2d5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/markdown",
+   "local_path": "languages/markdown.md",
+   "status": "kept",
+   "source_hash": "sha256:e5d53dc07a5c2b5d8b335db24a3694cabab5581db71960a338e7c23c3f541d2d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/nim",
+   "local_path": "languages/nim.md",
+   "status": "kept",
+   "source_hash": "sha256:8121d1206d6dadbe635b26f2213d751fa9e21c2ccaf2cd6b6b61806162b77c94",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/ocaml",
+   "local_path": "languages/ocaml.md",
+   "status": "kept",
+   "source_hash": "sha256:5f8c7d8a7ad29b6ff19800c95f1257a3aced4d135060ef7fadc841465a0eb834",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/opentofu",
+   "local_path": "languages/opentofu.md",
+   "status": "kept",
+   "source_hash": "sha256:b66d50ed1c6474ea8014435f2ec6d4a6d551b54b93217a0d7f74b7803cf4b881",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/php",
+   "local_path": "languages/php.md",
+   "status": "kept",
+   "source_hash": "sha256:940743d6302978f8ea5a3db85c34457866fb9f55522cdc52b1ec3c79adc4cf62",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/powershell",
+   "local_path": "languages/powershell.md",
+   "status": "kept",
+   "source_hash": "sha256:224c8df9ab9504373599fdd76609521e593f0896f4072615eba2e839fb8b74d4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/prisma",
+   "local_path": "languages/prisma.md",
+   "status": "kept",
+   "source_hash": "sha256:ff18c55b17269db6dbb4f461f9b4c473c128e1eea2a1d24adfe42c7c87f87252",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/proto",
+   "local_path": "languages/proto.md",
+   "status": "kept",
+   "source_hash": "sha256:1e4a5b08f1b02bee4b6491464cab1929bd78b7bfe61690bef5e353f002cbf3a3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/purescript",
+   "local_path": "languages/purescript.md",
+   "status": "kept",
+   "source_hash": "sha256:e61502ad769d752b046bcc497ee7c6336a19ca8f28e93a34f806ecab126c08cb",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/python",
+   "local_path": "languages/python.md",
+   "status": "kept",
+   "source_hash": "sha256:5f026774856ddd43c0fb9b5129a8d7e82ebe973d01d150438cd762bbb3fcce58",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/r",
+   "local_path": "languages/r.md",
+   "status": "kept",
+   "source_hash": "sha256:d762611a4ac5e5e14c750c68f50f7672a454417b32235bc71efd36078534c903",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/rego",
+   "local_path": "languages/rego.md",
+   "status": "kept",
+   "source_hash": "sha256:5192ac71eff42dacd4bba7c398d8f5d2846971b1279188d8885e53a3f47520c5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/rst",
+   "local_path": "languages/rst.md",
+   "status": "kept",
+   "source_hash": "sha256:21ebc03a8fbacd38378ec6e20684f9412c77c526f8c1c67049a8e24ae5a56679",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/racket",
+   "local_path": "languages/racket.md",
+   "status": "kept",
+   "source_hash": "sha256:bf12dc3ba23aa54b3e51b23c5f42a066a51f7fe36096b3682f6c0263b94fe10e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/roc",
+   "local_path": "languages/roc.md",
+   "status": "kept",
+   "source_hash": "sha256:f3b3eb5cb23abffec768b97abb94963bbed3bf14d54f10ce5a7ca0552e5e74a7",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/ruby",
+   "local_path": "languages/ruby.md",
+   "status": "kept",
+   "source_hash": "sha256:3c4eeabae36eb4ff8c83a68ca7eb6bcfef544abffd0f4f40531dc5890c59b80e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/rust",
+   "local_path": "languages/rust.md",
+   "status": "kept",
+   "source_hash": "sha256:157d484a9f34b920c91aefd4d004c226e71aff0254cabb7e106bf5906d85f12b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/scala",
+   "local_path": "languages/scala.md",
+   "status": "kept",
+   "source_hash": "sha256:6c8a4177f4826df837cd95cfe3b2361c5440e438a2983058e0bcfa5bb9333a2c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/scheme",
+   "local_path": "languages/scheme.md",
+   "status": "kept",
+   "source_hash": "sha256:9f0a6511f6759ae2ea94525d3682468184209c67039c8a703a7df8484e538259",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/sh",
+   "local_path": "languages/sh.md",
+   "status": "kept",
+   "source_hash": "sha256:795aec02904d07a032bca5a4678ef89aaf5c28ddf0ad78738e09a7446722268c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/sql",
+   "local_path": "languages/sql.md",
+   "status": "kept",
+   "source_hash": "sha256:374b8be596fbad2d499ac3cadf3da038dcd7945deb35902c759a62f22e86c74f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/sml",
+   "local_path": "languages/sml.md",
+   "status": "kept",
+   "source_hash": "sha256:14e583db82570e8c037ed4a81b3bfb5c9042985253431b483c829857a965fe5b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/svelte",
+   "local_path": "languages/svelte.md",
+   "status": "kept",
+   "source_hash": "sha256:3027d200f50e305dfc5d7f8280301a61b506d8d52904105c59813a5ec069a347",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/swift",
+   "local_path": "languages/swift.md",
+   "status": "kept",
+   "source_hash": "sha256:b766cb6dda2a7f25452155b82778b76fa822f87db8e45ec5b0ead2d325065e5f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/tailwindcss",
+   "local_path": "languages/tailwindcss.md",
+   "status": "kept",
+   "source_hash": "sha256:3daf0d45f1943da5757e5187abf739940f4b37c46c4a31e6753ccf12d1c839ad",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/terraform",
+   "local_path": "languages/terraform.md",
+   "status": "kept",
+   "source_hash": "sha256:a6d272a9bb680330246dc2cc8c1ca39f51d81749be5f36dfab6425ebc0687a92",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/toml",
+   "local_path": "languages/toml.md",
+   "status": "kept",
+   "source_hash": "sha256:04d4204e484ba273fa511b2934efa5a32f6cfc0acaf52db7e59608e7f083a7f4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/typescript",
+   "local_path": "languages/typescript.md",
+   "status": "kept",
+   "source_hash": "sha256:397624549bd50d4333988816865a2b38e49e71eb925e88da242fff1e7b09df7c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/uiua",
+   "local_path": "languages/uiua.md",
+   "status": "kept",
+   "source_hash": "sha256:1a11723488987b33e7509b0660723613b35343933f6d8a542f22d0c49200776a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/vue",
+   "local_path": "languages/vue.md",
+   "status": "kept",
+   "source_hash": "sha256:b21955fb3f37e6a6d25830602153252670e5bf9affaa339b7e05224845a7b6b8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/xml",
+   "local_path": "languages/xml.md",
+   "status": "kept",
+   "source_hash": "sha256:55abcad038a0356fbdc4ae7281fd9c228da6b7357d8497dcc0c2748a971eab36",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/yaml",
+   "local_path": "languages/yaml.md",
+   "status": "kept",
+   "source_hash": "sha256:c3d728d9b5f47808a019a8fd3e92e2371db2fea8a21b1a5e61397c376b28abe3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/yara",
+   "local_path": "languages/yara.md",
+   "status": "kept",
+   "source_hash": "sha256:904750a41a4c830e8111f0776b9d80b004e88b9a789b2b0e1f5b50bc2504a5d9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/yarn",
+   "local_path": "languages/yarn.md",
+   "status": "kept",
+   "source_hash": "sha256:8e6684582a0fce311e2eef1a0e49a20138536360043e11ce5205255196363f8a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/languages/zig",
+   "local_path": "languages/zig.md",
+   "status": "kept",
+   "source_hash": "sha256:ecce4713838a5b775d51cd4a9edf6ca214089f661a2cd8bf900299e22ea3d1ab",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions",
+   "local_path": "extensions.md",
+   "status": "kept",
+   "source_hash": "sha256:8900b112aed02ecd9de91b63b83f0ba75c796918b73a200ab3621f1c0d75fb6f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/installing-extensions",
+   "local_path": "extensions/installing-extensions.md",
+   "status": "kept",
+   "source_hash": "sha256:99b9f07fd814dfe23746ff5cc698e438fc9e30d9f305da9f0125fea3c0a2109c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/developing-extensions",
+   "local_path": "extensions/developing-extensions.md",
+   "status": "kept",
+   "source_hash": "sha256:b73ea3ccd7a4fdc3fa2f728f287afba35cd6394c29e3c303441a722cb228b620",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/publishing/overview",
+   "local_path": "extensions/publishing/overview.md",
+   "status": "kept",
+   "source_hash": "sha256:735b552b30739f473deeb5005fff8dd5b005cdca5351a090b14b05bea0959081",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/publishing/license-requirements",
+   "local_path": "extensions/publishing/license-requirements.md",
+   "status": "kept",
+   "source_hash": "sha256:202c9f31d8bd2d957a1239892e6d16a4c50281a45a510ddbf1eee15edfa5edff",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/publishing/prerequisites",
+   "local_path": "extensions/publishing/prerequisites.md",
+   "status": "kept",
+   "source_hash": "sha256:d7757473cfb48f8ba48c75e7c964b660da3f2e8fe3359979450b3201023e9fa4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/publishing/publishing-guide",
+   "local_path": "extensions/publishing/publishing-guide.md",
+   "status": "kept",
+   "source_hash": "sha256:69560b164b5f849baa1664ee812300bcaa4a75a2200b527376c6b4f8bb9d77c2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/publishing/updating-and-maintenance",
+   "local_path": "extensions/publishing/updating-and-maintenance.md",
+   "status": "kept",
+   "source_hash": "sha256:3d356adc765b55fdf32f1b682620265b37785263c068b366c3ffcea50452a1c5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/publishing/faq",
+   "local_path": "extensions/publishing/faq.md",
+   "status": "kept",
+   "source_hash": "sha256:7b33e4b4a502a147087e34ae0d54e30c1863aaa04fe62d5d32f3b7ce29a502c1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/capabilities",
+   "local_path": "extensions/capabilities.md",
+   "status": "kept",
+   "source_hash": "sha256:76fb1cf9e1c26cd2377f74a35acf21f796a5ea8275ad9a490ad2113219160fc4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/languages",
+   "local_path": "extensions/languages.md",
+   "status": "kept",
+   "source_hash": "sha256:35f20391ad5be8ce074c54cab3a1bf86fbd6b33dcc0eccc29a87660c47403167",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/debugger-extensions",
+   "local_path": "extensions/debugger-extensions.md",
+   "status": "kept",
+   "source_hash": "sha256:6bb9340d5c0584a5356a0061ce287c8547a3cd72fab8ade59924157ccc9d4e4c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/themes",
+   "local_path": "extensions/themes.md",
+   "status": "kept",
+   "source_hash": "sha256:4f4285b46d3b7b1116ed38e5b695fdaa56aed10ba97ab176b864e9ab464d909a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/icon-themes",
+   "local_path": "extensions/icon-themes.md",
+   "status": "kept",
+   "source_hash": "sha256:6676128fdc63fe69e3c2fcd8f08c4b87c4c42ec6036bce390a63aa10cbbf1ba2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/snippets",
+   "local_path": "extensions/snippets.md",
+   "status": "kept",
+   "source_hash": "sha256:20cdb720fa64a0088bc5733922ed759d82d659f7aa92f55d0b9da4f7919e25b0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/mcp-extensions",
+   "local_path": "extensions/mcp-extensions.md",
+   "status": "kept",
+   "source_hash": "sha256:61dc13aaf0b331a79a3580b04e137b5b9e335a804a18297fffdc51ec9503c104",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/extensions/agent-servers",
+   "local_path": "extensions/agent-servers.md",
+   "status": "kept",
+   "source_hash": "sha256:e88b65717cbfd57a97ae718ca9cc2db923e4aebe6a9e6d6e3c51b8bf7b37d04e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/migrate/vs-code",
+   "local_path": "migrate/vs-code.md",
+   "status": "kept",
+   "source_hash": "sha256:db48738cf9856f854a7e54ed229ca20f201b7512eb61e869d8a3709f7203427a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/migrate/intellij",
+   "local_path": "migrate/intellij.md",
+   "status": "kept",
+   "source_hash": "sha256:27f4c96b83246c0bd94eff351c49662845da70d1c20cda4527e66c7f7406799f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/migrate/pycharm",
+   "local_path": "migrate/pycharm.md",
+   "status": "kept",
+   "source_hash": "sha256:5b1071304febd0e674f49060211daf0fb3003e5f86c513f94b1d46240360eea9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/migrate/webstorm",
+   "local_path": "migrate/webstorm.md",
+   "status": "kept",
+   "source_hash": "sha256:50db1d773c580eb384b1ea00736e8f3879b01d1b5d689f52e9039997fc0d006c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/migrate/rustrover",
+   "local_path": "migrate/rustrover.md",
+   "status": "kept",
+   "source_hash": "sha256:34b13d8b0427c6006ca1dd68127ba8033e915dea2e764218331384e4c7e4c0ff",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/reference/all-settings",
+   "local_path": "reference/all-settings.md",
+   "status": "kept",
+   "source_hash": "sha256:cd359dfd13c25925e7ca7f4ff33202868cbbaf0e8c371d569abb5729d01b163b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/all-actions",
+   "local_path": "all-actions.md",
+   "status": "kept",
+   "source_hash": "sha256:d5cc2d02dc2f5bd7a01bd1edb8bee80afd3a498e4cda8809d682f3b5010d7bc7",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/reference/cli",
+   "local_path": "reference/cli.md",
+   "status": "kept",
+   "source_hash": "sha256:50dc19853554c9b8817250fbc9e7c8ef5fe2881a30294dece98d1695a494c9dd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development",
+   "local_path": "development.md",
+   "status": "kept",
+   "source_hash": "sha256:1ca98b65c94a29b133e2f44e2e8e14fead146bfcc1886ef30fc1d105a619043a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development/macos",
+   "local_path": "development/macos.md",
+   "status": "kept",
+   "source_hash": "sha256:808f6f1490aea981a8fc5c6dfae80ce850a367ad4ebf4cde2397bf80f4927c65",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development/linux",
+   "local_path": "development/linux.md",
+   "status": "kept",
+   "source_hash": "sha256:6c042d9bc3d67a79004a5046905ea3ab9cae384c639ecc9dc1efae0b37c77748",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development/windows",
+   "local_path": "development/windows.md",
+   "status": "kept",
+   "source_hash": "sha256:e9966eacf815a67555e213868534d6c14946f4533f020b08e1e70f6ddcdeab7a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development/freebsd",
+   "local_path": "development/freebsd.md",
+   "status": "kept",
+   "source_hash": "sha256:e7e45c2006e008ba2b6c9123a614a5cf0206b587923df39a65f28275cf9b5d12",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development/debuggers",
+   "local_path": "development/debuggers.md",
+   "status": "kept",
+   "source_hash": "sha256:19efa72696a5ec0129818f03bbf251aab074c5a6d8e36cee2ad0aa854a69b07c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/performance",
+   "local_path": "performance.md",
+   "status": "kept",
+   "source_hash": "sha256:4c391b7ef539239f478a48e218ca5a07d0da0cb21795f5518eae96f3c9c4863e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development/ui-checklist",
+   "local_path": "development/ui-checklist.md",
+   "status": "kept",
+   "source_hash": "sha256:32de04e8da09c4c34294aaa0f36e5c64e518b3e2baf29a95868ba107f216f3c4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development/glossary",
+   "local_path": "development/glossary.md",
+   "status": "kept",
+   "source_hash": "sha256:dc9cff6f4a8c4afe21eae5dc4a3249fcde4947635c8bc316566cbd6bd268e266",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development/release-notes",
+   "local_path": "development/release-notes.md",
+   "status": "kept",
+   "source_hash": "sha256:c5615402120fe87ed8a6e636c45d343a85166211cfcd0cc095a138bb41202e08",
+   "translation_version": 1
+  },
+  {
+   "url": "https://zed.dev/docs/development/debugging-crashes",
+   "local_path": "development/debugging-crashes.md",
+   "status": "kept",
+   "source_hash": "sha256:6d9af84f823791c56676e695406d790dae6d35d0e64d66d90341fb7cf26e7687",
+   "translation_version": 1
+  }
+ ]
+}
