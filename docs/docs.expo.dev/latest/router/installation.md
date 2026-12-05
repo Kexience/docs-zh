@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/router/installation
 source_hash: sha256:f9b0c6084d4664558885a381bb7f122e83e78c74acb31276f71b9a51459979de
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -135,7 +135,7 @@ bun expo install @expo/ui
 
 ### 修改项目配置
 
-在[应用配置](../workflow/configuration.md)中加入深度链接的 `scheme`，添加 [`expo-router` 配置插件](https://docs.expo.dev/versions/latest/sdk/router.md#configuration-in-app-config)，并启用[类型化路由](https://docs.expo.dev/router/reference/typed-routes.md)：
+在[应用配置](../workflow/configuration.md)中加入深度链接的 `scheme`，添加 [`expo-router` 配置插件](../versions/latest/sdk/router.md#configuration-in-app-config)，并启用[类型化路由](https://docs.expo.dev/router/reference/typed-routes.md)：
 
 ```json app.json
 {

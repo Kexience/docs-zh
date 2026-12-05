@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/continuous-native-generation
 source_hash: sha256:b335983ad2cafa0d9817592346062ca41571c67a094de39d14622ef21dde1b42
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

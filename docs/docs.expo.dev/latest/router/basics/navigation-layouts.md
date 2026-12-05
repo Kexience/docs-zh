@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/router/basics/navigation-layouts
 source_hash: sha256:f70819665adb1bcbea59d156d389721cf724cd6be8d2b30cb72e0881c8b75767
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -307,4 +307,4 @@ export default function Layout() {
 -   在 Android 和 iOS 上使用[原生标签页](https://docs.expo.dev/router/advanced/native-tabs.md)获得平台原生标签栏
 -   用[完全自定义的标签页](https://docs.expo.dev/router/advanced/custom-tabs.md)替换默认标签页
 -   用[模态框](https://docs.expo.dev/router/advanced/modals.md)以半透明方式显示页面，让下方父导航器依然可见
--   [适配任何与 React Navigation 兼容的导航器](https://docs.expo.dev/versions/latest/sdk/router.md#withlayoutcontextnav-processscreens)，包括顶部标签页、底部抽屉等等
+-   [适配任何与 React Navigation 兼容的导航器](../../versions/latest/sdk/router.md#withlayoutcontextnav-processscreens)，包括顶部标签页、底部抽屉等等

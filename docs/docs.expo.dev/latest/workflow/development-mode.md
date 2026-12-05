@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/development-mode
 source_hash: sha256:52c81fcddbf0473cd4efcaace6f64639c04028adb853c4bbad62b87681409bcf
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

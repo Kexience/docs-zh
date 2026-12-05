@@ -76,6 +76,25 @@ def main():
             }
         )
 
+    # pages that exist but are not listed in llms.txt
+    for extra in ("versions/latest",):
+        slug = extra + ".md"
+        path = os.path.join(RAW, slug)
+        if os.path.exists(path):
+            body = open(path, "rb").read()
+        else:
+            body = get(HOST + "/" + slug)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path, "wb").write(body)
+        pages.append({
+            "url": HOST + "/" + extra,
+            "md_url": HOST + "/" + slug,
+            "slug": extra,
+            "local_path": extra + ".md",
+            "sha256": hashlib.sha256(body).hexdigest(),
+            "bytes": len(body),
+        })
+
     # site root / (served as /index.md, not listed in llms.txt)
     root_path = os.path.join(RAW, "index.md")
     if os.path.exists(root_path):

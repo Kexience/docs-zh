@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/get-started/create-a-project
 source_hash: sha256:4a0c898a9c1e296c1d4b42bcb15515247ef9b32868fe90d0d524b3fe2dc3f13b
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

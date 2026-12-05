@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/router/basics/notation
 source_hash: sha256:95702cd8b3cb6d0bfd03d81a9a04e602655824082f8261ca600c44fe2b1e4c40
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

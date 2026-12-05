@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/router/basics/navigation
 source_hash: sha256:24c3e60fce5d4d6d2bdfdceac7ef3d597620dd5c0ee55730ffa858433d83ff03
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -44,7 +44,7 @@ Expo Router 应用默认使用 stack 导航：导航到新路由会把屏幕压�
 
 `friends.tsx``router.navigate("/profile/friends")`
 
-[Router 命令式导航 API 参考](https://docs.expo.dev/versions/latest/sdk/router.md#imperativerouter) — 了解命令式导航可用的全部函数。
+[Router 命令式导航 API 参考](../../versions/latest/sdk/router.md#imperativerouter) — 了解命令式导航可用的全部函数。
 
 ## 链接与按钮
 
@@ -80,7 +80,7 @@ export default function Page() {
 }
 ```
 
-[Link API 参考](https://docs.expo.dev/versions/latest/sdk/router/link.md#link) — 了解用 Link 导航时可用的选项。
+[Link API 参考](../../versions/latest/sdk/router/link.md#link) — 了解用 Link 导航时可用的选项。
 
 [链接预览](https://docs.expo.dev/router/reference/link-preview.md) — 了解在 Expo Router 中如何为 iOS 上的链接添加预览。
 

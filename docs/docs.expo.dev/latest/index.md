@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/
 source_hash: sha256:5023b50abb3c69f5e20d5731e339ba837836ff2179638c162a398cd8b074edcc
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -80,13 +80,13 @@ npx eas-cli deploy
 
 Expo 提供了大量 SDK 模块，你也可以自己编写。
 
-[Image](https://docs.expo.dev/versions/latest/sdk/image.md)
+[Image](versions/latest/sdk/image.md)
 
-[Camera](https://docs.expo.dev/versions/latest/sdk/camera.md)
+[Camera](versions/latest/sdk/camera.md)
 
-[Notifications](https://docs.expo.dev/versions/latest/sdk/notifications.md)
+[Notifications](versions/latest/sdk/notifications.md)
 
-[查看所有 API](https://docs.expo.dev/versions/latest.md)
+[查看所有 API](versions/latest.md)
 
 ### 浏览示例
 

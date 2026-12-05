@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/core-concepts
 source_hash: sha256:155ecc5ec51dc4b05cdcd4b4201f560fa5f352bcbb40b839aedb5f098b130975
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -15,7 +15,7 @@ Expo 是一个[开源框架](https://github.com/expo/expo/)，用于构建在 An
 
 ## 工具与功能
 
-[Expo SDK](https://docs.expo.dev/versions/latest.md) — 一套经过充分测试的 React Native 模块，可在 Android、iOS 和 Web 上运行。
+[Expo SDK](versions/latest.md) — 一套经过充分测试的 React Native 模块，可在 Android、iOS 和 Web 上运行。
 
 [用 Expo 开发应用](workflow/overview.md) — 构建 Expo 应用的开发流程概览，帮助你建立对核心开发循环的整体认识。
 

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/develop/user-interface/safe-areas
 source_hash: sha256:48dba616cd6c83ad72611b5d6184bd9244bf6fe1fe26584151e65aa8db1d9d9a
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -177,6 +177,6 @@ export default function HomeScreen() {
 
 从 SDK 58 起，Expo Router 在 Web 上关闭了自动的安全区域测量，以便在水合过程中保留流式内容。不要额外添加 `SafeAreaProvider` 来恢复这些测量——即使提供了 `initialMetrics`，它的更新也可能打断水合、丢弃尚未输出的流式内容。
 
-hook 与组件的行为见[安全区域 context 参考](https://docs.expo.dev/versions/latest/sdk/safe-area-context.md#context)。CSS 值不会改变这些 hook 返回的数字。
+hook 与组件的行为见[安全区域 context 参考](../../versions/latest/sdk/safe-area-context.md#context)。CSS 值不会改变这些 hook 返回的数字。
 
 不使用 Expo Router 时，该库的 provider 仍支持 Web 测量。如果你使用它的组件或 hook，请按[用法](./safe-areas.md#usage)一节所述配置 `SafeAreaProvider`。在 Web 上，CSS 仍是处理间距的推荐做法。

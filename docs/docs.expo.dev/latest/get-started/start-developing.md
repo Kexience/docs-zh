@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/get-started/start-developing
 source_hash: sha256:332d688ed535b78c64b4cb5f524677a93ec75c915d9b303184cdd1440ee0c12d
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

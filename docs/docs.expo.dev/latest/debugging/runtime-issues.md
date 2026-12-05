@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/debugging/runtime-issues
 source_hash: sha256:260ae57d31b6d541a6b4789a77a30d442743a33dae5a5eb4868b442098a73501
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

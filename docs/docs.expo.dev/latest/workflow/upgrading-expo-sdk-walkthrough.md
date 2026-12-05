@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough
 source_hash: sha256:ef7f97a69905c34048862c01e17e1e0185340f905e42b85451f8b03b1daf9311
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

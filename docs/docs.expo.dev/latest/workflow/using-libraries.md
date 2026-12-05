@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/using-libraries
 source_hash: sha256:7ec15b0e319323ee0735aadf11d66e2d7e9bf67ee8f646c149bed10ef211bde2
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -13,7 +13,7 @@ translation_version: 1
 
 ## React Native 核心库
 
-React Native 提供了一组大多数开发者都会用到的内置基础组件，包括 `<ActivityIndicator>`、`<TextInput>`、`<Text>`、`<ScrollView>` 和 `<View>` 等。它们列在 React Native 文档的[核心组件与 API](https://reactnative.dev/docs/components-and-apis) 中。你还可以查看[与你的 Expo SDK 版本对应的 React Native 版本](https://docs.expo.dev/versions/latest.md)。
+React Native 提供了一组大多数开发者都会用到的内置基础组件，包括 `<ActivityIndicator>`、`<TextInput>`、`<Text>`、`<ScrollView>` 和 `<View>` 等。它们列在 React Native 文档的[核心组件与 API](https://reactnative.dev/docs/components-and-apis) 中。你还可以查看[与你的 Expo SDK 版本对应的 React Native 版本](../versions/latest.md)。
 
 要在项目中使用某个 React Native 组件或 API，在代码中从 `react-native` 包导入它：
 
@@ -33,13 +33,13 @@ export default function App() {
 
 Expo SDK 从 React Native 核心库止步之处接着往下做。它提供了对大量设备与系统功能的访问，例如音频、条码扫描、相机、日历、联系人、视频等等；还加入了其他强大的库，例如更新、地图、OAuth 认证工具等。更多信息见我们如何决定[哪些内容进入 Expo SDK](https://expo.fyi/whats-in-the-sdk)。
 
-要使用 Expo SDK 中的某个库，在 [API 参考](https://docs.expo.dev/versions/latest.md)中找到它，或使用文档搜索。
+要使用 Expo SDK 中的某个库，在 [API 参考](../versions/latest.md)中找到它，或使用文档搜索。
 
 #### 你是在现有 React Native 应用中使用这个库吗？
 
 如果你的应用是用 `npx @react-native-community/cli@latest init` 初始化的，并且还没有安装 `expo` 包，请参阅[安装 Expo 模块指南](https://docs.expo.dev/bare/installing-expo-modules.md)了解更多信息。
 
-每个 API 参考页顶部都有平台兼容性标签，告诉你该库兼容哪些平台和环境。例如 [`expo-device`](https://docs.expo.dev/versions/latest/sdk/device.md) 库的平台标签如下：
+每个 API 参考页顶部都有平台兼容性标签，告诉你该库兼容哪些平台和环境。例如 [`expo-device`](../versions/latest/sdk/device.md) 库的平台标签如下：
 
 图片：expo-device 库在 API 参考页上的平台兼容性标签。
 
@@ -158,4 +158,4 @@ bunx npm-home @react-navigation/native
 
 ### 将第三方库排除在版本检查之外
 
-如果你安装了第三方库的某个特定版本，并希望它不被 `npx expo install`、`npx expo-doctor` 或 `npx expo start` 执行的版本检查包含，可以在 **package.json** 文件中使用 [`expo.install.exclude`](https://docs.expo.dev/versions/latest/config/package-json.md#installexclude) 属性。
+如果你安装了第三方库的某个特定版本，并希望它不被 `npx expo install`、`npx expo-doctor` 或 `npx expo start` 执行的版本检查包含，可以在 **package.json** 文件中使用 [`expo.install.exclude`](../versions/latest/config/package-json.md#installexclude) 属性。

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/router/introduction
 source_hash: sha256:cfa88d4f27a50c3fb3ca3f6b7c680e9d0a1364ca2f02a7bd4aceb6b7f82ffc95
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -54,7 +54,7 @@ bun expo start
 
 [Expo 教程](https://docs.expo.dev/tutorial/introduction.md) — 分步指导你构建一个在 Android、iOS 和 Web 上运行的 Expo 应用。
 
-[Expo Router API 参考](https://docs.expo.dev/versions/latest/sdk/router.md) — API 组件、hooks、方法和配置选项。
+[Expo Router API 参考](../versions/latest/sdk/router.md) — API 组件、hooks、方法和配置选项。
 
 [Expo Router 视频播放列表](https://www.youtube.com/playlist?list=PLsXDmrmFV_AT17JDf-otXSNE_eH7s0uDD) — 从核心概念到更复杂导航流程的系列教程。
 

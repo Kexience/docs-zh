@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/deploy/submit-to-app-stores
 source_hash: sha256:46555b6cfee57eab00c6259df2fee2d2bb4667f307bc3e184a18edc88a134da5
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

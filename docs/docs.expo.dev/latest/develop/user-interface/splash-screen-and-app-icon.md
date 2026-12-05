@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon
 source_hash: sha256:55e2988559d002ecf3d26c8065235bdd954b236871706232a3f74f3433967729
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -13,9 +13,9 @@ translation_version: 1
 
 ## 启动画面
 
-启动画面又称启动屏，是用户打开应用时看到的第一个屏幕，会一直显示到应用加载完成。你还可以用原生的 [SplashScreen API](https://docs.expo.dev/versions/latest/sdk/splash-screen.md) 控制启动画面何时消失。
+启动画面又称启动屏，是用户打开应用时看到的第一个屏幕，会一直显示到应用加载完成。你还可以用原生的 [SplashScreen API](../../versions/latest/sdk/splash-screen.md) 控制启动画面何时消失。
 
-[`expo-splash-screen`](https://docs.expo.dev/versions/latest/sdk/splash-screen.md) 内置了[配置插件](https://docs.expo.dev/config-plugins/introduction.md)，让你可以配置启动图标、背景色等属性。
+[`expo-splash-screen`](../../versions/latest/sdk/splash-screen.md) 内置了[配置插件](https://docs.expo.dev/config-plugins/introduction.md)，让你可以配置启动图标、背景色等属性。
 
 > **不要用 Expo Go 或开发构建来测试启动画面**。Expo Go 会在启动画面显示期间渲染你的应用图标，从而干扰测试；开发构建包含 `expo-dev-client`，它有自己的启动画面，也可能造成冲突。**请改用[预览构建](https://docs.expo.dev/build/eas-json.md#preview-builds)或[生产构建](https://docs.expo.dev/build/eas-json.md#production-builds)**。
 
@@ -62,11 +62,11 @@ translation_version: 1
 
 要测试新的启动画面，可以构建应用用于[内部署分发](https://docs.expo.dev/tutorial/eas/internal-distribution-builds.md)或生产环境，参见 [Android](https://docs.expo.dev/tutorial/eas/android-production-build.md) 和 [iOS](https://docs.expo.dev/tutorial/eas/ios-production-build.md) 的指南。
 
-[可配置的启动画面属性](https://docs.expo.dev/versions/latest/sdk/splash-screen.md#configurable-properties) — 了解 SplashScreen API 的可配置属性。
+[可配置的启动画面属性](../../versions/latest/sdk/splash-screen.md#configurable-properties) — 了解 SplashScreen API 的可配置属性。
 
 #### 为 Android 和 iOS 分别配置 expo-splash-screen 属性
 
-[`expo-splash-screen`](https://docs.expo.dev/versions/latest/sdk/splash-screen.md) 还支持通过 `android` 和 `ios` 属性为特定平台配置启动画面。见下例：
+[`expo-splash-screen`](../../versions/latest/sdk/splash-screen.md) 还支持通过 `android` 和 `ios` 属性为特定平台配置启动画面。见下例：
 
 ```json app.json
 {
@@ -130,7 +130,7 @@ bun expo run:ios --no-build-cache
 
 ### 在应用配置中添加图标
 
-打开应用配置，把本地路径作为 [`icon`](https://docs.expo.dev/versions/latest/config/app.md#icon) 属性的值，指向新的应用图标：
+打开应用配置，把本地路径作为 [`icon`](../../versions/latest/config/app.md#icon) 属性的值，指向新的应用图标：
 
 ```json app.json
 {
@@ -142,7 +142,7 @@ bun expo run:ios --no-build-cache
 
 #### Android
 
-通过 [`android.adaptiveIcon`](https://docs.expo.dev/versions/latest/config/app.md#adaptiveicon) 属性可以进一步自定义 Android 图标，它会覆盖前面提到的两项设置。
+通过 [`android.adaptiveIcon`](../../versions/latest/config/app.md#adaptiveicon) 属性可以进一步自定义 Android 图标，它会覆盖前面提到的两项设置。
 
 Android 自适应图标由两个独立的图层组成——前景图像，以及背景色或背景图像。这让系统可以把图标裁剪成不同形状，并支持视觉效果。在 Android 13 及更高版本上，系统支持主题化应用图标，它会根据壁纸和主题来确定由设备主题设定的配色。
 

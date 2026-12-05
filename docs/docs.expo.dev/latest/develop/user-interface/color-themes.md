@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/develop/user-interface/color-themes
 source_hash: sha256:4a22239b66379ddf12d81fc378c527a647bc8af24787e7f615db18ec5343450f
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -15,7 +15,7 @@ translation_version: 1
 
 > 对 Android 和 iOS 项目，要支持浅色/深色模式切换需要额外配置；Web 则无需额外配置。
 
-要配置支持的界面外观样式，可以在项目的[应用配置](https://docs.expo.dev/versions/latest/config/app.md)中使用 [`userInterfaceStyle`](https://docs.expo.dev/versions/latest/config/app.md#userinterfacestyle) 属性。用[默认模板](../../get-started/create-a-project.md)创建新项目时，该属性默认被设为 `automatic`。
+要配置支持的界面外观样式，可以在项目的[应用配置](../../versions/latest/config/app.md)中使用 [`userInterfaceStyle`](../../versions/latest/config/app.md#userinterfacestyle) 属性。用[默认模板](../../get-started/create-a-project.md)创建新项目时，该属性默认被设为 `automatic`。
 
 下面是配置示例：
 
@@ -27,11 +27,11 @@ translation_version: 1
 }
 ```
 
-你也可以把 [`android.userInterfaceStyle`](https://docs.expo.dev/versions/latest/config/app.md#userinterfacestyle-2) 或 [`ios.userInterfaceStyle`](https://docs.expo.dev/versions/latest/config/app.md#userinterfacestyle-1) 设为所需值，从而为特定平台单独配置 `userInterfaceStyle` 属性。
+你也可以把 [`android.userInterfaceStyle`](../../versions/latest/config/app.md#userinterfacestyle-2) 或 [`ios.userInterfaceStyle`](../../versions/latest/config/app.md#userinterfacestyle-1) 设为所需值，从而为特定平台单独配置 `userInterfaceStyle` 属性。
 
 > 如果缺少该属性，应用会默认使用 `light` 样式。
 
-创建开发构建时，你必须安装 [`expo-system-ui`](https://docs.expo.dev/versions/latest/sdk/system-ui.md#installation)，Android 上才支持界面外观样式；否则 `userInterfaceStyle` 属性会被忽略。
+创建开发构建时，你必须安装 [`expo-system-ui`](../../versions/latest/sdk/system-ui.md#installation)，Android 上才支持界面外观样式；否则 `userInterfaceStyle` 属性会被忽略。
 
 ```sh
 # npm

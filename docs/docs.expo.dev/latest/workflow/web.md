@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/web
 source_hash: sha256:39f2b701f914d65ec3c0eb9d190a3e115094c48679341f9c72a5de1657ac8722
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -81,7 +81,7 @@ pnpm add expo
 bun add expo
 ```
 
-2.  修改入口文件，改用 [`registerRootComponent`](https://docs.expo.dev/versions/latest/sdk/expo.md#registerrootcomponentcomponent) 替代 `AppRegistry.registerComponent`：
+2.  修改入口文件，改用 [`registerRootComponent`](../versions/latest/sdk/expo.md#registerrootcomponentcomponent) 替代 `AppRegistry.registerComponent`：
 
 ```diff index.js
 - import {AppRegistry} from 'react-native';

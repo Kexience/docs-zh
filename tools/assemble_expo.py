@@ -56,7 +56,7 @@ def rewrite_links(text, slug, known, local):
             pass
         else:
             return None
-        if path.startswith("/versions/") or path.startswith("/blog/"):
+        if path.startswith("/blog/"):
             return None
         path = path.split("?")[0].split("#")[0]
         if not path.endswith(".md"):
@@ -191,7 +191,8 @@ def main(only=None):
         "translation_version": VERSION,
         "updated_at": stamp,
         "source": HOST + "/",
-        "scope": "core guide set: %d of %d pages listed by llms.txt" % (len(units), idx["count"]),
+        "scope": ("core guides + SDK API reference: %d of %d pages listed by llms.txt"
+                  % (len(units), idx["count"])),
         "counts": {
             "total": len(manifest),
             "translated": len(done),

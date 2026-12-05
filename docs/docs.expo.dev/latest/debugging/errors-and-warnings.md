@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/debugging/errors-and-warnings
 source_hash: sha256:d616573d878331c23beb03169142d2afb338dc085981bf79ab6fcd18d225d55b
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

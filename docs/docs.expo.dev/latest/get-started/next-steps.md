@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/get-started/next-steps
 source_hash: sha256:6f9c4391bd43f2f8f7e521c95ea856f8c1a0825cd311f5e2aa3c3f11100a7354
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

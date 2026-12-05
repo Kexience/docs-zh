@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/router/basics/core-concepts
 source_hash: sha256:da29798d93e2312981c9af9552888b93e19f7a100da871fb409210c5b82bd768
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

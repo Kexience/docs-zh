@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/router/basics/common-navigation-patterns
 source_hash: sha256:2c553e86ff67387e5edd64a7c3d4cc47f501747277ce08991004d0e5ee63a071
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

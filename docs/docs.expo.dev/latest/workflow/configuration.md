@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/configuration
 source_hash: sha256:038cfb0eb35c82c586206f74e4b3aa8dc7d93ad2e912a05c28947a5e8edb2603
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -22,17 +22,17 @@ translation_version: 1
 
 如果你的 Expo 配置有顶层的 `expo: {}` 对象，那么将用它代替根对象，其余所有键都会被忽略。
 
-[应用配置 schema 参考](https://docs.expo.dev/versions/latest/config/app.md) — 查看应用配置（app.json/app.config.js）的完整 schema。
+[应用配置 schema 参考](../versions/latest/config/app.md) — 查看应用配置（app.json/app.config.js）的完整 schema。
 
 ## 属性
 
-应用配置可以配置许多内容，例如应用名称、图标、启动画面、深度链接 scheme、某些服务使用的 API 密钥等等。可用属性的完整列表见 [app.json/app.config.js/app.config.ts 参考](https://docs.expo.dev/versions/latest/config/app.md)。
+应用配置可以配置许多内容，例如应用名称、图标、启动画面、深度链接 scheme、某些服务使用的 API 密钥等等。可用属性的完整列表见 [app.json/app.config.js/app.config.ts 参考](../versions/latest/config/app.md)。
 
 > 你在使用 Visual Studio Code 吗？如果是，建议你安装 [Expo Tools](https://marketplace.visualstudio.com/items?itemName=expo.vscode-expo-tools) 扩展，以便在 **app.json** 文件中获得属性自动补全。
 
 ## 在应用中读取配置值
 
-应用配置中的大部分配置都可以在运行时通过 JavaScript 代码读取，使用 [`Constants.expoConfig`](https://docs.expo.dev/versions/latest/sdk/constants.md#nativeconstants)。你**不应该**在应用配置中放入任何敏感信息（少数会被过滤掉的字段除外，详见下文）。
+应用配置中的大部分配置都可以在运行时通过 JavaScript 代码读取，使用 [`Constants.expoConfig`](../versions/latest/sdk/constants.md#nativeconstants)。你**不应该**在应用配置中放入任何敏感信息（少数会被过滤掉的字段除外，详见下文）。
 
 你可以运行 `npx expo config --type public` 来查看哪些配置会被嵌入构建/更新并在运行时可用。
 
@@ -40,12 +40,12 @@ translation_version: 1
 
 以下字段会从公开的应用配置中过滤掉（无法通过 `Constants.expoConfig` 对象访问）：
 
--   [`ios.config`](https://docs.expo.dev/versions/latest/config/app.md#config)
--   [`android.config`](https://docs.expo.dev/versions/latest/config/app.md#config-1)
--   [`updates.codeSigningCertificate`](https://docs.expo.dev/versions/latest/config/app.md#codesigningcertificate)
--   [`updates.codeSigningMetadata`](https://docs.expo.dev/versions/latest/config/app.md#codesigningmetadata)
+-   [`ios.config`](../versions/latest/config/app.md#config)
+-   [`android.config`](../versions/latest/config/app.md#config-1)
+-   [`updates.codeSigningCertificate`](../versions/latest/config/app.md#codesigningcertificate)
+-   [`updates.codeSigningMetadata`](../versions/latest/config/app.md#codesigningmetadata)
 
-> 你还应避免在 JavaScript 代码中直接导入 **app.json** 或 **app.config.js**，因为那会导入整个文件，而不是处理后的版本。请改用 [`Constants.expoConfig`](https://docs.expo.dev/versions/latest/sdk/constants.md#nativeconstants) 来访问配置。
+> 你还应避免在 JavaScript 代码中直接导入 **app.json** 或 **app.config.js**，因为那会导入整个文件，而不是处理后的版本。请改用 [`Constants.expoConfig`](../versions/latest/sdk/constants.md#nativeconstants) 来访问配置。
 
 ## 扩展配置
 
@@ -81,7 +81,7 @@ module.exports = {
 };
 ```
 
-`"extra"` 键允许向应用传递任意配置数据。该键的值通过 [`expo-constants`](https://docs.expo.dev/versions/latest/sdk/constants.md)读取：
+`"extra"` 键允许向应用传递任意配置数据。该键的值通过 [`expo-constants`](../versions/latest/sdk/constants.md)读取：
 
 ```js App.js
 import Constants from 'expo-constants';

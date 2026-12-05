@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/overview
 source_hash: sha256:6fd52b9e504bbec8167f860aa4d8eb2abe29e6f435531b74b4fde11864675059
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -43,7 +43,7 @@ Expo Services 解决的是一类需要物理资源的问题，例如用于分发
 
 并不需要！你的 Expo 项目就是一个 React Native 应用，也就是一个原生应用。你可以使用 Fastlane，或任何你喜欢的原生构建、更新等工具。
 
-大多数 Expo Services 还允许你运行在自己的基础设施上，我们也提供了相应的操作说明。例如[自托管更新](https://docs.expo.dev/versions/latest/sdk/updates.md)（而不使用 Expo Update），或者在[本地](https://docs.expo.dev/guides/local-app-development.md)或[你自己的 CI](https://docs.expo.dev/build/building-on-ci.md) 上构建（而不使用我们的 Expo Build 构建集群）。
+大多数 Expo Services 还允许你运行在自己的基础设施上，我们也提供了相应的操作说明。例如[自托管更新](../versions/latest/sdk/updates.md)（而不使用 Expo Update），或者在[本地](https://docs.expo.dev/guides/local-app-development.md)或[你自己的 CI](https://docs.expo.dev/build/building-on-ci.md) 上构建（而不使用我们的 Expo Build 构建集群）。
 
 对大多数团队来说，使用 Expo Services 比自己投入工程时间和资源去获取、搭建和维护其他基础设施上的服务更划算。此外，Expo Services 在各服务之间提供深度集成，例如用于监控应用版本采用情况的 channel 页面、把更新分配给特定构建、以及逐步灰度发布这些更新——这些又能与 [Expo Insights](https://docs.expo.dev/eas-insights/introduction.md) 的监控串起来。
 
@@ -167,7 +167,7 @@ CNG 已被证明对许多团队很有帮助，但它未必最适合你的项目�
     
 -   #### 更新应用配置
     
-    包括使用应用配置文件（**app.json** 或 **app.config.js**）修改应用配置。这涵盖更新应用名称、图标、启动画面以及其他属性。这些修改并不都直接影响原生项目；但如果你做的修改会影响原生项目，可以用[应用配置](./configuration.md)修改原生项目配置，或者创建、使用[配置插件](https://docs.expo.dev/config-plugins/introduction.md)。应用配置文件中所有可用属性的完整列表见[应用配置参考](https://docs.expo.dev/versions/latest/config/app.md)。
+    包括使用应用配置文件（**app.json** 或 **app.config.js**）修改应用配置。这涵盖更新应用名称、图标、启动画面以及其他属性。这些修改并不都直接影响原生项目；但如果你做的修改会影响原生项目，可以用[应用配置](./configuration.md)修改原生项目配置，或者创建、使用[配置插件](https://docs.expo.dev/config-plugins/introduction.md)。应用配置文件中所有可用属性的完整列表见[应用配置参考](../versions/latest/config/app.md)。
     
 -   #### 编写原生代码或修改原生项目配置
     

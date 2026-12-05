@@ -67,6 +67,19 @@ deploy/submit-to-app-stores
 """.split()
 
 
+API_SCOPE_FILE = os.path.join(CACHE, "api_slugs.txt")
+
+
+def scope():
+    slugs = list(SCOPE)
+    if os.path.exists(API_SCOPE_FILE):
+        for line in open(API_SCOPE_FILE, encoding="utf-8"):
+            line = line.strip()
+            if line and line not in slugs:
+                slugs.append(line)
+    return slugs
+
+
 def unit_id(slug):
     return slug.replace("/", "__")
 
@@ -113,7 +126,7 @@ def main():
              json.load(open(os.path.join(CACHE, "pages_index.json"), encoding="utf-8"))["pages"]}
 
     units = []
-    for slug in SCOPE:
+    for slug in scope():
         meta, body = clean(open(os.path.join(RAW, slug + ".md"), encoding="utf-8").read())
         prose, blocks = extract_code(body)
         uid = unit_id(slug)

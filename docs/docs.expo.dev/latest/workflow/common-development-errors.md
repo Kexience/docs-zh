@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/common-development-errors
 source_hash: sha256:74c37d19450deaf67969513d30a0be8e9e5b478fb6c5685424e5b082799989ec
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

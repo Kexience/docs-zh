@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/get-started/set-up-your-environment
 source_hash: sha256:bc60494887f0c20b6534d4f1d9127bb83fb26bbbe6beed116653046cf29a2b04
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

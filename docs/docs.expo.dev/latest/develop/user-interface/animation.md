@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/develop/user-interface/animation
 source_hash: sha256:7950887a8134dae5c6aae6bc65b0405fca13aae5a05ee0172a2ef6b38e317917
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

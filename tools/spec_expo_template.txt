@@ -1,0 +1,36 @@
+任务：把 docs.expo.dev 的 SDK API 参考文档译成简体中文（Expo SDK 参考，含各包的接口/方法/类型表）。
+
+工作区：D:/code/docs-zh（就在当前工作区工作，不要新建 worktree，不要切分支）。
+
+## 本批页面
+
+本批 unit id 列表见 .work/expo/api_batches/@@GROUP@@（每行一个 id）。本批共 @@N@@ 页、约 @@KB@@ KB 原文。逐页处理，页数多时按顺序做，不要跳页。
+
+单页路径：
+- 输入：.cache/docs.expo.dev/pages/<unit>.md —— 已清洗的英文 Markdown。围栏代码块已被整体替换成独立成行的占位符 @@CODE_n@@（列表里的代码块保留原有缩进），原文里没有任何 ``` 代码围栏。
+- 输出：.work/expo/zh/<unit>.md —— 中文译文，一页对一个文件。
+
+## 硬性规则
+
+1. 占位符：每个 @@CODE_n@@ 必须出现且只出现一次，位置与原文对应（含行首缩进）。不要改写、不要合并、不要删除、不要新增；译文里不要自己写 ``` 代码块（代码由脚本按占位符回填）。
+2. 行内代码 `X`、命令、包名、类型名、方法名、属性名、枚举值、平台名（Android、iOS、web）保持原文。表格里的 Name / Type / Default 等列保持原样，只翻译 Description 之类的说明文字；表格结构（表头行 + `| --- |` 分隔行 + 行数）与原文一致。
+3. 标题层级（# / ## / ### / ####）、列表符号与缩进、引用块 `>`、粗体/斜体、链接数量、图片占位行（形如 `图片：xxx` 要译成 `图片：中文说明`）都与原文一一对应，数量不增不减。
+4. 链接：链接文字可译，URL 一个字都不要改（不要动 https://docs.expo.dev/... 路径，也不要本地化 .md）。
+5. 译文口吻：简体中文技术文档；"Expo SDK"、API 名称、函数签名、配置字段不译；术语（如 config plugin）首次出现可括注英文。
+6. 不添加原文没有的段落、总结、提示；不删减原文内容；不写"本节完"之类的话。
+7. 只写自己那批 .work/expo/zh/<unit>.md；不要改 docs/、tools/、INDEX.md、README.md 或别人的文件；不要跑 git；不要跑 assemble_expo.py / prep_expo.py / fetch_expo.py。
+8. 大页（源文件 > 50 KB）分多次写完：先写文件前半，再用追加/编辑补完，保证占位符一个不丢。文件用 UTF-8、LF 换行。
+
+## 自检（必须做到全 ok）
+
+每页写完跑：
+
+    python tools/qa_expo.py <unit> [<unit> ...]
+
+输出里每一行应为 `ok`。若出现 FAIL，按提示修正后重跑，直到全部 ok：
+- missing_code / duplicate_code / unknown_code → 占位符丢了、重了或多造了；
+- count_diff 里的 h2/h3/h4/links/tables/inline_code 数值不一致 → 标题、链接、表格分隔行或行内代码数量与原稿不符。
+
+## 交付
+
+收尾时给我一份 worker_done 报告：本批完成页数、`python tools/qa_expo.py ...` 最后一行输出、以及任何未完成或存疑的页面（写清原因）。不要提交 git。

@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/customizing
 source_hash: sha256:43edceef8bc2dea939289c7baad03afcd4842da9066b675fec53983caf75e3c0
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -16,11 +16,11 @@ translation_version: 1
 
 ## 使用包含原生代码的库
 
-Expo 和 React Native 开发者绝大多数时间都花在编写 JavaScript 代码、以及使用通过库暴露出来的原生 API 与组件上，这些库包括 [`expo-camera`](https://docs.expo.dev/versions/latest/sdk/camera.md)、[`react-native-safe-area-context`](https://docs.expo.dev/versions/latest/sdk/safe-area-context.md) 以及 `react-native` 本身。这些库让开发者能在 JavaScript 代码中访问和使用设备功能，它们也可能提供对以原生代码实现的第三方服务 SDK 的访问（例如 [`@sentry/react-native`](https://docs.expo.dev/guides/using-sentry.md)，它为 Android 和 iOS 的 Sentry 原生 SDK 提供绑定）。
+Expo 和 React Native 开发者绝大多数时间都花在编写 JavaScript 代码、以及使用通过库暴露出来的原生 API 与组件上，这些库包括 [`expo-camera`](../versions/latest/sdk/camera.md)、[`react-native-safe-area-context`](../versions/latest/sdk/safe-area-context.md) 以及 `react-native` 本身。这些库让开发者能在 JavaScript 代码中访问和使用设备功能，它们也可能提供对以原生代码实现的第三方服务 SDK 的访问（例如 [`@sentry/react-native`](https://docs.expo.dev/guides/using-sentry.md)，它为 Android 和 iOS 的 Sentry 原生 SDK 提供绑定）。
 
 #### 你在用 Expo Go 吗？
 
-如果你使用的是 [Expo Go](https://expo.dev/go)，[你只能访问 Expo SDK 中包含的原生库](https://docs.expo.dev/versions/latest/sdk/third-party-overview.md)，或者不包含任何自定义原生代码的库（[进一步了解第三方库](./using-libraries.md#third-party-libraries)）。[创建开发构建](https://docs.expo.dev/develop/development-builds/introduction.md)则可以让你像在其他原生应用里一样修改原生代码或配置。
+如果你使用的是 [Expo Go](https://expo.dev/go)，[你只能访问 Expo SDK 中包含的原生库](../versions/latest/sdk/third-party-overview.md)，或者不包含任何自定义原生代码的库（[进一步了解第三方库](./using-libraries.md#third-party-libraries)）。[创建开发构建](https://docs.expo.dev/develop/development-builds/introduction.md)则可以让你像在其他原生应用里一样修改原生代码或配置。
 
 ### 在开发构建中安装带自定义原生代码的库
 

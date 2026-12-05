@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/develop/app-navigation
 source_hash: sha256:be5cf9e065f5d3ac5d47382608e45998e11f242be5a8618867a7cab3822b21ba
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

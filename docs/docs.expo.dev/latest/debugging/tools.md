@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/debugging/tools
 source_hash: sha256:089dccc06270073068183c330ab53cf2b42d77b3e4cef981c5cece125665fc30
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -118,7 +118,7 @@ EXPO_NO_DEV_MENU=1 npx expo start
 
 ### 检查网络请求（仅 Expo）
 
-> 只有在安装了 [`expo-dev-client`](https://docs.expo.dev/versions/latest/sdk/dev-client.md) 或使用 Expo Go 时，React Native DevTools 的 Network 标签页才可用。
+> 只有在安装了 [`expo-dev-client`](../versions/latest/sdk/dev-client.md) 或使用 Expo Go 时，React Native DevTools 的 Network 标签页才可用。
 
 **Network** 标签页让你深入了解应用发出的网络请求。点击每个请求即可检查它及其响应，包括 `fetch` 请求、外部加载的媒体，某些情况下甚至包括原生模块发出的请求。
 

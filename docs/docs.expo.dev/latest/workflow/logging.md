@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/workflow/logging
 source_hash: sha256:f62891851253c0f901efd1bdea81c4df4104c0becf6cc6d7550685b7764fa2a0
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 

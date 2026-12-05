@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/develop/tools
 source_hash: sha256:3dd58107543069c56c1b60d998c096310546eb7390906e4bd4a257aef6b11dca
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
@@ -80,7 +80,7 @@ bunx expo-doctor
 
 如果发现问题，它会给出问题描述，以及修复建议或寻求帮助的途径。
 
-默认情况下，Expo Doctor 会依据 [React Native directory](https://reactnative.directory/)校验项目中的包，并在存在原生目录时检查应用配置属性是否正确同步。你可以在项目的 **package.json** 文件中配置这些检查，详见 [`reactNativeDirectoryCheck`](https://docs.expo.dev/versions/latest/config/package-json.md#reactnativedirectorycheck) 和 [`appConfigFieldsNotSyncedCheck`](https://docs.expo.dev/versions/latest/config/package-json.md#appconfigfieldsnotsyncedcheck)。
+默认情况下，Expo Doctor 会依据 [React Native directory](https://reactnative.directory/)校验项目中的包，并在存在原生目录时检查应用配置属性是否正确同步。你可以在项目的 **package.json** 文件中配置这些检查，详见 [`reactNativeDirectoryCheck`](../versions/latest/config/package-json.md#reactnativedirectorycheck) 和 [`appConfigFieldsNotSyncedCheck`](../versions/latest/config/package-json.md#appconfigfieldsnotsyncedcheck)。
 
 你也可以用 `npx expo-doctor --help` 查看用法信息。
 

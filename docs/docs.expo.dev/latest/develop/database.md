@@ -1,7 +1,7 @@
 ---
 source_url: https://docs.expo.dev/develop/database
 source_hash: sha256:5ef61f7d54c9e6c2b070d72a3a2ffb2b3fe93f400a668155b0594738aeb5b864
-translated_at: 2026-12-05T10:28:55+08:00
+translated_at: 2026-12-05T13:52:55+08:00
 translation_version: 1
 ---
 
