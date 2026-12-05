@@ -117,7 +117,7 @@ translation_version: 2
 - **Show Artifacts** / 侧边栏快捷入口 —— 打开 Artifacts 列表以搜索、预览、复制或删除账号拥有的链接。
 - 用筛选和可排序的列查找 artifact，或选中多个进行批量删除。
 - **Ask Before Deleting Artifacts** —— 在断开公开链接前的可选确认。
-- 从打开的本地 HTML 页面或 Markdown 编辑器用 **Share as artifact** 分享，或通过 `orca artifacts …`。参见 [CLI 参考 → Artifacts](cli/reference.mdartifact)。
+- 从打开的本地 HTML 页面或 Markdown 编辑器用 **Share as artifact** 分享，或通过 `orca artifacts …`。参见 [CLI 参考 → Artifacts](cli/reference.md#artifact)。
 
 ## Integrations
 
@@ -213,5 +213,5 @@ translation_version: 2
 - [智能体休眠](agents/hibernation.md) —— 暂停空闲的后台智能体，并在重新打开时自动恢复。
 - **Agent Dashboard** —— Needs You / Working / Done（可选 Idle）智能体的看板，带搜索和项目 / 工作区 / PR 筛选；可在窗内或弹出式打开。**Show idle agents** 在看板的板级设置控件里，不在这里。参见 [智能体与会话](model/agents-sessions.md#智能体看板)。
 - **Browser extensions** —— 重启后在本地浏览器配置档中启用 Chrome Web Store 扩展。参见 [按工作区的浏览器 → Chrome 扩展](browser/overview.md#chrome-扩展)。
-- **Cloud VM** —— 为仓库拥有的按需环境（云沙箱、VM 或本地 Docker）显示配置控件和工作区 **Run on** 目标。设置指南和配方安装都在这个实验开关下。参见 [运行 Orca 的几种方式](ways-to-run.md4-云-vm按工作区环境)。
+- **Cloud VM** —— 为仓库拥有的按需环境（云沙箱、VM 或本地 Docker）显示配置控件和工作区 **Run on** 目标。设置指南和配方安装都在这个实验开关下。参见 [运行 Orca 的几种方式](ways-to-run.md#4-云-vm按工作区环境)。
 - 尚未稳定的功能——行为可能变化。

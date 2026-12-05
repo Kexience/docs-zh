@@ -119,7 +119,7 @@ Orca 使用与连接相同的 SSH 传输通道。只有当连接声明支持递�
 - v1.4.224 留下的正在运行的终端会在升级和重连过程中继续在原有标签页里工作；该主机上的新终端会在托管服务器上打开。
 - 托管服务器无法运行的主机不再回退到旧的 SSH 运行时。连接会带着原因失败，**Settings → SSH Hosts** 会显示该原因——要继续连接那台主机，请使用较旧的 Orca 版本。
 
-在 **Settings → Managed servers** 下管理每个服务器：查看其版本和正在运行的终端、**Update** 或 **Roll back**、**Recover** 被打断的更新，或 **Stop…** / **Forget…** 它。如果有终端在运行，**Update anyway** 会在不关闭它们的情况下更新服务器。CLI 提供同样的动作——`orca environment status|update|rollback|recover|stop|forget`——参见 [CLI 参考](cli/reference.md自动化环境与钩子)。
+在 **Settings → Managed servers** 下管理每个服务器：查看其版本和正在运行的终端、**Update** 或 **Roll back**、**Recover** 被打断的更新，或 **Stop…** / **Forget…** 它。如果有终端在运行，**Update anyway** 会在不关闭它们的情况下更新服务器。CLI 提供同样的动作——`orca environment status|update|rollback|recover|stop|forget`——参见 [CLI 参考](cli/reference.md#自动化环境与钩子)。
 
 ## 运行时选择
 

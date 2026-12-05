@@ -66,4 +66,4 @@ YAML 和 TOML front matter 默认会在富文本编辑器和渲染预览中显�
 
 ## 作为 artifact 分享
 
-在编辑器头部，**Share as artifact** 会通过你已登录的 Orca 账号把打开的 Markdown 文件发布为公开查看链接。支持最多 **10 MiB** 的文件。需要 **Settings → Artifacts → Allow publishing public artifact links**（默认关闭）。当 Orca 仍保有映射时，重新发布会更新同一个链接；在侧边栏的 **Artifacts** 页面管理或删除链接。智能体和脚本可以使用 `orca artifacts share|update|list|delete`——参见 [CLI 参考 → Artifacts](cli/reference.mdartifact)。
+在编辑器头部，**Share as artifact** 会通过你已登录的 Orca 账号把打开的 Markdown 文件发布为公开查看链接。支持最多 **10 MiB** 的文件。需要 **Settings → Artifacts → Allow publishing public artifact links**（默认关闭）。当 Orca 仍保有映射时，重新发布会更新同一个链接；在侧边栏的 **Artifacts** 页面管理或删除链接。智能体和脚本可以使用 `orca artifacts share|update|list|delete`——参见 [CLI 参考 → Artifacts](../cli/reference.md#artifact)。

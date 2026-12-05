@@ -14,9 +14,9 @@
 | omp.sh | unversioned | 1 | 2026-12-03T11:01+08:00 | 2026-12-03T11:01+08:00 | 59 | 已同步 | docs/omp.sh/unversioned/index.md |
 | docs.djangoproject.com | 6.1 | 4 | 2026-12-03T18:35+08:00 | 2026-12-03T18:35+08:00 | 279 | 已同步 | docs/docs.djangoproject.com/6.1/index.md |
 | zed.dev | unversioned | 1 | 2026-12-03T16:15+08:00 | 2026-12-03T16:15+08:00 | 191 | 已同步 | docs/zed.dev/unversioned/index.md |
-| nextjs.org | 16.5.0 | 1 | 2026-12-05T13:08+08:00 | 2026-12-05T13:08+08:00 | 313 | 已同步 | docs/nextjs.org/16.5.0/index.md |
+| nextjs.org | 16.5.0 | 1 | 2026-12-05T13:08+08:00 | 2026-12-05T13:08+08:00 | 313 | 待入库（仓库内暂无文件） | docs/nextjs.org/16.5.0/index.md |
 | reactnative.dev | 0.90 | 1 | 2026-12-05T14:21+08:00 | 2026-12-05T14:21+08:00 | 253 | 已同步 | docs/reactnative.dev/0.90/index.md |
-| docs.expo.dev | latest | 1 | 2026-12-05T13:52+08:00 | 2026-12-05T13:52+08:00 | 165 | 部分失败 | docs/docs.expo.dev/latest/index.md |
+| docs.expo.dev | latest | 1 | 2026-12-05T13:52+08:00 | 2026-12-05T17:20+08:00 | 165 | 已同步（165/625，余按约定待译） | docs/docs.expo.dev/latest/index.md |
 
 > `github.com/awesome-opencode/awesome-opencode` 是精选清单仓库（README 由 `data/*.yaml` 自动生成，199 个条目），收录其中三页：`README.md` → `index.md`、`contributing.md`、`code-of-conduct.md`。路径镜像仓库地址，版本目录 `unversioned` 置于其下；上游按 commit `c125252`（2026-11-13）抓取。
 

@@ -150,7 +150,7 @@ npx skills add https://github.com/stablyai/orca --skill orca-emulator-android --
 npx skills add https://github.com/stablyai/orca --skill orca-per-workspace-env --global
 ```
 
-在配置或调试 `orca.yaml` 中按工作区环境配方时使用。参见 [运行 Orca 的几种方式](ways-to-run.md4-云-vm按工作区环境)。
+在配置或调试 `orca.yaml` 中按工作区环境配方时使用。参见 [运行 Orca 的几种方式](../ways-to-run.md#4-云-vm按工作区环境)。
 
 ## 发现来源
 

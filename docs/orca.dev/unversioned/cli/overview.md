@@ -83,7 +83,7 @@ orca file open-changed --mode both
 
 ## Artifact
 
-通过已登录的 Orca 账号把 HTML 或 Markdown 共享为公开查看链接（`orca artifacts share|update|list|delete`）。发布在 Settings → Artifacts 下是**选择性加入**的。命令细节见 [CLI 参考 → Artifacts](cli/reference.mdartifact)。
+通过已登录的 Orca 账号把 HTML 或 Markdown 共享为公开查看链接（`orca artifacts share|update|list|delete`）。发布在 Settings → Artifacts 下是**选择性加入**的。命令细节见 [CLI 参考 → Artifacts](reference.md#artifact)。
 
 ## 浏览器自动化
 

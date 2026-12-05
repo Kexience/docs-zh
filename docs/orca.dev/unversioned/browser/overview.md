@@ -78,7 +78,7 @@ translation_version: 2
 
 ## 作为 artifact 分享
 
-在工作区浏览器中打开的本地 HTML 文件，可以在地址字段里用 **Share as artifact** 通过你已登录的 Orca 账号生成一个公开查看链接（与 Markdown 相同的选择加入门槛和管理界面）。共享内容限制为每个文件 **10 MiB**。相对路径的 HTML 资源不会被上传——请分享自包含的文件，或使用绝对资源 URL。参见 [Settings → Artifacts](settings.mdartifact) 和 [CLI 参考 → Artifacts](cli/reference.mdartifact)。
+在工作区浏览器中打开的本地 HTML 文件，可以在地址字段里用 **Share as artifact** 通过你已登录的 Orca 账号生成一个公开查看链接（与 Markdown 相同的选择加入门槛和管理界面）。共享内容限制为每个文件 **10 MiB**。相对路径的 HTML 资源不会被上传——请分享自包含的文件，或使用绝对资源 URL。参见 [Settings → Artifacts](../settings.md#artifact) 和 [CLI 参考 → Artifacts](../cli/reference.md#artifact)。
 
 ## 视口尺寸模拟
 

@@ -31,7 +31,7 @@ Orca 是为那些已经把写代码当职业、并想把 AI 当成杠杆而不�
 
 - **不是一个模型。** Orca 运行的是你本来就在用的智能体——自带 Claude、Codex 或 OpenCode 订阅即可。
 - **不是 git 的替代品。** 每个工作区都是真正的 git 工作区。你随时可以 `cd` 进去，用原生 git 操作。
-- **不是托管 VPS 产品。** Orca 默认跑在你的桌面上。远程算力使用的是你自己掌控的机器和云账号——[SSH 目标](ssh.md)、[自托管 Orca 服务器](remote-servers.md)，或 [云 VM / 按工作区环境](ways-to-run.md4-云-vm按工作区环境)。
+- **不是托管 VPS 产品。** Orca 默认跑在你的桌面上。远程算力使用的是你自己掌控的机器和云账号——[SSH 目标](ssh.md)、[自托管 Orca 服务器](remote-servers.md)，或 [云 VM / 按工作区环境](ways-to-run.md#4-云-vm按工作区环境)。
 
 > **下一步**
 >

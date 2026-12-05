@@ -24,7 +24,7 @@ Conductor 和 Orca 共享同一套模型：每个任务都在自己的分支上�
 | 工作区 | [工作区（Worktree）](model/worktrees.md)——自带分支、文件和智能体终端 |
 | `~/conductor/workspaces/<repo>/<name>` | 在 Orca 中就地显示（默认隐藏）；新建的 Orca 工作区放在 Orca 的工作区目录里 |
 | `conductor.json` 的 setup 与 archive 脚本 | `orca.yaml` 中的 `scripts.setup` 与 `scripts.archive` |
-| Run 按钮与各个动作 | [快速命令（Quick Commands）](terminal.md快速命令)——一键打开终端标签页并运行 |
+| Run 按钮与各个动作 | [快速命令（Quick Commands）](terminal.md#快速命令)——一键打开终端标签页并运行 |
 | `CONDUCTOR_ROOT_PATH` | `ORCA_ROOT_PATH`——对 setup 和 archive 脚本，Orca 仍会设置 `CONDUCTOR_ROOT_PATH` |
 | `CONDUCTOR_WORKSPACE_PATH` | `ORCA_WORKTREE_PATH` |
 | `CONDUCTOR_WORKSPACE_NAME` | `ORCA_WORKSPACE_NAME` |
@@ -32,7 +32,7 @@ Conductor 和 Orca 共享同一套模型：每个任务都在自己的分支上�
 | Archive workspace | 删除该工作区 |
 | Diff、PR 与检查 | [Diff 视图](review/diff-viewer.md)、[提交与推送](review/commit-push.md)、[GitHub](review/github.md) |
 | 聊天 | [Chat UI](agents/native-chat.md)——在 **Settings → Agents → Open agents as → Chat** 中打开 |
-| Conductor Cloud | 一台 [远程 Orca 服务器](remote-servers.md)，或在你自己掌控的机器上的 [云 VM](ways-to-run.md4-云-vm按工作区环境) |
+| Conductor Cloud | 一台 [远程 Orca 服务器](remote-servers.md)，或在你自己掌控的机器上的 [云 VM](ways-to-run.md#4-云-vm按工作区环境) |
 | iOS App | [Orca 移动端](mobile.md)，支持 iOS 和 Android |
 
 ## 1. 添加你的仓库
@@ -104,9 +104,9 @@ scripts:
 
 ### Run 按钮与动作：快速命令
 
-Conductor 的 Run 按钮和具名动作会变成 [快速命令](terminal.md快速命令)。每个只需保存一次——一个标签加一条命令，例如 `bun dev` 或 `bun test`——用 **Settings → Quick Commands** 里的 **Add Command**，或者用工作区标签栏上快速命令菜单里的 **+ Command**。选择 **Project** 作用域表示只在这个仓库的工作区里显示，选 **Global** 则对所有仓库生效。
+Conductor 的 Run 按钮和具名动作会变成 [快速命令](terminal.md#快速命令)。每个只需保存一次——一个标签加一条命令，例如 `bun dev` 或 `bun test`——用 **Settings → Quick Commands** 里的 **Add Command**，或者用工作区标签栏上快速命令菜单里的 **+ Command**。选择 **Project** 作用域表示只在这个仓库的工作区里显示，选 **Global** 则对所有仓库生效。
 
-在任意工作区的标签栏上点击快速命令按钮即可运行：Orca 会在该工作区里打开一个新的终端标签页并执行它。右键终端则可以把命令插入其中。同一份列表也在 [Orca 移动端](mobile.md快速命令) 上，并且在 [远程 Orca 服务器](remote-servers.md) 上的工作区里同样可用。
+在任意工作区的标签栏上点击快速命令按钮即可运行：Orca 会在该工作区里打开一个新的终端标签页并执行它。右键终端则可以把命令插入其中。同一份列表也在 [Orca 移动端](mobile.md#快速命令) 上，并且在 [远程 Orca 服务器](remote-servers.md) 上的工作区里同样可用。
 
 ### 变量与端口
 
@@ -114,7 +114,7 @@ Conductor 的 Run 按钮和具名动作会变成 [快速命令](terminal.md快�
 
 Orca 不为每个工作区预留端口，所以去掉 `--port $CONDUCTOR_PORT`。大多数开发服务器会自己挑一个空闲端口。
 
-在 `setup` 里复制 `.env` 是可以的，但你也可以改为在 `.worktreeinclude` 中列出被 git 忽略的文件，Orca 会把它们复制到每个新工作区。参见 [共享目录与被 git 忽略的文件](model/worktrees.md共享目录与被-git-忽略的文件)。
+在 `setup` 里复制 `.env` 是可以的，但你也可以改为在 `.worktreeinclude` 中列出被 git 忽略的文件，Orca 会把它们复制到每个新工作区。参见 [共享目录与被 git 忽略的文件](model/worktrees.md#共享目录与被-git-忽略的文件)。
 
 ## 4. 接上你的智能体
 
@@ -134,7 +134,7 @@ Claude Code、Codex、Cursor CLI 以及其他[受支持的智能体](agents/supp
 
 1. 退出 Conductor，把它移到废纸篓。
 2. 只要还有工作区留在 `~/conductor/workspaces/`（或仓库的 `.conductor/` 目录）下，就保留那个目录——删掉它就会删掉你的工作。
-3. 处理完一个旧工作区后，从 Orca 里删除它。Orca 会运行你的 archive 脚本、删掉目录，并在分支已完全合并时删除该分支（未合并的分支会保留——参见 [保留的分支](model/worktrees.md保留的分支)）。
+3. 处理完一个旧工作区后，从 Orca 里删除它。Orca 会运行你的 archive 脚本、删掉目录，并在分支已完全合并时删除该分支（未合并的分支会保留——参见 [保留的分支](model/worktrees.md#保留的分支)）。
 4. 最后一个旧工作区也删完之后，在每个仓库里运行 `git worktree prune`。然后就可以删掉 `~/conductor/workspaces/` 以及任何 `.conductor/` 目录了。
 
 > **删除 ~/conductor/ 之前先确认**
@@ -167,7 +167,7 @@ Orca 不托管机器。云上的工作要迁到你的 Mac，或迁到一台你�
 
 - **[远程 Orca 服务器](remote-servers.md)**——让 Orca 一直跑在一台 Mac mini、家用服务器或云 VM 上，从你的笔记本或[手机](mobile.md)连接过去。笔记本休眠时智能体继续运行。
 - **[SSH](ssh.md)**——在任意 SSH 主机上运行工作区，UI 仍留在你的笔记本上。
-- **[云 VM](ways-to-run.md4-云-vm按工作区环境)**——用你已经在用的 provider（例如 Fly、Modal 或 Vercel Sandbox）为每个工作区提供独立的沙箱或 VM。
+- **[云 VM](ways-to-run.md#4-云-vm按工作区环境)**——用你已经在用的 provider（例如 Fly、Modal 或 Vercel Sandbox）为每个工作区提供独立的沙箱或 VM。
 
 在那台机器上安装并登录 `git` 和各智能体 CLI；你笔记本上的登录状态不会自动带过去。然后从已推送的分支创建工作区，并告诉智能体从哪里接着干——例如：*"Continue the work on this branch. Read the last commits and the open PR first."*
 

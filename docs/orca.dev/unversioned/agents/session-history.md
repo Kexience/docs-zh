@@ -19,7 +19,7 @@ Orca 会扫描受支持的智能体 CLI 留在磁盘上的会话记录，并在�
 
 会话历史还可以搜索来自其他已连接电脑和已配对 Orca 服务器的已索引记录。在 **Settings → Session History** 下为你想搜索的电脑打开 **Search inside sessions**（或使用 **Enable on all computers**）。当某台电脑离线或未授予索引访问权限时，Orca 会显示一条主机范围提示。可搜索的数据保留在各自电脑上；本地面板仍可浏览尚未加入索引的会话。
 
-对于脚本和终端工作流，使用 [`orca search`](cli/reference.md会话搜索) 查询同一个索引，无需打开面板。
+对于脚本和终端工作流，使用 [`orca search`](../cli/reference.md#会话搜索) 查询同一个索引，无需打开面板。
 
 ## 范围
 
@@ -48,7 +48,7 @@ Orca 会扫描受支持的智能体 CLI 留在磁盘上的会话记录，并在�
 - **Resume** —— 在该会话的 `cwd` 中打开一个新终端，并运行该智能体的恢复命令（例如 `claude --resume <id>`、`codex resume <id>`、`muse resume <session-id>`、`pi --session <session_file>`、`prime-agent --resume <path>`、`cursor-agent --resume <id>`、`acli rovodev run --restore <id>`）。当原会话设置过 `CODEX_HOME` 时，Codex 会话还会重新导出它。
 - **Resume in New Native Chat** —— 对于符合条件的会话，打开一个能看到此前对话的新结构化聊天标签页（Claude 必须在其原工作区恢复；Codex 可以在另一个工作区恢复；在文件夹工作区里开始的聊天会在同一个文件夹里恢复）。**Resume in New CLI** 则相反，把结构化聊天的对话分叉到一个终端。两者也都在标签页的右键菜单里。一旦某段对话被保留给结构化聊天，终端里的 **Resume** 就不再对它可用。可用性参见 [Chat UI](native-chat.md)。
 
-Droid 和 Kimi 的终端会话也可以使用 **Resume in New Chat**；聊天会在该会话原本的文件夹中恢复。Hermes 终端会话可以在其原工作区和 profile 中使用 **Resume in New Chat**。参见 [Hermes 聊天要求](agents/native-chat.md结构化聊天)。
+Droid 和 Kimi 的终端会话也可以使用 **Resume in New Chat**；聊天会在该会话原本的文件夹中恢复。Hermes 终端会话可以在其原工作区和 profile 中使用 **Resume in New Chat**。参见 [Hermes 聊天要求](native-chat.md#结构化聊天)。
 
 Pi 从其钩子上报的磁盘会话文件恢复（`--session <path>`），而不是从裸会话 ID。如果那个文件缺失，即使会话 ID 存在，该行的 Resume 也不可用。
 
