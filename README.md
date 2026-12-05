@@ -37,6 +37,8 @@ translation_version: 1
 | [omp.sh](docs/omp.sh/unversioned/index.md) | unversioned | 59 | 已同步 |
 | [docs.djangoproject.com](docs/docs.djangoproject.com/6.1/index.md) | 6.1（279/681 页，不含 releases） | 279 | 已同步 |
 | [zed.dev](docs/zed.dev/unversioned/index.md) | unversioned | 191 | 已同步 |
+| [reactnative.dev](docs/reactnative.dev/0.90/index.md) | 0.90 | 97 / 253 | 部分失败 |
+| [docs.expo.dev](docs/docs.expo.dev/latest/index.md) | latest（核心指南集，36/624 页） | 36 | 部分失败 |
 
 完整列表见 [INDEX.md](INDEX.md)。
 

@@ -1,0 +1,4384 @@
+{
+ "host": "docs.expo.dev",
+ "doc_version": "latest",
+ "translation_version": 1,
+ "updated_at": "2026-12-05T10:28:55+08:00",
+ "source": "https://docs.expo.dev/",
+ "scope": "core guide set: 36 of 624 pages listed by llms.txt",
+ "counts": {
+  "total": 624,
+  "translated": 36,
+  "pending": 588,
+  "upstream_total": 624
+ },
+ "pages": [
+  {
+   "url": "https://docs.expo.dev/",
+   "local_path": "index.md",
+   "source_hash": "sha256:5023b50abb3c69f5e20d5731e339ba837836ff2179638c162a398cd8b074edcc",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/core-concepts",
+   "local_path": "core-concepts.md",
+   "source_hash": "sha256:155ecc5ec51dc4b05cdcd4b4201f560fa5f352bcbb40b839aedb5f098b130975",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/get-started/create-a-project",
+   "local_path": "get-started/create-a-project.md",
+   "source_hash": "sha256:4a0c898a9c1e296c1d4b42bcb15515247ef9b32868fe90d0d524b3fe2dc3f13b",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/get-started/set-up-your-environment",
+   "local_path": "get-started/set-up-your-environment.md",
+   "source_hash": "sha256:bc60494887f0c20b6534d4f1d9127bb83fb26bbbe6beed116653046cf29a2b04",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/get-started/start-developing",
+   "local_path": "get-started/start-developing.md",
+   "source_hash": "sha256:332d688ed535b78c64b4cb5f524677a93ec75c915d9b303184cdd1440ee0c12d",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/get-started/next-steps",
+   "local_path": "get-started/next-steps.md",
+   "source_hash": "sha256:6f9c4391bd43f2f8f7e521c95ea856f8c1a0825cd311f5e2aa3c3f11100a7354",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/overview",
+   "local_path": "workflow/overview.md",
+   "source_hash": "sha256:6fd52b9e504bbec8167f860aa4d8eb2abe29e6f435531b74b4fde11864675059",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/configuration",
+   "local_path": "workflow/configuration.md",
+   "source_hash": "sha256:038cfb0eb35c82c586206f74e4b3aa8dc7d93ad2e912a05c28947a5e8edb2603",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/continuous-native-generation",
+   "local_path": "workflow/continuous-native-generation.md",
+   "source_hash": "sha256:b335983ad2cafa0d9817592346062ca41571c67a094de39d14622ef21dde1b42",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/using-libraries",
+   "local_path": "workflow/using-libraries.md",
+   "source_hash": "sha256:7ec15b0e319323ee0735aadf11d66e2d7e9bf67ee8f646c149bed10ef211bde2",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/customizing",
+   "local_path": "workflow/customizing.md",
+   "source_hash": "sha256:43edceef8bc2dea939289c7baad03afcd4842da9066b675fec53983caf75e3c0",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/web",
+   "local_path": "workflow/web.md",
+   "source_hash": "sha256:39f2b701f914d65ec3c0eb9d190a3e115094c48679341f9c72a5de1657ac8722",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/logging",
+   "local_path": "workflow/logging.md",
+   "source_hash": "sha256:f62891851253c0f901efd1bdea81c4df4104c0becf6cc6d7550685b7764fa2a0",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/development-mode",
+   "local_path": "workflow/development-mode.md",
+   "source_hash": "sha256:52c81fcddbf0473cd4efcaace6f64639c04028adb853c4bbad62b87681409bcf",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/common-development-errors",
+   "local_path": "workflow/common-development-errors.md",
+   "source_hash": "sha256:74c37d19450deaf67969513d30a0be8e9e5b478fb6c5685424e5b082799989ec",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/upgrading-expo-sdk-walkthrough",
+   "local_path": "workflow/upgrading-expo-sdk-walkthrough.md",
+   "source_hash": "sha256:ef7f97a69905c34048862c01e17e1e0185340f905e42b85451f8b03b1daf9311",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/develop/tools",
+   "local_path": "develop/tools.md",
+   "source_hash": "sha256:3dd58107543069c56c1b60d998c096310546eb7390906e4bd4a257aef6b11dca",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/develop/app-navigation",
+   "local_path": "develop/app-navigation.md",
+   "source_hash": "sha256:be5cf9e065f5d3ac5d47382608e45998e11f242be5a8618867a7cab3822b21ba",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/develop/database",
+   "local_path": "develop/database.md",
+   "source_hash": "sha256:5ef61f7d54c9e6c2b070d72a3a2ffb2b3fe93f400a668155b0594738aeb5b864",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon",
+   "local_path": "develop/user-interface/splash-screen-and-app-icon.md",
+   "source_hash": "sha256:55e2988559d002ecf3d26c8065235bdd954b236871706232a3f74f3433967729",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/safe-areas",
+   "local_path": "develop/user-interface/safe-areas.md",
+   "source_hash": "sha256:48dba616cd6c83ad72611b5d6184bd9244bf6fe1fe26584151e65aa8db1d9d9a",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/color-themes",
+   "local_path": "develop/user-interface/color-themes.md",
+   "source_hash": "sha256:4a22239b66379ddf12d81fc378c527a647bc8af24787e7f615db18ec5343450f",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/animation",
+   "local_path": "develop/user-interface/animation.md",
+   "source_hash": "sha256:7950887a8134dae5c6aae6bc65b0405fca13aae5a05ee0172a2ef6b38e317917",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/store-data",
+   "local_path": "develop/user-interface/store-data.md",
+   "source_hash": "sha256:abe3480e0c852a1a32db9b22fdb00464efd76b4f80f3fd269825417aff8533c5",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/debugging/errors-and-warnings",
+   "local_path": "debugging/errors-and-warnings.md",
+   "source_hash": "sha256:d616573d878331c23beb03169142d2afb338dc085981bf79ab6fcd18d225d55b",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/debugging/runtime-issues",
+   "local_path": "debugging/runtime-issues.md",
+   "source_hash": "sha256:260ae57d31b6d541a6b4789a77a30d442743a33dae5a5eb4868b442098a73501",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/debugging/tools",
+   "local_path": "debugging/tools.md",
+   "source_hash": "sha256:089dccc06270073068183c330ab53cf2b42d77b3e4cef981c5cece125665fc30",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/router/introduction",
+   "local_path": "router/introduction.md",
+   "source_hash": "sha256:cfa88d4f27a50c3fb3ca3f6b7c680e9d0a1364ca2f02a7bd4aceb6b7f82ffc95",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/router/installation",
+   "local_path": "router/installation.md",
+   "source_hash": "sha256:f9b0c6084d4664558885a381bb7f122e83e78c74acb31276f71b9a51459979de",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/router/basics/core-concepts",
+   "local_path": "router/basics/core-concepts.md",
+   "source_hash": "sha256:da29798d93e2312981c9af9552888b93e19f7a100da871fb409210c5b82bd768",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/router/basics/notation",
+   "local_path": "router/basics/notation.md",
+   "source_hash": "sha256:95702cd8b3cb6d0bfd03d81a9a04e602655824082f8261ca600c44fe2b1e4c40",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/router/basics/navigation-layouts",
+   "local_path": "router/basics/navigation-layouts.md",
+   "source_hash": "sha256:f70819665adb1bcbea59d156d389721cf724cd6be8d2b30cb72e0881c8b75767",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/router/basics/navigation",
+   "local_path": "router/basics/navigation.md",
+   "source_hash": "sha256:24c3e60fce5d4d6d2bdfdceac7ef3d597620dd5c0ee55730ffa858433d83ff03",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/router/basics/common-navigation-patterns",
+   "local_path": "router/basics/common-navigation-patterns.md",
+   "source_hash": "sha256:2c553e86ff67387e5edd64a7c3d4cc47f501747277ce08991004d0e5ee63a071",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/deploy/build-project",
+   "local_path": "deploy/build-project.md",
+   "source_hash": "sha256:8109b41fc1cfc6546d61593b98e50ca57859654b1de0f318c1e3e3fcff290170",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/deploy/submit-to-app-stores",
+   "local_path": "deploy/submit-to-app-stores.md",
+   "source_hash": "sha256:46555b6cfee57eab00c6259df2fee2d2bb4667f307bc3e184a18edc88a134da5",
+   "status": "translated",
+   "translation_version": 1
+  },
+  {
+   "url": "https://docs.expo.dev/agents",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1a87958a64056ecd8deceba4ce111728320b809d36ec370f19e1540793b86f6d"
+  },
+  {
+   "url": "https://docs.expo.dev/skills",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9c6fc7d1a893838aea75f2653dff5d714cec988408827fdd960f1feda36dfcf6"
+  },
+  {
+   "url": "https://docs.expo.dev/mcp",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3bb96436a7b5d380d8025171e40a33d6addb175dd77338e8ca9153ad863bdab5"
+  },
+  {
+   "url": "https://docs.expo.dev/llms",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d57067660217336de1664dfac6a46c0f15a856efb107cea3b65faaf212b78ba5"
+  },
+  {
+   "url": "https://docs.expo.dev/agents/claude",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1415c8e60b9b469f3c55677524deec787ec561814511fee38bf2fb64d34f85f2"
+  },
+  {
+   "url": "https://docs.expo.dev/agents/codex",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3bfa802549451ace036f26d6cd8ecbf920f2a139067ebe15712aed439ca03b54"
+  },
+  {
+   "url": "https://docs.expo.dev/agents/cursor",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a32d86fd35847a1fe07cc89cc02592c5e040d6f22523628d81a25aa0266dcb5b"
+  },
+  {
+   "url": "https://docs.expo.dev/agents/devin",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8306023c0f754176ee32e2ae18c1b927421bfa4886e724eff59e0e2dabf503c5"
+  },
+  {
+   "url": "https://docs.expo.dev/agents/grok-bot",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c1310ba8952b403c945cc3faff240d82b7d149c80937c6eb72e536a1c2f69bd5"
+  },
+  {
+   "url": "https://docs.expo.dev/agents/grok",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:92546b1f411eb0886a69deba77727bc124eb91c4f03f00379a44126973e0ddaa"
+  },
+  {
+   "url": "https://docs.expo.dev/agents/agent-device",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c21fb7385ed74699ab93ef87763fabb4d35839796d8c629aa3d8cbfc06192b0e"
+  },
+  {
+   "url": "https://docs.expo.dev/agents/argent",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:58c72928b17b66593a45cf0516d441f5a64e661bdcf7cc35411a8d0eb8257f34"
+  },
+  {
+   "url": "https://docs.expo.dev/agentic-workflows/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:269fcec764d53f376f2b102387be9506a908cabacf44e7544fd4d8cc3a736090"
+  },
+  {
+   "url": "https://docs.expo.dev/agentic-workflows/setup",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9193215efb6dd68d01e4eb9b2c062d064c45e7d5c9338366392b5f057200867b"
+  },
+  {
+   "url": "https://docs.expo.dev/agentic-workflows/agentic-ci",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4a0c1e231c5033d0d79a3757310e91d93fef643f7f00bda6bf1f4a48d02ce679"
+  },
+  {
+   "url": "https://docs.expo.dev/agentic-workflows/issue-to-pr",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a872b60df09e52ce035605dbc4782628863e251f1266145676a29fc2e08aaa78"
+  },
+  {
+   "url": "https://docs.expo.dev/agentic-workflows/bug-triage",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ffb8beda99c3b032e08c6a7b1524a7250d8daa8a2c66946071009d6da9e38d53"
+  },
+  {
+   "url": "https://docs.expo.dev/agentic-workflows/qa-swarm",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a6c042c2051e26cbad34fb2c2f6f6123b511556892b6e7b0a1d8bf172ac101ba"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/authentication",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fd54867f8b60529beca2b5d4627021e37bc05518087a429410b3453f9d20f437"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/unit-testing",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:01c27091498577d451e2328acac43209f1605163da7478187123ed848b0d3101"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/system-bars",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:07f4bf46027a69bc64d3d3b628d28b2af7c737e63d6433b0f4acf8d12b18124f"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/fonts",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:16909fcb6c2b6c31d5ca406f2a018607f63e0a9d501676e621247a3d90184b93"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/assets",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:93ca5d409333f5501873f98b6a8445531f3bafba11893c182b9fb1fcb2e4138b"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/next-steps",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:38740d85b234569098eed8029ee6965918cd75b4bc0cd8d69451c6276fedb97f"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/development-builds/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0a248b9439ef347bc3c5249b0bfc3f3afaf247700a465f752686d4d81d431521"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/development-builds/use-development-builds",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c3c11e0f5e425cbf565c37b194e0d0736bbe901b870451e163e7620f2de0f5d6"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/development-builds/share-with-your-team",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:464fde43656ec1e0294da57d769f62ab5068115b9449db33e24e570cae77d3f3"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/development-builds/development-workflows",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3be0c8a8f4fc2afb7c4c53e7e6267edf7d190b2bf49d92f75a19234ccb1f5308"
+  },
+  {
+   "url": "https://docs.expo.dev/develop/development-builds/faq",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0f84e8cef428d04717fc22400fbb90877958e8cadd6a9ed0398e86b162b58a11"
+  },
+  {
+   "url": "https://docs.expo.dev/config-plugins/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2ec4effd0e50baebbd069019aed20778e0205439e2b45ab5710d093a581809d8"
+  },
+  {
+   "url": "https://docs.expo.dev/config-plugins/plugins",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:20ab65f67d55d41e62c615fc1e54d17a4b1af34fd97fa449d32dc232099f426f"
+  },
+  {
+   "url": "https://docs.expo.dev/config-plugins/mods",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f91bf60a78350ae87ea972f7b56465f65068825bdfde250388d3607ce010d9a9"
+  },
+  {
+   "url": "https://docs.expo.dev/config-plugins/dangerous-mods",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3348b79cb2bfd24be18b577c741bfe0dc3e19a12daf8b66f0e76a28e77e4a6f0"
+  },
+  {
+   "url": "https://docs.expo.dev/config-plugins/development-for-libraries",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ac129ee09be5714ae692d4315fd3b98cf784450782e78c080b19fb491510aa4f"
+  },
+  {
+   "url": "https://docs.expo.dev/config-plugins/development-and-debugging",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:11ed57598be10e73b48ee3497051ba40a780d697f4c70fb2a6322a8cea8c5d44"
+  },
+  {
+   "url": "https://docs.expo.dev/config-plugins/patch-project",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1b6c8e57bfdaebc77945446ea14933249e6dc26605e12df07abfbdf2ec65227f"
+  },
+  {
+   "url": "https://docs.expo.dev/debugging/devtools-plugins",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7d776956a9a16431e38ed427dc3ab793cbac1e606e7ce4a083fafeff803b19d2"
+  },
+  {
+   "url": "https://docs.expo.dev/debugging/create-devtools-plugins",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:91daaa823ef08214cfb589f9a735715507d51a362557e4c6560d068c930b5299"
+  },
+  {
+   "url": "https://docs.expo.dev/review/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:79c0d0e416945642ed9fe258690c581fc5bd79256d57df85435d24d98c8099d6"
+  },
+  {
+   "url": "https://docs.expo.dev/review/share-previews-with-your-team",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:60a9f41755f66d2202929db74f01fad72b6b06cf8efd56c32f4d15592657b964"
+  },
+  {
+   "url": "https://docs.expo.dev/review/with-orbit",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:75feaac54b09f68d09765e4290f774ca836752bfa93c4f63c6cdfb7f4f965b36"
+  },
+  {
+   "url": "https://docs.expo.dev/deploy/app-stores-metadata",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c430fc5e54fc17f1becf173dca0eff5a8d4010e614139ac2ba3f4d3df381bde7"
+  },
+  {
+   "url": "https://docs.expo.dev/deploy/send-over-the-air-updates",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7f1f3b167be4157976780d8596adac822b432c9f5820b3a58cf9eb241919a1f5"
+  },
+  {
+   "url": "https://docs.expo.dev/deploy/web",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bda63a7ff68464914a8fa35aed188e3d58e7cb11b2e65baba21981f6468fb673"
+  },
+  {
+   "url": "https://docs.expo.dev/monitoring/services",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:165a06c0e75e1df56f3a2fe10f38ffa614d163a96159703347fb451bfe2355d7"
+  },
+  {
+   "url": "https://docs.expo.dev/faq",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6dd0a4d05fce9f344c2e5aaabe507fbaecd99dc8530def4ccf98f499aeea82e4"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ee41df7ab9d11272dca3dc46bcfc614f68552db41be2bebe2e5c86b013fcf32f"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/apple-privacy",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9930c52d219d4a2d719e8dd15c5ece62e61481c78abe9c005ea009f207067914"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/permissions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5b1e14b0c3e522050d2345c542e9992bed79f2276c4b4c3b220efc0629ef7d17"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/environment-variables",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:575f383d93278a43f83f0df3774c5f96833eeabcbc7cf8ae4c2060521267491b"
+  },
+  {
+   "url": "https://docs.expo.dev/linking/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:73cab90677bf6d3ca5c6ab570dbedc1254f5892a9104365727fc142778bfea98"
+  },
+  {
+   "url": "https://docs.expo.dev/linking/into-other-apps",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1e39ec7554a137e28aa0062ace6c0098d95ac430d314df378a756a6efe520526"
+  },
+  {
+   "url": "https://docs.expo.dev/linking/into-your-app",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b5422ccc2a92bf6cd901042c9768d4a2f271bd206a9ad00b568e203306386ac5"
+  },
+  {
+   "url": "https://docs.expo.dev/linking/android-app-links",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:812fea2a3e10ac6298146a85d8a0f2b28d0695deb02d4c723025f792404755da"
+  },
+  {
+   "url": "https://docs.expo.dev/linking/ios-universal-links",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ef19a63d0c9faffdfeaf75778864c2e6e23e5916794f6d2b51ebf818f7adf616"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/adopting-prebuild",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d4ea23b28756aca8edb5e25f25d7ba3a98dcac97efd9e59a25858f88343dd4c2"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/local-app-overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7658d926783619a915857235f8b401515d52c3257507076e9cefc2043f10c70c"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/local-app-development",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:06ab3a6b953192c89587db1968c697fa015cf117e19219c6917222b3dc4f7e34"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/local-app-production",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d1ed926d898604cd3cf589b519b435a2275f7bd6bfa447da494e87ca780ad65e"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/cache-builds-remotely",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4d2be82237c0649507a04e6bdd936ef7e57d4977fe40465a7f629ad6d1ec61ad"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/prebuilt-expo-modules",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:13c6177511d0315aa186bc7ad9f153f7e12fe896f047abe3224dfba981ceed45"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/publishing-websites",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:693e72a5463a81ef60dfc9be6b267ed5b8c4fb128d976b36ab1442e58189a509"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/dom-components",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1a8ae7679a2f834d3ed52894685a3ede4abc43eab84e38929c12b26375f47384"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/server-components",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:63234a231d2a004db03c9a46a7179c88083247612fbeda8f21a4b64e53e925f6"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/testing-rsc",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:998732b1e0ab8ec18a61073d6a1742adae4b03acc624b67eb56fb3a0b103dc70"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/progressive-web-apps",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fe985f56d00e6fd4e8b39ac8913058b9f0ae63cc13978cea26586c301a13c735"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/tailwind",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:125f70821e3c2ca853814e4c9f06290d34a34b0af400283b4caf96b7861578a6"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/local-https-development",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:571e71d80920a1025831529d7d8d13dfe24357f7b9c8c62e5e3d4c20b84ad7eb"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/customizing-metro",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a0e5f3dccb9a5a0bf00014318b5a8b0ece9b0dbead183b2e83d911bcc3ac60d1"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/analyzing-bundles",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f44fb8e27ecf71280f51265ad80d91c29a108cc2cf12f7116e59bc7d1a3dc5cf"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/tree-shaking",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7387fa94b23e4fa8f20efd6f916779715fc92ae4f51d7cca8c8c17d78157e181"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/minify",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:24e622a9d60a12472987c619c9999becfad75340b241bfe94531e8d0fd16b469"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/why-metro",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:18e26c1acb36a7b87df2b242d3a4c301dcd00f91ac20eb9601938b53b4485c30"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/monorepos",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bae799be124650c6a805534529752c93a4f13d064098e37f164ac5bd27208073"
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/android-studio-emulator",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:16fc43410fb2c97f7950c6c967b8a3990ea9a83633a318a42390e576a6a2e8b8"
+  },
+  {
+   "url": "https://docs.expo.dev/workflow/ios-simulator",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7dc46aa072aa2deb73f88091faf16c9abcb19dc3f40aa3e66677fc792406a23c"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/new-architecture",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:af123f71fc4486c3fde731bb7f1d92ac83a3efcfabb41d9cfa20fecb4c8d1e42"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/react-compiler",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d32ca9205b712671adfd596d0e7a5fa5a33cd2936cc3bd9785a4a0d9b1854e9f"
+  },
+  {
+   "url": "https://docs.expo.dev/bare/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:54861529ad783ddde8ae2e09bd54786b7f22771942f3b30ab5e56bada28bb050"
+  },
+  {
+   "url": "https://docs.expo.dev/bare/installing-expo-modules",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6e2ff26ca314d5186f58608ad732074872f3cd15a17e549986a25c3fe5579554"
+  },
+  {
+   "url": "https://docs.expo.dev/bare/using-expo-cli",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:51636142b53c6a8983a1c844564f66d223e311eceaa633af768ad13892878375"
+  },
+  {
+   "url": "https://docs.expo.dev/bare/installing-updates",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d9b2f0c05f71ee12db8b41d3e837d45c30571ee188d282d6911ece73015a26f6"
+  },
+  {
+   "url": "https://docs.expo.dev/bare/install-dev-builds-in-bare",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7a62ebb34983f14d383f4d8537a373876f8318932a8429058606e8b14256413e"
+  },
+  {
+   "url": "https://docs.expo.dev/bare/upgrade",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9aa1aee186c2f5385b94ba4b9b53f375c2fdbb78a5128a4dec5ba14716fed3f1"
+  },
+  {
+   "url": "https://docs.expo.dev/brownfield/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ca090c5854acc61086cd1eac95b52d3afc32e7a3c4d8dbac48b08f7d620493e1"
+  },
+  {
+   "url": "https://docs.expo.dev/brownfield/isolated-approach",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2faf7bc83b8557aa88a8a72f429cb0e463a0b6ec42cbfae7b439d4c6d97dddb0"
+  },
+  {
+   "url": "https://docs.expo.dev/brownfield/integrated-approach",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bb00fc6a73b4c3ccf47a0dd5f55dac6326f9bf61e0cafc011ce0d987c5ae1cb7"
+  },
+  {
+   "url": "https://docs.expo.dev/brownfield/lifecycle-listeners",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c0035a141d56538789757b95f04ab082da894d8a033a8d89edd72563bae47e0f"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/stack",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:45555c50279433d51843f77f26d311c8c1b6352bd9aefd307d6c03360c0f2f61"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/tabs",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:33eda7623734ac0115f8c6cfa4de6ad2040994dddd253dd5f62066f5ba9a68ec"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/native-tabs",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1fb30b238f7e16732797bdc84bc1ada1dfb368619fdf9663496e0038774e3d04"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/drawer",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:22aba5fbe441d647c14ac208c9597b3d0bf26fb700ba8a3f8f00443e196c77ba"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/authentication",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5a168a31600ec511227dd956223ef21ede794c0dce3cf2b555b9b365982bade3"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/authentication-rewrites",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b86f7a470dd2c4099d8317c656508b67ebfbccd387909247350bcac497c4e868"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/nesting-navigators",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ee3b7fffd64ae022214440407fa8d924f0c53ab70cdced31b032676823268c48"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/modals",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4c75ada453acca7ca9d703a19cfd13ddfc260b8cb00f5dc995cd940cc8dba5e1"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/web-modals",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:aacecab7ebc9938572c509106f46ebfa15cb059a503fbc8884620c85837e49c9"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/shared-routes",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ae66bbd5eff5fd740b3ca31ee90f70e657d441ad0b87eb3163dc69cead4c6d7b"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/protected",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:aff0c35d82b0aed605c65eb64960b02b22f3fa9b8badb72efe724c319e390ca0"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/prevent-screen-removal",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:41e25ac0cd8a7eb6073aaa7f5c49e9a360d40cd47260d0abdf9a9e63dad19e03"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/platform-specific-modules",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c95ffea4dab56ce7b26f20b3b277f1c4e0a08d34817c2baf434c12417b5ff64f"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/native-intent",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ef9b80c70929c8ff2caa1239e89376b47c127bdd5e0054970128c20ff73afe79"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/router-settings",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4f28bff4f9a04539b34573fe588fd95a442302a3154e27304a5afaef4caf2f6f"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/apple-handoff",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6efc5f04ab65ae726e6375053591ae42ae960d9a367bc8c779142136dcc1d976"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/navigation-transitions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:069870ec55e66728cae69ab295e63aad1d5504e8fae77d813e26c6db5c778245"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/react-activity",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:58df65b40f1f6e8efa52912b2ec305e9cf4177e02f54e3f150117576382d6bbf"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/custom-tabs",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b07534031933120d1cf3bc0d9aba8df94d4d79d70a54001a759bc45237eb9a21"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/custom-navigators",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4108e3c9d6948cff7a5ac03ae3733dc298dad814d799c31c3b59fefb048296db"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/stack-toolbar",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1132b4e673ce99a05266303e9bd1fd6a404750cf0cc955c9778dbd51c9481277"
+  },
+  {
+   "url": "https://docs.expo.dev/router/advanced/zoom-transition",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2c26d266c329f4894f0f8c089d7815d249f4f852a5c1c640f8ecc3e1ca15129d"
+  },
+  {
+   "url": "https://docs.expo.dev/router/web/api-routes",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:364e4e143c0c5712dc0f73733104261397589e87e34179524e3292e2ef5479e5"
+  },
+  {
+   "url": "https://docs.expo.dev/router/web/data-loaders",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d4318ba4f4d7e8a6bc4d1f216c6a22e8d05bdc8c7d6378fac544c4a6b6b6510d"
+  },
+  {
+   "url": "https://docs.expo.dev/router/web/middleware",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:59dca42fcaffe751a2d14677e7affb1b3f4f16529158dd69b1076f0496068c73"
+  },
+  {
+   "url": "https://docs.expo.dev/router/web/server-headers",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9fe899c891939f41776c35aaadf9f46fcbbf36b880d1361f5af2c92c1c7d15fc"
+  },
+  {
+   "url": "https://docs.expo.dev/router/web/static-rendering",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3be28e84dfca53cbb15905cb7ad1f7088816beeccb795c958ce04cb0d8055473"
+  },
+  {
+   "url": "https://docs.expo.dev/router/web/server-rendering",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:545212e0999470b1fb4eb8536432b15a0ab5d17a1b8c62078ffd75bab19616cd"
+  },
+  {
+   "url": "https://docs.expo.dev/router/web/async-routes",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fae6c46638fe9c404d78063633ac6c8c037a4f28d2561cc894175e42746aae23"
+  },
+  {
+   "url": "https://docs.expo.dev/router/error-handling",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:96dd5bb9cb2062c5518be1804a5fc294595b16824649cd3fbe70c4dcbe23b9dd"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/url-parameters",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d05cd9a10f2501d380c235e0b4b50f5959d54f41926e2a1a069fa9eea0a60ba7"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/color",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:410ffde574c6fcd48cb03407dce2c6ad334e94dcd7d18b8e4812a88b2f98d2cd"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/sitemap",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:981513cd231bc7818361d3471d958eb05f9fb94ca79ca3a0af5310db92fc9571"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/redirects",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c0ce16a23cf99bb870325c4f3a2103cc94fae6396871e17fbf0d0da9792d8262"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/link-preview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1bb45cf7b4ecfff5a1789810bafbb79fea04b5ffceedf241172d1e97fb6fa950"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/typed-routes",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f5c588af735d01abeab2d4f5a4c3a66b455f6fac8aaa1f746c91caa56a73e139"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/screen-tracking",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1fd9efc05bcc7a89b60002deb78c8751693c6c317510ecff0d29b347e94a9327"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/focus-handling",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9bcfc3262f048faa83518ad30c3957bc52dbc0c676d5a4625e832b18b48e66b9"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/src-directory",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b1e02082b1f599a6aa49b95fc297fbeda62bb6cb0eb4eca5f5731e2dc1a1f65e"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/testing",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6cff97efed9e031766b5785faa8d2da3f06cd577191df40502bb4a971d141c9d"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/troubleshooting",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2148420d2774d43f7f0e5b90571ae66cdc3fed7572f6d7c93d1d56d76739146d"
+  },
+  {
+   "url": "https://docs.expo.dev/router/reference/reserved-paths",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2f1fdbed1fe06605bdaf17abf2ab211b948e44a8af7e04a284e2af320a9af386"
+  },
+  {
+   "url": "https://docs.expo.dev/router/migrate/from-react-navigation",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:78a92d866510ccd054c495f8d7fb2fccdeb240d889bf126819736837566ae8c3"
+  },
+  {
+   "url": "https://docs.expo.dev/router/migrate/from-expo-webpack",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f90b0e8afe929b4547c833047a0d25f12cc27b7a17f3d9abdeca3feb0ae9299d"
+  },
+  {
+   "url": "https://docs.expo.dev/router/migrate/sdk-55-to-56",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:85603098b45fea55e1f76275b7e797555f4c00cdc1089b2abe34e45541b86c42"
+  },
+  {
+   "url": "https://docs.expo.dev/router/migrate/sdk-57-to-58",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:16cd129f08238bb2f45c21e5f14b4604226537b604230798ed4f341d0c913b1c"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2d375be3ed17a4e7527855c85d6bc55821253c554a091a4ae543c66045cbf21f"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/get-started",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:302b31fdea4f91e6af6df09fe894128fc3a6d4b469cd85094277a87fb25d4c5a"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/native-module-tutorial",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8021a20d3d7f785f9b1219ca2ba9b769991ccee0e39f11f46f7edb7b3f5992be"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/native-view-tutorial",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:dfd7b02287cdbcb65bd8d24b35dc07a7683c8079f3e8f1de195f97b5280494d0"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/inline-modules-tutorial",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:76b6053e75fef7442fb4b642b678f00150eebc292c79d90724c2b87482321587"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/type-generation-tutorial",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b39f7d3f9f04310be829e81f01475c787cd21665c6df442b9d08d3334b5f6db2"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/config-plugin-and-native-module-tutorial",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:636e86dd2b0996c328f26ed0361af05f4c9f85fc9e00f9bb9df891d78445cc8d"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/use-standalone-expo-module-in-your-project",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:72d81699608e41aafc77a1a794eeb48fd045df6755621626414e8742796370d6"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/third-party-library",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:910eabaf83e1c91550f3fa1b67fdd37d1071f9b36eff4084baaa15e3a49ab48d"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/existing-library",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6ff498d125077540c64a902df422b45524dd3d21ce56f0909f98d3e1ed70ee70"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/additional-platform-support",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:654641ea90d96ac3a3f6631e190cee70b81a04d64c8be934c50046b28cb24f4c"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/module-api",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ff62acd437ad76c21c5466467a65cccebf25d4a2fde6918c9f6a2602adff16ca"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/inline-modules-reference",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ba94cd791f966dfb5d2357706fc05e16e3d83c95154f6bed784e0b83d4a83976"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/type-generation-reference",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ec63d3d5fe10e52a7fb0c4d09df2e1a818802bc950d602db0b0b8f678de5bf09"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/android-lifecycle-listeners",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2709255edbc5cc52b6deb470080fcc177871fd0e647cd625639a497d2554a8bc"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/appdelegate-subscribers",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a9c30da4e22534ba12ec7e1492ad26e6bc4d2b3a34faacdec156a07ab6048f2f"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/autolinking",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:56673a43e3c7bfdacef6f13d86df15aef18bdff91c6c2109eec1718ab2a30df2"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/shared-objects",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c2ec953f09c19701a874f052cd5596a13615dd407c6cacea2de299d17635bf0c"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/module-config",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d053ffc2bc5a4873849d7e3a69849befadc4e844318f315607837313c6c4c085"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/mocking",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e9fc159312633f33e1b3a38b94b880c2abee63b747d5640685cacc942d3ad914"
+  },
+  {
+   "url": "https://docs.expo.dev/modules/design",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ed821a8ecb52aedbcd0b4cc158ae6410d75082249c0c20f3312c8c85b252629f"
+  },
+  {
+   "url": "https://docs.expo.dev/push-notifications/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:481e4e634aaf5c8a9111b64182e2c10e18c27cbfdb4bc8fc09c2db2ee9968224"
+  },
+  {
+   "url": "https://docs.expo.dev/push-notifications/what-you-need-to-know",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9bb5961dc1bf55b9bb01ea6d360b67794d8feb1b5e7018f3174cf86b5a77194f"
+  },
+  {
+   "url": "https://docs.expo.dev/push-notifications/push-notifications-setup",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:044962d2cb802bce7160edfa923a902019fd4a534d0daf0d53f38cb6d3dc214a"
+  },
+  {
+   "url": "https://docs.expo.dev/push-notifications/sending-notifications",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:59fe3abe8c3358fddab1758058e188497a236511266260375be79e3b5725c178"
+  },
+  {
+   "url": "https://docs.expo.dev/push-notifications/receiving-notifications",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0a0738c186562273bf6cc57c230dfb0a0cee6b11039c4c87a452e02abb6c5c95"
+  },
+  {
+   "url": "https://docs.expo.dev/push-notifications/fcm-credentials",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:858cccaf8e7d4631b07eec3bc1336f3e9b3cd0f1f68ba345f9cefd86a548795e"
+  },
+  {
+   "url": "https://docs.expo.dev/push-notifications/sending-notifications-custom",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e735f7bfe0f36b4f907d406ce5f06bebb82095b92335a50b9111fc2a281877a6"
+  },
+  {
+   "url": "https://docs.expo.dev/push-notifications/faq",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d309b159871b1ee512d4a3a5001e04f9a8c65d3a688af06391660634c4958dfa"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-analytics",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7520e4bb3cef6b635bae589dceb8a90b7466f56a218c08c49b547d61a3481413"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-sentry",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e8a2f9cd46db29e492d5402abe9eab41646f32b50b7a9e8688de40d8435f5bd7"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-bugsnag",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3f7b8dd00c06f196b8814a8548eeab08f0ad3e646a02db2b7476ed367998b5ef"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-logrocket",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fdc75a60f3f63cb07f5c29e551a5fd4115019bddc03cdbf87893ea149ace4948"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-posthog",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0e7d6d3b37ed27dea1065d8c1c3eacc7ac0c8a994bdfd61b09009259c171ec66"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-posthog/recipes",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:74054a20b9653e40372429d015a15aad567245b841814f5843497cd9f0ee1a9f"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-authentication",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:14eb39523873c2c032f593cbec481a08cedb872a4d1ec56b789fdb536d417ae9"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-clerk",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:03abdc314f29822b816c8465fe483e40d0cd8b799b5ca6ef1c8f385af3fc36e0"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/facebook-authentication",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:dc3e1b9eed94f839ce3570999020813ee42e159d482371be37776312050eb14d"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/google-authentication",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ad6385afbfcd1ea5612f4488a3ccf95ca4a596f55ffff604391cbf886d67c781"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-a-cms",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f7fd9f686e489717aee02297ea9453638c3cb80a6d363c140a9a56826d28507f"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-convex",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0199ecef4a47da4d7c8c74fd52b69289f69f19aea10f93b7c820daf7c469ff30"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-firebase",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3c2291b5936f8a9f57ea44bcecaf5d2e32fd0bb80e0cace007dff0f9ecb84f1d"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-supabase",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:cebe7b295c327dffd18bcb31ad780682bcf4d35a1183f8e183c0ef93a4281c44"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-resend",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d14eec0f6657887a71abde6c7d52a2c9ac39c2404db3a3501118116d009ca490"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-feature-flags",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e3e53b1209b759afbc2155bfe5c2249a2d27ef0f084af19f793bcc2e2ab5d66f"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/in-app-purchases",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7a8ed3316141983c1673ca6b11bd9dd0c59de541ce80d5905091241c38048a0b"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-push-notifications-services",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4999001172ae155787a7e125e50b07c2090c21b0c5f3f30d5aea77f352b94102"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-e2e",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6d018bd571028b52f111b977a72df6a1628f141cb1663cd9cb3a455185e26273"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-eslint",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a47bc09ee02c6957bbf08542153d5c0f3698320f434f0a999c69c1d040fed4ea"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/typescript",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:96c192b80133de8a60d5e1fb6f572e0693b56ca3eefcfb796c706b007db0cd5b"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/building-for-tv",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3ac4fa216d94bb6285c249d27f29dfb60d939339efbff810d92da4a9b2c74595"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-livekit",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f180771b506c1144a1e6edc62e6e1b4281973819399dca989f3fc5e7c9e1cd9b"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-nextjs",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a38c2a66eb692af1ba3e061532527b88a27ad1d90714f272c921fcdacb9f397b"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/sdk-libraries-migration/media-library",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:89b74191a35f90b28a38f2c5314fc939ea44638cbe01a6b994fa2fdd30a41e02"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/sdk-libraries-migration/calendar",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:366f78214829b15e83eb3d52240c3082050a7bbaa7c4184958ebd2890cc604e0"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/sdk-libraries-migration/contacts",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:738ec0bc22b63f7dd4881bed8e371a05b3ede12166a86c5ae258d9f492a73e95"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/authentication",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:cebfac7e7eaf430ba626ed7b5400dc1fed9ef3d6e4edd246329e9e99c0b52006"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-hermes",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2c837f364486265e36a2735224dfead110367b927140fb56626c1fd635e67e37"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/ios-developer-mode",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:419f3670840edd0355786e4a5fa7c7157832117ea652c15d6660cc9895a5c93b"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/icons",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:67cd1441329499063146242d8874054a0c46763bcd5d30e27c40c7c2a15d06ec"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/localization",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c6956b4e787a18061f27eed67c1a99730ff4ce8c5fe2cbbc28d946082e264a67"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/using-bun",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:49cc9b0b0609f99d18eec7a820f199f4c90b500db922a6a55b79b004ee43444b"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/editing-richtext",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6b99975f2ee10c44d0f116665f72c3d4dae81db1eb5a5fdb7d16dd88caac35ed"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/store-assets",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:971597bbd27feea84d6e54ccfec640171342a1b5102477665f49202d74008162"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/local-first",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:466dd80871e336da4bc062c4c45264d9a6785d47b8550bce8fd531f4a66d7332"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/keyboard-handling",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f0c94b92da7f51dc4483d4c349eaa699e8bce410e517e796988aafa9e192cb1c"
+  },
+  {
+   "url": "https://docs.expo.dev/guides/controlled-components",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:959e1fe94cc6942c0169ed41bdf7db8070dab790353fa84cd43a5f0f3e7932bb"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0c3576398a2ab5ce449fd6c4a39c61ab0ba89fb1a840011cf962f058a5f5949e"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/application-has-not-been-registered",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b329a701c94bb5ba6bb7e9a4061546e947395e4e63e49de9946de8de9194addd"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/clear-cache-macos-linux",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:94db2d165ace3b30044beda9f0654bcaed0ff295e8bb47346535921388384e6e"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/clear-cache-windows",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6ffcbb56385bd510153fbfb058fd39f40066b3712e0ee691970fd9a527e0bf63"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/windows-long-paths",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:14a8ebf43b1024e0b8fb5b6ccac525f46adccdcd0efc02e74d6e923968bd1cce"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/expo-go-version-mismatch",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9ffe58cc82be664bdbb6d2f1e657cafc16a4789cbc97e3552ef1a47c0536c14f"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/expo-go-sign-in-required",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2f864f257003e5c94c3d8a6bf4647c257e9e7210c5ccb1d7da46a3bc98c15b15"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/development-server-connection",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b5834f81c53a72acab9e9f9bc0fe07439833453593699b2fa02135b431a9aa01"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/react-native-version-mismatch",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e0cb3b6a26d33457b86c2614964d8e6ca1a800ba06312a5dfd7d8be9b287021f"
+  },
+  {
+   "url": "https://docs.expo.dev/troubleshooting/proxies",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:972598d02f981532f7707a0cdb51d2f760822cb48db3d0fe8b132948b2a0d51d"
+  },
+  {
+   "url": "https://docs.expo.dev/regulatory-compliance/data-and-privacy-protection",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1017a908c401f10c2402f5b882b926896009a9ab05a0c43ea4bd2f7c8330853b"
+  },
+  {
+   "url": "https://docs.expo.dev/regulatory-compliance/gdpr",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5621b7f20bf0071148a548f6c8d59556dfc3b7da2ddd4f79ebe228ac1d243ea3"
+  },
+  {
+   "url": "https://docs.expo.dev/regulatory-compliance/hipaa",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ba16391a95884b31be3c69d3fa6a6518bd35d43965d906158cab943fecd4709d"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2ee6e00795b60483b660ce1c0986babe8f6d01a834ecff5489392ecccd08b15c"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b78973197283e8f6d5f1c86e26b3135f8e13f9625359e91d8106f2c2d00d83dd"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/create-your-first-app",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ab6552dd9d13730d2504d41c75b7fcee25c36fb117198096cdb34a662a6776e7"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/add-navigation",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0b2e6986d3a0b56d04afde11306ab333d338e89fe3bcde441f8cebde4cf8bdc6"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/build-a-screen",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7f23e5d4803d12d2a60286914938515c21e67166387aa8debcf44654d9623853"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/image-picker",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bb7872204f53526635b201761ffaf26fc725161a93cdc561a7a680e0820d7c46"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/create-a-modal",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3299ea041598b2cdd17ba75c7ed104dab5fc2bc313bc4a3fe2b03d8e7a85af6f"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/gestures",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e7fb4f47fe9351ef233d503ea8dc76826619128bb84ac4cb77aff4789abdb3a6"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/screenshot",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b1174b9c5c55bb39d83297b48b32e553a465f2152d915e20415adda253e458a1"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/configuration",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:94505bac8b8fa9af92316881da0809e2e7a6407a200fa75f3bb8339a1fc7de95"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/follow-up",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6442a0921676caaebf8768e5e5f491064bf45a5b3d6d9d9c33ed56984e5df32a"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/build-with-ai/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3e465097296b8cb060193751425f9622609392c5400264d105c655bbaf887d93"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/build-with-ai/set-up-your-tools",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a0a3b8f5ddafe927d616f11086585af83b928aa74995d08fcdeb5376536d3242"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/build-with-ai/create-your-first-app",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:33724fc8a79e24ca6f04b71d24b3b756a7acfebc353b2f5c8128daa278326424"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/build-with-ai/build-the-home-screen",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:cdccd7b7803a7a0067db4a24dfd5e25ad24b3908f0598b2937f258d99662c160"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/build-with-ai/add-stickers",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4675924fea17e4a9591ec04cc67c96f8eb101e7f383ec299ef5c7d37a31c44aa"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/build-with-ai/save-your-creation",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ff15b1a409b6383807ebbef9b0c60a33cc587a00170439427179d1546aba6ec6"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/build-with-ai/finishing-touches",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:616eda7ab492f5fa164955c2fc510d71b0095d1ed5dd318018599c844b71e6d7"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:cc101baa356d764eb63f848122a7600c633b521222ce58725416174eb1f7edd9"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/configure-development-build",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:cc0fa39e6f77ab31542210d1fe7f8009b277fb2bf1e087949b24a7a1bcda37c4"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/android-development-build",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:54d789b4b6a299602841bdd028c67a722cd6547944f50294beacce12b27020c1"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/ios-development-build-for-simulators",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:54a77086247ff5b13804cc7c8037d5a85d8396fd5ea0a12f25fb181dfa2af855"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c99c063f14ca94f9101623f9e7d1b94b089ddd61cc2c2de7f9108da4e8ae6fe3"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/multiple-app-variants",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:eb8cfd90d38ae3cfb2007c535844f21c4dc85033a294c8f59a5b812a0024ce0a"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/internal-distribution-builds",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:603633ab2a850d40b54372d6a5feff31719cd7b2c623cabbd3bdc3c1af54d108"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/manage-app-versions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:12b1709204c50c232b15bce4716dd4caeb03bcdadc5f7baa729e73fac00d7a17"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/android-production-build",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a2e0e4066eb0f21d3edbf74583756bd25007a2db236e06fb75d5fa1cc67ee9f6"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/ios-production-build",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0b1e3ee62dd242ce62005e2d877857e24e8c409e24beb6d7ab656415e4650e62"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/team-development",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bf79041b24110f2c047e2a5df8835bc51b1701b782877b03f850e4391aa8a163"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/using-github",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7c9f611bd2bcf80761a024152ca97cc500660e46147a63f7ac8076d99b210fd0"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/eas/next-steps",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:711c93fc6e08fabb3427b34fc2c784e049be36f414cb34302bec9ac50ed390d8"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/cicd/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f474db2d35d2829aa1da7f7558e7842de2f0bd9fdca12e024ee2c339637d9405"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/cicd/first-workflow",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:07a1f344de37a000c50c088b760b01ec5cdc1723d8ba1f4dff79e8fff928c0c7"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/cicd/development-builds",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:61c8a4712e7a71f3b22edbdb2d6d4d5ad04563e46dbb7b1404180e1e5d4ffd06"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/cicd/preview-builds",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e575c15b8c1e526c46167418821c400069512d034d3ecca5fc0eeac2c034f0ea"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/cicd/e2e-tests",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:83fbd82042e5de852fca685265e6fb03e51b7a55df0b3cd2dcd99fa5b88cc6b8"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/cicd/production",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:61d3d53cdb84d095f24da9453ed32e5d1b2f3a3167e1ade5af0a4deda2fbda17"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/cicd/tag-based-releases",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:dbdcbe16e39e7c5487f206a5885de5e5931bc973339655cafeffa70ca8d9f0df"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/cicd/web-deployments",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a275247435f80d69ff9ffbd39ea37148a3f1184af1e43b9d9b4a3fdb16a3a49a"
+  },
+  {
+   "url": "https://docs.expo.dev/tutorial/cicd/next-steps",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f6b9bcd0f00bfa0fc192f9cf0065828a0d03d343d0b1fba726dfb2aee0aed427"
+  },
+  {
+   "url": "https://docs.expo.dev/additional-resources",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e63edcdee27d6ef5db1cb0e3bc3af7f81a13bbeffe6588f7536fd47596bd1e65"
+  },
+  {
+   "url": "https://docs.expo.dev/eas",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:65757a368084243f22c1a179ad1810856bc02a1051f2ac83bc1f6bb47d42c2eb"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/json",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:702d6c47c00b6b5d39356a82b6d0f03d93c7c54917fd6275a8994b2a792f53fa"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/cli",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1c33d98d36de6a54f1f6ad835ee5150d127effdae59c96a6745fa2e5b08b5b23"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/environment-variables",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9fc9de75204c26c930ff2e0dec3978674587c8a21e4001bdf0ad93d7245f3746"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/environment-variables/manage",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f8f86bdd6bf1d1df0d6e82c38c5c66380ea9a8b7d06e332799ea9422c06d1712"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/environment-variables/usage",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bd38378483133988b5f5e150b6a5714c44048248a207e3f50328701a5887d63e"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/environment-variables/without-eas",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5f68ecc6009bddbaf597c6d56f4f3757c0311f692dc7defe2a297188e46e402c"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/environment-variables/faq",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:190a7a99699eace0fb6c31394c157c14d0627bd7f44f9a2de2b8c435f2709b21"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f6975a02dc5fdf64008c2bb83057f33b839c9ecc387c760b382579019519ee34"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/get-started",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7aacf0599ea2adb201f9b38462a0e7eac6e8e51dc55e58b047eb435cb4c8dfc8"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/manage-workflow-runs",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a5ea5b0f379278f249072fce32cd52b54cd2dd32dcedc69709d93d1f6b467a46"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/pre-packaged-jobs",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:79f949aa9c0b133c2f12d497c5b2a66bce7cf3dd3d1bd6fa4c8f2dbe1faeefee"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/syntax",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:58f5a556e9834fa5a38ace8a39085ac051525a54b25e9013eedc53ddb9cccec8"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/debug-with-ssh",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f0a401cee9c3a2ba2ef533703242fa489d2da69f0b8ab36cfc92bb538b8e8cfe"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/reusable-workflows",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:902b3de353bf0631de32dbb39d5301ebc178d1de086cdb7f52d0b36d5c2201b8"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/custom-functions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8701c3fe989c33d39864eb4207a7388fba96ca4c08fee1f6d7d641742e075631"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/environment",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a2ef0eefa7aa138d067fb4a857ebe39844404299271f77443b8f62583c523c63"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/automating-eas-cli",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:920c7c39014bca6563f56dc9b425064aeee5062c70964e49e4e4931153f3b0e2"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/rest-api",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:25f118d4bc075e2739825b3b099a73f06412412a92e294316a72d5f01bcd95ad"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/troubleshooting",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1c4e897701fc144c4b40ff3167b5e83467ef748df43091fe2ebf9b17cdcc0cb1"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/limitations",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2fe4368deeace597e17a84930b88ff031dff59157f1b825be9cf02e75c6e29aa"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/examples/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:077c5e33220680a6aab9eb37399e080bfd46b8a3b7970512d6e2b441e49cea0e"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/examples/create-development-builds",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e70cf3350f4c8012a9e973f76d39a57eaf98244d01304d66d3710ee62038cbec"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/examples/publish-preview-update",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d7d72026a7d16dd182b0a7cff009941273308220f9de8aaa72b49994efc38595"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/examples/branch-cleanup",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:963ba7bf585cad00ae658b5d074f7c270cdf44346666f25f3cea815018689c87"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/examples/deploy-to-production",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5af360f0614b8d6026d26de4f01c62022e106fae1688e5eb51166e2f73ad5f0a"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/workflows/examples/e2e-tests",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ef82f643160cd41fc9c7bf6994bd659e4540a6708c37bf6c4a3ba66c52ec8051"
+  },
+  {
+   "url": "https://docs.expo.dev/build/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e76ece6c38e6a75d26843809af1a6bc74f2f84b30cf710bf0c038f2e31d44909"
+  },
+  {
+   "url": "https://docs.expo.dev/build/setup",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:62771391bfbd151da7aaeaa54c3c1391a7f0e6c968ed21c8b4491e64f5e808eb"
+  },
+  {
+   "url": "https://docs.expo.dev/build/eas-json",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:275f0db06717b77058f9c42aef66f0c93e915a14d87e800350c4d5df5d68cda3"
+  },
+  {
+   "url": "https://docs.expo.dev/build/internal-distribution",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f65c6abb75ff9b84d689b22f2346c24dd68d21ee1b6598b15c6e76b731f3a0e5"
+  },
+  {
+   "url": "https://docs.expo.dev/build/automate-submissions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7e0e1eefd655460d2cad87d54d9a8103423a2f5388412bdcb850fa889934962c"
+  },
+  {
+   "url": "https://docs.expo.dev/build/updates",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:43907db345bbed14e01073da86907b1b285e58e36bbbfd41d40c49477f13af8b"
+  },
+  {
+   "url": "https://docs.expo.dev/build/building-on-ci",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1436d9268f9e7290dfe6a4af962157ffd619b3d26b7ae1e8d1786d8551668f3b"
+  },
+  {
+   "url": "https://docs.expo.dev/build/building-from-github",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ebc1cc604b4e373e7d834a842355c704dc6bf496bb8e28a9a47127e8d29a3574"
+  },
+  {
+   "url": "https://docs.expo.dev/build/orbit",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:97c39f0180a7d2dacceb2899f0264527e21c53fedfc59f7bb7d556e9b46eb958"
+  },
+  {
+   "url": "https://docs.expo.dev/app-signing/app-credentials",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0a62fe602991428230a6cb691ffe8da0f9ff71622510f7b4238c04e059d7ecb2"
+  },
+  {
+   "url": "https://docs.expo.dev/app-signing/managed-credentials",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5213009a4f7bddc9beb4c9a3e5c7026234aa78ead863407942eaf109668bb796"
+  },
+  {
+   "url": "https://docs.expo.dev/app-signing/local-credentials",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8a43c626d6c1bb6c350c0aad8be50aa23b0a1bde5a8b63154671de3834b21246"
+  },
+  {
+   "url": "https://docs.expo.dev/app-signing/existing-credentials",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c7f0ce8c287533e4ac54de831bfdfb29f7561dc9da0f6940835a6dd6b3ec4a23"
+  },
+  {
+   "url": "https://docs.expo.dev/app-signing/syncing-credentials",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9b1617d2f15cded24e114a9e15bf81497a35cc27bd536c905124e21fe07c4186"
+  },
+  {
+   "url": "https://docs.expo.dev/app-signing/security",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5d8b6eb3897152b07d76b1485c5323b7ab57e991d50fdfbbf682b7c743eeaf9a"
+  },
+  {
+   "url": "https://docs.expo.dev/app-signing/apple-developer-program-roles-and-permissions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3aec0caadb67b8049507743e87a77922ef9976225f54e46ada91d30215e1f147"
+  },
+  {
+   "url": "https://docs.expo.dev/custom-builds/get-started",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8fae2a5431eeeeac599327351d8e96bab355ea94e83b1ba3781a43fa2a33eeaf"
+  },
+  {
+   "url": "https://docs.expo.dev/custom-builds/schema",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:07577554887ebd68d7037e454c87025ceb20065b52f512d4178c7036f83e68b0"
+  },
+  {
+   "url": "https://docs.expo.dev/custom-builds/functions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8febd559a0bfa76c9680238db488920aa4a117ab3416098836898119148e94a8"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/npm-hooks",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ae92505c5f2c6415f3eb408b0800533f85e354ac2f01ba76db5cf8dde37fece5"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/private-npm-packages",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ead2300098e02e0c56489f09d3e6a9558be9cc52b48d8a1d7e5b9be6dc8cb6c3"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/git-submodules",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7b8a9da77d25793d3ca350fd48ecb840937ab07eff9460b7789c9e175641565f"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/npm-cache-with-yarn",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6c132244afd8fdb97af9cee09c5461d54ec6af33bbe1188e071698d75aac4366"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/build-with-monorepos",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2342d2f898948a2d89a7d3f091ca4b4941381d44ee29d45430755a7b6fc01b43"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/apk",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4151311b6db4e39752f9dc5e584c4ec4e049416508f693a194dc99b1dfa22676"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/simulators",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:22e68520adabaeb0ea7006117d145751552508dd33ad149b4f6efa3ca42be55d"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/app-versions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:21f6ce6e3ea15dc54f8920adb41b822a771b9d4d2a5cec15576c67f3d927c3c0"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/troubleshooting",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:918b59d058d2211a99c90feae5e0a80b4f3d04e2cf20e10b049bbd66cba44bda"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/variants",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9fa7cd37e8115b7a08643f9cafcd7b62f1a8cd7eb47641f8089175dc5161f364"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/ios-capabilities",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e3b1351eca34ef4583f2b7d77acb2be3f2a4d6d7dea60fddf552edd044220176"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/local-builds",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4fb8a272a87704a40486006cb774dc0d4ca21877b4b5693cb28af52bf8bf9684"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/caching",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d950dc2a7e13ac8c4abb4e2f143bbc82a508fdb1ca80d342b153b79bc08667e3"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/android-builds",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5dba5a6d8cb1fc79894505ee1640e08df543459b23df85116abc830576119b93"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/ios-builds",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5c5afbf9b90c3b3f91b4425a2108701642b0053b9a74953a9fac35ae667860b5"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/project-upload",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ef22dce6b5acb294d2c4de186f7e26684ff44520374d9fffb6dc83430fa5ff27"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/build-configuration",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4218f788f46d7fa816b9cec99e270af46ce503ff0b6883f8473f6e62bdff39ea"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/infrastructure",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9bb63fd75c84d86d9f653b6e79cac61657a0668abde337293f718280372868cc"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/app-extensions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8a8b04451f40dd2f5a73b675a7951f4da0c3e73984987d54d539e23843c8b4e0"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/easignore",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:630cd35dac7dc67b9bac6507fb9cd76b65ff286aaacf38f72e66856b24011cf0"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/npx-testflight",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:df2f38537a278161b740fe9b2af7f60582dac4930fc023ecb91481040148c6bc"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/repack",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8a834ab557a23a5f4800540f5a5b678105ec4bf191605947525cfb8506b6be39"
+  },
+  {
+   "url": "https://docs.expo.dev/build-reference/limitations",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3ebc14ccfeb83b85b753416fdc5f3f8c7ffaf0ffffbc903f1f325f7e3899c08e"
+  },
+  {
+   "url": "https://docs.expo.dev/submit/android",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:488d5993c19074744df736deeacd70773897d140df97d00a34697d4968fb3898"
+  },
+  {
+   "url": "https://docs.expo.dev/submit/ios",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c472dcd6b6a22a59a926bc1a6efb909e3a2d120b202a7d3edd7e53428031ffcd"
+  },
+  {
+   "url": "https://docs.expo.dev/submit/testflight",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:42e9c0c2c4440a0f9b9030b29d34a980f32c315ea17843642044248c421c6b84"
+  },
+  {
+   "url": "https://docs.expo.dev/submit/android-manual",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e0d4d61478ffc7601e2234a61cc6c47b6466d03091c534d89123ffc49b9f50c1"
+  },
+  {
+   "url": "https://docs.expo.dev/submit/ios-manual",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f5bfb1129598478fa15f2ccee95d36bd8326d6d0bc5b71ab062f210cfaa3b13b"
+  },
+  {
+   "url": "https://docs.expo.dev/submit/eas-json",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2e71ab2d0a7aa1efffe1b287cb40ab48551a4f92a2a6c6273dd68dce221d6baa"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/hosting/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:09c755862aa008d25d883326a4b056a3f492ea8a46060a6df1170361c5a8ede6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/hosting/get-started",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a20b8cdcb9f588b74ecdfe1a5712dda743c3b8dfa360a1a6756cf608f9d5eff5"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/hosting/deployments-and-aliases",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:065f16fd9b99f86a3487960ea032236b5e064b1b043f841f410d31ad3534cc78"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/hosting/custom-domain",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:60d52f591c2250d77816e8a5a011dd73bd86ecd3190ceff41f954f02a6e558a5"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/hosting/api-routes",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:808485bdf59e341fa97055e188f99a7382b74a224e1bafc6f078d5efa6cff9a1"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/hosting/workflows",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f64d8eda27aba1d2ba960776e164b4e9251e3ffe4b36b3cdf9e31aef1171a83a"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/hosting/reference/caching",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:35286c3dad1409dbb5846c40220b64a8eb6c6dd541a13125908b31bffc483654"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/hosting/reference/responses-and-headers",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d13fda9072649f901c77ae1473508cc723219811d37b3dc2443e842b4560b2d5"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/hosting/reference/worker-runtime",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:68f7b8f4b53673ee9146e480d40e96ee4e6b8eacc14f7c30ee786a0493109d4c"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d291faeb6c6de1fe0ba441ca57573e80c14e0dfc0677995f0bfbc59ff2b700f4"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/getting-started",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:dc5a24f906439bc56ddc1509d408030c9bd1dfbb9af2436a05a4a3fcf20035ae"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/preview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fdc5d80a1a2d8eb0134203c5a53a6c0342773dbf8c89e50a908eb5992c6fefea"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/channel-surfing",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6b1273db334c232c94ddb5e5854fe560f574411f21aa3b11f4dbacfd4b7e0b76"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/override",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:95d5b6cddb76bb87916fab9dddcb1a39d626472414974c88b1dc85c05bc212e3"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/expo-dev-client",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bf61fe14578b867d305ca5fe50809a2c90088fc2d95aa09f240cf323db404410"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/github-actions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9a936dfd7fead461bb29e5a42cdfac3fe61fb046bf939b14db093dc4e0afccf5"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/deployment",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f3e51414b4a454679602a02ff487e2e811b635e4d1487e48f30919b8d5749af6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/download-updates",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3460499dfbebaed7afb1c299ef1cd1cdf31811d2a44a673a8de6dd782eea341c"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/rollouts",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7aa50ab962c1d38be89bbceee50887320dd34f8aecf16f5642806d224961276c"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/rollbacks",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0f2f4c832708270e5871a3746223b951364f0df8738cda4123b6df21bfaea31e"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/bundle-diffing",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1ea770d0ea2a3cc912398813384bcff80c4b718b638cb952d9779d1b2a584d6a"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/optimize-assets",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b051643a645db73689e038b35c75c00c4196d83305d18fb7a15b25720db13f73"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/deployment-patterns",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c045541794b084b64f4913ce13b62a05ca4b72f3b52535ea48b6f35718f1a6fd"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/how-it-works",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7af898ab389fb04cedbfff6e42f08ece2efc03c1616574d52a0b0af1424d4cc6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/eas-cli",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:559d5e6b0938f94e0593993f2adea3449fb89d1d610b7ebc1bd2b12443723da9"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/runtime-versions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:88857d37afe731579e47848a683399eec8d5bdc9ff8a43a9b246df5fe4ef0eb1"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/debug",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1ac46551ec53dbcd8ac0f6c32f490986c7b324ed2309f166a0692482962ef447"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/error-recovery",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d0fdb553a065d371d95b015c11d685626d1c1685767172f4200bdf11ba6a5ffb"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/code-signing",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a3c67fa2ca6376b4f46b9704dc14edf7b3fc44de55f7b9d4a3429059466aab17"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/asset-selection",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7d56334e6dc08faf30cb576d942e7f1ed5a479aedb21406fa766a2321a10bc88"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/standalone-service",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7f1365f1f170a300e6ef2bf21069f3c4dad283933ee10730ed438a4390f7647c"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/request-proxying",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a62e5b9221914322f860887bd864eb9ee71a5960c12e70f81dcd54fcae7da559"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/codepush",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:96d814fa1e7b66e0bcbad6aa2c884bb454d177f8ca7ade6da01f2777273b1684"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/migrate-from-classic-updates",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bbcd5e3ffb402f23de964966e5cb9bca6c4ab85ee23548b9831c343941880fef"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/trace-update-id-expo-dashboard",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:928a01bafeabf574d83355482b47ff10d550273929bb4bb9df6e31d79784da63"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/estimate-bandwidth",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fabd9ee78915be1273d7911b784db6ee2b415e6331b099d3c32ce3c0b1230dca"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/integration-in-existing-native-apps",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5d08eca6432e50faf6899872140b0a4952e3eee1e24907dd6e2190efe0d8f980"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-update/store-privacy-declarations",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3a52dc0543052bf562a869dd381ba87cdc7ebd9db70f8770afc55a858cb24d28"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:278b255e4b7a33e705c72b4c14a5702a9caa00c5e38942f7781ddc0254158640"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/get-started",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:78f183696ef9b0aace642af524422f63191afde2f3b6081c31658b992cde09b1"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/dashboard",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9b54a0544eb65800cfcbcbb57f18ea7549ecbc0958e04551e49d44339fbfdb6c"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/eas-cli",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2115a15610ec33795deba0d7d0a2a99ff8bfad528c3305758921eeb973195f29"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/ai-agents",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:54b061cba2db06fdb3381379f6440fa66ba730cac2915fa0a444661902d01bdb"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/eas-update",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a9bb87f3613f17a70197bdf8e5dfa23d10bc4feb72644e0ac4dee18f00b19890"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/events",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b8a11b9bf945134c6434fbe47244fe6b3d562317bf51f440169427db19fdeecc"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/traces",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e079fb94608c2af48bc61b95be0c3da3048402ae6c6e704a7f3c44f89bbc7840"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/errors",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e08373412608857594cf6792a5a372665c4808cd7998722a0bb9397c70d068f6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/configuration",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c09ef24eb9cb259438bcd792e95a165d68953016ac1dd90bf6673312cbbba94c"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/integrations/expo-router",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:025e6ec27491ea4cb38fc99df4a53bd285cc8f82ee71d7eb4f08136ded47da51"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/integrations/react-navigation",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:468e9159924617fa33a841e00ef174a2a77d72e7e3bce80f27660c82ea20d22f"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/integrations/expo-image",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7703b331d2fbf79b032a24a3f006e541581fd184cd9685bb9100f13086ba423e"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/integrations/react-native-reanimated",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:69611aab4d8686efd3219e4d38cf535096fcbf4f475a7f896897c4c4550653fc"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/integrations/third-party",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7ac7847c22d4242fe96a9f866e30ef3bad78285c5f2ee2d2069d842f6f9e585f"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/reference/metrics",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9d5395b3fe5433bfb2d372609f13fb9c51140b110f4b7163f3003931f164543e"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/reference/client-id",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:27d363853a60832b922c464eba0f3c118efd6a9bac8bd099cf1047a18e351386"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/reference/store-privacy-declarations",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:00c2dabbf8eba713ef460dd14d5825f5498ac7734c6b96f4edd37e8469a41cb5"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/observe/reference/troubleshooting",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:69e62a0e18dca1e3820ff0a61476b58cedcc166820b829f8af7a78d89a29a38f"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:487ea396198e527a4081644959a22d0be8227ca07e25d8e0bdf121d767a4b068"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/get-started",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:859f84c665ab251a11c5ba5fd5fa485820697996249960cfaa5ff60ea6c522e3"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/troubleshooting",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a38c1ff24a39ed6207c40f93cde2d75219f2e03d159057496603905dd6ceb46a"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/limitations",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:063bf8f5bbef0777598b75e3e26c49ba2c3f83936d157001d44985da49bc648b"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/start-a-session",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4d1dd078e01931977bcc17e28e3c62cae6d4233e7e774d8b9446369b3478b1f6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/install-your-app",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:59f496576dabd7869ab4c693bfc45899b5df060680ac632e8631476d20cca7a0"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/drive-the-device",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4ff143e0b199f032f641aaea7d28df1b2c04e36e109d395af2c749da844921a8"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/control-with-eas-cli",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:20b2c502c0c5bd7879780671cd29c88d7095f8b16381f36657dc2af7060f108a"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/iterate-on-your-code",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:250a7d596094f57ce55df16beff5874dc9a07e14a278b490fecf4e8ddf43e4d3"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/capture-evidence",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d4c23933f9feebba8da8af538622532b468f62d56fe65c1fca1f5cbcf0d795bf"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/organize-sessions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:cd502e3a2f25f9d3bed667a3cba67125f4ec511b4bde5a0ddfd49e7e581832b6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/verify-a-change-with-an-agent",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:212a41ec34b095931661d07839ff75246015fc8624cae85d187cb5cd80c331a2"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/work-without-a-mac",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8e5701a8ef3e4f29f8a43d4e014aa9b9efd4cff7c37c0316f37dcb8b9f15f233"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/review-a-pull-request",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:81ec29690b7f65b9cc542011fa4ce4ec1109b263c2d80f6720c34384853cc8a1"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/run-in-ci",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:53e6228aab80a39a382701356c41a604daa15e5536c57c5f8fe8e29cc5b4b839"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/hand-off-a-session",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:81943737d7567d895e8cb20fb526de68cf50c40e3c294903a327199590eb8cd6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-to/embed-a-session",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:097b768e107dbccef4d90042863908d8caf6d9e7cd1ae7937e18b20e43c17432"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/works-with/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:39998983e55d447d9a82c2c12baac54f8c919746c749af8d3ac27e6240b1e683"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/works-with/expo-and-react-native",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5302e8a21ffd7f45ad8e378ab117580093cbbd9920cefe4ebe8d4cf92f00541e"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/works-with/expo-go",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:0378c97f68f3e2c9600f7b9e808bfd950d0813a1a78ad8b9a06407ab095954a0"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/works-with/native-ios-and-android",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:341b4638771dd643c44a703a07e15d49e6b97f524aa13b8b482bfb6d73133515"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/works-with/flutter",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:52056d905a358572de44895d24f4c6bf9cd92a2afe16c159210a190daf2d0b92"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/works-with/unity-and-hybrid",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:33d81cde085684f88558e1f1ed0fe490617ec73cbdee0bc8f5f496d53c36d6dd"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/works-with/appium",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b7ecc15b502c969bfbbedd558631fe793535c9c52d3be1f3e128be5936cc5927"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/works-with/maestro",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ad2173c4de5b8592826d061a44d238bafb7673664384245335b25f361b2b7a37"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/reference/session-types",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8d02b31c3dec6b2a1c57c68e0c4f61ece7cf2d0fc4e8449cc285927f04566a6a"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/reference/cli",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:34dd0ab531de39a2041af226017e98639024c02189825df4d27813e15b1366aa"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/reference/rest-api",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9b32cf102dd63ec5190f9ab75242af8855f84c8fab646618ef7beb1e1cbda3f2"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/reference/devices",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fc973f5d91cef4872ac873203c4d0477b541b14f5bb21a162fbd6cdfafdb48b0"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/reference/usage-and-billing",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:58de223dd37e15af344c358ebb258e9b2c5b27868724e29b05a19040b7d28a86"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/reference/security-and-data",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1e0f58001fdaf337c1d303fea580793f547e088b166bdc11484786ea75528dd4"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-it-works/sessions",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f1c91a462fef64a0a086e6eac2e59560216cb47b98af41727e77bd0d33d3caa6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-it-works/security-model",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:002538790c7970baaa1cd5d8b3199c0ee4a6ec070f50de67136500fd586044b8"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-it-works/network-inspection",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:78f4e63e756c073ec372986c8243f85b0eec9cbd5a2ad5fd186b86ac6642e0b6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-it-works/builds-and-bundles",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:59c3463b1cb339d54d72b9ab267ae224e2ac545f83835c2283f122b192c20597"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-it-works/agent-targeting",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:884021a322b28d81d9dd22248d659c6ec50e619d70ab4d8569d56062d4458d22"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-it-works/devices-compared",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d989aee55d2841f71b249f895c981af70838c092c2ce79bc97ea12d4a5a8c682"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/simulators/how-it-works/session-lifetime",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:409b1d2b76822a49f0592b350b0f6ff4add45ecf0f54ffd89602ea3e2b371213"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/metadata",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a104846266ddb5eeaaa44c45455e0253923af847a35676d7f8df70d4af10dba6"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/metadata/getting-started",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8cb21660e368c8bec9ab6e37e72cdfb62cf6b79aaab6330957bf5be995bd4c66"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/metadata/config",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9a79a2dd336ac7d50a7c9a49096590f865e191a4a8e5c2def59bd1a2d6831031"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/metadata/schema",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7dcc36278d799c6bd42a3dd70990b878703b5b94ce52f3cf4315bc29338e7fce"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-insights/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:56290d4c17c695ec525b56644256255cb6d3159a3e3448f355bcbdf3b0115bd5"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-insights/app-usage",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:951625bcb10d3e209ea96969ad19651a0c9fe46b2fed31daa2be4c55279c7442"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-insights/workflows",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bd0cbd25a57b9d1217ae5243b5f495447937d598469e6346c7f23a30fdab94c1"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-insights/maestro",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:073164b95d1e2c37f46678bc24e8c6b6cff110b7bb4248f35ecce8eca40f41c4"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-insights/eas-cli",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ae264fac1a2ecd9bcdad3088aacdc2fa62b6f318b69dac6dbe44a1362dc9098f"
+  },
+  {
+   "url": "https://docs.expo.dev/distribution/introduction",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ead3bb460c602e9ad323a51fc0830e46ea37f9008fdf63bb54623147fda11456"
+  },
+  {
+   "url": "https://docs.expo.dev/distribution/app-stores",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2e70efc362d00b3d067cbd49c4cac061d7c52fdeb997de6b5fded255fb22fbcb"
+  },
+  {
+   "url": "https://docs.expo.dev/distribution/app-transfers",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:720d9102299026d1f0d9b15054ba3a72918b28d9097d83f9391a3607f0aeb334"
+  },
+  {
+   "url": "https://docs.expo.dev/distribution/app-size",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9a685c0e299c8acc896bdff7e81c77bfd0b5f69f2f59dba1939cc036f9249bae"
+  },
+  {
+   "url": "https://docs.expo.dev/eas-to-expo",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:93c8a96f3277ffdedfcd6d0d4e8e26dde3002196ddcfcf683d590f49d11dc63c"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/webhooks",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1a84849f8d4c55c2d54bb0203317b2971840c25915c39d28f4a570ed899fc0f4"
+  },
+  {
+   "url": "https://docs.expo.dev/eas/protected-resources",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4ce2dc43ee58d95a31b44bbf2a289de52abf8169860301181ae862d38f900000"
+  },
+  {
+   "url": "https://docs.expo.dev/accounts/account-types",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:923ccc9d52f59dc997ea1709280979a666e6ccce429b4bd323da89957d000b50"
+  },
+  {
+   "url": "https://docs.expo.dev/accounts/two-factor",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3a6590685d6afe74bce5b96b76450cfe8696d7ddc7cd274f586c593bd42418df"
+  },
+  {
+   "url": "https://docs.expo.dev/accounts/programmatic-access",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2a0bc077f0dcff79f8b7d9513e9220aabc37298a26a94ad81341df02a0b168a0"
+  },
+  {
+   "url": "https://docs.expo.dev/accounts/sso",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:dd99df862e7f9ed9b4a824275d8ab12bf12b4748ec21a20dc5cd94e66875833d"
+  },
+  {
+   "url": "https://docs.expo.dev/accounts/audit-logs",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:cc4cecda38663dff2660c26861e113d7d34cd52f28208c165a44c1b0d2430ffe"
+  },
+  {
+   "url": "https://docs.expo.dev/billing/overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e92eff69b15a250116dc8f5b3cdbf4dc30bd51c716e7a9d6296f4265597dd0a1"
+  },
+  {
+   "url": "https://docs.expo.dev/billing/plans",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e3e4c107e3ea422b98a03258d2f726bb303b175a67ae38caf60e587fd6fe2986"
+  },
+  {
+   "url": "https://docs.expo.dev/billing/manage",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e0d447e9c5e1947f55f7a1570dcb5bf69505c3ad037a738a5717960afe54f8d3"
+  },
+  {
+   "url": "https://docs.expo.dev/billing/invoices-and-receipts",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f1f38f2a7cfdfd52d82a0e8787c0ddddc0bae4dc098491d7f6a9a5c3a8867731"
+  },
+  {
+   "url": "https://docs.expo.dev/billing/usage-based-pricing",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bbef23a460513e276d19f6c2fd09754560e17b3014688a72aaf542302883b0f5"
+  },
+  {
+   "url": "https://docs.expo.dev/billing/faq",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:110233422c75afb49de84eb2757a6054c05101bece91ba2683a4f04b060f76a7"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/config/app",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7331ca937069d241772976496c27209598c3f88304e476bff013134e11566783"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/config/babel",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ca3ae005bdbc55e7cd594c96e1493288584e5d86b2b91ab9329704f1433fba0a"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/config/metro",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ba9ac448e26cc9d83b8ad2d6dc3435fbd58f081705095e152b53a64dea6fbc6d"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/config/package-json",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:463afa6103d35569a611ec91583368e2586d382aab9a7c4931bbfd9dd7b95286"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/router",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9155d4ee922a7d15cc9ba4b8c7f21eaa1a0b8abbe842a9b16e16237e1c7f424b"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/router/color",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:924ca48a9c331ad33af3c0b4a431bd51cbccc629b13052e334f23f16cc9388bf"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/router/experimental-stack",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:9fe177c9f2ed9f51154d410c42e995a9975173a3964916ae4b7c19a8bc06b78f"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/router/link",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:98be9de4338b4f98a4692e95e6b1ea9269ccc1b66c5d7eb10ce9ddc28d13e522"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/router/native-tabs",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f24a510c5fbab681bd1d9198ad7f1c7fd7b45c232d16ae855c66429d5e749cef"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/router/split-view",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:277da884e6706bf02cdc1fccc85c37d6d2d1dce914165530f3509a5335cfc0b0"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/router/stack",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c6adfdaecbbf66fad9659a32ad46df72eb1203b580416b1fab15f90245a841b5"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/router/ui",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d39b2d79cafbd23b80fa526a2f7e68e22dc44aee54f9f33f61bcfe8bbadb9457"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/ui",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1f997c06557ac80586c3e3b54a49bdb483bea795382ae5beb3ad4dc86c67539d"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/ui/jetpack-compose",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:cea1b8e6093d2ad9b3e9ee1623bca9584c994d06e9c5b59e85a299183aa7ee82"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/ui/swift-ui",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:90f0559d05f3b97dc51bae01f56b7fe78c8d414225d9861076a70c072f5adda0"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/ui/drop-in-replacements",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:44b3e3c8a2f0f5f9348369a62f55c99d4e153dcd2fa7bc9fc3fc55ad102b21fd"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/ui/universal",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:20ac59e7bba54f11acfd6ae783b908ae6dc9c9b2c36585b8bbeb153deb1ed4b7"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/expo",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:57515c88ea9b11d7267b9fe73e6669aacd2f8accdcfa727b811e9ebabb536a63"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/accelerometer",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a781b0703f003e3f7613dea82af356b7a48bc5cce26cdef7a68369706e68e253"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/age-range",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f27a10b2625f9e5a697d3b619e064da8e7b62d65ca43eb1868e7c03a69b8c02b"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/app-integrity",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a1dd7f651b9396306e0eec26ce11dde57bae4139f7bab75a7d4425778aa7f3b1"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/app-intents",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:32e4fe8893015b733f94fd5fc39cc01fbe57d7c04030273a7c92afe23db2fc98"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/apple-authentication",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:57bd4fe36df1ffcda440515079ef2ab7165d182c4860a510ff613ecf50d2efd4"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/application",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ef1d648be559c6cefadcd9a78db71bd73cc91c4e333f0928c7698d1b09d48dea"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/asset",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1627da87da99243d355a9490046d4518851189a660517829fb03ac1536d7ad90"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/audio",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c5e9b60ceac0934c46bf644d2e5dae44cd2e8cd39863f61ab4161931d3365b68"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/auth-session",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:67292ad48689169c4a576e046b496ce94dc4d1bc488ba0f69129db555ba024f8"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/background-fetch",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6976532d41caa8c8953b60fec75d767bbc97a06b09149efa923302f0a157f02a"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/background-task",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:83613b21f47cee4f6ab8e67bb218d5eff629666a46e7627b84230e254e093713"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/barometer",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:49e050b8282e5aae4d07a0047ef884c5e2757e1b6c75e3ac51f6dafca8560e23"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/battery",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d71c97fdced380f3dcee74259551352111e420f3f83fdfef17e6096bb59cfd87"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/blob",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d9973abf0723cbc7005b011c34047cd2f98b3ea7c9a51f524ab27f438f45491c"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/blur-view",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:855b364071f1065df553cb0fb9a08ccf3c4b1805d989a64f2ca55d429ea22b77"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/brightness",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f3d2d3e147cedc12d1e23fe9933da644efe77537954969949028ac679455e32b"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/brownfield",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:93393f0d99b465cc9ef8616882e0e61c33fa3ab971b215e9878d7ff1b9ce44ff"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/build-properties",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f78765a7852848229b682f545ea94cf42a738f4d54052ae888bc1381fedea774"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/calendar",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:70d12b60a2c63e3128e6ba101eda37dab5582aabdb8fe7648a3b30cc1ddce53a"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/calendar-legacy",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:430d3bf942367719a87e010576cddf94499fa8ee9043b553a3f74350e8fa7915"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/camera",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f4634b4386e15a6510d795a8616e7ee6b0e8a76136e0d64cabd9853909137bae"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/cellular",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2b0692f64e1b69cd28ea784565372e6d7eb5073eceeeeae0eeefa62031680238"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/checkbox",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f077abfd6459b2fda84a207400d7d6b6336449a41cb9722e9875035412641844"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/clipboard",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1933e0666520176549cb475b6f81460af9366e77cd3d08fda9acabe28c986673"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/constants",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:444f0ccb3dbfec29306bf16fe99378d2de4a44d56dd8d87646c154cfa349dd8a"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/contacts",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3b92dacc997f46fe1d28943651fb296ab5060af0ba4f1a8e930c618fa1cbae61"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/contacts-legacy",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:087898222b3f9d98d0f1d04bfbf64de0f20bd112f92be075fda5681f97f3b2f6"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/crypto",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:056662318dcf69a47992450ee1bea4aa69c5bcd2f5b77e7ffa63df464719216c"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/dev-client",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3a7a7caf38f3f1712528db37e29742ca0d237135ed4467891bcd5deba3023e5e"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/device",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:633e765fc884a8d1aa773385decd2fb109b67c5c2eeccaabc91314340de3b115"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/devicemotion",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:cf9d884d250a13fe66d9a17247f670422a9a11ec7a14a8987ae4b5de0d729dde"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/dev-menu",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5f5117fac3343afee871d159208e2679e32bccd779486c05e7aa06304e4df3fa"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/document-picker",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1f38f3f3c5b86dcc50452b5959efb7089dfc61ad64a4c605e0a3e8f5306e4211"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/filesystem",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:11a4ad23d13b3f141b1709bd50997087968da10692cf8a73676bc3deea76883b"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/filesystem-legacy",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8859de31314271ea78cf903bfc7f9ba81ced5086c9c2202d06d8c3790235304e"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/fingerprint",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ed0f832cbad9aac699973161e21a4532522e58e44cde8a70b1ff184cdac12b07"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/font",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:67d311289bfdf381e00a2dbd776cbffd42aa4d763fa6bf4bb306244fd41b1281"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/glass-effect",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:4cabb031eb5282b1b96fa7cad6726fe1968c02226661a804e7e2713c29f52bfc"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/gl-view",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:814c10a782afb4937383db435d756b37f65b5df20756952ee43b7f83a4360432"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/gyroscope",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:261d2d233c7225d546a3ee05d274c04c62460b37f1646004974667413b0ac7f2"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/haptics",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:df96a23916f35e5ab5abf04ca873a7aac0f89ec58d63ed24498657687210507c"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/hinge",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1fe7f6dc33d00d32d37bfe1d04e5f8a22ca86e7400b4d22687f72980c74a3f6f"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/image",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e3bffef42ca701a61bf8bcfdf50ca23ea053d8adf3e16a7489a1ce95a739e574"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/imagemanipulator",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:988a692fb3d74a391f387f30af77f164b522b600a3fe5d3b52c0f1e61410a950"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/imagepicker",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6feda202174137b56346321ca23dd0962db8b30a8b07d593a8850e9fa11c88b2"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/intent-launcher",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:555209fb58ccc92a6281383de32aaf23c714ccd9950c300de2459c6728379389"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/keep-awake",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d5ae14eaacecb8a919f55ed813c9adf0294b3bca62dd34aa50986882586503cb"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/light-sensor",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:df0a600b5f014adcbc2c39dc5192b1676b6bfe374a51a5ae2d2e3750a99012cb"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/linear-gradient",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5996292204e9786f4ac90ede376e8db59a903f2bf57864156aa9b11f9244a853"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/linking",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:01299083522d240af118d2c58987608f349225b7a2e507a6f138af996f7e5a52"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/live-photo",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5a62e4ea98a4ab35f9a1e95c3d2bf726c9a2d19dafdb14609b253ac9c9fc8b3b"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/local-authentication",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fb94dda2d1cd93684b3cc8e632a853bed258b701437af3c308a5a435e37f04a9"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/localization",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:7a9a1b83d63b06226dcc615ad478736288889a3d6afb053b2eb2bc6e4df30371"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/location",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5a3d5baa8b93c023332672138e36f983e9d15eaf929ccb581b506d56e6423d8d"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/location-next",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:de3bc1088c34dcc5cfecd47c4fa5bd42877d75fe50f8655e954a3a8c9de2fbc8"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/magnetometer",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8c4d3d2d2a551c5addd37ccabee73994ed7400bd8712235ca74b3e3c0254c270"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/mail-composer",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ce6770a195baa27faba6988400048045bf21a2bbe6a3ea2afe733ab5986eda71"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/manifests",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:662277be9473ca1f3147c4cf3f571f722299d3467a990503ad004d941587c0da"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/maps",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:302ea843bd929af4725b7b7457858623d9f82b6fcb107ca6cb5cf062ce2950ee"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/media-library",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c5faaf3bba19172359b38bc57d8377695933230b5208367fe85a2c28cf556992"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/media-library-legacy",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a310d0c0e9b7822311984d04466af21096b51e0e98cdef17c41e0082299b7126"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/mesh-gradient",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e339cba9cbda05efc8485c4dd81210045902c79b1ebeb0fc87d0e15a5cdc4cbe"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/navigation-bar",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:92e0893c187cf6c5c953901d0f7a1d5b51ff7e9b682a4ad4295133d3aa71a62b"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/network",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:450a9abceb8deaeaa98a88430ea7a384ddd54c5a26833378824b25919ae53181"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/notifications",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bea169ba54889dc2fa4ce6c238674d60e6069b6a114ec9f2db20c405e73c2ed5"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/observe",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fd8012b17ccd0f292d7e547f932da64b40ac51ea7a577aaf1da4be35748ff058"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/pedometer",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c45b4830e2e4e923988fd216aea5c4c56906104c3b3e0605014807c2b0b45083"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/print",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:bfaa10a866b97b9a09099f48df2e06a2142fbc5601710f8e45616bd6623722c3"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/screen-capture",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c54c7f1e37ded56be04699669da2dcc26aed473b593b0a0c5c4ae827a1c754de"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/screen-orientation",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:09a839aaa4e16926ee0d629c342b4844c0e6c7db752de7d44a18180de6acce70"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/securestore",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b4382391a13d1bb077dfc98b4e263be7dbcf80cb15de8bed60d9132ce5361a7e"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/sensors",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:01d38a97de470fd79ae935959d33f4780e554b1b58d1fd459294eebcd4c19a01"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/server",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fdba37c148aef6707f65aa4e81b75b3860ad3595d0fe4240288ecd65ff8a5bd8"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/sharing",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:967f1779f7f61d09bca5e21bc5d6107f1058d31f1f03da3f790d0e7046ec3d7d"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/sms",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:33c42a11779f85734db24a0c9b3e21ddcbdf249a203a0a7579a7592a2170bf92"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/speech",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f25a6299278cd919c08a7f46b234ab29a373803a4b8c1b80f799665c269dbd72"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/splash-screen",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:841464685709e2aa781a1f695d8eb99b473f84b81a69760a978efc02894d968d"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/sqlite",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d0c992ee4f47030844dc7a1e5b1227a748426e4e8a810a04952ee1993001c459"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/status-bar",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2fa2c5307e492d5789fd54e6280c1166125ac8b5b35db514013768900ce23206"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/storereview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:af61efde08db2c6e8029d5031caab532bea0381b8d11d70390fb9c2226abeea9"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/symbols",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:11e2476d5585d23dbfd6822a09ac9ee164a1f6a14737e3e897ba3111b5286b2a"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/system-ui",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ce421d86ff48a94e358100683883ce6cff23cdbb0395480dc623d1b97f81204c"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/task-manager",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a03300683d0225ed523bd6ea9c7f883041efba39a45449eb7dc6aec5f3191b08"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/tracking-transparency",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a8cf8dff6404a7dd0b2ef5e63dd5ae17c928e382227bddc60993b9f4c90ed0ae"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/updates",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:ca410d5938a3e775a143c2cf7ea76a46e6f6e4f9a1eb18c3d19e37caf4311ae8"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/video",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:de9fe3e19f9d19d1f7896b1c938a8e4f2d37f3c7ae9ed74336590856e2407321"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/video-thumbnails",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:aec647dcfbb5b7588faff0ea5bf224d77d8a844c14892e95bcd8e88fc526bbe1"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/webbrowser",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:847d668b853521022c9d66612e33faac6dad262c9f5ac31af1ae237bb38ea08a"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/widgets",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:3cc0a4ce259701f2d3a51d1f7c52588f9ea94cd2c7430282daccc9d0c8caaedd"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/third-party-overview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f93020dc5ca5b74736a8eabda7811f26b10c2c009745a497a12213ff7b4791c2"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/async-storage",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b82ac5c134908fe809395d92923c09c329b9577f15c1058e942e02f6c1c662f4"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/date-time-picker",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c3fabb5f9b0656b6c8a37126ff1f9b5e7b34d475b3c7bd88146f9a8156561637"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/netinfo",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:6dd73f1ea7a5a46c95ab8f76cadbf94efda72b2fb1db9372a96f6027b0478e2c"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/slider",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:01b3d789c110050f63e90a96682a1e5dc1853bc52764aa17ab6daf0bca937354"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/masked-view",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:eb5b458e63e4bbbe908c3954afad7ddfdada4c68ff67653d11546392c55973fe"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/picker",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:8fa6e9dec0f027be6ad4ebddfe5df6b6687112febbda279f120ce6699374f6d2"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/segmented-control",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:918516a1357acc92c54568df675aaeefaf62b48e7bc604e5caa57ed9660dbe22"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/flash-list",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1689d1f30725a35ddbfef48dbc54b851cbdb96a98fc45b0fa1b9fa22bd683ff5"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/skia",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:43694a9399222642c83275958fa9629e3d07871321f86dd5d499fd0cb08ba08f"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/stripe",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:dc9f3d21f218d513c601cfeb247a50ed25b83b6365412160e0191ae982171adc"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/gesture-handler",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b464d2f4d4f48de688946b61a793304a7e79adc440668e748dd35486078a588c"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/keyboard-controller",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fe2118eca127353c4cd932edb8a72f8d9252ac25783768cd4061fd852790557c"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/map-view",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d5e524aae9bda8313190071986fb778df43d7bd31478e7c191c38c3d7342f2cc"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/view-pager",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:f77f9b80a752ca855dadf5d30f4ad3cf7948fabaedb9d6963be4510da58c1acb"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/reanimated",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1c93b1c58a97598f000aae30bc9cdb231fb714c7ebb227f428cce386a29a691d"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/safe-area-context",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:b8a2272801ae824329a139cfdd2c2bc61232628e72466f7aa5e60800304a9e8f"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/screens",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:1358e8d19c0ffe463892eb4bccbe01c2f4dd45bb7731360848bbdd31ddd0e5e0"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/svg",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:a82e04d7d8e3d080df742847137ad2b258f13ef49d83635d8dff249eb2907895"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/captureRef",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:c8f2b2cfb5db0962a5a6f7bac8fc0d050ee08207394bb8fc44d5e0f64f7e1407"
+  },
+  {
+   "url": "https://docs.expo.dev/versions/latest/sdk/webview",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:e5f8743753ef507fd517debffd18474f915a844fa983d3d55046c9938acab196"
+  },
+  {
+   "url": "https://docs.expo.dev/technical-specs/expo-updates-1",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5fe33bd4dee3939cd1239da0951ddeedf05ad5357928107eb7b91fc6f9d26257"
+  },
+  {
+   "url": "https://docs.expo.dev/technical-specs/expo-sfv-0",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:fd2710fb5fb5143eec7349fefcf01ddb6ded1800a8298082e0b3171278101488"
+  },
+  {
+   "url": "https://docs.expo.dev/more/expo-cli",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:564a8f4c8ad8d7db92ae7d4b66b09cf5e3f40360ee3fa0b54830f46fda5b9600"
+  },
+  {
+   "url": "https://docs.expo.dev/more/create-expo",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:32c6a3e5f038f57cf4bc003fa5cf8f3fbe7da09b575adb724835f605e5c258e2"
+  },
+  {
+   "url": "https://docs.expo.dev/more/create-expo-module",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:5caebc2c2c2ab9eeb9846589ce598c5b7350638a80616a6f68ed2438265ad470"
+  },
+  {
+   "url": "https://docs.expo.dev/more/qr-codes",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:2a0cb7c1e0eb0a26d5e6860981af887d6d8ebf4183816db874d2aefd3c049502"
+  },
+  {
+   "url": "https://docs.expo.dev/more/release-statuses",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:d7fc70ab7928549946a796ac424fb49dc16268fdaf2fac0d7bdf07f379c5c5ca"
+  },
+  {
+   "url": "https://docs.expo.dev/more/glossary-of-terms",
+   "local_path": null,
+   "status": "pending",
+   "reason": "out-of-scope (not in this translation pass)",
+   "source_hash": "sha256:265bdf89f5b3e80c73a325fd075cf321437b099b81aa247917ce49f8bbcd83d4"
+  }
+ ]
+}
