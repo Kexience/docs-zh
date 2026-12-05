@@ -1,0 +1,2039 @@
+{
+ "host": "reactnative.dev",
+ "doc_version": "0.90",
+ "upstream_commit": "185bbb706f4b56d9309988c3ac6e73f05dd86d4e",
+ "translation_version": 1,
+ "updated_at": "2026-12-05T14:21:03+08:00",
+ "counts": {
+  "total": 253,
+  "translated": 253,
+  "failed": 0,
+  "pending": 0
+ },
+ "pages": [
+  {
+   "url": "https://reactnative.dev/docs/getting-started",
+   "local_path": "getting-started.md",
+   "source_hash": "sha256:78bae96eb09a3845e598cfc570d25a09267f7dd4cbe91bdb9cf039e9236b7245",
+   "upstream": "docs/introduction.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/environment-setup",
+   "local_path": "environment-setup.md",
+   "source_hash": "sha256:1fc0fdd1d11ffcc2e4a11885a7268da99deb5ece78da60a075eae658d9ca30ae",
+   "upstream": "docs/getting-started.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/set-up-your-environment",
+   "local_path": "set-up-your-environment.md",
+   "source_hash": "sha256:61630faf93648787c35cddfe2763cdc723174ff5b3e89435a1f51e7b5bdaea81",
+   "upstream": "docs/set-up-your-environment.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/integration-with-existing-apps",
+   "local_path": "integration-with-existing-apps.md",
+   "source_hash": "sha256:f9803a9fd271b95124350b58597d1c1f900642c668bb9e49b6f57cbee73b8f3b",
+   "upstream": "docs/integration-with-existing-apps.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/integration-with-android-fragment",
+   "local_path": "integration-with-android-fragment.md",
+   "source_hash": "sha256:957e0d5d33af84378a65a7648f5f26306cc4f65023fa3c38d1323fd7d784ee4d",
+   "upstream": "docs/integration-with-android-fragment.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/intro-react-native-components",
+   "local_path": "intro-react-native-components.md",
+   "source_hash": "sha256:e4ea9dfb434033bf03acd2442925bb59b8f931895c304af8d3ddbeb9a376f233",
+   "upstream": "docs/intro-react-native-components.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/intro-react",
+   "local_path": "intro-react.md",
+   "source_hash": "sha256:27ac763d3f8001b1cd963f1afc44c2dbd80be5973f52b4975a537095ca89f5ab",
+   "upstream": "docs/intro-react.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/handling-text-input",
+   "local_path": "handling-text-input.md",
+   "source_hash": "sha256:ea7f59e5ba0e136355d8da411d26a1c79c281b16bf5daeaaeb006c5b70e268ad",
+   "upstream": "docs/handling-text-input.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/using-a-scrollview",
+   "local_path": "using-a-scrollview.md",
+   "source_hash": "sha256:9fca5747d736318090a0fc84a509785127920a94ba5cbfd7ee66286ac2ac3f9d",
+   "upstream": "docs/using-a-scrollview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/using-a-listview",
+   "local_path": "using-a-listview.md",
+   "source_hash": "sha256:3ddda0531eeab2353487f17b981710ca235358773eaa8014a98716061821c439",
+   "upstream": "docs/using-a-listview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/troubleshooting",
+   "local_path": "troubleshooting.md",
+   "source_hash": "sha256:711e790c8edb818c808d02caa0ebfcb8bfa9ff14bb261a4ca021b5e83f8596e9",
+   "upstream": "docs/troubleshooting.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/platform-specific-code",
+   "local_path": "platform-specific-code.md",
+   "source_hash": "sha256:8fc78221d04de66c15d877447b8394b2dd0a9f33c46e3881d54518b5953ee05b",
+   "upstream": "docs/platform-specific-code.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/building-for-tv",
+   "local_path": "building-for-tv.md",
+   "source_hash": "sha256:de1ff2f998a7df29a320753f2a8a2182b98038518abd40b92f9c773981dbe737",
+   "upstream": "docs/building-for-tv.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/out-of-tree-platforms",
+   "local_path": "out-of-tree-platforms.md",
+   "source_hash": "sha256:6ec0a78cd8bdeb7e3f88e235ac0ac2ec84d672173c8c91514f85151d7ae7353f",
+   "upstream": "docs/out-of-tree-platforms.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/more-resources",
+   "local_path": "more-resources.md",
+   "source_hash": "sha256:1124cc98e7f9a7615b265ea6b14877eabffa45127b39eb6a8923b220a7ec535d",
+   "upstream": "docs/more-resources.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/accessibility",
+   "local_path": "accessibility.md",
+   "source_hash": "sha256:1b5ed0d3baee8337bb1848d5c4db28db3b7b96622730695df0005ad63ffb89b2",
+   "upstream": "docs/accessibility.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/accessibilityinfo",
+   "local_path": "accessibilityinfo.md",
+   "source_hash": "sha256:a54e29a8488f123842ea3b54f5754091e14d3160e58a68489a12da6de8a17eaf",
+   "upstream": "docs/accessibilityinfo.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/actionsheetios",
+   "local_path": "actionsheetios.md",
+   "source_hash": "sha256:58d2e12bf2f6d98b999b12aba107177b692698af67da46953e03548ed97dbf70",
+   "upstream": "docs/actionsheetios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/activityindicator",
+   "local_path": "activityindicator.md",
+   "source_hash": "sha256:ce471f9080fe33236e25e6bba2fc54f25d3e8296fa66e1f593277f8499ca1df2",
+   "upstream": "docs/activityindicator.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/alert",
+   "local_path": "alert.md",
+   "source_hash": "sha256:7f8f694214fed86a52bec591aebdd314d3ffe4f076f77a0ad5f4bb07735da7dd",
+   "upstream": "docs/alert.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/alertios",
+   "local_path": "alertios.md",
+   "source_hash": "sha256:d75787f767f8c599c8d1d927e52750f7697a1dda01c88bfbf98911af53136812",
+   "upstream": "docs/alertios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/animated",
+   "local_path": "animated.md",
+   "source_hash": "sha256:85789cd8985ed7ad1277fac5e75b40daac85efb329db5a13f9a5a591c1adccc7",
+   "upstream": "docs/animated.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/animatedvalue",
+   "local_path": "animatedvalue.md",
+   "source_hash": "sha256:25653c1ecf0fcebbaf2e1e8e0bec4aaafac402a3b13417b48164a93ca233e0a9",
+   "upstream": "docs/animatedvalue.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/animatedvaluexy",
+   "local_path": "animatedvaluexy.md",
+   "source_hash": "sha256:27688927ad793d9a529eba5ae9cb649556ba185aa98bd26cd9a12a88c85bd476",
+   "upstream": "docs/animatedvaluexy.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/animations",
+   "local_path": "animations.md",
+   "source_hash": "sha256:6b992222ab0c57a375b78dac707646aec725c9042879b65e3d071f4ed6eb1819",
+   "upstream": "docs/animations.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/app-extensions",
+   "local_path": "app-extensions.md",
+   "source_hash": "sha256:06dd9e2d505485e73a221eb6f47c1391b68c685f873390a9d4e5ef53c8d3334e",
+   "upstream": "docs/app-extensions.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/appearance",
+   "local_path": "appearance.md",
+   "source_hash": "sha256:c5655269d6e686888511bec90638f9def92aae8b74023870736452612d4c3306",
+   "upstream": "docs/appearance.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/appendix",
+   "local_path": "appendix.md",
+   "source_hash": "sha256:00df16acab4dfbdff6b6524271edb6b4c1d2394a51070b8607f1fdf3607388a6",
+   "upstream": "docs/appendix.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/appregistry",
+   "local_path": "appregistry.md",
+   "source_hash": "sha256:4e9158b36bb14242cec5e643a5cd79d66dc7cc47b122cc523f6dc507e99297ec",
+   "upstream": "docs/appregistry.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/appstate",
+   "local_path": "appstate.md",
+   "source_hash": "sha256:a94030f433d847bf06cb802d00e97f3bf9ccf933ae38c9a9dd188a127a351446",
+   "upstream": "docs/appstate.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/asyncstorage",
+   "local_path": "asyncstorage.md",
+   "source_hash": "sha256:75a7c0e5089318e49916fe0462c3c05cb9b45395341d00d2d4e3390fcdcd25cf",
+   "upstream": "docs/asyncstorage.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/backhandler",
+   "local_path": "backhandler.md",
+   "source_hash": "sha256:25bd95e42fec37b25d1b0858073b6d192bbe1ed739afdfbdd3c018fc85c682fc",
+   "upstream": "docs/backhandler.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/boxshadowvalue",
+   "local_path": "boxshadowvalue.md",
+   "source_hash": "sha256:5eb75bac735641b94b92b413a23d3ffcad0d812f66dd25973a2f5374412c5e80",
+   "upstream": "docs/boxshadowvalue.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/build-speed",
+   "local_path": "build-speed.md",
+   "source_hash": "sha256:e9578c43fe49eae976bff61d633fa29fefd43604d8a21bf94e6a14d075a828ac",
+   "upstream": "docs/build-speed.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/button",
+   "local_path": "button.md",
+   "source_hash": "sha256:897b45e80cda5ae5fe3079eca363e7e68cc419103728ded311584a1c83931f10",
+   "upstream": "docs/button.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/checkbox",
+   "local_path": "checkbox.md",
+   "source_hash": "sha256:55f8adc4be0e5098b3ed1b14da0320ae3b9f58a7758b3b5b63be236b96dfadc5",
+   "upstream": "docs/checkbox.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/clipboard",
+   "local_path": "clipboard.md",
+   "source_hash": "sha256:e91ee4c6ec7ce8ffd07d6d33b996dd43d236d5db2523c0b79dec112cd475271d",
+   "upstream": "docs/clipboard.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/colors",
+   "local_path": "colors.md",
+   "source_hash": "sha256:a7a7b5db5fe11c12ae7335f381825a990474595f2c4deed89f5707edceaf8f02",
+   "upstream": "docs/colors.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/communication-android",
+   "local_path": "communication-android.md",
+   "source_hash": "sha256:6a98b206c8f2c008cc3d68a7cac33df4e0b605c9eddc279bcee0bba331566e66",
+   "upstream": "docs/communication-android.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/communication-ios",
+   "local_path": "communication-ios.md",
+   "source_hash": "sha256:ee0cba9423554bc52e7210a32dad8b4d0e196693daf51078988f4c743be34ee4",
+   "upstream": "docs/communication-ios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/components-and-apis",
+   "local_path": "components-and-apis.md",
+   "source_hash": "sha256:68c040b6bf185cd91b7cd28ee36c97c641d65831187682be2a02f68493c90ff7",
+   "upstream": "docs/components-and-apis.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/datepickerandroid",
+   "local_path": "datepickerandroid.md",
+   "source_hash": "sha256:4fb3af2438db72e818993a484a6f0291e5e41d4f166325712626881c6341a343",
+   "upstream": "docs/datepickerandroid.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/datepickerios",
+   "local_path": "datepickerios.md",
+   "source_hash": "sha256:7cb86ddaea5f35f272b26f2850102e461f91d3d4d78d49e7e60d7458f72e91a3",
+   "upstream": "docs/datepickerios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/debugging",
+   "local_path": "debugging.md",
+   "source_hash": "sha256:fb2448c9cd141e3282a5a14a97ed7c4a03da6d803e022960ee7259073556db38",
+   "upstream": "docs/debugging.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/debugging-native-code",
+   "local_path": "debugging-native-code.md",
+   "source_hash": "sha256:c7146b3fb2e1f19fc6a73ce9e968d5dc01db1cb415f9cf42987436d758a4df71",
+   "upstream": "docs/debugging-native-code.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/debugging-release-builds",
+   "local_path": "debugging-release-builds.md",
+   "source_hash": "sha256:60de37cf8e4bd984e67df183c6a29f89b11de43d7bd55e6f722d6e095090a5b5",
+   "upstream": "docs/debugging-release-builds.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/devsettings",
+   "local_path": "devsettings.md",
+   "source_hash": "sha256:685f538743d900d763f1cbf52c3b8ba98ad4c33c011960215d4dd51d7bc69bbe",
+   "upstream": "docs/devsettings.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/dimensions",
+   "local_path": "dimensions.md",
+   "source_hash": "sha256:1f90e495d5cb389b317c41bd86e8a6e2d620e7ec201b6dbb155cbbf92993953c",
+   "upstream": "docs/dimensions.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/document-nodes",
+   "local_path": "document-nodes.md",
+   "source_hash": "sha256:ce4d3521f470776a8464cef2587540a485f21f366f2b0b172d4b2d6d1db0cffc",
+   "upstream": "docs/document-nodes.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/drawerlayoutandroid",
+   "local_path": "drawerlayoutandroid.md",
+   "source_hash": "sha256:2fcebd19c311b43a8f8e1f2e4422c501a42d2a4d4a06711bde09ba612adf888e",
+   "upstream": "docs/drawerlayoutandroid.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/dropshadowvalue",
+   "local_path": "dropshadowvalue.md",
+   "source_hash": "sha256:5e9dc566fcd5fb0e5cc67fcb147cc5b93c372a626bcb5101279506b59f61e099",
+   "upstream": "docs/dropshadowvalue.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/dynamiccolorios",
+   "local_path": "dynamiccolorios.md",
+   "source_hash": "sha256:f04d05ccff39e1fc0b7156d055c0222905026fb379fbbab34ab9b3bd21049c8b",
+   "upstream": "docs/dynamiccolorios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/easing",
+   "local_path": "easing.md",
+   "source_hash": "sha256:51ec4852e966977a07022be309c2ce5ed3d2022dbff999b25bce190e6fd6d711",
+   "upstream": "docs/easing.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/element-nodes",
+   "local_path": "element-nodes.md",
+   "source_hash": "sha256:df81686d94cea7e9132b1245d41e2bf7a38e2137582ff2c09c089d4ef492f6ae",
+   "upstream": "docs/element-nodes.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/fabric-native-components-android",
+   "local_path": "fabric-native-components-android.md",
+   "source_hash": "sha256:39675213c36acc5126276503cb62f1efd49c60262b4d514850fa596c136b36f9",
+   "upstream": "docs/fabric-native-components-android.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/fabric-native-components-introduction",
+   "local_path": "fabric-native-components-introduction.md",
+   "source_hash": "sha256:1bd3522e47060cc330b9f0e8a026d194d646718f3980aedd7440d4fdd6425d49",
+   "upstream": "docs/fabric-native-components.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/fabric-native-components-ios",
+   "local_path": "fabric-native-components-ios.md",
+   "source_hash": "sha256:88f706c8970a435f4a6f05f0b95812b3b1bf83aae8a932057055c16498622b5a",
+   "upstream": "docs/fabric-native-components-ios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/fast-refresh",
+   "local_path": "fast-refresh.md",
+   "source_hash": "sha256:f679e1e1f740845b92aad968d5b82aaac76b5a18dfca77d443b6a40c561bbac0",
+   "upstream": "docs/fast-refresh.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/flatlist",
+   "local_path": "flatlist.md",
+   "source_hash": "sha256:56924415663d7c498fd2ce63225b73328f0c30912439a461abf954e247e149ec",
+   "upstream": "docs/flatlist.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/flexbox",
+   "local_path": "flexbox.md",
+   "source_hash": "sha256:0d998f98ad61293b3b5095648dec78e73815cdd26c58cfae7acbc62fa8fbe374",
+   "upstream": "docs/flexbox.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/gesture-responder-system",
+   "local_path": "gesture-responder-system.md",
+   "source_hash": "sha256:2bf9f237d015af8910efa0108c66845b47ee9397a9aac9bcc0f49ccd201c6932",
+   "upstream": "docs/gesture-responder-system.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/getting-started-without-a-framework",
+   "local_path": "getting-started-without-a-framework.md",
+   "source_hash": "sha256:5c1e98fbff6cdda0cce87b9ab4c66a4aa6ad2165409ebd99882c872eb18ef33b",
+   "upstream": "docs/get-started-without-a-framework.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-__DEV__",
+   "local_path": "global-__DEV__.md",
+   "source_hash": "sha256:0951c7bbf1266a7c11440c372a1f19ded7bed0a04ae86a81988e275eb9fc1595",
+   "upstream": "docs/global-__DEV__.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-AbortController",
+   "local_path": "global-AbortController.md",
+   "source_hash": "sha256:0d1f634ee1fe6b77bc993883469426f08b90272ff86a0c7d7b1fe3b60682e367",
+   "upstream": "docs/global-AbortController.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-AbortSignal",
+   "local_path": "global-AbortSignal.md",
+   "source_hash": "sha256:d491dbcb6e4f1c7d70da46c318741d7282ea4c2c0f86796c9597f24423adafad",
+   "upstream": "docs/global-AbortSignal.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-alert",
+   "local_path": "global-alert.md",
+   "source_hash": "sha256:e9c3a97dc631ea20210eda4268f4b8f406c62fe4e794846b78ec5c5c62f6ca59",
+   "upstream": "docs/global-alert.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-Blob",
+   "local_path": "global-Blob.md",
+   "source_hash": "sha256:e8f3ccb7b54064f81754b5c508c1412006676eb93cfbd43be1dda3fcb9493875",
+   "upstream": "docs/global-Blob.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-cancelAnimationFrame",
+   "local_path": "global-cancelAnimationFrame.md",
+   "source_hash": "sha256:e0ad8470bd8a0e32a25bcedc364e0a09f8ce099a5bf4efbf106a4b84b2f49a9a",
+   "upstream": "docs/global-cancelAnimationFrame.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-cancelIdleCallback",
+   "local_path": "global-cancelIdleCallback.md",
+   "source_hash": "sha256:97b9b345b7d1961e3e0ed79510b664ac75ee39e7e0dec4d017a247ca25b29136",
+   "upstream": "docs/global-cancelIdleCallback.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-clearInterval",
+   "local_path": "global-clearInterval.md",
+   "source_hash": "sha256:ed5ffdc6e7c1a13acbe8730e9a63295229a3dac4ec4e6b46be2643aaf4982f82",
+   "upstream": "docs/global-clearInterval.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-clearTimeout",
+   "local_path": "global-clearTimeout.md",
+   "source_hash": "sha256:7f71a800567e3851a4bd0225fac39f1ffa9435582646ccfd9bd58843e936ca5e",
+   "upstream": "docs/global-clearTimeout.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-console",
+   "local_path": "global-console.md",
+   "source_hash": "sha256:f3a8a1d90bca46262c6f7539950a4f18008e33f8b0eee4a743b99fcd642eba46",
+   "upstream": "docs/global-console.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-EventCounts",
+   "local_path": "global-EventCounts.md",
+   "source_hash": "sha256:65e3487f601d01b97a9a45820cffacb25af89d5455e1b8e66a7bac2db8cb8d5c",
+   "upstream": "docs/global-EventCounts.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-fetch",
+   "local_path": "global-fetch.md",
+   "source_hash": "sha256:7b267779e2320c13b25a07c0252f86a4221b81cec029edf5bbccdc68c795fc2b",
+   "upstream": "docs/global-fetch.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-File",
+   "local_path": "global-File.md",
+   "source_hash": "sha256:f62c154819880e1d126cb81939c260326d301daa38a76bf6819b0daee13bef3d",
+   "upstream": "docs/global-File.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-FileReader",
+   "local_path": "global-FileReader.md",
+   "source_hash": "sha256:1911cb139afc1df2b660123860776957ff4f78e9a550c9a7ec09ea7efaf36104",
+   "upstream": "docs/global-FileReader.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-FormData",
+   "local_path": "global-FormData.md",
+   "source_hash": "sha256:098a830cd951b0d5492f2991b86d3009acb1b1794b89f751a325e7385baee3bd",
+   "upstream": "docs/global-FormData.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-global",
+   "local_path": "global-global.md",
+   "source_hash": "sha256:40c2ddcbbfba967d7328c87706fe2d722b8909845eb67c0f9ee02364be6da756",
+   "upstream": "docs/global-global.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-Headers",
+   "local_path": "global-Headers.md",
+   "source_hash": "sha256:57202eba90bb91e921c0e310f90b13ea97fa0fa992e1feb31a1aead9d99a3629",
+   "upstream": "docs/global-Headers.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-intersectionobserver",
+   "local_path": "global-intersectionobserver.md",
+   "source_hash": "sha256:00b7722d8567eda0fc457f3f71149afe5fc8aebe5cf55d531b3038cb2d02f3d5",
+   "upstream": "docs/global-intersectionobserver.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-intersectionobserverentry",
+   "local_path": "global-intersectionobserverentry.md",
+   "source_hash": "sha256:e5544e49270152621d74bca61e311d079b8a1cd41b1d2988b6f8aacbc920eb37",
+   "upstream": "docs/global-intersectionobserverentry.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-navigator",
+   "local_path": "global-navigator.md",
+   "source_hash": "sha256:d17703524a0e34ef1e13bb25346b0cd48201c0d324d516a94b24b6f61252e7c5",
+   "upstream": "docs/global-navigator.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-performance",
+   "local_path": "global-performance.md",
+   "source_hash": "sha256:dac03ac70c212d90e10229c8a6abb145850d4010885c1356422c351d48003885",
+   "upstream": "docs/global-performance.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-PerformanceEntry",
+   "local_path": "global-PerformanceEntry.md",
+   "source_hash": "sha256:d0535d9c036235c466d95c8208a2c68be6f19e4774598382e16dcf1e99531c05",
+   "upstream": "docs/global-PerformanceEntry.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-PerformanceEventTiming",
+   "local_path": "global-PerformanceEventTiming.md",
+   "source_hash": "sha256:ca17ee0e25a4b0df5bfc26cc0dcfc83a2d97edc0b03216702b0717a7f7a5a13b",
+   "upstream": "docs/global-PerformanceEventTiming.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-PerformanceLongTaskTiming",
+   "local_path": "global-PerformanceLongTaskTiming.md",
+   "source_hash": "sha256:72549f55d381061e0a45bc8155a91eac5bb763565456472d040471595500dd50",
+   "upstream": "docs/global-PerformanceLongTaskTiming.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-PerformanceMark",
+   "local_path": "global-PerformanceMark.md",
+   "source_hash": "sha256:e6cd679176a5c24739bd53c3932ef6e0b42782b4ee0bf3c70bad20f5a7d354e8",
+   "upstream": "docs/global-PerformanceMark.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-PerformanceMeasure",
+   "local_path": "global-PerformanceMeasure.md",
+   "source_hash": "sha256:c34954395feec0e03caa345d4891980cb6892508ef8010f6ab497b439cfb3793",
+   "upstream": "docs/global-PerformanceMeasure.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-PerformanceObserver",
+   "local_path": "global-PerformanceObserver.md",
+   "source_hash": "sha256:b25e205f082cc68d10989786809e3b47660bd38f766e6d87dfe17c9906df2300",
+   "upstream": "docs/global-PerformanceObserver.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-PerformanceObserverEntryList",
+   "local_path": "global-PerformanceObserverEntryList.md",
+   "source_hash": "sha256:d1c15e5a41fa39228f264bb4208ebf1c0b6858105527a479480cf449545e4392",
+   "upstream": "docs/global-PerformanceObserverEntryList.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-PerformanceResourceTiming",
+   "local_path": "global-PerformanceResourceTiming.md",
+   "source_hash": "sha256:17d9cbbaf07597b7d19afb1c0271df3cd832b24dcab5cf95a183ffec842a5886",
+   "upstream": "docs/global-PerformanceResourceTiming.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-process",
+   "local_path": "global-process.md",
+   "source_hash": "sha256:c39574bec842822d075076e3206374c0284e5c8f98270542c664f6797984c4df",
+   "upstream": "docs/global-process.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-queueMicrotask",
+   "local_path": "global-queueMicrotask.md",
+   "source_hash": "sha256:7ad4a7cb6b634bb918bb110fca7120ca7852b3c78270fd8f1550d1a5d8b62f03",
+   "upstream": "docs/global-queueMicrotask.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-Request",
+   "local_path": "global-Request.md",
+   "source_hash": "sha256:d9d48e505b5c32e9405bfb41e9d0800f9be1e3dfafe8dbb170855509c31e0881",
+   "upstream": "docs/global-Request.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-requestAnimationFrame",
+   "local_path": "global-requestAnimationFrame.md",
+   "source_hash": "sha256:7122299ddc4bb25ff4ca88eaeb5c7aa6c2d74dc1bec8a5b6530ae52c5a415985",
+   "upstream": "docs/global-requestAnimationFrame.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-requestIdleCallback",
+   "local_path": "global-requestIdleCallback.md",
+   "source_hash": "sha256:4eb0c5d3caaf13aa75b1a634a70306bea2d3da6004aaef890b123f1775e3d2a1",
+   "upstream": "docs/global-requestIdleCallback.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-Response",
+   "local_path": "global-Response.md",
+   "source_hash": "sha256:3ee694e6595ef17f2fbc353d2a9fa78d689744a2b7fc51bc2eee92897df6974e",
+   "upstream": "docs/global-Response.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-self",
+   "local_path": "global-self.md",
+   "source_hash": "sha256:986a1ebc6447efcb152a15780321bee62699ed7346ca14d611436a3cbdf95720",
+   "upstream": "docs/global-self.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-setInterval",
+   "local_path": "global-setInterval.md",
+   "source_hash": "sha256:cc24aa6643377698e3a54e34c3c8ce9870631b6dea11a06bcda56472dfd8c1d0",
+   "upstream": "docs/global-setInterval.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-setTimeout",
+   "local_path": "global-setTimeout.md",
+   "source_hash": "sha256:1b0c7e311cff6d06cf2df6eb49e725145fc97db687c3a20f51c110a0b673a824",
+   "upstream": "docs/global-setTimeout.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-URL",
+   "local_path": "global-URL.md",
+   "source_hash": "sha256:3640b20f947bd3dfceb7794faccde871007a70563487c08576033dedcdcdcb91",
+   "upstream": "docs/global-URL.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-URLSearchParams",
+   "local_path": "global-URLSearchParams.md",
+   "source_hash": "sha256:9e8b70175e892987277bdde534a18d8df95b408f674ae2289c5593e26a979ed1",
+   "upstream": "docs/global-URLSearchParams.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-WebSocket",
+   "local_path": "global-WebSocket.md",
+   "source_hash": "sha256:16ea2157bc0504f52036c81f5fd4da64313dab1b30d34f36c6641b483691acb6",
+   "upstream": "docs/global-WebSocket.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-window",
+   "local_path": "global-window.md",
+   "source_hash": "sha256:b6176707ce6938366a71231ca6773f07138a9364d0af99cdaab8c5961cb86adb",
+   "upstream": "docs/global-window.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/global-XMLHttpRequest",
+   "local_path": "global-XMLHttpRequest.md",
+   "source_hash": "sha256:d55d3192e599aaeaa7f51a41bb82de05fa2f28f5d6b282b01852fd27e024fb49",
+   "upstream": "docs/global-XMLHttpRequest.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/handling-touches",
+   "local_path": "handling-touches.md",
+   "source_hash": "sha256:102da04727b87c4023c059b3bf029b378f13ef60219ee868b3b82f9765dad68c",
+   "upstream": "docs/handling-touches.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/headless-js-android",
+   "local_path": "headless-js-android.md",
+   "source_hash": "sha256:dfd160efe89b32225df4d85ba44c1009215a9ba922f8f713dd1f7e463006ea88",
+   "upstream": "docs/headless-js-android.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/height-and-width",
+   "local_path": "height-and-width.md",
+   "source_hash": "sha256:82f3c4b62ee324239a6624e6ba977cf68c18da6ff6c3d22e4f6cdca184bdc97c",
+   "upstream": "docs/height-and-width.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/hermes",
+   "local_path": "hermes.md",
+   "source_hash": "sha256:695df088ee55c02b8b6eb82f9d9b467f2ded094c652667fafc64c8ca7baf26e0",
+   "upstream": "docs/hermes.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/i18nmanager",
+   "local_path": "i18nmanager.md",
+   "source_hash": "sha256:2e6f1570480b34f63bfe16e5c0bbd805bce7a1058e10590fc586d532b4b16a64",
+   "upstream": "docs/i18nmanager.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/image",
+   "local_path": "image.md",
+   "source_hash": "sha256:1305c2feda546304b12066c78ebf272d80bbc42c5e969f5a794f505f560ad284",
+   "upstream": "docs/image.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/image-style-props",
+   "local_path": "image-style-props.md",
+   "source_hash": "sha256:144aecfc8a9db093e81e8b9156a09d8cb0fe4edd5eb15b64798092095844492a",
+   "upstream": "docs/image-style-props.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/imagebackground",
+   "local_path": "imagebackground.md",
+   "source_hash": "sha256:355540e5f3b9d220ba977ce425d7bfa75404017a4cf6e50b3e8d3b5daff8c2c2",
+   "upstream": "docs/imagebackground.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/imagepickerios",
+   "local_path": "imagepickerios.md",
+   "source_hash": "sha256:772489d0b15ab022bfc0448684ada8695187ed9da4517615db5a9080e6d65a2c",
+   "upstream": "docs/imagepickerios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/images",
+   "local_path": "images.md",
+   "source_hash": "sha256:e6aece745120dc2882b15d57da15d86e0d649e0afed324044494594b16a5215e",
+   "upstream": "docs/images.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/improvingux",
+   "local_path": "improvingux.md",
+   "source_hash": "sha256:488ce82ec27edb4646fa87129bf65691202cc1e39be1b73ac45f10415729f1f0",
+   "upstream": "docs/improvingux.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/inputaccessoryview",
+   "local_path": "inputaccessoryview.md",
+   "source_hash": "sha256:01bc772647a99ba487a96cdb500c016363ade92830374201dc464f36e938e096",
+   "upstream": "docs/inputaccessoryview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/javascript-environment",
+   "local_path": "javascript-environment.md",
+   "source_hash": "sha256:0d983e35c0c6880ecba69f760336f0c0ab867e3619606e53970db5083260a751",
+   "upstream": "docs/javascript-environment.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/keyboard",
+   "local_path": "keyboard.md",
+   "source_hash": "sha256:8a16c5ad148117869636ed9f7606b1f4229b19a6ab7b94c28f88baae4fe702b3",
+   "upstream": "docs/keyboard.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/keyboardavoidingview",
+   "local_path": "keyboardavoidingview.md",
+   "source_hash": "sha256:ca523f599c40f29ddde2e10877dd0f9b34df6973dace69d787a78bf9392127c7",
+   "upstream": "docs/keyboardavoidingview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/layout-props",
+   "local_path": "layout-props.md",
+   "source_hash": "sha256:f8d108359c27bb55488a24ab630a2e40fa9c8df56244a7ca5fed5552d25dfca4",
+   "upstream": "docs/layout-props.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/layoutanimation",
+   "local_path": "layoutanimation.md",
+   "source_hash": "sha256:14a95376223bee330f1c39b1166dac548436cca1119496f354734b5180cf0edc",
+   "upstream": "docs/layoutanimation.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/layoutevent",
+   "local_path": "layoutevent.md",
+   "source_hash": "sha256:19d651b23df169b4bfd42982d43a016dde2167930f1bc3042dc5d9fdc5bb8403",
+   "upstream": "docs/layoutevent.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/legacy/direct-manipulation",
+   "local_path": "legacy/direct-manipulation.md",
+   "source_hash": "sha256:e62585abc4ac712b1215e3d8094320661a156e693d4ae02efe97707e5fa33ebc",
+   "upstream": "docs/legacy/direct-manipulation.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/legacy/local-library-setup",
+   "local_path": "legacy/local-library-setup.md",
+   "source_hash": "sha256:089541127023d789cfdc89bc43d4bbc29573495da192317eb0e54cbcfff3b178",
+   "upstream": "docs/legacy/local-library-setup.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/legacy/native-components-android",
+   "local_path": "legacy/native-components-android.md",
+   "source_hash": "sha256:d144c0f1238fc578e387700bba70427f94fdc25168fac94a1a99de7237ffa632",
+   "upstream": "docs/legacy/native-components-android.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/legacy/native-components-ios",
+   "local_path": "legacy/native-components-ios.md",
+   "source_hash": "sha256:a955119a5f8762f104bc9ec9248e63d0dc44684478b9f7c0c4c354c713b9a319",
+   "upstream": "docs/legacy/native-components-ios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/legacy/native-modules-android",
+   "local_path": "legacy/native-modules-android.md",
+   "source_hash": "sha256:436408ddc68b13ce5539a2f4323d8cf71efd9cfab44d75d0bdcdd623b7769c3e",
+   "upstream": "docs/legacy/native-modules-android.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/legacy/native-modules-intro",
+   "local_path": "legacy/native-modules-intro.md",
+   "source_hash": "sha256:c67ae68b7406b6bdfb45d8edf7e3a0af691678bf27ee9578c70917de5716417b",
+   "upstream": "docs/legacy/native-modules-intro.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/legacy/native-modules-ios",
+   "local_path": "legacy/native-modules-ios.md",
+   "source_hash": "sha256:6c8f2a2e2ed4022a07a334e22272e1ffc14d8e9a137fd5f57ebc71faab56f3b7",
+   "upstream": "docs/legacy/native-modules-ios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/legacy/native-modules-setup",
+   "local_path": "legacy/native-modules-setup.md",
+   "source_hash": "sha256:66923100fecf104d763ce857bb207ec5cb26f129be4c3f356c6bf0190815d0e3",
+   "upstream": "docs/legacy/native-modules-setup.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/libraries",
+   "local_path": "libraries.md",
+   "source_hash": "sha256:84c417e64891054b03a3608b5c893cee0b06d97eda158221bdc8f540e80b4145",
+   "upstream": "docs/libraries.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/linking",
+   "local_path": "linking.md",
+   "source_hash": "sha256:dc71649cc88546c3f0415d9ef39b284fbc71593714bbe15643c48f2af59760bc",
+   "upstream": "docs/linking.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/linking-libraries-ios",
+   "local_path": "linking-libraries-ios.md",
+   "source_hash": "sha256:f49f94e0b4aba27d433c7b93255846a84fbeca0e7ccc4c7572fc84d522c8af06",
+   "upstream": "docs/linking-libraries-ios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/metro",
+   "local_path": "metro.md",
+   "source_hash": "sha256:b4360abae75c5c1f4213b053f7fa1e0385704d15bb12b2944d78cd89b06fde21",
+   "upstream": "docs/metro.mdx",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/modal",
+   "local_path": "modal.md",
+   "source_hash": "sha256:3e6c163bd3d91d43129e5ccaaadcc0d9630a378ecfde074b04fc70fa67ba2377",
+   "upstream": "docs/modal.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/native-platform",
+   "local_path": "native-platform.md",
+   "source_hash": "sha256:bb8e224b75431ccc9f55739630a847c22a52afa3a9034f31ee3fbd99709801ae",
+   "upstream": "docs/native-platforms.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/navigation",
+   "local_path": "navigation.md",
+   "source_hash": "sha256:0c6ae0a5799be3de584a52f39b315df64293e985116da69d492973a502d754c1",
+   "upstream": "docs/navigation.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/network",
+   "local_path": "network.md",
+   "source_hash": "sha256:a831ed721b76a3649fa291c0b9144421e44e1f5fc19b69dad892cd93f24b98f2",
+   "upstream": "docs/network.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/nodes",
+   "local_path": "nodes.md",
+   "source_hash": "sha256:7a0f8b054076340c0115f2d0cfe2d75e1b5381cdc48ce3ebaa892def7aefa13b",
+   "upstream": "docs/nodes.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/optimizing-flatlist-configuration",
+   "local_path": "optimizing-flatlist-configuration.md",
+   "source_hash": "sha256:7af7484f45e6aef53d6e2fd16b9227be21147b27b78c3c1c61a2612ac35ae1b8",
+   "upstream": "docs/optimizing-flatlist-configuration.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/optimizing-javascript-loading",
+   "local_path": "optimizing-javascript-loading.md",
+   "source_hash": "sha256:09a9d91f617aaa412fed976be8f989b0f2f5c40e753cda2a4adebf4f22cd0008",
+   "upstream": "docs/optimizing-javascript-loading.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/other-debugging-methods",
+   "local_path": "other-debugging-methods.md",
+   "source_hash": "sha256:b6148ad289d48d67536217a311e3251cdf045d08304958ec72092dada9bc5df1",
+   "upstream": "docs/other-debugging-methods.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/panresponder",
+   "local_path": "panresponder.md",
+   "source_hash": "sha256:fec8395ed67e28c06aa5c957d0f51797e0b9f1955328c841f9916ed33ff289e4",
+   "upstream": "docs/panresponder.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/performance",
+   "local_path": "performance.md",
+   "source_hash": "sha256:f1457447d4f5d324e01a8ff8f5910f288e57e34e9901c30ac483c311feebe577",
+   "upstream": "docs/performance.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/permissionsandroid",
+   "local_path": "permissionsandroid.md",
+   "source_hash": "sha256:53a299e7d806e44eab0da8e1432909d1af9dd504f0e55c8527b631b14bd7b85d",
+   "upstream": "docs/permissionsandroid.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/pixelratio",
+   "local_path": "pixelratio.md",
+   "source_hash": "sha256:d3106f66dcf0c9dd1e4af5319ca680b6f88e926f3e489c7e666c8dc3649b42c9",
+   "upstream": "docs/pixelratio.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/platform",
+   "local_path": "platform.md",
+   "source_hash": "sha256:38d7e692bdd9d182c3d5291617d64f6471d209b15bb5cb5551ca75358d5bbe15",
+   "upstream": "docs/platform.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/platformcolor",
+   "local_path": "platformcolor.md",
+   "source_hash": "sha256:2ca7dc9760c6fa33ce3a305a7206c05cfe7208a1e03a06c6ac8f9c55c9295fa2",
+   "upstream": "docs/platformcolor.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/pressable",
+   "local_path": "pressable.md",
+   "source_hash": "sha256:3de0276cca8afa89c79ffd683f377a78ec43f634ea3eb89b3c212bfeb143a926",
+   "upstream": "docs/pressable.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/pressevent",
+   "local_path": "pressevent.md",
+   "source_hash": "sha256:d30e49aeb1eb644e09a2b4b4284936c8faae4f3872f8a50802dbec76c3fd1994",
+   "upstream": "docs/pressevent.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/profiling",
+   "local_path": "profiling.md",
+   "source_hash": "sha256:6f108fca8e6806b2efc8040282bb9c198ba96d588fc67c93993c8f43177628a3",
+   "upstream": "docs/profiling.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/progressbarandroid",
+   "local_path": "progressbarandroid.md",
+   "source_hash": "sha256:3773a76c9ba60a758b33296ffdc4b6fc8354cf0ecf6c277ad96cbb98d3b0c456",
+   "upstream": "docs/progressbarandroid.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/props",
+   "local_path": "props.md",
+   "source_hash": "sha256:98c597f95a3c0b14c4ccf74c8165e8a979415171569492639b264dce1d1a3642",
+   "upstream": "docs/props.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/publishing-to-app-store",
+   "local_path": "publishing-to-app-store.md",
+   "source_hash": "sha256:62939a109eab1c9502a1b96a6a0bd23d4d5ed7769a6702fe54f5a7dcdd971de5",
+   "upstream": "docs/publishing-to-app-store.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/pushnotificationios",
+   "local_path": "pushnotificationios.md",
+   "source_hash": "sha256:ff980af97fc8e1f2003e7dbec75e5335b51629e1a80c8d684d539b1b18a16bda",
+   "upstream": "docs/pushnotificationios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/react-native-devtools",
+   "local_path": "react-native-devtools.md",
+   "source_hash": "sha256:fa472761a52355660083bd72717696d39224576da994755965198815d03c15fb",
+   "upstream": "docs/react-native-devtools.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/react-native-gradle-plugin",
+   "local_path": "react-native-gradle-plugin.md",
+   "source_hash": "sha256:0ea7371dd8e461aab391a2b60a5ce433cf4e63071f0cba37d1cc6e19699aa175",
+   "upstream": "docs/react-native-gradle-plugin.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/react-node",
+   "local_path": "react-node.md",
+   "source_hash": "sha256:2ca901c24190eca33a6ea0c513fa72551e55a940421494fdf946a331820e6e95",
+   "upstream": "docs/react-node.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/reactnativeversion",
+   "local_path": "reactnativeversion.md",
+   "source_hash": "sha256:81095146f7b7c9083d0f0a6fed0e1008ab420ad60157cbc91bc26fb90cd072f9",
+   "upstream": "docs/reactnativeversion.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/rect",
+   "local_path": "rect.md",
+   "source_hash": "sha256:bb98ad8ad3100116f29a260c996745e0cbce10f3703f7a78077205e5a0828c54",
+   "upstream": "docs/rect.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/refreshcontrol",
+   "local_path": "refreshcontrol.md",
+   "source_hash": "sha256:197f982df200da9c5df8b99e9b76b6cfd6f20b2075ddb9dbfc1c2a478e630355",
+   "upstream": "docs/refreshcontrol.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/release-levels",
+   "local_path": "release-levels.md",
+   "source_hash": "sha256:d9e9a640f178bcf015659c9bb09a39924eef724b8824e38d976b10a7d4d8b6a8",
+   "upstream": "docs/release-levels.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/roottag",
+   "local_path": "roottag.md",
+   "source_hash": "sha256:a4298ea51ee8843ce468a1d6ca452848e0efc8a75d763ea15490d12db59bc472",
+   "upstream": "docs/roottag.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/running-on-device",
+   "local_path": "running-on-device.md",
+   "source_hash": "sha256:2774ab60005f8ccc2176f6821e090dca013b4c9b97634bc3097d3242ba9b435d",
+   "upstream": "docs/running-on-device.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/running-on-simulator-ios",
+   "local_path": "running-on-simulator-ios.md",
+   "source_hash": "sha256:78682fe73931338b059414c85328d3535b631559037886ed19775d2869f30f1a",
+   "upstream": "docs/running-on-simulator-ios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/safeareaview",
+   "local_path": "safeareaview.md",
+   "source_hash": "sha256:105367027dade3c3dd68a3dd1a2353eebdf37a90a07b64cc75d01220b0c95133",
+   "upstream": "docs/safeareaview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/scrollview",
+   "local_path": "scrollview.md",
+   "source_hash": "sha256:59784cd8028d9737e1705bd727946000de2aa1cee2454b61eb80dd55f9cb0349",
+   "upstream": "docs/scrollview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/sectionlist",
+   "local_path": "sectionlist.md",
+   "source_hash": "sha256:96ff6664ccb175cb843d14982ef0accbaaa89bc95669256913b81b102bf6fada",
+   "upstream": "docs/sectionlist.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/security",
+   "local_path": "security.md",
+   "source_hash": "sha256:595b81751f49e596337a2d9c270ddbf5601809d730bd091556a969baa7d71e2c",
+   "upstream": "docs/security.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/segmentedcontrolios",
+   "local_path": "segmentedcontrolios.md",
+   "source_hash": "sha256:3f72b0bf9db2b77c6e3f02da57f8bb2590e2a44e4747d51c170e77f2884c663e",
+   "upstream": "docs/segmentedcontrolios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/settings",
+   "local_path": "settings.md",
+   "source_hash": "sha256:dfe9dc068c766fbeaa4645920f3d83ba019387da88763a7f5a7a46dbf8b3cfe9",
+   "upstream": "docs/settings.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/shadow-props",
+   "local_path": "shadow-props.md",
+   "source_hash": "sha256:34c00e3310d6d574abcc517d7d00a938348952b6311157ea4647d830d0a62bf7",
+   "upstream": "docs/shadow-props.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/share",
+   "local_path": "share.md",
+   "source_hash": "sha256:0a4a0d75fe42efcaa9608b7cb125dc2f4154fd5513918ff9dc5e3376e8e3bc16",
+   "upstream": "docs/share.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/signed-apk-android",
+   "local_path": "signed-apk-android.md",
+   "source_hash": "sha256:41e89074a612b7dd578a67c71317bea7d5bcfe2842d731f4f034e6857678c15a",
+   "upstream": "docs/signed-apk-android.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/state",
+   "local_path": "state.md",
+   "source_hash": "sha256:61dc3922b5aef9082119cc43abcea5d09b874b40432b7a1e763de22ab13d8fe4",
+   "upstream": "docs/state.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/statusbar",
+   "local_path": "statusbar.md",
+   "source_hash": "sha256:ef0244824fa0e863c2ebc87637989624095228fca13d686e8e2da9f0fad770e8",
+   "upstream": "docs/statusbar.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/statusbarios",
+   "local_path": "statusbarios.md",
+   "source_hash": "sha256:f329c542479792ef025adacddecf8b00bb4af456864df34f4f90d175de3b5ae1",
+   "upstream": "docs/statusbarios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/strict-typescript-api",
+   "local_path": "strict-typescript-api.md",
+   "source_hash": "sha256:754797be4de055f13a82f29e1278fded555d212a9cc52bf50eb3bd318a83c46a",
+   "upstream": "docs/strict-typescript-api.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/style",
+   "local_path": "style.md",
+   "source_hash": "sha256:1e0d6da5a34b3dd6c3be277a24500b96f30e8fc4cef3aecbe5db7684cb2a1af5",
+   "upstream": "docs/style.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/stylesheet",
+   "local_path": "stylesheet.md",
+   "source_hash": "sha256:5a6eec554164fa1a4f9d6dee5b1a6f11559600659c0d483fd73a5c118dae861d",
+   "upstream": "docs/stylesheet.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/switch",
+   "local_path": "switch.md",
+   "source_hash": "sha256:be78b1d3f82e8ccd626e0513cb9ea1948387d41638590a1760db7a5d0967057e",
+   "upstream": "docs/switch.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/systrace",
+   "local_path": "systrace.md",
+   "source_hash": "sha256:c8b0c2eba77495bb5e6e9720b3d07c2d9c1908b63571fce5d88d07b3e17a0a2a",
+   "upstream": "docs/systrace.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/targetevent",
+   "local_path": "targetevent.md",
+   "source_hash": "sha256:1b7c8d008e768b5ac7ea48ee75850b3f232f7bbc7ae5531bcfd3c905aae88588",
+   "upstream": "docs/targetevent.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/testing-overview",
+   "local_path": "testing-overview.md",
+   "source_hash": "sha256:a7d7f2626a53cd9a70434c7995ffbb23093e0fcb98ea0f80eb11796b509b48a5",
+   "upstream": "docs/testing-overview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/text",
+   "local_path": "text.md",
+   "source_hash": "sha256:7ed03b7b6b693ce15e0351c2541d38ec4033e36f75845aafe75778c0fae09ed8",
+   "upstream": "docs/text.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/text-nodes",
+   "local_path": "text-nodes.md",
+   "source_hash": "sha256:20aa4638d8a9b4e1a1ba740454c11bd66045a47f01d9bded4dfab212d7376949",
+   "upstream": "docs/text-nodes.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/text-style-props",
+   "local_path": "text-style-props.md",
+   "source_hash": "sha256:d2bb4e33d46a2fd875afd49325551ae74024839ee7f539b484421eb4edd0344e",
+   "upstream": "docs/text-style-props.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/textinput",
+   "local_path": "textinput.md",
+   "source_hash": "sha256:be5f9aa782568f00dc527e8ecde64adc1e594a7fbd384e7c7e2c26c7a76f151a",
+   "upstream": "docs/textinput.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/advanced-topics-components",
+   "local_path": "the-new-architecture/advanced-topics-components.md",
+   "source_hash": "sha256:1296b327ee499ed1f2fddcd1afbc9ffdc6ef70d624f7afecd545a9a985530a98",
+   "upstream": "docs/the-new-architecture/advanced-topics-components.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/advanced-topics-modules",
+   "local_path": "the-new-architecture/advanced-topics-modules.md",
+   "source_hash": "sha256:20f7d40ff1655b210e56cdaaf724d6eb9b7858d00415d486f7dcb0041ee4bf6d",
+   "upstream": "docs/the-new-architecture/advanced-topics-modules.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/codegen-cli",
+   "local_path": "the-new-architecture/codegen-cli.md",
+   "source_hash": "sha256:d8c2868114c8871f200c4f248417260f4884c9ca2047de9d3ea709b70b9c025f",
+   "upstream": "docs/the-new-architecture/codegen-cli.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/create-module-library",
+   "local_path": "the-new-architecture/create-module-library.md",
+   "source_hash": "sha256:f4a4914321b867919dd40a2854a42a8beea7ab3319700ac7e883275d04bad4ef",
+   "upstream": "docs/the-new-architecture/create-module-library.mdx",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/custom-cxx-types",
+   "local_path": "the-new-architecture/custom-cxx-types.md",
+   "source_hash": "sha256:04516080f7243525fa3f12d9c864fa71c45e5736e8e39eed8707797728372950",
+   "upstream": "docs/the-new-architecture/custom-cxx-types.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/direct-manipulation-new-architecture",
+   "local_path": "the-new-architecture/direct-manipulation-new-architecture.md",
+   "source_hash": "sha256:64b24f0f0becdd1abcbd81a801f2433fc9d409e73143ec6b1696a03aa4e6bcc6",
+   "upstream": "docs/the-new-architecture/direct-manipulation.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/fabric-component-native-commands",
+   "local_path": "the-new-architecture/fabric-component-native-commands.md",
+   "source_hash": "sha256:90ff8d99dd48f827be12198869ea0709ca67589ec4ba1dd8c52dce168c9f373d",
+   "upstream": "docs/the-new-architecture/fabric-component-native-commands.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/layout-measurements",
+   "local_path": "the-new-architecture/layout-measurements.md",
+   "source_hash": "sha256:38182c47df1d6954b3ea1c8a90ad03c745794c52de92dbe60c52a45d5bc98126",
+   "upstream": "docs/the-new-architecture/layout-measurements.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/native-modules-custom-events",
+   "local_path": "the-new-architecture/native-modules-custom-events.md",
+   "source_hash": "sha256:95cf4cc1ea807feee097245b18df39caa40ccde3b9f8923f53ff8c0ac36a3766",
+   "upstream": "docs/the-new-architecture/native-modules-custom-events.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/native-modules-lifecycle",
+   "local_path": "the-new-architecture/native-modules-lifecycle.md",
+   "source_hash": "sha256:5394b9390eb2d54993b1beda3967d086b36e84c9e3bdc18e09d00e70742fd64b",
+   "upstream": "docs/the-new-architecture/native-modules-lifecycle.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/pure-cxx-modules",
+   "local_path": "the-new-architecture/pure-cxx-modules.md",
+   "source_hash": "sha256:ba7173209ae94f453165d5ace70babbfa6f28d49f442a2bc95cdde2fc6a87932",
+   "upstream": "docs/the-new-architecture/pure-cxx-modules.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/turbo-modules-with-swift",
+   "local_path": "the-new-architecture/turbo-modules-with-swift.md",
+   "source_hash": "sha256:fc7d4c429d3c83122f9afa6f92a4e369f436691ade941832d422eb09f3ebe2fb",
+   "upstream": "docs/the-new-architecture/turbo-modules-with-swift.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/using-codegen",
+   "local_path": "the-new-architecture/using-codegen.md",
+   "source_hash": "sha256:b404d8272315783e5938968096b39ec2e39a9dd3aaeeeb22ffa56edc487374a8",
+   "upstream": "docs/the-new-architecture/using-codegen.mdx",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/the-new-architecture/what-is-codegen",
+   "local_path": "the-new-architecture/what-is-codegen.md",
+   "source_hash": "sha256:dfef786b74d002e98d8bc209c31ef5b147daae911701222725f1478ec27cbfa0",
+   "upstream": "docs/the-new-architecture/what-is-codegen.mdx",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/timepickerandroid",
+   "local_path": "timepickerandroid.md",
+   "source_hash": "sha256:85c1abd0f4a4156c717bc18cb1518d78e2fe32e824966477a782349f12ff3197",
+   "upstream": "docs/timepickerandroid.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/timers",
+   "local_path": "timers.md",
+   "source_hash": "sha256:d628b4b7460ba898dd15c6a9460b13a00d8f3a94de2534d5666441bed7d2d6c8",
+   "upstream": "docs/timers.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/toastandroid",
+   "local_path": "toastandroid.md",
+   "source_hash": "sha256:4809f33f4560301eaf5b061daacafb28dae8974b81f00d99deefb952c696a07e",
+   "upstream": "docs/toastandroid.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/touchablehighlight",
+   "local_path": "touchablehighlight.md",
+   "source_hash": "sha256:fc297c761ef7f4941ff5a7fa78ff0aa91b284a389482927cf2788e6ed499ca76",
+   "upstream": "docs/touchablehighlight.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/touchablenativefeedback",
+   "local_path": "touchablenativefeedback.md",
+   "source_hash": "sha256:0fca34af98b9a33d0a34d9541843ab6e564af5a844023e9843efd7b4a736e7c2",
+   "upstream": "docs/touchablenativefeedback.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/touchableopacity",
+   "local_path": "touchableopacity.md",
+   "source_hash": "sha256:3f515bba6f81c4a47352d0faa2d7deaa45b9de007e0c09a8888ec316e6e40faa",
+   "upstream": "docs/touchableopacity.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/touchablewithoutfeedback",
+   "local_path": "touchablewithoutfeedback.md",
+   "source_hash": "sha256:5379f193b402bfe06ebc3036414f004e00a19b1df6eb0cf97de47150e8266de7",
+   "upstream": "docs/touchablewithoutfeedback.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/transforms",
+   "local_path": "transforms.md",
+   "source_hash": "sha256:e6328f279cddd04c5ad750896409747ab6f0d3887c739c5dd492e0f96abbe346",
+   "upstream": "docs/transforms.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/turbo-native-modules-android",
+   "local_path": "turbo-native-modules-android.md",
+   "source_hash": "sha256:e23d637fffd1a0385173f6e0fe06b4edb035e53c82b68eefedab068fedaa927b",
+   "upstream": "docs/turbo-native-modules-android.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/turbo-native-modules-introduction",
+   "local_path": "turbo-native-modules-introduction.md",
+   "source_hash": "sha256:3967c3868621012d3218e6ad3c5744b504985943948149c9809b4fa7ae552212",
+   "upstream": "docs/turbo-native-modules.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/turbo-native-modules-ios",
+   "local_path": "turbo-native-modules-ios.md",
+   "source_hash": "sha256:095b45de3b2254030ff83ca9595bd80dcaf10659347d125613a6810312efbad8",
+   "upstream": "docs/turbo-native-modules-ios.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/tutorial",
+   "local_path": "tutorial.md",
+   "source_hash": "sha256:7e999bb2dd2d63badc2157a2f79a415bcf2ed86d65d412b6245dbded27d9af93",
+   "upstream": "docs/tutorial.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/typescript",
+   "local_path": "typescript.md",
+   "source_hash": "sha256:bb4168d58f74084c9156e47f6a4a3001976f818057b0f41e7efc4fe64a787265",
+   "upstream": "docs/typescript.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/upgrading",
+   "local_path": "upgrading.md",
+   "source_hash": "sha256:8c70d775e24727beab7b28566827ed830daef93ee6fa20eea1ebe295f9eacee5",
+   "upstream": "docs/upgrading.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/usecolorscheme",
+   "local_path": "usecolorscheme.md",
+   "source_hash": "sha256:538df844feb5a35b38c9659c8392d3e8a503723d98ceaea228fa79d71021076d",
+   "upstream": "docs/usecolorscheme.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/usewindowdimensions",
+   "local_path": "usewindowdimensions.md",
+   "source_hash": "sha256:7772ff2be916818004695c365097814dc71150ae1092499bddc0760184f25505",
+   "upstream": "docs/usewindowdimensions.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/vibration",
+   "local_path": "vibration.md",
+   "source_hash": "sha256:7cca0074dff3f8969845fc9ac206e1eb0b7e7c30120cf41c63329a5030775ba3",
+   "upstream": "docs/vibration.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/view",
+   "local_path": "view.md",
+   "source_hash": "sha256:af60ec91ddeba1d5b63276e094a7123684c7411a45ab131cf680bdc194f0f5c8",
+   "upstream": "docs/view.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/view-style-props",
+   "local_path": "view-style-props.md",
+   "source_hash": "sha256:6ddad50673e426cf4e1f1575f05effbf9a2f413ba978bcda771a55ce77a689db",
+   "upstream": "docs/view-style-props.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/viewtoken",
+   "local_path": "viewtoken.md",
+   "source_hash": "sha256:c25570664b96d3e384d5906285889a2ae127bdc2a2bd1050668958607735ed29",
+   "upstream": "docs/viewtoken.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/virtualizedlist",
+   "local_path": "virtualizedlist.md",
+   "source_hash": "sha256:74b7ceecd7b50a0ed61c7184c5d750fc29aa4e6dd03075da3278412bde4829f6",
+   "upstream": "docs/virtualizedlist.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/docs/virtualview",
+   "local_path": "virtualview.md",
+   "source_hash": "sha256:463ff38a74cec5d7626566eb85b7ad37dada718ee60b6d542874082fa8cbc13a",
+   "upstream": "docs/virtualview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/architecture/bundled-hermes",
+   "local_path": "architecture/bundled-hermes.md",
+   "source_hash": "sha256:f5ad57802e965ad66980f808f0feee95ec13361c97b63825e31736f4d5b4fcf6",
+   "upstream": "website/architecture/bundled-hermes.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/architecture/fabric-renderer",
+   "local_path": "architecture/fabric-renderer.md",
+   "source_hash": "sha256:e2d8be560911637627337726aecaa860f5974958a28786a39f05b3c6be9a8b7c",
+   "upstream": "website/architecture/fabric-renderer.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/architecture/glossary",
+   "local_path": "architecture/glossary.md",
+   "source_hash": "sha256:ff938df5be49393d176d10e8a98311f9e8e09056cbef30f96b2de85583a5e7e6",
+   "upstream": "website/architecture/architecture-glossary.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/architecture/landing-page",
+   "local_path": "architecture/landing-page.md",
+   "source_hash": "sha256:c8cedf47fa11053e050fee9496be89f81e4e0be5ec417402628eb6a4ed31da19",
+   "upstream": "website/architecture/landing-page.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/architecture/overview",
+   "local_path": "architecture/overview.md",
+   "source_hash": "sha256:33cc78fcfc39fa062663c94e46c0ff2f0bfed04fcd32fcaebc9d290240bfb487",
+   "upstream": "website/architecture/architecture-overview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/architecture/render-pipeline",
+   "local_path": "architecture/render-pipeline.md",
+   "source_hash": "sha256:186fd2e2e9433e940fd6cb275a216049626b41259b12c0890b048c8fe70b0f5b",
+   "upstream": "website/architecture/render-pipeline.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/architecture/threading-model",
+   "local_path": "architecture/threading-model.md",
+   "source_hash": "sha256:1c67c26f4a3276be76af86ef24a8923ba111ade10f857310a57e2775966997df",
+   "upstream": "website/architecture/threading-model.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/architecture/view-flattening",
+   "local_path": "architecture/view-flattening.md",
+   "source_hash": "sha256:7a2895c6d146365ef47fb9c5b6d4eaee2091a1d54e09112caa2bde05919ead08",
+   "upstream": "website/architecture/view-flattening.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/architecture/xplat-implementation",
+   "local_path": "architecture/xplat-implementation.md",
+   "source_hash": "sha256:b14d7f83cefa6147bef30cd20e3c4f9759178e1e71ffb995eba21099f985d6b6",
+   "upstream": "website/architecture/xplat-implementation.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/community/communities",
+   "local_path": "community/communities.md",
+   "source_hash": "sha256:87a8ebb1a3d5dceeafc6c4cef1f6a1722db63be2919f1860b779e7855f16f224",
+   "upstream": "website/community/communities.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/community/overview",
+   "local_path": "community/overview.md",
+   "source_hash": "sha256:19f6fbe68ae27c3c4eb1fb79b7136f3721e2df193dc4f7140f160ac5dfcab4e3",
+   "upstream": "website/community/overview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/community/staying-updated",
+   "local_path": "community/staying-updated.md",
+   "source_hash": "sha256:335d4903121df9a32b0cb6419d3469b2d89ca31e66f37c3b1e5fa3af209117b2",
+   "upstream": "website/community/staying-updated.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/community/support",
+   "local_path": "community/support.md",
+   "source_hash": "sha256:20689080173d0b871286e24e8f6a226ebb3a81cb780e9798907848da1d78b9f7",
+   "upstream": "website/community/support.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/bots-reference",
+   "local_path": "contributing/bots-reference.md",
+   "source_hash": "sha256:0f255f50fdf8e94166f301e4b74d41e57e08446513621893276f2265f3823783",
+   "upstream": "website/contributing/bots-reference.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/changelogs-in-pull-requests",
+   "local_path": "contributing/changelogs-in-pull-requests.md",
+   "source_hash": "sha256:12f7b2aade9dac407ae15bdbf707a8280accb23ebbe2c4362b65ee56db6ed7c6",
+   "upstream": "website/contributing/changelogs-in-pull-requests.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/contribution-license-agreement",
+   "local_path": "contributing/contribution-license-agreement.md",
+   "source_hash": "sha256:b08a606418493c0157b5cad92e679398c4abd5f49a716b3dba1e37af5229882f",
+   "upstream": "website/contributing/contribution-license-agreement.mdx",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/how-to-build-from-source",
+   "local_path": "contributing/how-to-build-from-source.md",
+   "source_hash": "sha256:6c6bc1c2cccc2c833ba7213988fcfc6447db6c872936b9410b9ecbecdb15cee0",
+   "upstream": "website/contributing/how-to-build-from-source.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/how-to-contribute-code",
+   "local_path": "contributing/how-to-contribute-code.md",
+   "source_hash": "sha256:a870223ddfc898098580ee1361ffc84e07940437943eb51b026235da4593dd43",
+   "upstream": "website/contributing/how-to-contribute-code.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/how-to-open-a-pull-request",
+   "local_path": "contributing/how-to-open-a-pull-request.md",
+   "source_hash": "sha256:1010ca2b0d53a6250914ff6283170bd1c21fcd94246379bb4214330ff14dc4ea",
+   "upstream": "website/contributing/how-to-open-a-pull-request.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/how-to-report-a-bug",
+   "local_path": "contributing/how-to-report-a-bug.md",
+   "source_hash": "sha256:481b2d808938354f4411fc5b98e6135f50ab6c7edc6cc115a357a1bf30522443",
+   "upstream": "website/contributing/how-to-report-a-bug.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/how-to-run-and-write-tests",
+   "local_path": "contributing/how-to-run-and-write-tests.md",
+   "source_hash": "sha256:952e3f464790b41cc25786cf85a3f6606b24eb3ee8f85e3bead687bbe46775cd",
+   "upstream": "website/contributing/how-to-run-and-write-tests.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/labeling-github-issues",
+   "local_path": "contributing/labeling-github-issues.md",
+   "source_hash": "sha256:a62430de45d3e5df33735f4e92b81bc2bcb4693faaf1e7c0118e7f1e16a5409e",
+   "upstream": "website/contributing/labeling-github-issues.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/managing-pull-requests",
+   "local_path": "contributing/managing-pull-requests.md",
+   "source_hash": "sha256:bfb63497c0c676d8bd89531004b9d07c267642c4055c0247cc5864f6a44a82d6",
+   "upstream": "website/contributing/managing-pull-requests.mdx",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/overview",
+   "local_path": "contributing/overview.md",
+   "source_hash": "sha256:c369416234c2fd0a80e0229a6514c7e799ca625ec59816db7a2c1035c59367f9",
+   "upstream": "website/contributing/contributing-overview.mdx",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/contributing/triaging-github-issues",
+   "local_path": "contributing/triaging-github-issues.md",
+   "source_hash": "sha256:4179375fc5eec02ab06a2c2828f026f491831f019b9cf7d0d13ed7c876c64419",
+   "upstream": "website/contributing/triaging-github-issues.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/releases/branches",
+   "local_path": "releases/branches.md",
+   "source_hash": "sha256:503424db7e1a76de0d393b3100bc7b5b6fe94cbf56958cdf08d6edf4a7cb6ea6",
+   "upstream": "website/releases/branches.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/releases/overview",
+   "local_path": "releases/overview.md",
+   "source_hash": "sha256:f38576f35d3465efb484e1b8efab71992cd7edcf411127930dc5044eb919dcce",
+   "upstream": "website/releases/overview.md",
+   "translation_version": 1,
+   "status": "translated"
+  },
+  {
+   "url": "https://reactnative.dev/releases/versioning-policy",
+   "local_path": "releases/versioning-policy.md",
+   "source_hash": "sha256:2daa3b73e545584e7c5efde21b3774b9b9d4be9b6be55764ff6861cf48b283bf",
+   "upstream": "website/releases/versioning-policy.md",
+   "translation_version": 1,
+   "status": "translated"
+  }
+ ]
+}
