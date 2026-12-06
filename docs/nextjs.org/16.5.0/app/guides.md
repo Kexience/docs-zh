@@ -1,0 +1,79 @@
+---
+source_url: https://nextjs.org/docs/app/guides
+source_hash: sha256:f9a7ce075c448b4a81c75793288b4577b709ea1915d42b7b4b2b671cfc4ec32e
+translated_at: 2026-12-05T13:08:38+08:00
+translation_version: 1
+---
+
+# 指南
+
+- [采用部分预取](guides/adopting-partial-prefetching.md)：了解如何启用部分预取，以及 `\<Link>` 会有哪些变化。
+- [AI 编码代理](guides/ai-agents.md)：了解 Next.js 如何帮助 AI 编码代理使用最新的框架指南、检查应用、验证改动并报告问题。
+- [分析](guides/analytics.md)：使用 Next.js Speed Insights 度量并跟踪页面性能
+- [结合缓存组件的身份验证](guides/authentication-with-cache-components.md)：了解如何读取用户会话、在不拖慢页面的前提下展示已认证 UI，并在启用缓存组件时缓存由会话派生的数据。
+- [身份验证](guides/authentication.md)：了解如何在 Next.js 应用中实现身份验证。
+- [后端换前端](guides/backend-for-frontend.md)：了解如何将 Next.js 用作后端框架
+- [后台任务](guides/background-jobs.md)：了解何时使用 `after` 执行尽力而为的工作，以及如何用 Workflow SDK 在 Next.js 中实现持久化的后台任务和长时间运行的任务。
+- [构建](guides/building.md)：了解运行 next build 时发生了什么，以及如何阅读构建输出。
+- [缓存（旧模型）](guides/caching-without-cache-components.md)：了解未使用缓存组件的项目如何通过 fetch 选项、unstable\_cache 和路由段配置来缓存和重新验证数据。
+- [CDN 缓存](guides/cdn-caching.md)：了解 CDN 缓存与 Next.js 的配合方式，包括当前可行的做法、缓存的差异性，以及向基于路径名的缓存键演进的方向。
+- [CI 构建缓存](guides/ci-build-caching.md)：了解如何配置 CI 以缓存 Next.js 构建
+- [客户端数据获取](guides/client-side-data-fetching.md)：在客户端组件中使用数据获取库获取数据，可选地从服务器组件提供初始数据，并协调服务器与客户端缓存。
+- [内容安全策略](guides/content-security-policy.md)：了解如何为你的 Next.js 应用设置内容安全策略（CSP）。
+- [CSS-in-JS](guides/css-in-js.md)：在 Next.js 中使用 CSS-in-JS 库
+- [自定义服务器](guides/custom-server.md)：使用自定义服务器以编程方式启动 Next.js 应用。
+- [自定义 Webpack](guides/custom-webpack.md)：使用你的应用自带的 webpack 安装，而不是 Next.js 内置的版本。
+- [数据安全](guides/data-security.md)：了解 Next.js 内置的数据安全特性，以及保护应用数据的最佳实践。
+- [调试](guides/debugging.md)：了解如何使用 VS Code、Chrome DevTools 或 Firefox DevTools 调试你的 Next.js 应用。
+- [部署到平台](guides/deploying-to-platforms.md)：了解哪些 Next.js 特性需要特定的平台能力，以及如何选择合适的部署目标。
+- [DevTools](guides/devtools.md)：使用 Next.js DevTools 检查诊断信息、预览加载状态，并在开发指示器遮挡应用时移动或隐藏它。
+- [草稿模式](guides/draft-mode.md)：为单个请求绕过 Next.js 缓存，让编辑者可以预览来自无头 CMS 的未发布内容。
+- [环境变量](guides/environment-variables.md)：了解如何在 Next.js 应用中添加和访问环境变量。
+- [表单](guides/forms.md)：了解如何在 Next.js 中使用 React 服务器操作创建表单。
+- [重新验证的工作原理](guides/how-revalidation-works.md)：深入探讨 Next.js 如何重新验证已缓存的内容，包括标签系统、缓存一致性和多实例协调。
+- [使用缓存组件的 ISR](guides/incremental-static-regeneration-cache-components.md)：了解如何预渲染一部分动态路由、为其余路由提供 App Shell，并在首次访问后升级它们。
+- [ISR](guides/incremental-static-regeneration.md)：了解如何使用增量静态再生成在运行时创建或更新静态页面。
+- [即时导航](guides/instant-navigation.md)：了解如何组织应用结构以预取和预渲染更多内容，从而实现即时的页面加载和客户端导航。
+- [埋点](guides/instrumentation.md)：了解如何使用埋点在 Next.js 应用服务器启动时运行代码
+- [交互式应用](guides/interactive-apps.md)：了解如何使用服务器函数、过渡、乐观 UI 和待定反馈构建响应式的交互。
+- [国际化](guides/internationalization.md)：通过国际化路由和本地化内容添加多语言支持。
+- [JSON-LD](guides/json-ld.md)：了解如何为 Next.js 应用添加 JSON-LD，向搜索引擎和 AI 描述你的内容。
+- [保持页面静态](guides/keeping-pages-static.md)：在应用不断变化的同时让所选路由的输出保持静态。
+- [懒加载](guides/lazy-loading.md)：懒加载导入的库和 React 组件，以提升应用的加载性能。
+- [开发环境](guides/local-development.md)：了解如何使用 Next.js 优化你的本地开发环境。
+- [Next.js MCP 服务器](guides/mcp.md)：了解如何通过内置 MCP 端点让编码代理访问正在运行的 Next.js 应用。
+- [MDX](guides/mdx.md)：了解如何配置 MDX 并在 Next.js 应用中使用它。
+- [内存占用](guides/memory-usage.md)：优化应用在开发和生产环境中使用的内存。
+- [迁移](guides/migrating.md)：了解如何从主流框架迁移到 Next.js
+- [迁移到缓存组件](guides/migrating-to-cache-components.md)：了解如何在 Next.js 中从路由段配置迁移到缓存组件。
+- [多租户](guides/multi-tenant.md)：了解如何使用 App Router 构建多租户应用。
+- [多区域](guides/multi-zones.md)：了解如何使用 Next.js 多区域构建微前端，将多个 Next.js 应用部署在同一域名下。
+- [离线支持](guides/offline-support.md)：当网络在获取数据或服务器操作中途断开时，Next.js 应用如何恢复，以及如何把该状态告知用户。
+- [OpenTelemetry](guides/open-telemetry.md)：了解如何使用 OpenTelemetry 为你的 Next.js 应用添加埋点。
+- [优化预取](guides/optimizing-prefetching.md)：解析每个链接的 URL 数据，在 App Shell 中包含会话数据，或将开销较大的工作推迟到后续导航阶段。
+- [优化静态外壳](guides/optimizing-the-static-shell.md)：了解如何使用缓存组件，在请求时内容流式传输的同时保持布局、导航和有用的加载状态可用。
+- [包打包](guides/package-bundling.md)：了解如何使用面向 Turbopack 的 Next.js Bundle Analyzer 和面向 Webpack 的 `@next/bundle-analyzer` 插件分析并优化应用的服务器端和客户端包。
+- [PPR 平台指南](guides/ppr-platform-guide.md)：面向平台工程师的指南，介绍如何实现 PPR 支持，从基础的源站渲染到优化的 CDN 集成。
+- [预取](guides/prefetching.md)：了解如何在 Next.js 中配置预取
+- [保留 UI 状态](guides/preserving-ui-state.md)：了解 React 的 Activity 组件如何跨导航保留 UI 状态，以及如何控制哪些内容会重置。
+- [防止闪烁](guides/preventing-flash-before-hydration.md)：了解如何通过在浏览器绘制之前修正服务器渲染的 HTML（例如深色模式主题）来避免无样式内容闪烁（FOUC）。
+- [生产环境](guides/production-checklist.md)：在将 Next.js 应用投入生产之前，确保最佳性能和用户体验的建议。
+- [PWA](guides/progressive-web-apps.md)：了解如何使用 Next.js 构建渐进式 Web 应用（PWA）。
+- [公开页面](guides/public-static-pages.md)：了解如何构建在用户之间共享数据的公开“静态”页面，例如落地页、列表页（产品、博客等）、营销和新闻站点。
+- [重定向](guides/redirecting.md)：了解在 Next.js 中处理重定向的不同方式。
+- [渲染理念](guides/rendering-philosophy.md)：了解 Next.js 如何在组件层面把静态渲染和动态渲染视为一个连续谱，以及这对部署意味着什么。
+- [请求洞察](guides/request-insights.md)：使用 Request Insights 在开发期间找出是什么拖慢了服务器响应。
+- [Sass](guides/sass.md)：使用 Sass 为你的 Next.js 应用设置样式。
+- [脚本](guides/scripts.md)：使用内置的 Script 组件优化第三方脚本。
+- [自托管](guides/self-hosting.md)：了解如何在 Node.js 服务器、Docker 镜像或静态 HTML 文件（静态导出）上自托管你的 Next.js 应用。
+- [服务器操作](guides/server-actions.md)：服务器操作在 Next.js 中的工作方式，包括单次往返响应模型、顺序分发、安全性和缓存集成。
+- [服务器与客户端边界](guides/server-and-client-boundary.md)：了解服务器组件和客户端组件在 App Router 中的运行位置，以及它们之间的边界如何工作。
+- [SPA](guides/single-page-applications.md)：Next.js 完全支持构建单页应用（SPA）。
+- [静态导出](guides/static-exports.md)：Next.js 支持以静态站点或单页应用（SPA）起步，之后再选择性地升级以使用需要服务器的特性。
+- [流式渲染](guides/streaming.md)：了解流式渲染在 Next.js 中的工作方式，以及如何使用它随着数据就绪逐步渲染 UI。
+- [Tailwind CSS v3](guides/tailwind-v3-css.md)：使用 Tailwind CSS v3 为你的 Next.js 应用设置样式，以获得更广泛的浏览器支持。
+- [测试](guides/testing.md)：了解如何让 Next.js 配合四种常用测试工具使用——Cypress、Playwright、Vitest 和 Jest。
+- [第三方库](guides/third-party-libraries.md)：使用 `@next/third-parties` 包优化应用中第三方库的性能。
+- [升级](guides/upgrading.md)：了解如何升级到最新版本的 Next.js。
+- [视频](guides/videos.md)：在 Next.js 应用中优化视频的建议和最佳实践。
+- [视图过渡](guides/view-transitions.md)：了解如何在 Next.js 应用中使用视图过渡，在导航、加载和内容变化期间传达含义。

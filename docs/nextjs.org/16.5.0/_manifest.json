@@ -1,0 +1,2207 @@
+{
+ "host": "nextjs.org",
+ "doc_version": "16.5.0",
+ "translation_version": 1,
+ "updated_at": "2026-12-05T13:08:38+08:00",
+ "source": "https://nextjs.org/docs",
+ "counts": {
+  "total": 313,
+  "translated": 313,
+  "written": 313,
+  "kept": 0,
+  "failed": 0
+ },
+ "pages": [
+  {
+   "url": "https://nextjs.org/docs",
+   "local_path": "index.md",
+   "status": "translated",
+   "source_hash": "sha256:d0733671c3be9153505f0568968138b8bb14d874d1d9689ac0b237175b715d89",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/installation",
+   "local_path": "app/getting-started/installation.md",
+   "status": "translated",
+   "source_hash": "sha256:e28038eff488c73821d5ed18e7da6e1d45b0d1ba49c6d55628a8000e25a4f09b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/project-structure",
+   "local_path": "app/getting-started/project-structure.md",
+   "status": "translated",
+   "source_hash": "sha256:df66f87b66cb8d12b61ce084ad1e4b6f1d9a7edcd54726a76c357add88c1c9c5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages",
+   "local_path": "app/getting-started/layouts-and-pages.md",
+   "status": "translated",
+   "source_hash": "sha256:4e8e4901afb16bf9824df3da3e213d220cb068ae01d059e9205307e3fa041b4e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+   "local_path": "app/getting-started/linking-and-navigating.md",
+   "status": "translated",
+   "source_hash": "sha256:c80fdfebc5b990bb429df08ec4b3b07a8604b40c88e36e5b696d133e1e2c23ce",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+   "local_path": "app/getting-started/server-and-client-components.md",
+   "status": "translated",
+   "source_hash": "sha256:e3889b78e0f74e6e74899c0fe69c8c794e835b996ba290f90c4e1c1378fd26f5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/fetching-data",
+   "local_path": "app/getting-started/fetching-data.md",
+   "status": "translated",
+   "source_hash": "sha256:8b6a155a26c542790afae685616880d51b189813a87d37787855901ac4f4a1c5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/mutating-data",
+   "local_path": "app/getting-started/mutating-data.md",
+   "status": "translated",
+   "source_hash": "sha256:55c476078f172eb77c0078d627f0cedb02a6924eab7d42c8e6d9c0eae2386f0f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/caching",
+   "local_path": "app/getting-started/caching.md",
+   "status": "translated",
+   "source_hash": "sha256:3ea1bd379b1ccb089489d789da2ecb36dea967b74c9c811d30e0720517a1fbd6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/revalidating",
+   "local_path": "app/getting-started/revalidating.md",
+   "status": "translated",
+   "source_hash": "sha256:02846f2f6238c52058cac7dbecc851e901a2ef8d57605084c7157374ca5e09ad",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/error-handling",
+   "local_path": "app/getting-started/error-handling.md",
+   "status": "translated",
+   "source_hash": "sha256:07486ab8b6ec89bea1234899398910c3685218a1ffd00f503a1173e7f4008c66",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/css",
+   "local_path": "app/getting-started/css.md",
+   "status": "translated",
+   "source_hash": "sha256:ff823ec233a1ea31b51a5c96b989aeedba4dfde31e717b3334b7c36f170bb71b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/images",
+   "local_path": "app/getting-started/images.md",
+   "status": "translated",
+   "source_hash": "sha256:e83749c887b76e1e24531f2f3d6e4fb674e19ed0149016c74297ea0ea4e8808d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/fonts",
+   "local_path": "app/getting-started/fonts.md",
+   "status": "translated",
+   "source_hash": "sha256:c5644ca7de974a192028084f89f6c566f6c524171066cdc43c9e3b836bccf649",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/metadata-and-og-images",
+   "local_path": "app/getting-started/metadata-and-og-images.md",
+   "status": "translated",
+   "source_hash": "sha256:474aff474d6ee3018d1cd822ea8f05b7fe5f2fedf1338cac7a28235796db0c77",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/route-handlers",
+   "local_path": "app/getting-started/route-handlers.md",
+   "status": "translated",
+   "source_hash": "sha256:a4630398ac3173c1a8e3c85c89d266c2505b5876b418a0e503cf855adc4a8627",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/proxy",
+   "local_path": "app/getting-started/proxy.md",
+   "status": "translated",
+   "source_hash": "sha256:1dce9207ac06c6f2a51eaf07d12859b88346a90bc3fa70c5714429e91dca3c6c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/deploying",
+   "local_path": "app/getting-started/deploying.md",
+   "status": "translated",
+   "source_hash": "sha256:38b9000ee4eab745b65eae53e83d87551f42bce9c3f53b0192e815c6ddcf01e8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started/upgrading",
+   "local_path": "app/getting-started/upgrading.md",
+   "status": "translated",
+   "source_hash": "sha256:82d4248dc1ba952b99600cd0041f03d4ad3310eeb8ee71a4b188460880539813",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/adopting-partial-prefetching",
+   "local_path": "app/guides/adopting-partial-prefetching.md",
+   "status": "translated",
+   "source_hash": "sha256:2d98d58a9b02e8464b3512851d76cf94fbeace2a4f7246b140488b393efcb601",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/ai-agents",
+   "local_path": "app/guides/ai-agents.md",
+   "status": "translated",
+   "source_hash": "sha256:89c845e14bf30517a9483132024900f5c606e7ec4f7e7b3c3bfaa4e84a8de3dc",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/analytics",
+   "local_path": "app/guides/analytics.md",
+   "status": "translated",
+   "source_hash": "sha256:264f01cacf75517937f4d09bee1662c962690de97e4e8e10df8e9e322f3d4ed9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/authentication",
+   "local_path": "app/guides/authentication.md",
+   "status": "translated",
+   "source_hash": "sha256:5294b950dabf967e6b0f953a961ee89b6b12bb2e3cab52d252939fecb697787c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/authentication-with-cache-components",
+   "local_path": "app/guides/authentication-with-cache-components.md",
+   "status": "translated",
+   "source_hash": "sha256:837898865e20791e214677058d853febdbdc5f8918fdd5811d297dc8847299c2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/backend-for-frontend",
+   "local_path": "app/guides/backend-for-frontend.md",
+   "status": "translated",
+   "source_hash": "sha256:c6046e838fa0db811986631a3005baaa5362f1aa41c17232e579023f4bf661f9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/background-jobs",
+   "local_path": "app/guides/background-jobs.md",
+   "status": "translated",
+   "source_hash": "sha256:3df19fa56af140bed694ab62f231a0c9f3e993c36d7404ae1372f7454927064a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/building",
+   "local_path": "app/guides/building.md",
+   "status": "translated",
+   "source_hash": "sha256:24cab48488fa6e364509bc9746600deb1c350cf9b524baae8ae648954dee8c54",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/caching-without-cache-components",
+   "local_path": "app/guides/caching-without-cache-components.md",
+   "status": "translated",
+   "source_hash": "sha256:61e689fe3006aef85990fc021bd20e3faabea95341ab8566fea3300e4553c265",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/cdn-caching",
+   "local_path": "app/guides/cdn-caching.md",
+   "status": "translated",
+   "source_hash": "sha256:ef63fb3d411035d9b3ad51e08ea7203e067d261bcca6d046dac6e3826c3cafc9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/ci-build-caching",
+   "local_path": "app/guides/ci-build-caching.md",
+   "status": "translated",
+   "source_hash": "sha256:0201badc7ea8a63ac2a4701c1108c9ea925ac2a002803823afe42daee544e634",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/client-side-data-fetching",
+   "local_path": "app/guides/client-side-data-fetching.md",
+   "status": "translated",
+   "source_hash": "sha256:aaa7ca36f3c0c384c9ecc52a8ceacc0ec61fae7e89525506ce495d199c06fe26",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/content-security-policy",
+   "local_path": "app/guides/content-security-policy.md",
+   "status": "translated",
+   "source_hash": "sha256:c4a004a4e1ba36824db792d714ecaf9bb31ff42c79719c4794b04314f49320b4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/css-in-js",
+   "local_path": "app/guides/css-in-js.md",
+   "status": "translated",
+   "source_hash": "sha256:5606cdde023c60e7cafdda2423c8a36aeb1445b19bbd02b7d3c5335c917d8693",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/custom-server",
+   "local_path": "app/guides/custom-server.md",
+   "status": "translated",
+   "source_hash": "sha256:4e2fe36314e8f40fd751d292e8eec169e62f992745f087aab283893ffec037b7",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/custom-webpack",
+   "local_path": "app/guides/custom-webpack.md",
+   "status": "translated",
+   "source_hash": "sha256:9539c9342330c7c5e5b27b6dd0619a741bcfcf3542bd1d8ca06b5e7246bd3f30",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/data-security",
+   "local_path": "app/guides/data-security.md",
+   "status": "translated",
+   "source_hash": "sha256:71096562067213a3db89ab0d2010b73639ffc63960766a8a42f97093618f2256",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/debugging",
+   "local_path": "app/guides/debugging.md",
+   "status": "translated",
+   "source_hash": "sha256:2d6401cee6bc857b937850f34cd88c4721d43e3f684b58bcc88416b5b9fc23c0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/deploying-to-platforms",
+   "local_path": "app/guides/deploying-to-platforms.md",
+   "status": "translated",
+   "source_hash": "sha256:edbe97c542a9cf9ca696d788aaa045ae5fa9f5f12f688feeb352bfb4be7d8729",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/devtools",
+   "local_path": "app/guides/devtools.md",
+   "status": "translated",
+   "source_hash": "sha256:fa0190957c81eea3078ac9a9c356ec9f6c274dc253fd1e12a314a00a1b45b96a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/draft-mode",
+   "local_path": "app/guides/draft-mode.md",
+   "status": "translated",
+   "source_hash": "sha256:59c3bf259a9bdeee8746c1b7974051112a82104de0d35adb94d0d2a2ffeb12a1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/environment-variables",
+   "local_path": "app/guides/environment-variables.md",
+   "status": "translated",
+   "source_hash": "sha256:91213748072f1b2251f4bb0ab33567d3a03a421a3b2716409166b6f582449931",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/forms",
+   "local_path": "app/guides/forms.md",
+   "status": "translated",
+   "source_hash": "sha256:5d0f8a093c4c0991c07ba3af48f98d61ac23fab2b7f9e047a0299f2248ad9fa5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/how-revalidation-works",
+   "local_path": "app/guides/how-revalidation-works.md",
+   "status": "translated",
+   "source_hash": "sha256:34b7bbaaf768a55def9c99602e54eb538dcb21b5f7a906a0cd3acb4a6a13a90d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+   "local_path": "app/guides/incremental-static-regeneration.md",
+   "status": "translated",
+   "source_hash": "sha256:711c47af64c9702e0f4a65affa759e1d632a717a6e1abe4f0e2014cb31f64352",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/incremental-static-regeneration-cache-components",
+   "local_path": "app/guides/incremental-static-regeneration-cache-components.md",
+   "status": "translated",
+   "source_hash": "sha256:b8907ebf0f3abeca5b2fbb4d084a66dc6725d257365641c13ba90cf6fd485ee8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/instant-navigation",
+   "local_path": "app/guides/instant-navigation.md",
+   "status": "translated",
+   "source_hash": "sha256:50be11a962d475b680aea1803ae92c10f33968120c3474193f49af5cd814c4db",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/instrumentation",
+   "local_path": "app/guides/instrumentation.md",
+   "status": "translated",
+   "source_hash": "sha256:4ce50f21e7cb074129e53d7551edcf7bde90ebfe19b4f3f851c5340c6f4b3c00",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/interactive-apps",
+   "local_path": "app/guides/interactive-apps.md",
+   "status": "translated",
+   "source_hash": "sha256:58a6ca9e01e91b32717f02c5eddd554e9b8cf93c36e72acd3b30bb5df60acb9a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/internationalization",
+   "local_path": "app/guides/internationalization.md",
+   "status": "translated",
+   "source_hash": "sha256:c6209c5829e24e93f4254185b9851cd9b2c43ee736f7573cf4acb79aa48d2f19",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/json-ld",
+   "local_path": "app/guides/json-ld.md",
+   "status": "translated",
+   "source_hash": "sha256:178eac9401bf28131c0497a173dd896e39f9c1435b73376e1a50803473095cf1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/keeping-pages-static",
+   "local_path": "app/guides/keeping-pages-static.md",
+   "status": "translated",
+   "source_hash": "sha256:095d1284df7fd44fa4b8d4966d7ce7c300a1c71f5fc89a2a2463fd2b13c7307e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/lazy-loading",
+   "local_path": "app/guides/lazy-loading.md",
+   "status": "translated",
+   "source_hash": "sha256:333837eed088e977d60fdac8dadca02d3d19d02bcc439fbd69c9f016f3d403e4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/local-development",
+   "local_path": "app/guides/local-development.md",
+   "status": "translated",
+   "source_hash": "sha256:539e8bf965372961e17d29632f7667fa7f410887c6667210fbf65e0928b70306",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/mcp",
+   "local_path": "app/guides/mcp.md",
+   "status": "translated",
+   "source_hash": "sha256:5c28f27431d38edbf1789a49e2884e1549ba8ef37496ab6eaa17571d8ded76e8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/mdx",
+   "local_path": "app/guides/mdx.md",
+   "status": "translated",
+   "source_hash": "sha256:1b55e0ec219daf791ffbe1261929572a826789ea6ad959efbcdc5522ae1b83ed",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/memory-usage",
+   "local_path": "app/guides/memory-usage.md",
+   "status": "translated",
+   "source_hash": "sha256:8276d19eb976392d7490745c3e1b584326221b5cfbd5f3181d2ded20bd112e22",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/migrating",
+   "local_path": "app/guides/migrating.md",
+   "status": "translated",
+   "source_hash": "sha256:c3c48d707ea7e5275598c41a4be92f1c7d56f04e03b5784b319fd2306c825389",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/migrating-to-cache-components",
+   "local_path": "app/guides/migrating-to-cache-components.md",
+   "status": "translated",
+   "source_hash": "sha256:84809bc73217da09173cbf949943f97489ba26d5c0da9f22fea559f333b5c69e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/multi-tenant",
+   "local_path": "app/guides/multi-tenant.md",
+   "status": "translated",
+   "source_hash": "sha256:934d87ee606103ab289290d3c068662c88369783764c6b207a7faa7ef759445c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/multi-zones",
+   "local_path": "app/guides/multi-zones.md",
+   "status": "translated",
+   "source_hash": "sha256:928a3dbb30ef8109a7209082320c1b545ffd301722508436acd26b9168ff6fbd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/offline-support",
+   "local_path": "app/guides/offline-support.md",
+   "status": "translated",
+   "source_hash": "sha256:8bbb8ebd95e8f988b04be58222cfb527f2449ae75cb0c13ea00b6bcdfe898122",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/open-telemetry",
+   "local_path": "app/guides/open-telemetry.md",
+   "status": "translated",
+   "source_hash": "sha256:72abf4c0a12907b4273292fe23d0555972a209d7f4ca2268165e5411a573fa6a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/optimizing-prefetching",
+   "local_path": "app/guides/optimizing-prefetching.md",
+   "status": "translated",
+   "source_hash": "sha256:6e1c0a71448e4a9c0151e268078c539db7d3897d6d945f39dc505e0b206ecb37",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/optimizing-the-static-shell",
+   "local_path": "app/guides/optimizing-the-static-shell.md",
+   "status": "translated",
+   "source_hash": "sha256:0d5af15a62414fe5663d1052147c6dc20143d31c4b91ef6f19d2e060b0ed4c05",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/package-bundling",
+   "local_path": "app/guides/package-bundling.md",
+   "status": "translated",
+   "source_hash": "sha256:9090903fcc68e20d82673b0f6c3be5fbeadfa8f8e177245e2c239eed0b8babd2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/ppr-platform-guide",
+   "local_path": "app/guides/ppr-platform-guide.md",
+   "status": "translated",
+   "source_hash": "sha256:b749daf54fe0197472fbb262a457b68230189dc4ba13c7d67a42d234cd454260",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/prefetching",
+   "local_path": "app/guides/prefetching.md",
+   "status": "translated",
+   "source_hash": "sha256:c543b35feda34d010834080ddfbc316b40273a0811eb3e2e1e567818ba99d7b3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/preserving-ui-state",
+   "local_path": "app/guides/preserving-ui-state.md",
+   "status": "translated",
+   "source_hash": "sha256:077c6388478aac721783d4e53c806a78bc072a2457c09779b5944a51b74abda4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/preventing-flash-before-hydration",
+   "local_path": "app/guides/preventing-flash-before-hydration.md",
+   "status": "translated",
+   "source_hash": "sha256:ca9c3734b94b5d1ee04cf512c04db4a541c1842d885a1a8a561870ffddd73ee0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/production-checklist",
+   "local_path": "app/guides/production-checklist.md",
+   "status": "translated",
+   "source_hash": "sha256:3c290682e39bd728a93497e5cc1c8fe4b01e499985f0ac183e33f2708bb23482",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/progressive-web-apps",
+   "local_path": "app/guides/progressive-web-apps.md",
+   "status": "translated",
+   "source_hash": "sha256:3aecf4984a41f609b01d1d0cb46418a95d9474c6f96ec97a1cc17f38595d9531",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/public-static-pages",
+   "local_path": "app/guides/public-static-pages.md",
+   "status": "translated",
+   "source_hash": "sha256:1279adfcf0238e09a24a8d9a908a2e59d554ce625444982d965b6be05c9ab3a4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/redirecting",
+   "local_path": "app/guides/redirecting.md",
+   "status": "translated",
+   "source_hash": "sha256:687e7ccd09320b885caf17a1edee1c70ade5afcf123c87f8c9f0f6b500938c44",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/rendering-philosophy",
+   "local_path": "app/guides/rendering-philosophy.md",
+   "status": "translated",
+   "source_hash": "sha256:dbbef3d710f16f76b43cc9dbfac46a5509d82ae73735f1dec938d1347ad1520b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/request-insights",
+   "local_path": "app/guides/request-insights.md",
+   "status": "translated",
+   "source_hash": "sha256:888c6a9e471ea03512493e37daa03dbdab4bb7a35f8506f43d9295c66db217b5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/sass",
+   "local_path": "app/guides/sass.md",
+   "status": "translated",
+   "source_hash": "sha256:decfe4e7d2df062a187aa1f8892a823e5a1e9ab8b66d8cf99d0b9f48ef250e89",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/scripts",
+   "local_path": "app/guides/scripts.md",
+   "status": "translated",
+   "source_hash": "sha256:6a74f198faf2a87a213a9fd869e4ae9da1c00f43d3a4b1d7d48f740344b23d4d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/self-hosting",
+   "local_path": "app/guides/self-hosting.md",
+   "status": "translated",
+   "source_hash": "sha256:8254bf20f07edd850269dc086f01ca36d5ceb01a79947674bece795d211f5ea6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/server-actions",
+   "local_path": "app/guides/server-actions.md",
+   "status": "translated",
+   "source_hash": "sha256:7c8e7c1baf5c200497b4fb7b06da9f799326526d49955b33b64f3a80eb9dd240",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/server-and-client-boundary",
+   "local_path": "app/guides/server-and-client-boundary.md",
+   "status": "translated",
+   "source_hash": "sha256:ddb1e4bf5fc73b600577bf3f32c77e273245edf3978c24637d1ba1460b47620b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/single-page-applications",
+   "local_path": "app/guides/single-page-applications.md",
+   "status": "translated",
+   "source_hash": "sha256:400dda29f5d518ffac3837976b2216dc1afda9807a5b7edff4f7469bd60724fa",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/static-exports",
+   "local_path": "app/guides/static-exports.md",
+   "status": "translated",
+   "source_hash": "sha256:500d93bb83ba0afec2f80f89c8c559735443bad4ace726665c8431ee42d1f12d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/streaming",
+   "local_path": "app/guides/streaming.md",
+   "status": "translated",
+   "source_hash": "sha256:5cd7b17152bc405124dae90f6145ae89fb0060c86efcbd9f0431e5335c31352f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/tailwind-v3-css",
+   "local_path": "app/guides/tailwind-v3-css.md",
+   "status": "translated",
+   "source_hash": "sha256:8d8eef904bbe6b10b6c3981589a16cd7e70df4bf10bb9e9d9130e5ac452656bc",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/testing",
+   "local_path": "app/guides/testing.md",
+   "status": "translated",
+   "source_hash": "sha256:7baf54ff1e013ca2a5b4d05e67e5bba0358cdfbb9f598701848471a4fbab42ef",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/third-party-libraries",
+   "local_path": "app/guides/third-party-libraries.md",
+   "status": "translated",
+   "source_hash": "sha256:7461a35a0352925b17f6accb13efb899d4268c34b9c46ac071272d06dbbf7c63",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/upgrading",
+   "local_path": "app/guides/upgrading.md",
+   "status": "translated",
+   "source_hash": "sha256:8ae003e8e3a6041d96f1718c2e336133a2521c92cb3fb3b23d8951341727ccac",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/videos",
+   "local_path": "app/guides/videos.md",
+   "status": "translated",
+   "source_hash": "sha256:85dcfd9c09f40a33b99e7fccc4c841c5328460bd12093de69e2ff2df611e076d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/view-transitions",
+   "local_path": "app/guides/view-transitions.md",
+   "status": "translated",
+   "source_hash": "sha256:3f1101ccb873399ab23c48f58df86b13e94fdb016a3fe5c2747c8729f52384e8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/directives",
+   "local_path": "app/api-reference/directives.md",
+   "status": "translated",
+   "source_hash": "sha256:b8561e81df87bdc65dd5f7798cafb187e353232bfff8c4b65fee22e827975baa",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/components",
+   "local_path": "app/api-reference/components.md",
+   "status": "translated",
+   "source_hash": "sha256:cf6ee8d0db25b4d4d201483d84a645d4da19ba86c942e30618b57e61e0a10936",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions",
+   "local_path": "app/api-reference/file-conventions.md",
+   "status": "translated",
+   "source_hash": "sha256:81309c0a8f8349fb283ad0ecef98e39571fdeee14320ebd13f3f8c335a2cc215",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions",
+   "local_path": "app/api-reference/functions.md",
+   "status": "translated",
+   "source_hash": "sha256:0513d92d8e0efef06a57f8d54ecc1cbf9944604b1a468057624da1f2b58b2e53",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config",
+   "local_path": "app/api-reference/config.md",
+   "status": "translated",
+   "source_hash": "sha256:8da75086c57d089e556362e12e555f93bafb5de7909b488b5ae9bec874200dbc",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/cli",
+   "local_path": "app/api-reference/cli.md",
+   "status": "translated",
+   "source_hash": "sha256:ec17563a1b9571a6fcacfc231ac2f63ba75a81c73b82069c00d424ea9f0a78b3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters",
+   "local_path": "app/api-reference/adapters.md",
+   "status": "translated",
+   "source_hash": "sha256:c4b5cda68795f002410dbeba25aa9cd8b1db9805f19fb7b83a9e3f138d590abd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/edge",
+   "local_path": "app/api-reference/edge.md",
+   "status": "translated",
+   "source_hash": "sha256:1cd5d593890bf3b3405210e4e11246275bc658bc564944d15eda1f731415527f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/turbopack",
+   "local_path": "app/api-reference/turbopack.md",
+   "status": "translated",
+   "source_hash": "sha256:98e6da140c9aada78a5a0cb87edebc3cfda0dad44581ded3555ebef946e4ce11",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/architecture/accessibility",
+   "local_path": "architecture/accessibility.md",
+   "status": "translated",
+   "source_hash": "sha256:f0cf00a0f222820c800cd53edac3a5f491574fa1b7b00977d85170621d015172",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/architecture/fast-refresh",
+   "local_path": "architecture/fast-refresh.md",
+   "status": "translated",
+   "source_hash": "sha256:d3208a92c34603b541833e64986cef69f3819126dc8c190c8c2cfa0ffe47425b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/architecture/nextjs-compiler",
+   "local_path": "architecture/nextjs-compiler.md",
+   "status": "translated",
+   "source_hash": "sha256:566331ee59e0804b557149ce1e374939ade4760c74cb29960cba8ce9450fb5d5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/architecture/supported-browsers",
+   "local_path": "architecture/supported-browsers.md",
+   "status": "translated",
+   "source_hash": "sha256:59272631d8f06b53c0599914e756ad44c7085483e2e3ddf23e57b04e026a502f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/community/contribution-guide",
+   "local_path": "community/contribution-guide.md",
+   "status": "translated",
+   "source_hash": "sha256:bfb484917460c10e76734da8d2daa5a59ce68d1617570d92b0cf86ca7d04f0e8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/community/rspack",
+   "local_path": "community/rspack.md",
+   "status": "translated",
+   "source_hash": "sha256:50787b9abe90bb04e28af865a28d0696f1527a5595aed54820ce77a7bcda2be4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/client-side-data-fetching/swr",
+   "local_path": "app/guides/client-side-data-fetching/swr.md",
+   "status": "translated",
+   "source_hash": "sha256:b85b89874abbfdeb92f19bb4a3fafdb5ad85b3690f1c13659d0761337c24512c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/client-side-data-fetching/tanstack-query",
+   "local_path": "app/guides/client-side-data-fetching/tanstack-query.md",
+   "status": "translated",
+   "source_hash": "sha256:ae627fbcf5a4ec3e7b2d1278f9b7915f41ab9e8c8d922dcdf3c5443cc3dd5a64",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/migrating/app-router-migration",
+   "local_path": "app/guides/migrating/app-router-migration.md",
+   "status": "translated",
+   "source_hash": "sha256:7d9c1fc27afee5aba5ab80acc60e8ebd54247d4c6a96bb3884331cbecea71cd0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/migrating/from-create-react-app",
+   "local_path": "app/guides/migrating/from-create-react-app.md",
+   "status": "translated",
+   "source_hash": "sha256:b68ee8e6e0100ba08a23120f434935e04656e91231455c2a072843eafc52656c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/migrating/from-vite",
+   "local_path": "app/guides/migrating/from-vite.md",
+   "status": "translated",
+   "source_hash": "sha256:0095917a6bce7f7b3d63cd5af4aba82e9bb41a81cc8e0f8398a05a321a5c08ed",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/testing/cypress",
+   "local_path": "app/guides/testing/cypress.md",
+   "status": "translated",
+   "source_hash": "sha256:e3bc56f3ed165651cd40af3c44745d1173cfbf6bd1e7bfe7026c1ad6a173680f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/testing/jest",
+   "local_path": "app/guides/testing/jest.md",
+   "status": "translated",
+   "source_hash": "sha256:ba9825070bd71148522afbe5c0945fee89f2e03230d14e01f628992a83177633",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/testing/playwright",
+   "local_path": "app/guides/testing/playwright.md",
+   "status": "translated",
+   "source_hash": "sha256:8257ca26eb7490900238e18237efe8d48f9a002bc14fd92365fb793776297293",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/testing/vitest",
+   "local_path": "app/guides/testing/vitest.md",
+   "status": "translated",
+   "source_hash": "sha256:50fea68c02cabc6a9582703f7ded6a3ab8966e79e031b58b81578d8b8785de70",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/upgrading/agent-upgrade",
+   "local_path": "app/guides/upgrading/agent-upgrade.md",
+   "status": "translated",
+   "source_hash": "sha256:70338bc39570086987d9f2ad8aca7d4270118bd8e0a7b96730161ee5386cc2d6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/upgrading/codemods",
+   "local_path": "app/guides/upgrading/codemods.md",
+   "status": "translated",
+   "source_hash": "sha256:61c40a15016081099f754d369aab23317ab9f21c427248ee13f46a29311bb492",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/upgrading/version-14",
+   "local_path": "app/guides/upgrading/version-14.md",
+   "status": "translated",
+   "source_hash": "sha256:747f9cfd988937e3274f08940bfecc288b4781662a466ae7105db631a8e804c5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/upgrading/version-15",
+   "local_path": "app/guides/upgrading/version-15.md",
+   "status": "translated",
+   "source_hash": "sha256:6b8b714ee4762b596b9a7f82c110851f2dacfd2a74b52b7b3b780989417991ae",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides/upgrading/version-16",
+   "local_path": "app/guides/upgrading/version-16.md",
+   "status": "translated",
+   "source_hash": "sha256:d29087271e1698d7d2d0523b8e0ece851839253a8e1b0223cabe88686c6a9f97",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/directives/use-cache",
+   "local_path": "app/api-reference/directives/use-cache.md",
+   "status": "translated",
+   "source_hash": "sha256:f24d38a7ee60128f6027fa60d1df7d451810f2ea5496c7e37f2250ad3bdd8ee6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/directives/use-cache-private",
+   "local_path": "app/api-reference/directives/use-cache-private.md",
+   "status": "translated",
+   "source_hash": "sha256:29f455033021f87e52476a23cecc5f1251ad335e88335d6315050e12ea7c8528",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/directives/use-cache-remote",
+   "local_path": "app/api-reference/directives/use-cache-remote.md",
+   "status": "translated",
+   "source_hash": "sha256:b440707bb5f0f90ff312f248eb02d804b64d8d5934282dd4c53517dbe28ce1d0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+   "local_path": "app/api-reference/directives/use-client.md",
+   "status": "translated",
+   "source_hash": "sha256:3963c60a1468b4d313dba3f481c772b4da80ae6b67a0d0c55c325df27a7d2595",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/directives/use-server",
+   "local_path": "app/api-reference/directives/use-server.md",
+   "status": "translated",
+   "source_hash": "sha256:5a4dce2bd84c1cfa2ba36ca47f0a342b555bbd454afbd80fab94c75727012019",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/components/font",
+   "local_path": "app/api-reference/components/font.md",
+   "status": "translated",
+   "source_hash": "sha256:b585ab3e79e50dd8098758ead23bcf91776ecf340e93ddf7cba6291a07dee822",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/components/form",
+   "local_path": "app/api-reference/components/form.md",
+   "status": "translated",
+   "source_hash": "sha256:8129d5080d2a01cf9a8691dcd1d97eddeee9477dd0708635a0a0e89998ac1c98",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/components/image",
+   "local_path": "app/api-reference/components/image.md",
+   "status": "translated",
+   "source_hash": "sha256:536a03c82b78a0988d9d337cdc10156078242bfafa2aa06604a486783cc2c514",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/components/link",
+   "local_path": "app/api-reference/components/link.md",
+   "status": "translated",
+   "source_hash": "sha256:b222bded53bf65f9884b3a78f0bfe87f1cd577808c12c4081e9fc8eec73cb9ea",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/components/script",
+   "local_path": "app/api-reference/components/script.md",
+   "status": "translated",
+   "source_hash": "sha256:cd9038dfbf365538fda9e49deacc65f4711c56eb50884dcfead503664e22d29d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/default",
+   "local_path": "app/api-reference/file-conventions/default.md",
+   "status": "translated",
+   "source_hash": "sha256:5420f88b8bc84c9f959cfb3e34e3bb0e0db8669bd440d71ad68dba4463ff552e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+   "local_path": "app/api-reference/file-conventions/dynamic-routes.md",
+   "status": "translated",
+   "source_hash": "sha256:271de435ccd2d9167dd7d7f0b84f6272193a40d0ec97c48a3bb06805c248f87a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/error",
+   "local_path": "app/api-reference/file-conventions/error.md",
+   "status": "translated",
+   "source_hash": "sha256:c65e8ba7f8685b91cbbef25e53ec96a3839cd8c1b86cb7ff29c0261dc78bc700",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/forbidden",
+   "local_path": "app/api-reference/file-conventions/forbidden.md",
+   "status": "translated",
+   "source_hash": "sha256:ef88f1b86cd89f5511f0252224ea8a4fd0aa157f2f8f6131e36eb51d2f9dc0a4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation",
+   "local_path": "app/api-reference/file-conventions/instrumentation.md",
+   "status": "translated",
+   "source_hash": "sha256:8ac72e78ba68ebd84d952edcdfea29868c1a92474b26a617efff863c94d6ad4f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation-client",
+   "local_path": "app/api-reference/file-conventions/instrumentation-client.md",
+   "status": "translated",
+   "source_hash": "sha256:a3e0a8790fccafa3641dd2757bc721aee954dcd5844e469ba488a967525aa7ee",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+   "local_path": "app/api-reference/file-conventions/intercepting-routes.md",
+   "status": "translated",
+   "source_hash": "sha256:e143be2f62099a975d9db12258377401b40831dd9e0c199c47578eece0681835",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+   "local_path": "app/api-reference/file-conventions/layout.md",
+   "status": "translated",
+   "source_hash": "sha256:02f16ef1e6b879965e5dbb5a5d894c2a8bf46fa0f84f6ace96dc72624fd96bcf",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+   "local_path": "app/api-reference/file-conventions/loading.md",
+   "status": "translated",
+   "source_hash": "sha256:0d1385319d10e48d6820b05f8a27420f219eae71bb81bd8926f8f9981756411d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/mdx-components",
+   "local_path": "app/api-reference/file-conventions/mdx-components.md",
+   "status": "translated",
+   "source_hash": "sha256:9dc568c3824af0911b8bcd615de13c688d7d892734abe493a3b5723717a9b6ea",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+   "local_path": "app/api-reference/file-conventions/not-found.md",
+   "status": "translated",
+   "source_hash": "sha256:de11335f865140b6901828755c0b7fcb1ac364c9486c7c9694ff30c947664d6f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/page",
+   "local_path": "app/api-reference/file-conventions/page.md",
+   "status": "translated",
+   "source_hash": "sha256:79177617fa04d8ad122c8a7e2a7883b3ab18bcb5cebd2916ed3241af2771fec1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+   "local_path": "app/api-reference/file-conventions/parallel-routes.md",
+   "status": "translated",
+   "source_hash": "sha256:05da88b719575c7802e6e862b323664a6c1f727682a401f277e289a721c1b0f7",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+   "local_path": "app/api-reference/file-conventions/proxy.md",
+   "status": "translated",
+   "source_hash": "sha256:8c2176c015bbf30483f08445b5575ebe820e59ab0780d7fd4bae84f54897de2e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy-go",
+   "local_path": "app/api-reference/file-conventions/proxy-go.md",
+   "status": "translated",
+   "source_hash": "sha256:7a532c2c31e2570ec04900c22f1244cba9eb068b3df01dd20befefd2a50bcf44",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/public-folder",
+   "local_path": "app/api-reference/file-conventions/public-folder.md",
+   "status": "translated",
+   "source_hash": "sha256:d69ee7a2c32519e10f73af8efdc7beefae145e1cf40212a2e1bddbc3dbda44c5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route",
+   "local_path": "app/api-reference/file-conventions/route.md",
+   "status": "translated",
+   "source_hash": "sha256:323194dfa69acbc8d8070531c3a4ae4cebb3c7df683c7c4faeaf365e6dec6f5d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-go",
+   "local_path": "app/api-reference/file-conventions/route-go.md",
+   "status": "translated",
+   "source_hash": "sha256:5a392ce9f00e0ef4b3ecb19766e96ebe3281df8e3334997832a393fda80bcb48",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+   "local_path": "app/api-reference/file-conventions/route-groups.md",
+   "status": "translated",
+   "source_hash": "sha256:856241010290cc2c23df3cead24efdb03257aea7c1b8ef967706c570c8a7b34a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/src-folder",
+   "local_path": "app/api-reference/file-conventions/src-folder.md",
+   "status": "translated",
+   "source_hash": "sha256:427124fb50904111f4ff16d171ad73aff2993e8e9f6e77c0d99e8d71d762a641",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/template",
+   "local_path": "app/api-reference/file-conventions/template.md",
+   "status": "translated",
+   "source_hash": "sha256:b18097c877f7a9022d0c35fd8022f53bee574caf83d41c5b1c05a7dbc7d8771f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/unauthorized",
+   "local_path": "app/api-reference/file-conventions/unauthorized.md",
+   "status": "translated",
+   "source_hash": "sha256:c9dfe6d4cf53131d6a212b32970405fb1034b9fd8a1eb4525ae1f1f696a2d921",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/metadata",
+   "local_path": "app/api-reference/file-conventions/metadata.md",
+   "status": "translated",
+   "source_hash": "sha256:23e19bd7e96bae4207029bd82adeaaca1b175dd115d2357dce26fb7983aadc1c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons",
+   "local_path": "app/api-reference/file-conventions/metadata/app-icons.md",
+   "status": "translated",
+   "source_hash": "sha256:d37d3241227351a70bbd0f8cbf1366b09f56bda8f64cc5affadbb334cb1d30e6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/metadata/manifest",
+   "local_path": "app/api-reference/file-conventions/metadata/manifest.md",
+   "status": "translated",
+   "source_hash": "sha256:4c9bc0a9cf4c3f76d8fb3bf3e70a467fc4f5a55c88d56e7b5a89429a112d7712",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image",
+   "local_path": "app/api-reference/file-conventions/metadata/opengraph-image.md",
+   "status": "translated",
+   "source_hash": "sha256:b58c7bb1c544de2014f2582b5aaadfc4163cadab9e6c83149d69620c8ceee53d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots",
+   "local_path": "app/api-reference/file-conventions/metadata/robots.md",
+   "status": "translated",
+   "source_hash": "sha256:79dc7aff3ab55e99e4c38ab8b560b931be555a89cf41382d1075efe6a4079481",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap",
+   "local_path": "app/api-reference/file-conventions/metadata/sitemap.md",
+   "status": "translated",
+   "source_hash": "sha256:053fd55226d70ca9f5ea5a2e5479ef0cea5e48d21c270b1969d620c570531606",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config",
+   "local_path": "app/api-reference/file-conventions/route-segment-config.md",
+   "status": "translated",
+   "source_hash": "sha256:d8afad282d44c9cda24c5808ff2651f8ab49d42f7a4d305e662d8c640a240d49",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/dynamicParams",
+   "local_path": "app/api-reference/file-conventions/route-segment-config/dynamicParams.md",
+   "status": "translated",
+   "source_hash": "sha256:b1eb9be66f3a2065df9b1f499c8ed6299b149676d3ca9516771a39ca0eed9c8e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/ensureStatic",
+   "local_path": "app/api-reference/file-conventions/route-segment-config/ensureStatic.md",
+   "status": "translated",
+   "source_hash": "sha256:ed3293081d6e169a225657a7a8763009d0df8b9d69e1f27edc2282538394613c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/instant",
+   "local_path": "app/api-reference/file-conventions/route-segment-config/instant.md",
+   "status": "translated",
+   "source_hash": "sha256:29e74a89ce0d34b28385fd3351603dbc7bf2caf2be80aff6218a7034193ac440",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/maxDuration",
+   "local_path": "app/api-reference/file-conventions/route-segment-config/maxDuration.md",
+   "status": "translated",
+   "source_hash": "sha256:79a26cc044cd579c703048d76660508bde70f6234148a759ccf9b93b1ca7cc4c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/preferredRegion",
+   "local_path": "app/api-reference/file-conventions/route-segment-config/preferredRegion.md",
+   "status": "translated",
+   "source_hash": "sha256:2152f97e2f27e541dddfa48f22c6e81ba0ee250facedbee70bf46e82cd00cc8b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/prefetch",
+   "local_path": "app/api-reference/file-conventions/route-segment-config/prefetch.md",
+   "status": "translated",
+   "source_hash": "sha256:04d92d22cdfba501b4ca5fc63366f55999782be720b6b9e0ff4e555543c89bdd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/runtime",
+   "local_path": "app/api-reference/file-conventions/route-segment-config/runtime.md",
+   "status": "translated",
+   "source_hash": "sha256:0bd8bb809919285d3ccf8464579f8780310cf0696c062651c86ed3a8bb30aef7",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/after",
+   "local_path": "app/api-reference/functions/after.md",
+   "status": "translated",
+   "source_hash": "sha256:8b630a740643d75486749a2c7d7e71e8d76ed1459aa1fb9b29e297a6186fe3cf",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/cacheLife",
+   "local_path": "app/api-reference/functions/cacheLife.md",
+   "status": "translated",
+   "source_hash": "sha256:8ae401b9f2e249471f20e85991b487d330a23bfb39334dcf59d2b64cf9ed766b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/cacheTag",
+   "local_path": "app/api-reference/functions/cacheTag.md",
+   "status": "translated",
+   "source_hash": "sha256:37c9e3fca68ae4b5ea322e304c82a5b3aed01db1f27c6f2cdc53d4a54a26c3be",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/catchError",
+   "local_path": "app/api-reference/functions/catchError.md",
+   "status": "translated",
+   "source_hash": "sha256:f4542401ee12c909e67aa29b55ae8994cd7eac61e4e00d471fe23e74194bc7e2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/connection",
+   "local_path": "app/api-reference/functions/connection.md",
+   "status": "translated",
+   "source_hash": "sha256:6c12acbd78a0f35d5cce59697e1ca16a75b116409f881c1e4d62839f675d9841",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+   "local_path": "app/api-reference/functions/cookies.md",
+   "status": "translated",
+   "source_hash": "sha256:96fc79ae319b2c274e11f109858dee552ee7cc54e3ca050e8c2417b7cd1c3deb",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/draft-mode",
+   "local_path": "app/api-reference/functions/draft-mode.md",
+   "status": "translated",
+   "source_hash": "sha256:b2cb4a2c1bc5d1886e65f4b763d392845b3f008ffe622e7bfb69aa510492486c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/fetch",
+   "local_path": "app/api-reference/functions/fetch.md",
+   "status": "translated",
+   "source_hash": "sha256:091163b2055dfae35132e913f6e0903d39e511315580a5a0a4391850f5798f6a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/forbidden",
+   "local_path": "app/api-reference/functions/forbidden.md",
+   "status": "translated",
+   "source_hash": "sha256:2b727c557c14e3b2e6ac1d9bedcd28154f93104417f208ee392a338b2da323e4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/generate-image-metadata",
+   "local_path": "app/api-reference/functions/generate-image-metadata.md",
+   "status": "translated",
+   "source_hash": "sha256:9ccfa936e69760334dfcfa2a15aa215a3eb35177bc8b16756fae633de9711747",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+   "local_path": "app/api-reference/functions/generate-metadata.md",
+   "status": "translated",
+   "source_hash": "sha256:54050e07726b66493fde456071ae99f4ab06fc625980b86f76f5a5c59e9fd3eb",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/generate-sitemaps",
+   "local_path": "app/api-reference/functions/generate-sitemaps.md",
+   "status": "translated",
+   "source_hash": "sha256:f006952ea65464fd61acf645c28956cceb9c4363184e87f14c63414c876e644f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/generate-static-params",
+   "local_path": "app/api-reference/functions/generate-static-params.md",
+   "status": "translated",
+   "source_hash": "sha256:72ba24c4128afc8fc4156e381db323563100c6eb8bb99d7650ef1d76108c4458",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/generate-viewport",
+   "local_path": "app/api-reference/functions/generate-viewport.md",
+   "status": "translated",
+   "source_hash": "sha256:a8e6baf34d36d0baf69bd31507cb242d35e3d8c40030e2829411fcafaf3ef158",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/headers",
+   "local_path": "app/api-reference/functions/headers.md",
+   "status": "translated",
+   "source_hash": "sha256:8f8955bb38d915eca436aad2b271cd03b8bdd0d725700f07bae5a82d959595c1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/image-optimizer-transform",
+   "local_path": "app/api-reference/functions/image-optimizer-transform.md",
+   "status": "translated",
+   "source_hash": "sha256:e18ccf538407c2c1c72f081bcebdb2d88035b51bf89ac0918b9b50f1672332e9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/image-response",
+   "local_path": "app/api-reference/functions/image-response.md",
+   "status": "translated",
+   "source_hash": "sha256:4294b5a90c2f972c1a1745dfcc52dee8a3db91a43f286a9c77f4045700823971",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/io",
+   "local_path": "app/api-reference/functions/io.md",
+   "status": "translated",
+   "source_hash": "sha256:28af8e88217a1753bf6e57a25210670008dc19e7770d3514f6b3fe6d20c318ad",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/navigation",
+   "local_path": "app/api-reference/functions/navigation.md",
+   "status": "translated",
+   "source_hash": "sha256:2a32ec5d4b40a9a6888279ab748f85ce0805a8b786d288010afa7fda11252f05",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/next-request",
+   "local_path": "app/api-reference/functions/next-request.md",
+   "status": "translated",
+   "source_hash": "sha256:e9c321a4e6440c895427b4a9ba198163bd0e682497a5a586bf7371347dddfdee",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/next-response",
+   "local_path": "app/api-reference/functions/next-response.md",
+   "status": "translated",
+   "source_hash": "sha256:501e1093e2f9779f3ebe76bd2db1ba8f64f0906b6ae4b20aff0654eb83407397",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/next-root-params",
+   "local_path": "app/api-reference/functions/next-root-params.md",
+   "status": "translated",
+   "source_hash": "sha256:897ede9233efcabafacbfd5c4c6a0cfe0237e368bae286217222e2d0af28cd48",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/not-found",
+   "local_path": "app/api-reference/functions/not-found.md",
+   "status": "translated",
+   "source_hash": "sha256:a46868d0b8268acb4511551156988e2132e110aea3818bbf46dd9e82b78d71a8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/permanentRedirect",
+   "local_path": "app/api-reference/functions/permanentRedirect.md",
+   "status": "translated",
+   "source_hash": "sha256:ca3a2e22adf8b6ba2036375166c02b5d89d0a6e0808f0820027c2d3b862d27d1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/prefetch",
+   "local_path": "app/api-reference/functions/prefetch.md",
+   "status": "translated",
+   "source_hash": "sha256:b06023404ab08193e9dcab890c0b70991da0a7071573c99024d663f8663839c1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/redirect",
+   "local_path": "app/api-reference/functions/redirect.md",
+   "status": "translated",
+   "source_hash": "sha256:80295fe50e25b4575011a8d4a63d227da7e4475c56e3727efb1f504d5909e6ab",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/refresh",
+   "local_path": "app/api-reference/functions/refresh.md",
+   "status": "translated",
+   "source_hash": "sha256:756e7a6054cc2370ee83b83c9294fcc1d7357f46f3690a16bc948aee5bf782c9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/revalidatePath",
+   "local_path": "app/api-reference/functions/revalidatePath.md",
+   "status": "translated",
+   "source_hash": "sha256:43843797aba1a13b37801d9950f0a5213cd16cc6f0c2e5df9cd3093e98f93be4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/revalidateTag",
+   "local_path": "app/api-reference/functions/revalidateTag.md",
+   "status": "translated",
+   "source_hash": "sha256:7aa1d14b96d3d89c33b157709161cf1e66530dd6a5184e91f3b9850174eeaf5a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/unauthorized",
+   "local_path": "app/api-reference/functions/unauthorized.md",
+   "status": "translated",
+   "source_hash": "sha256:497e151fa7945e148bc5c11a7e36befc6077fd30a83cecd5f8618368635fbf4d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/unstable_cache",
+   "local_path": "app/api-reference/functions/unstable_cache.md",
+   "status": "translated",
+   "source_hash": "sha256:b0ed80de00c5e2b1b2cb3c90916a0fccc4cc3b9d48f0410eb8d3600b944714b4",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/unstable_noStore",
+   "local_path": "app/api-reference/functions/unstable_noStore.md",
+   "status": "translated",
+   "source_hash": "sha256:f6ce3df4d95e7c60d03f9f7f3d9deb7e7c0d31d3c49e45b508e4f85cc252730d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/unstable_rethrow",
+   "local_path": "app/api-reference/functions/unstable_rethrow.md",
+   "status": "translated",
+   "source_hash": "sha256:1bf6c45fa1d88527d349f02c28480de34da72b603f6ecfa5e11c77d3105c688b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/updateTag",
+   "local_path": "app/api-reference/functions/updateTag.md",
+   "status": "translated",
+   "source_hash": "sha256:b82bbe2c5793dc567fc0f34018bec84b46c972c70af56c0af9ddd93b0f76c5d8",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-link-status",
+   "local_path": "app/api-reference/functions/use-link-status.md",
+   "status": "translated",
+   "source_hash": "sha256:6859df01be7674000e2d123162f5c0b30010f449b55d5314822aaa7c80ea3abc",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-offline",
+   "local_path": "app/api-reference/functions/use-offline.md",
+   "status": "translated",
+   "source_hash": "sha256:78c7f035c33922d787d2cee47ca215172cc1cc090dc0822b2aa1e860fccca5f9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-params",
+   "local_path": "app/api-reference/functions/use-params.md",
+   "status": "translated",
+   "source_hash": "sha256:1a2ccb8c85c2761bfaffd840ca2bf0e6d7c5f859c3a0ecf34de7137ff2254161",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-pathname",
+   "local_path": "app/api-reference/functions/use-pathname.md",
+   "status": "translated",
+   "source_hash": "sha256:cfc6417bb1bb0d818167a30fb100582d68a49a64f72be0ba35a78d7eb3f43b44",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-report-web-vitals",
+   "local_path": "app/api-reference/functions/use-report-web-vitals.md",
+   "status": "translated",
+   "source_hash": "sha256:607330f9527f8783b5c083ea67db5b4f8123040844928f9458f34e2ded56be86",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-router",
+   "local_path": "app/api-reference/functions/use-router.md",
+   "status": "translated",
+   "source_hash": "sha256:7995054472676c7319d21c6f6dabed589836c8b4bcfefd4e5d6c645ff1ce25cf",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-search-params",
+   "local_path": "app/api-reference/functions/use-search-params.md",
+   "status": "translated",
+   "source_hash": "sha256:9cb0823a913fd49af97ec98244455a6f598cc29b6d171ee55595c82c968c982b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-selected-layout-segment",
+   "local_path": "app/api-reference/functions/use-selected-layout-segment.md",
+   "status": "translated",
+   "source_hash": "sha256:09225be5184d0b160c7fee23b8193bd16019c71b5e2c805a60be6113b9729242",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-selected-layout-segments",
+   "local_path": "app/api-reference/functions/use-selected-layout-segments.md",
+   "status": "translated",
+   "source_hash": "sha256:5f9fa677f65bd914838bbe1bbe2868600d0c0aaf353b34c263f0150c82d399cb",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/use-server-inserted-html",
+   "local_path": "app/api-reference/functions/use-server-inserted-html.md",
+   "status": "translated",
+   "source_hash": "sha256:432f8f7a8bfdea99a65e0a05d968d37571b563ed4ad6608a04f163bcee992c31",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/functions/userAgent",
+   "local_path": "app/api-reference/functions/userAgent.md",
+   "status": "translated",
+   "source_hash": "sha256:f05f75279ddce4f3b4f6012f7a560d3c7666bfaf8521a945b0dd55125c94fae3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+   "local_path": "app/api-reference/config/next-config-js.md",
+   "status": "translated",
+   "source_hash": "sha256:5f13dc5c09f710d262bdf8ee676c24c5c921246b23b759e26052548feb905800",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/adapterPath",
+   "local_path": "app/api-reference/config/next-config-js/adapterPath.md",
+   "status": "translated",
+   "source_hash": "sha256:028ddc144d0d535f7cc52c594fcb72784caf28f6e401c272a815ebd561f3be26",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/agentFeedback",
+   "local_path": "app/api-reference/config/next-config-js/agentFeedback.md",
+   "status": "translated",
+   "source_hash": "sha256:7699b2aee00358673085530661494ca521a15c0b008d9c3384dfb6a35286f908",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/agentRules",
+   "local_path": "app/api-reference/config/next-config-js/agentRules.md",
+   "status": "translated",
+   "source_hash": "sha256:7703cca68872841ecdeac14e309271bfa9485e4a6b97986ceabeba2b1b5a105c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/agentUpgrade",
+   "local_path": "app/api-reference/config/next-config-js/agentUpgrade.md",
+   "status": "translated",
+   "source_hash": "sha256:8af7a4c365d5327e572958b7895c8bb72c0c056fbb560f3dc1d26160fccece98",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins",
+   "local_path": "app/api-reference/config/next-config-js/allowedDevOrigins.md",
+   "status": "translated",
+   "source_hash": "sha256:3d1351958b4829faadc09e2c3ded41f719e0e2cf37e052fd9fa4355acca4bebc",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/appDir",
+   "local_path": "app/api-reference/config/next-config-js/appDir.md",
+   "status": "translated",
+   "source_hash": "sha256:f4e0d5a3c1a24ad8c946c0bf03b8a63acb836b4b7ff35f2bda5f6f8ea240d9e9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/assetPrefix",
+   "local_path": "app/api-reference/config/next-config-js/assetPrefix.md",
+   "status": "translated",
+   "source_hash": "sha256:3442ec39528d0700df3590fa90f510dd2893b3b3f0e5cea9064c1cdcdb724009",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/authInterrupts",
+   "local_path": "app/api-reference/config/next-config-js/authInterrupts.md",
+   "status": "translated",
+   "source_hash": "sha256:1c7d28bdd01dded2768e0945360d04498b3f73daf426f4f889b35968c5f73915",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/basePath",
+   "local_path": "app/api-reference/config/next-config-js/basePath.md",
+   "status": "translated",
+   "source_hash": "sha256:f6e55c535b9cc0945f638920623501e80d5076b6901e7fa9e2506cced111be4b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents",
+   "local_path": "app/api-reference/config/next-config-js/cacheComponents.md",
+   "status": "translated",
+   "source_hash": "sha256:e84355216b1c28c5373c0f7740b5475fc2922e97ba4ec508a6c988959cc04ff0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheHandlers",
+   "local_path": "app/api-reference/config/next-config-js/cacheHandlers.md",
+   "status": "translated",
+   "source_hash": "sha256:7be33e230837e545f2fc17239823635cc1acd871f8d445a3799da0f7e17480e0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheLife",
+   "local_path": "app/api-reference/config/next-config-js/cacheLife.md",
+   "status": "translated",
+   "source_hash": "sha256:0f4e990ce27f936d6a62524b0ba9ba123d5c4a6a4c06d15b5fea0573f2ebaa9c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheMaxMemorySize",
+   "local_path": "app/api-reference/config/next-config-js/cacheMaxMemorySize.md",
+   "status": "translated",
+   "source_hash": "sha256:7dfc54c538ec5c236ab8045188a9b37156ff1d8a1137b9e34306105b4fad9b79",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/compress",
+   "local_path": "app/api-reference/config/next-config-js/compress.md",
+   "status": "translated",
+   "source_hash": "sha256:5624e4b19b502526f87c671d56236bfa5e55b0e7e1038e354f8ccc726eba4ab3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/crossOrigin",
+   "local_path": "app/api-reference/config/next-config-js/crossOrigin.md",
+   "status": "translated",
+   "source_hash": "sha256:7c06ce0843504e9035ec382cdba8c25200f400501917729f9e44bcfec9752599",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/cssChunking",
+   "local_path": "app/api-reference/config/next-config-js/cssChunking.md",
+   "status": "translated",
+   "source_hash": "sha256:0091cfcc837eb33961c0a4c8e30a7974e1e57b63d7a52ac794f1a44651af0175",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/deploymentId",
+   "local_path": "app/api-reference/config/next-config-js/deploymentId.md",
+   "status": "translated",
+   "source_hash": "sha256:4daec0bf4ef6c29c8c3af98ca907e326e84161d3ccd84baa1f8a722a10462387",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/devIndicators",
+   "local_path": "app/api-reference/config/next-config-js/devIndicators.md",
+   "status": "translated",
+   "source_hash": "sha256:aee9f55c61ac9558251c5a7d5736dffa2bcc4d47d4329cda6da13abc50cf275f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/distDir",
+   "local_path": "app/api-reference/config/next-config-js/distDir.md",
+   "status": "translated",
+   "source_hash": "sha256:4d27d7ecdb1cbc7be58019da9662d7ebb22a6287c8e4a82e7a4a138f7ff398cd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/enablePrerenderSourceMaps",
+   "local_path": "app/api-reference/config/next-config-js/enablePrerenderSourceMaps.md",
+   "status": "translated",
+   "source_hash": "sha256:353a769f0c8c0e9fd17223acbb4c549ffe5fbb712b794601f0c31433b47d1cbf",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/env",
+   "local_path": "app/api-reference/config/next-config-js/env.md",
+   "status": "translated",
+   "source_hash": "sha256:b2a83793a70c508b538305434a1066434329c3246646b75369cd1e9c44aab809",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/expireTime",
+   "local_path": "app/api-reference/config/next-config-js/expireTime.md",
+   "status": "translated",
+   "source_hash": "sha256:6fdab96d119156a1119fc995a8523a7940f765066a6e9055239dba16aad9d7c7",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/exportPathMap",
+   "local_path": "app/api-reference/config/next-config-js/exportPathMap.md",
+   "status": "translated",
+   "source_hash": "sha256:a10b52ecfcc827f03046ac24f623d4cdb67309257ede86e2f45ab91509b5bf24",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/exposeTestingApiInProductionBuild",
+   "local_path": "app/api-reference/config/next-config-js/exposeTestingApiInProductionBuild.md",
+   "status": "translated",
+   "source_hash": "sha256:85d7e6d901205d36223c98d4fc502c22e27fb6312056dd22d6b23a2e14a71b94",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/generateBuildId",
+   "local_path": "app/api-reference/config/next-config-js/generateBuildId.md",
+   "status": "translated",
+   "source_hash": "sha256:95359a415fe598a82a8199877b96707be497208eff70b6c92d266116198b6e6b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/generateEtags",
+   "local_path": "app/api-reference/config/next-config-js/generateEtags.md",
+   "status": "translated",
+   "source_hash": "sha256:f0355d4c1e8f8bbceace3ac4abc3d548f94c0c17dae6684375ae1b32716a7e47",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/headers",
+   "local_path": "app/api-reference/config/next-config-js/headers.md",
+   "status": "translated",
+   "source_hash": "sha256:4905cd30999b3b9f10b2eca5e0defb562e9e17696f32af548e3670aa70a366c9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/htmlLimitedBots",
+   "local_path": "app/api-reference/config/next-config-js/htmlLimitedBots.md",
+   "status": "translated",
+   "source_hash": "sha256:212c49b13b8d2dc47393287a46909844c2c456e1c20defd5999220be2eee17a0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/httpAgentOptions",
+   "local_path": "app/api-reference/config/next-config-js/httpAgentOptions.md",
+   "status": "translated",
+   "source_hash": "sha256:1c097b3d25009559f6e2b28b9c137614dbad814f33e8add17703d07b3b44ad6f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/images",
+   "local_path": "app/api-reference/config/next-config-js/images.md",
+   "status": "translated",
+   "source_hash": "sha256:2db03ffa68c1198cf91cd2154723c24c190c63131691fc3a865bf859db6e8fca",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/incrementalCacheHandlerPath",
+   "local_path": "app/api-reference/config/next-config-js/incrementalCacheHandlerPath.md",
+   "status": "translated",
+   "source_hash": "sha256:7bc8d2016cb5f138b08a4c19ba6e90550c59e0823df8a9204662cdf953f7ef2a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/inlineCss",
+   "local_path": "app/api-reference/config/next-config-js/inlineCss.md",
+   "status": "translated",
+   "source_hash": "sha256:9189393b6961313886eebc93b99aca2014ede65cb403620b461fa281d5de55fa",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/instrumentationClientInject",
+   "local_path": "app/api-reference/config/next-config-js/instrumentationClientInject.md",
+   "status": "translated",
+   "source_hash": "sha256:db3514f777bb019b61077765f7877491847a9885508fc431a8c1558b3b88b2af",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/logging",
+   "local_path": "app/api-reference/config/next-config-js/logging.md",
+   "status": "translated",
+   "source_hash": "sha256:4aed0ff655e59b3bd7d9809e45ea5f2c65e89eb9df5aac27574f5d158229770f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/mdxRs",
+   "local_path": "app/api-reference/config/next-config-js/mdxRs.md",
+   "status": "translated",
+   "source_hash": "sha256:2f54176c78f310809dc9699448a9a13218070237fcf425996d196ea46138ed98",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/onDemandEntries",
+   "local_path": "app/api-reference/config/next-config-js/onDemandEntries.md",
+   "status": "translated",
+   "source_hash": "sha256:0e4b5fe195bf011ba3f61bd6d9ebced9f8a603d364a9a6097782b5439d048ec6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports",
+   "local_path": "app/api-reference/config/next-config-js/optimizePackageImports.md",
+   "status": "translated",
+   "source_hash": "sha256:b68fd906be7ac4a47dc1419037977709b84c1cf3a28f0ea6d51cdd3b4169fbf6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/output",
+   "local_path": "app/api-reference/config/next-config-js/output.md",
+   "status": "translated",
+   "source_hash": "sha256:073ee31e2449ad65068fad5060823ffa133a5e6b2c90a9c4a828a6d523705baf",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/outputHashSalt",
+   "local_path": "app/api-reference/config/next-config-js/outputHashSalt.md",
+   "status": "translated",
+   "source_hash": "sha256:b827f1f9325e65aa3d78ecb08ca60a65df73db1597b32b78c54b70ac0bd4a338",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/pageExtensions",
+   "local_path": "app/api-reference/config/next-config-js/pageExtensions.md",
+   "status": "translated",
+   "source_hash": "sha256:30f326f92870f4980e3e6d1cc47b847d515f3ffd2087ad9707f09d587b998e52",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/partialPrefetching",
+   "local_path": "app/api-reference/config/next-config-js/partialPrefetching.md",
+   "status": "translated",
+   "source_hash": "sha256:15a53d821d3fb26d8e192bb1de266e074a43520d157a6a35da661062cccf71ed",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/poweredByHeader",
+   "local_path": "app/api-reference/config/next-config-js/poweredByHeader.md",
+   "status": "translated",
+   "source_hash": "sha256:cc7443eaca114ba4d2c6c35c9e57571e6f9e92aff62c1a7c489e9ba506fa08dc",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/prefetchInlining",
+   "local_path": "app/api-reference/config/next-config-js/prefetchInlining.md",
+   "status": "translated",
+   "source_hash": "sha256:2f1326fc08c2331ff9df9cb983574a47badf24386ebeb5437d2f7c2000ba2314",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/productionBrowserSourceMaps",
+   "local_path": "app/api-reference/config/next-config-js/productionBrowserSourceMaps.md",
+   "status": "translated",
+   "source_hash": "sha256:db0b5cdf85b1436cbbe672174134c00cb071cd29860039bce5002172f77d959b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/proxyClientMaxBodySize",
+   "local_path": "app/api-reference/config/next-config-js/proxyClientMaxBodySize.md",
+   "status": "translated",
+   "source_hash": "sha256:3bf3fed59709b8e771311366af0d1f05e2257fe2e9a637b3ceec04290c6719f1",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler",
+   "local_path": "app/api-reference/config/next-config-js/reactCompiler.md",
+   "status": "translated",
+   "source_hash": "sha256:983263cc35ad30a68736483208318f5ab9253ff68f01c381c02771bb688be3d9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/reactMaxHeadersLength",
+   "local_path": "app/api-reference/config/next-config-js/reactMaxHeadersLength.md",
+   "status": "translated",
+   "source_hash": "sha256:dfbc9c33872d27cf491cafc59b4bc750004af85c9c0fbbdc92ceb229e49b21ba",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/reactStrictMode",
+   "local_path": "app/api-reference/config/next-config-js/reactStrictMode.md",
+   "status": "translated",
+   "source_hash": "sha256:9f04c78aa323c807d8d844a5b8b960d390d2869882380b20fb0cd75231b96ae0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects",
+   "local_path": "app/api-reference/config/next-config-js/redirects.md",
+   "status": "translated",
+   "source_hash": "sha256:64a3bf0f235d694591727dadb82d812f4e99618f6fc3700e287c6ddbcfef6476",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites",
+   "local_path": "app/api-reference/config/next-config-js/rewrites.md",
+   "status": "translated",
+   "source_hash": "sha256:f911d896481e4bdd4308f3303ccd0a4689000da0f00439d05c05fac0fec481d9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/sassOptions",
+   "local_path": "app/api-reference/config/next-config-js/sassOptions.md",
+   "status": "translated",
+   "source_hash": "sha256:78575712c60e3f2bcbce8f8b3b6af4408a805d9e22690a837fe1fd22cf465f50",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions",
+   "local_path": "app/api-reference/config/next-config-js/serverActions.md",
+   "status": "translated",
+   "source_hash": "sha256:aac669a6224e77ed84a72e7d237e23af169fe6c669c526df2a67512204820d5b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/serverComponentsHmrCache",
+   "local_path": "app/api-reference/config/next-config-js/serverComponentsHmrCache.md",
+   "status": "translated",
+   "source_hash": "sha256:d4ecd1e3ab405dc3078315c29f42ad7323fcdbb9b31426c6b7b96d583e475555",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/serverExternalPackages",
+   "local_path": "app/api-reference/config/next-config-js/serverExternalPackages.md",
+   "status": "translated",
+   "source_hash": "sha256:b03a2571a456190e7fddfcdafd77b0fbc8cdc5ea340381095cac714ad55d04e2",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/skipProxyUrlNormalize",
+   "local_path": "app/api-reference/config/next-config-js/skipProxyUrlNormalize.md",
+   "status": "translated",
+   "source_hash": "sha256:9188a2fe822abe335bc41df5a02770e6ce8e7cec7a5d58f401d4e682ef5cc858",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/skipTrailingSlashRedirect",
+   "local_path": "app/api-reference/config/next-config-js/skipTrailingSlashRedirect.md",
+   "status": "translated",
+   "source_hash": "sha256:d00746f987f68c1e2c8b85b295ef5057f1e1f35844d8cc3ad792e319286e5b3c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/staleTimes",
+   "local_path": "app/api-reference/config/next-config-js/staleTimes.md",
+   "status": "translated",
+   "source_hash": "sha256:50f63358dee96b7a8ef5325cd1dc206102b79c022a1161579598d40068920d05",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/staticGeneration",
+   "local_path": "app/api-reference/config/next-config-js/staticGeneration.md",
+   "status": "translated",
+   "source_hash": "sha256:bc13b1a672dcdf95abc4205ffe4c2252f36ff8b8ed5cc90bf8a59b2c9b1a3be5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/supportsImmutableAssets",
+   "local_path": "app/api-reference/config/next-config-js/supportsImmutableAssets.md",
+   "status": "translated",
+   "source_hash": "sha256:2aa5a34a6d4365d21efcf74e85991fb6a239913c7b2bd26826c63960365b425b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/taint",
+   "local_path": "app/api-reference/config/next-config-js/taint.md",
+   "status": "translated",
+   "source_hash": "sha256:2df25ddd5cbc1f1b3c9bacae6c0c698a997209cb815fb11d45b3b421ec862f47",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/trailingSlash",
+   "local_path": "app/api-reference/config/next-config-js/trailingSlash.md",
+   "status": "translated",
+   "source_hash": "sha256:4313de2e833c4acba7e419b4cd6f207f2e125ac5d32595f16c6e1780a2566d79",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/transpilePackages",
+   "local_path": "app/api-reference/config/next-config-js/transpilePackages.md",
+   "status": "translated",
+   "source_hash": "sha256:2b4e3a794e4e02c185630e32d9c18930ccb3ea21ca6bdaac05a563fab012de9e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack",
+   "local_path": "app/api-reference/config/next-config-js/turbopack.md",
+   "status": "translated",
+   "source_hash": "sha256:3426959c7589b57b519a46600b3860d6180ae69ac6eed4221c63ffdb47745ee0",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackChunking",
+   "local_path": "app/api-reference/config/next-config-js/turbopackChunking.md",
+   "status": "translated",
+   "source_hash": "sha256:dff5d84b78bca28fffb7d6fd8048cdd215a708b0f7f2ce3f903dc96bc7f604ca",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache",
+   "local_path": "app/api-reference/config/next-config-js/turbopackFileSystemCache.md",
+   "status": "translated",
+   "source_hash": "sha256:a511d93cefac8c50050f6fe179d6bee6c78ef2dca2e34e0b44a6b7921e5455cd",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackGc",
+   "local_path": "app/api-reference/config/next-config-js/turbopackGc.md",
+   "status": "translated",
+   "source_hash": "sha256:cd58e16c3c3349468170dc33cc8bd685bd7eec79d5e0468e3a1d8c0d4ed03468",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackIgnoreIssue",
+   "local_path": "app/api-reference/config/next-config-js/turbopackIgnoreIssue.md",
+   "status": "translated",
+   "source_hash": "sha256:c6ea89e3310634342861cfd6495ac5751595903bd86ce61ef6d2bdca7e12dd91",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackLazyDynamicImports",
+   "local_path": "app/api-reference/config/next-config-js/turbopackLazyDynamicImports.md",
+   "status": "translated",
+   "source_hash": "sha256:fa4ef2b153275bd48c5d44dd00d9827e35e11d4dea0a94f38ff821d7959a259c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackLazyDynamicImportsSSR",
+   "local_path": "app/api-reference/config/next-config-js/turbopackLazyDynamicImportsSSR.md",
+   "status": "translated",
+   "source_hash": "sha256:b8980b57d2b4b30f4d344b303127f19a1acd28000412be9f8f4c9f548535e89c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackLocalPostcssConfig",
+   "local_path": "app/api-reference/config/next-config-js/turbopackLocalPostcssConfig.md",
+   "status": "translated",
+   "source_hash": "sha256:56af1280204c7fa7200d6d77a69bfae2059e8b86b4f775767f7741cfeef994ef",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackMemoryEviction",
+   "local_path": "app/api-reference/config/next-config-js/turbopackMemoryEviction.md",
+   "status": "translated",
+   "source_hash": "sha256:138f7cc1ae0d7b67599c4601d6c13e4bd27204879251a581b93b37229a41a1a3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackPluginRuntimeStrategy",
+   "local_path": "app/api-reference/config/next-config-js/turbopackPluginRuntimeStrategy.md",
+   "status": "translated",
+   "source_hash": "sha256:6be98425324d4ee7102e10f3508e240c99f2260fe2b1253c9d385de27dcdd3d9",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackRustReactCompiler",
+   "local_path": "app/api-reference/config/next-config-js/turbopackRustReactCompiler.md",
+   "status": "translated",
+   "source_hash": "sha256:cd43b52d08a291f3decb1774b96df87bae28050f5eb07da6585b76c80e228a32",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/typedRoutes",
+   "local_path": "app/api-reference/config/next-config-js/typedRoutes.md",
+   "status": "translated",
+   "source_hash": "sha256:be24dbf8b73a067a70f809ac58d42590f95ebcb731e9d3096639ea709fa0b7a3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/typescript",
+   "local_path": "app/api-reference/config/next-config-js/typescript.md",
+   "status": "translated",
+   "source_hash": "sha256:baba42d6825ba74a2cd65cc580c4d017a3c77243438b64b00d127a5894b49f23",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/urlImports",
+   "local_path": "app/api-reference/config/next-config-js/urlImports.md",
+   "status": "translated",
+   "source_hash": "sha256:fc4e7f24d5a41654229b7eb0d65f4ed1c2d92bffbe3763c0f93b47d7d1b1c9b3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/useLightningcss",
+   "local_path": "app/api-reference/config/next-config-js/useLightningcss.md",
+   "status": "translated",
+   "source_hash": "sha256:828e74ee7ea1a37bd9d37b7896263262f4a853f375adb927db176e132ee0e0e6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/useOffline",
+   "local_path": "app/api-reference/config/next-config-js/useOffline.md",
+   "status": "translated",
+   "source_hash": "sha256:31698716d894bf885c4a78b1ae247b89f9faee7b73afd6a1f76961f2f5efaf26",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/useTypeScriptCli",
+   "local_path": "app/api-reference/config/next-config-js/useTypeScriptCli.md",
+   "status": "translated",
+   "source_hash": "sha256:151df938546ac20f751d392679e7bb3f22d7d97fe66e9ff1f554621b2f92735a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/webpack",
+   "local_path": "app/api-reference/config/next-config-js/webpack.md",
+   "status": "translated",
+   "source_hash": "sha256:97e079570a986a779a449f24bf271ab0dd9758f7b5449a924e990195bc410096",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/webVitalsAttribution",
+   "local_path": "app/api-reference/config/next-config-js/webVitalsAttribution.md",
+   "status": "translated",
+   "source_hash": "sha256:5413b7acfa079c2954a5e10d24e75501449b68307a59e52a37819448e871f5f5",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/typescript",
+   "local_path": "app/api-reference/config/typescript.md",
+   "status": "translated",
+   "source_hash": "sha256:c1c34c1842a7cd2c77934b9a73870fa7989f27f9910db4521f34e9dc59d7f388",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/config/eslint",
+   "local_path": "app/api-reference/config/eslint.md",
+   "status": "translated",
+   "source_hash": "sha256:7e58a02be32e702f4d2f7dcb9931a3f84c3e2e4dacbe282a4dcfd51f8291c31b",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/cli/create-next-app",
+   "local_path": "app/api-reference/cli/create-next-app.md",
+   "status": "translated",
+   "source_hash": "sha256:3739f1b8ffddeb580daaa5274e4211882ed541721a2b9595f5aca86a4b958c93",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/cli/next",
+   "local_path": "app/api-reference/cli/next.md",
+   "status": "translated",
+   "source_hash": "sha256:1f92ac34f379768b4441d596feba74379ce75b7cceda253e608bbd4efb52bb99",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/configuration",
+   "local_path": "app/api-reference/adapters/configuration.md",
+   "status": "translated",
+   "source_hash": "sha256:9ac5e738235ebdb52e4566584bfbed2967e6ba0eba00edcea0324c44e7198591",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/creating-an-adapter",
+   "local_path": "app/api-reference/adapters/creating-an-adapter.md",
+   "status": "translated",
+   "source_hash": "sha256:0c384b089afbaec628c60d5a285fe202c9ea3fe83cc487655e684af2d6b3f814",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/api-reference",
+   "local_path": "app/api-reference/adapters/api-reference.md",
+   "status": "translated",
+   "source_hash": "sha256:6ece61e35a7f7b3e203ecee7c8476f15857cc0a8764f2a9a8fc8aa30bfba2b70",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/testing-adapters",
+   "local_path": "app/api-reference/adapters/testing-adapters.md",
+   "status": "translated",
+   "source_hash": "sha256:30a46dd2aa6354c427e36a767a1f75326d1d2db972ec7b8ad316268cdf1844f6",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/routing-with-next-routing",
+   "local_path": "app/api-reference/adapters/routing-with-next-routing.md",
+   "status": "translated",
+   "source_hash": "sha256:24682b99d6db73297d7596f93eaef49493714adb0fd403726ff62c20adca3f0c",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/implementing-ppr-in-an-adapter",
+   "local_path": "app/api-reference/adapters/implementing-ppr-in-an-adapter.md",
+   "status": "translated",
+   "source_hash": "sha256:af77bcef430dc00625d39bcca87ef0842efd6dd6604530fa1a6854007b997bd3",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/runtime-integration",
+   "local_path": "app/api-reference/adapters/runtime-integration.md",
+   "status": "translated",
+   "source_hash": "sha256:4621da10857b3affebec358c07a2fe3c9b3f858544b200234b0a0cbcbb671d2a",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/invoking-entrypoints",
+   "local_path": "app/api-reference/adapters/invoking-entrypoints.md",
+   "status": "translated",
+   "source_hash": "sha256:bd54e526c928c43624aa5702d48287a8d15cec871dfe8197405f05b9444f7c91",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/output-types",
+   "local_path": "app/api-reference/adapters/output-types.md",
+   "status": "translated",
+   "source_hash": "sha256:961f0dcc90d9a4183b07355a91ba386a8c75ea40cc2b3c29f01a51f21c8984fe",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/routing-information",
+   "local_path": "app/api-reference/adapters/routing-information.md",
+   "status": "translated",
+   "source_hash": "sha256:9442e690bbb3069b843df145cee3014b65b0853d1edd53fc3f301322d2187f4d",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/use-cases",
+   "local_path": "app/api-reference/adapters/use-cases.md",
+   "status": "translated",
+   "source_hash": "sha256:a4c02e0eddcc194d3b685dea92eec6b4a2e024c5793f750cae4fe9cd75e43968",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference/adapters/immutable-static-assets",
+   "local_path": "app/api-reference/adapters/immutable-static-assets.md",
+   "status": "translated",
+   "source_hash": "sha256:a37cbc4fd8daa97964f8062473cd69320bbec3e7612c4738528b5344b6946896",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/getting-started",
+   "local_path": "app/getting-started.md",
+   "status": "translated",
+   "source_hash": "sha256:ac7e84d23afa1fca61f5d8550447cc4e20ab2740195c21aa219451050f23bbfa",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/guides",
+   "local_path": "app/guides.md",
+   "status": "translated",
+   "source_hash": "sha256:f9a7ce075c448b4a81c75793288b4577b709ea1915d42b7b4b2b671cfc4ec32e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/api-reference",
+   "local_path": "app/api-reference.md",
+   "status": "translated",
+   "source_hash": "sha256:9363357d42319b434be639b8df63e64a527cc6fb78b301f15d176069f05d0d7f",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/app/glossary",
+   "local_path": "app/glossary.md",
+   "status": "translated",
+   "source_hash": "sha256:5edd594b6c66630b76360b839989a3a02e5962d32ce1ccbe1ff6d37f141ea24e",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/architecture",
+   "local_path": "architecture.md",
+   "status": "translated",
+   "source_hash": "sha256:d80cf4299ffbdb628f65632627006db4a40337d3cf421159a39f97ceab62b642",
+   "translation_version": 1
+  },
+  {
+   "url": "https://nextjs.org/docs/community",
+   "local_path": "community.md",
+   "status": "translated",
+   "source_hash": "sha256:eb9b251d60e9888e9fcafdf468a320531d34c3a39d888a475f9b7053d7653d88",
+   "translation_version": 1
+  }
+ ]
+}
