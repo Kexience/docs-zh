@@ -1,0 +1,24 @@
+{
+  "host": "github.com",
+  "doc_version": "unversioned",
+  "upstream_version": "fbd8952 (main, 2026-12-06T01:03:04Z)",
+  "translation_version": 1,
+  "updated_at": "2026-12-06T11:06:20+08:00",
+  "source": "https://github.com/morluto/rea",
+  "path_note": "路径镜像仓库地址 github.com/morluto/rea，版本目录 unversioned 置于其下；本轮只译 docs/getting-started/installation.md 一页",
+  "counts": {
+    "total": 1,
+    "translated": 1,
+    "failed": 0
+  },
+  "updated_this_run": 1,
+  "pages": [
+    {
+      "url": "https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md",
+      "local_path": "docs/github.com/morluto/rea/unversioned/getting-started/installation.md",
+      "status": "translated",
+      "source_hash": "sha256:2c1725d125972c7b451fcb29768b57cdd62c16b44657d90083c3062e46f5b3c8",
+      "translation_version": 1
+    }
+  ]
+}

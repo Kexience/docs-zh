@@ -5,6 +5,7 @@
 | 站点 | 文档版本 | 译文版本 | 生成时间 | 最近检查 | 页数 | 状态 | 入口 |
 |---|---|---|---|---|---|---|---|
 | github.com/awesome-opencode/awesome-opencode | unversioned | 1 | 2026-11-18T14:23+08:00 | 2026-11-18T14:23+08:00 | 3 | 已同步 | docs/github.com/awesome-opencode/awesome-opencode/unversioned/index.md |
+| github.com/morluto/rea | unversioned | 1 | 2026-12-06T11:06+08:00 | 2026-12-06T11:06+08:00 | 1 | 已同步 | docs/github.com/morluto/rea/unversioned/getting-started/installation.md |
 | java.testcontainers.org | unversioned | 2 | 2026-11-15T10:21+08:00 | 2026-11-15T10:21+08:00 | 102 | 已同步 | docs/java.testcontainers.org/unversioned/README.md |
 | openspec.dev | unversioned | 2 | 2026-11-29T10:30+08:00 | 2026-11-29T10:30+08:00 | 22 | 已同步 | docs/openspec.dev/unversioned/index.md |
 | opencode.ai | v2 | 4 | 2026-11-29T10:25+08:00 | 2026-11-29T10:25+08:00 | 74 | 已同步 | docs/opencode.ai/unversioned/README.md |
@@ -17,6 +18,8 @@
 | nextjs.org | 16.5.0 | 1 | 2026-12-05T13:08+08:00 | 2026-12-05T13:08+08:00 | 313 | 已同步 | docs/nextjs.org/16.5.0/index.md |
 | reactnative.dev | 0.90 | 1 | 2026-12-05T14:21+08:00 | 2026-12-05T14:21+08:00 | 253 | 已同步 | docs/reactnative.dev/0.90/index.md |
 | docs.expo.dev | latest | 1 | 2026-12-05T13:52+08:00 | 2026-12-05T13:52+08:00 | 165 | 部分失败 | docs/docs.expo.dev/latest/index.md |
+
+> `github.com/morluto/rea` 是 REA（逆向工程智能体工具链）的 GitHub 文档仓库，本轮只译 `docs/getting-started/installation.md` 一页（147 KB，42 个代码块），上游按 commit `fbd8952`（2026-12-06）抓取；路径镜像仓库地址，版本目录 `unversioned`。该页指向的 `cli.md`、`client-configuration.md`、`../providers/*`、`../reference/*` 等页面本轮未抓取，链接保留为绝对 GitHub URL；代码块逐字节比对与原文一致（42/42），`source_hash` 取自原文 Markdown 字节。
 
 > `github.com/awesome-opencode/awesome-opencode` 是精选清单仓库（README 由 `data/*.yaml` 自动生成，199 个条目），收录其中三页：`README.md` → `index.md`、`contributing.md`、`code-of-conduct.md`。路径镜像仓库地址，版本目录 `unversioned` 置于其下；上游按 commit `c125252`（2026-11-13）抓取。
 
