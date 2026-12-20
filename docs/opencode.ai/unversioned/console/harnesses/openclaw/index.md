@@ -75,7 +75,7 @@ openclaw config set agents.defaults.model.primary "opencode-go/kimi-k3"
 
 ## Console MCP
 
-用 OAuth 添加 [Console MCP](../../harnesses/index.md#console-mcp)服务器，然后在 Gateway 运行时从浏览器登录。
+用 OAuth 添加 [Console MCP](../../harnesses/index.md#console-mcp)服务器，然后从浏览器登录。在 OpenClaw 2026.12.1 及更高版本上，`openclaw mcp login` 会在 Gateway 运行时执行（旧版本需先停止 Gateway，登录后再启动，或在 **Settings › MCP** 中登录）。
 
 ```bash
 openclaw mcp set opencode-console '{"url":"https://opencode.ai/console/mcp","transport":"streamable-http","auth":"oauth"}'

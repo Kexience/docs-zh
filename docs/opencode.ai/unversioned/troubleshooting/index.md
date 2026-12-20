@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/troubleshooting/
-source_hash: sha256:002bbfa5e233847bf5540ccadb117cf4f3859bc66b9bf47743c00905aae495f9
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 2
+source_hash: sha256:06e15d75abd708b22b0affcf670fd9c484171eee8e18869c15549b523e32ca8a
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 3
 ---
 
 # 故障排查
@@ -79,7 +79,7 @@ opencode serve --cors http://192.168.1.10:3001 --cors https://app.example.com
 
 `api` 命令使用本地服务发现和认证流程。它接受 HTTP 方法和路径，或 OpenAPI 操作 ID。
 
-所有端点和操作 ID 参见 [API 参考](../api/index.md)。
+所有端点和操作 ID 参见 [API 参考](../build/api/index.md)。
 
 使用 `--data` 或 `-d` 传入 JSON 请求体，使用 `--header` 或 `-H` 添加请求头。
 
@@ -240,6 +240,21 @@ opencode api get /api/info
 <Callout type="warning">
   故障排查时不要删除或编辑服务文件或数据库。使用服务命令来管理守护进程，并在使用外部工具检查持久化数据之前先做好备份。
 </Callout>
+
+## 启动时 Illegal instruction
+
+如果 `opencode` 一启动就以 `Illegal instruction` 或 `SIGILL` 退出，或桌面应用报 `Server process terminated by SIGILL`，通常是 CPU 缺少 OpenCode 需要的指令集。请对照[系统要求](README.md#系统要求)检查：
+
+<CodeTabs
+  id="cpu-flags"
+  label="平台"
+  tabs={[
+    { label: "Linux", code: "grep -o -w -E 'sse4_2|popcnt|avx|avx2' /proc/cpuinfo | sort -u" },
+    { label: "macOS", code: "sysctl hw.optional.sse4_2 hw.optional.avx1_0 hw.optional.avx2_0" },
+  ]}
+/>
+
+在不支持 AVX 的 CPU 上，无论崩溃原因是什么，每份崩溃报告都会包含 `CPU lacks AVX support`。如果 CPU 满足要求，或者 OpenCode 不是启动时崩溃而是稍后崩溃，请带上完整的崩溃输出（包括 `bun.report` 链接）[提交问题](#报告问题)。
 
 ## 报告问题
 

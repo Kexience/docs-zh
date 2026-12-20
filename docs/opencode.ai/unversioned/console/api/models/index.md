@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/api/models
-source_hash: sha256:e8fd88cd3be719d65bff8223d3008cb1dbb335dfde054d114c0792f51125a109
-translated_at: 2026-11-29T10:21:45+08:00
-translation_version: 1
+source_hash: sha256:8e8c4ff7e416f4be76dcb714c7014d17bc0a148ef8f1721c203ef5fc407fdcd7
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # 模型列表 API
@@ -106,18 +106,18 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
 
 | 字段           | 含义                                                                                                                                                                                                                |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`         | 模型种类，例如 `chat`、`embedding`、`image` 或 `decision`。                                                                                                                                                         |
+| `type`         | 模型种类，例如 `chat`、`embedding`、`image`、`video`、`transcription`、`speech` 或 `decision`。                                                                                                                                                         |
 | `id`           | 请求中要发送的模型 ID。它也是 `models` 中的键。                                                                                                                                                                    |
 | `name`         | 显示名称。                                                                                                                                                                                                          |
 | `limit`        | `context` 是上下文窗口。`input` 在模型设置了输入上限时限制请求的输入。`output` 限制响应。                                                                                                                           |
-| `cost`         | 每 1M tokens 的美元价格：`text.input.price`、`text.input.cache.read`、`text.input.cache.write` 和 `text.output.price`。`0` 表示免费。缺失的缓存字段表示该模型没有缓存价格。部分模型会带上 `cost.multipliers`，在它们指定的时段提高价格。 |
+| `cost`         | 美元价格。`text.input.price`、`text.input.cache.read`、`text.input.cache.write` 和 `text.output.price` 为每 1M tokens 的价格。转写模型使用带 `unit: "minute"` 的 `audio.input`，按字符计费的语音模型使用带 `unit: "character"` 的 `text.input`，均按每 1M 字符计价。`0` 表示免费。缺失的缓存字段表示该模型没有缓存价格。部分模型会带上 `cost.multipliers`，在它们指定的时段提高价格。 |
 | `capabilities` | 模型能做什么，例如工具调用和推理力度。                                                                                                                                                                              |
 | `modalities`   | 接受的输入类型，例如 `text`、`image/png` 或 `application/pdf`，以及输出类型。                                                                                                                                       |
 | `api`          | 该模型要使用的 Console URL 和 SDK。参见[模型 API](#模型-api)。                                                                                                                                                      |
 
 ### 模型 API
 
-`api` 只有一个条目，以模型使用的协议为键：OpenAI Chat Completions 为 `chat-completions`，OpenAI Responses 为 `responses`，Anthropic Messages 为 `messages`，Gemini 为 `generate-content`，[OpenAI Embeddings](../../models/index.md#embedding-models)为 `embeddings`。它是该协议在 models.dev 中的条目，把厂商 URL 换成了 Console 的 URL，并去掉了其他协议。
+`api` 只有一个条目，以模型使用的协议为键：OpenAI Chat Completions 为 `chat-completions`，OpenAI Responses 为 `responses`，Anthropic Messages 为 `messages`，Gemini 为 `generate-content`，[OpenAI Embeddings](../../models/index.md#embedding-models)为 `embeddings`，[OpenAI Transcriptions](../inference/index.md#speech-to-text)为 `transcriptions`，[OpenAI Speech](../inference/index.md#text-to-speech)为 `speech`。它是该协议在 models.dev 中的条目，把厂商 URL 换成了 Console 的 URL，并去掉了其他协议。
 
 | 字段             | 含义                                                                                                                                                                                                                                                |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -183,4 +183,4 @@ curl https://opencode.ai/inference/v1/models
 | 状态  | 含义                                                                     |
 | ----- | ------------------------------------------------------------------------ |
 | `401` | 没有凭证，或 key 已过期或被吊销。                                        |
-| `403` | 该 key 无法列出模型。服务账号和受限 key 需要 **Models › Read**。       |
+| `403` | 该 key 无法列出模型。服务账号和 **自定义** key 需要 **Models › Read**。 |

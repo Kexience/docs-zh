@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/
 source_hash: sha256:a93b5f45bebae053cebfeeae7c095e236634c96d9a001396a1b6cfd4e28a95c9
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # Console 简介
@@ -20,10 +20,10 @@ translation_version: 2
 
 ## 开始使用
 
-使用 Console 无需团队。每个账户都会从一个 **Personal** 工作区开始，你是其中唯一的成员。
+你可以独自使用 Console。除非通过邀请注册，否则你会从[个人工作区](workspaces/index.md)开始。
 
 1. 登录 [Console](index.md)。
-2. 订阅 [Go](go/index.md)、添加[额度](billing/index.md#add-credits)，或连接 [provider](providers/index.md)。
+2. 在侧边栏中打开 **Go subscription** 以[订阅](go/index.md)，**Billing** 以[添加额度](billing/index.md#add-credits)，或 **API › BYOK** 以[连接 provider](providers/index.md)。
 3. 在 OpenCode 中运行 `/connect`，然后选择工作区。
 4. 可选：[邀请](members/index.md#invite-members)你的团队。
 
@@ -33,4 +33,4 @@ translation_version: 2
 
 ## 策略
 
-Policies 页面中针对 Providers 和 Tools 的规则适用于连接到该工作区的每个 OpenCode 客户端。这些规则以[策略](../policies/index.md#console)语句的形式下发，其优先级高于成员的用户配置和项目配置，并会在大约一分钟内生效。托管偏好设置和系统配置文件仍然优先于工作区；请参阅[优先级](../policies/index.md#precedence)。
+拥有者和管理员在 **Rules** 中管理 provider 和工具访问权限。已连接的客户端会在约一分钟内收到适用于自己的[策略语句](../policies/index.md#console)。它们会覆盖用户和项目设置。托管偏好设置和系统配置文件仍然优先于工作区。请参阅[优先级](../policies/index.md#precedence)。

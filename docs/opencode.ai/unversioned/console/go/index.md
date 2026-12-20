@@ -1,19 +1,21 @@
 ---
 source_url: https://opencode.ai/docs/console/go/
-source_hash: sha256:2cfaf6faa0017f0c5e9c4533963c9a150a0e9ddf87eb2c1f89af548e793d31ad
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 3
+source_hash: sha256:8140c87d16b45673705507310883c938b40fde02cf340362933744b89b6af567
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 4
 ---
 
 # Go
 
-OpenCode Go 为你提供对热门开放编程模型的可靠访问，包含三种月度方案：
+OpenCode Go 为你提供对热门开放编程模型的可靠访问，包含三种方案：
 
 | 方案         | 价格                                  | 包含的用量                                                             |
 | ------------ | -------------------------------------- | -------------------------------------------------------------------------- |
 | **Go**       | **$10/月**                          | 以较低成本访问下方模型                                      |
 | **Go Plus**  | **$40/月**                          | 下方模型的使用限额更高                                |
-| **Go Teams** | **$20/成员/月**，至少 2 名成员 | 每位成员拥有各自的限额，每个模型比 Go 高 $5/月 |
+| **Go Teams** | **$20/成员/月** | 每位成员拥有各自的限额，每个模型比 Go 高 $5/月 |
+
+Go 和 Go Plus 还提供 3 个月、6 个月和 12 个月的期限，每月最多便宜 10%。参见[计费周期](#计费周期)。
 
 Go 的运作方式与 OpenCode 中的任何其他 provider 相同。你订阅 OpenCode Go 并获得 API key。它**完全可选**，使用 OpenCode 并不需要它。
 
@@ -21,8 +23,8 @@ Go 的运作方式与 OpenCode 中的任何其他 provider 相同。你订阅 Op
 
 ## 工作原理
 
-1. 登录 [OpenCode Console](../index.md)，订阅 Go、Go Plus 或 Go Teams，添加账单信息，并复制你的 API key。
-2. 在 TUI 中运行 `/connect`，选择 **OpenCode Go**，然后粘贴你的 API key。
+1. 登录 [OpenCode Console](../index.md)，订阅 Go、Go Plus 或 Go Teams，并添加账单信息。
+2. 在 TUI 中运行 `/connect`，选择 **OpenCode**，然后用你的 OpenCode 账户登录。
 
    ```text
    /connect
@@ -36,10 +38,9 @@ Go 的运作方式与 OpenCode 中的任何其他 provider 相同。你订阅 Op
 
 <Callout>
   Go 和 Go Plus 覆盖订阅的成员以及工作区的 API keys。你邀请的其他成员使用免费模型
-  或工作区余额。任一方都可以随时升级到 Go Teams，当月未使用的额度部分
-  将计入抵扣。Go Teams 覆盖工作区的每位成员，价格为每人每月 $20，至少 2 名成员
-  （$40/月）。第二个席位覆盖下一位加入的成员，不额外收费；此后，在周期中途加入的成员
-  将被收取 $20 并获得完整的月度额度。服务账号不在 Go Teams 的覆盖范围内。
+  或工作区余额。任一方都可以随时升级到 Go Teams。当月未使用的份额，以及期限内每个未开始月份已付的月度费用
+  将计入抵扣。Go Teams 覆盖工作区的每位成员，价格为每人每月 $20，从一位成员起。
+  在周期中途加入的成员将被收取 $20 并获得完整的月度额度。服务账号不在 Go Teams 的覆盖范围内。
 </Callout>
 
 参见[当前模型列表](index.md#models)。随着我们测试和添加新模型，该列表可能会变化。
@@ -54,8 +55,26 @@ Go 的运作方式与 OpenCode 中的任何其他 provider 相同。你订阅 Op
 - **DeepSeek V4.1 Flash 和 V4 Pro：**在 **Regions** 下选择 **Global**。
 - **LongCat 2.5：**在 **Regions** 下选择 **Global**。
 - **Muse Spark 1.3 Contributor 和 Muse Spark 1.2 Contributor：**打开 **Allow paid endpoints that train on request data**。
+- **Beam Contributor：**打开 **Allow paid endpoints that train on request data**。
 
 各模型的训练和保留条款参见[隐私](../../README.md#privacy)。
+
+## 计费周期
+
+Go Teams 仅提供月度订阅。Go 和 Go Plus 还提供 3 个月、6 个月和 12 个月的期限，比按月付费分别便宜 5%、7.5% 和 10%：
+
+| 方案        | 1 个月 | 3 个月            | 6 个月            | 12 个月       |
+| ----------- | ------ | ----------------- | ----------------- | ------------- |
+| **Go**      | $10    | $28.50 ($9.50/月) | $55.50 ($9.25/月) | $108 ($9/月)  |
+| **Go Plus** | $40    | $114 ($38/月)     | $222 ($37/月)     | $432 ($36/月) |
+
+- 你的使用限额每月重置，因此更长的期限不会改变限额。
+- 你可以随时切换计费周期长度。新的长度从当前已付期限结束时开始。
+- 取消会停止下一次续费，并保留访问权限直到已付期限结束。
+- 升级到 Go Plus 或 Go Teams 会将当月未使用的份额，以及期限内每个未开始月份已付的月度费用计入抵扣。
+- 在印度，6 个月或 12 个月的 Go Plus 期限含税后超过 UPI AutoPay 的 ₹15,000 上限，因此你需一次性付款，且期限不会自动续费。
+- 在巴西，Pix 按你的期限每月、每季度、每半年或每年续费。
+- 月度续费前 3 天、3 个月或 6 个月续费前 7 天、12 个月续费前 30 天，我们会发送提醒邮件。
 
 ## 使用余额支付
 
@@ -119,7 +138,7 @@ OpenCode Go 专为 [OpenCode](../../README.md) 和其他会产生类似类型请
 
 - **5 小时限额**为你月度额度的 20%。该窗口从你首次使用额度时开始，持续五小时。
 - **每周限额**为你月度额度的 50%。它在周一 00:00 UTC 重置。
-- 你的**月度额度**在新的付费周期开始时重置。
+- 你的**月度额度**在每个计费周期的每月重置。
 
 切换模型会从同一额度中扣除。如果你达到限额，你可以使用免费模型或开启
 [Extra Usage](../../README.md#usage-beyond-limits)，在额度恢复之前使用你的 Console 余额。
@@ -130,11 +149,13 @@ Go 响应会报告每个请求在 [`opencode.allowance`](../api/inference/index.
 
 [Token 价格](index.md#pricing)为每 1M tokens 的价格，并且对于 Go、Go Plus 和 Go Teams 都相同。
 
-**Beam Free：**限时免费。在安哥拉、白俄罗斯、柬埔寨、中国（包括香港和澳门）、古巴、刚果民主共和国、赤道几内亚、伊朗、伊拉克、老挝、利比亚、尼日利亚、朝鲜、俄罗斯、叙利亚、土库曼斯坦、乌兹别克斯坦、委内瑞拉，或乌克兰的克里米亚、顿涅茨克和卢甘斯克地区不可用。
+[Decision](#decision-models) 和 [embedding](#embedding-models) 模型按标价计费，没有 Go 折扣：其月度限额等于你支付的金额，Go 为 $10，Go Plus 为 $40。在 Go Teams 上为 $15，与其他模型一样比 Go 高 $5。
 
-**Gemini 4 Argon：**50% 折扣适用于截至 2026 年 11 月 30 日。
+**Beam Contributor：**免费。在安哥拉、白俄罗斯、柬埔寨、中国（包括香港和澳门）、古巴、刚果民主共和国、赤道几内亚、伊朗、伊拉克、老挝、利比亚、尼日利亚、朝鲜、俄罗斯、叙利亚、土库曼斯坦、乌兹别克斯坦、委内瑞拉，或乌克兰的克里米亚、顿涅茨克和卢甘斯克地区不可用。
 
-**HungerG Free：**限时免费。
+**SubQ Savant 1.4 Free：**限时免费。
+
+**Muse Ember 1.1 Free：**限时免费。仅在 Meta [地理使用政策](https://ai.developer.meta.com/legal/geographic-use-policy)允许的地区可用。
 
 ### 预估请求数
 
@@ -257,7 +278,7 @@ curl https://opencode.ai/inference/go/v1/usage \
   -H "Authorization: Bearer <token>"
 ```
 
-使用你用于 Go 的同一个密钥。在 Go 和 Go Plus 上，即订阅者的[个人 API 密钥](../api/index.md#personal-api-keys)或[服务账号密钥](../api/index.md#service-accounts)。在 Go Teams 上，即任意成员的个人 API 密钥。
+使用你用于 Go 的同一个密钥。在 Go 和 Go Plus 上，即订阅者的[个人 API 密钥](../build/api/index.md#personal-api-keys)或[服务账号密钥](../build/api/index.md#service-accounts)。在 Go Teams 上，即任意成员的个人 API 密钥。
 
 响应中每个限制对应一个计量项：5 小时限制为 `rolling`，此外还有 `weekly` 和 `monthly`。
 
@@ -295,10 +316,10 @@ curl https://opencode.ai/inference/go/v1/usage \
 | Claude Haiku 5.5           | 30 天          |
 | Gemini 4 Argon             | 55 天          |
 | GLM-5.3-Flash              | 0 天           |
+| GLM-5.4                    | 0 天           |
 | GLM-5.3                    | 0 天           |
 | Kimi K3.1 Pro              | 0 天           |
 | Kimi K3                    | 0 天           |
-| Kimi K2.7 Code             | 0 天           |
 | LongCat 2.5                | 0 天           |
 | MiMo-V2.6-Pro              | 0 天           |
 | MiMo-V2.6-Flash            | 0 天           |
@@ -306,6 +327,7 @@ curl https://opencode.ai/inference/go/v1/usage \
 | Qwen3.8 Max                | 0 天           |
 | Qwen3.8 Flash              | 0 天           |
 | Qwen3.7 Plus               | 0 天           |
+| MiniMax M4                 | 0 天           |
 | MiniMax M3.1 Flash         | 0 天           |
 | MiniMax M3                 | 0 天           |
 | Muse Spark 1.3 Contributor | 非 ZDR         |
@@ -313,12 +335,12 @@ curl https://opencode.ai/inference/go/v1/usage \
 | DeepSeek V4.1 Flash        | 0 天\*         |
 | DeepSeek V4 Pro            | 0 天\*         |
 | Hy4                        | 0 天           |
-| Hy4 preview                | 0 天           |
-| Hy3                        | 0 天           |
-| Step 5 Preview             | 0 天           |
-| Beam Free                  | 30 天          |
+| Step 5                     | 0 天           |
+| Beam Contributor           | 30 天          |
 | Iceman Contributor Free    | 非 ZDR         |
-| Hy4 flash Free             | 0 天           |
+| SubQ Savant 1.4 Free       | 非 ZDR         |
+| Muse Ember 1.1 Free        | 30 天          |
+| Hy4 flash                  | 0 天           |
 
 - **Grok 4.7：** ZDR 会禁用依赖存储数据的重要 API 功能，包括有状态的 Responses API、Files and Collections，以及 Batch API。[了解更多](https://docs.x.ai/developers/faq/security#what-is-zero-data-retention-zdr)。
 - **GPT 6 Luna / GPT 5.6 Luna：** 所有 API 功能的使用都会生成滥用监控日志，并保留最多 30 天。[了解更多](https://developers.openai.com/api/docs/guides/your-data#data-retention-controls-for-abuse-monitoring)。
@@ -327,7 +349,9 @@ curl https://opencode.ai/inference/go/v1/usage \
 - **Muse Spark 1.3 Contributor：** 大幅折扣的 token 定价，以换取使用你的提示词和补全内容来训练未来的 Meta 模型。可用性仅限于 Meta [地理使用政策](https://ai.developer.meta.com/legal/geographic-use-policy)允许的地区。[了解更多](https://dev.meta.ai/docs/pricing-rate-limits#contributor-tier)。
 - **Muse Spark 1.2 Contributor：** 大幅折扣的 token 定价，以换取使用你的提示词和补全内容来训练未来的 Meta 模型。可用性仅限于 Meta [地理使用政策](https://ai.developer.meta.com/legal/geographic-use-policy)允许的地区。[了解更多](https://dev.meta.ai/docs/pricing-rate-limits#contributor-tier)。
 - **Iceman Contributor Free：** 限时免费，以换取使用你的提示词和补全内容来改进模型。
-- **HungerG Free：** 限时免费。不进行数据训练：你的提示词和补全内容不会被用于训练模型。
+- **SubQ Savant 1.4 Free：** 限时免费。不进行数据训练：你的提示词和补全内容不会被用于训练模型，但请求会被保留，provider 可能查看以发现滥用。
+- **Muse Ember 1.1 Free：** 限时免费。不进行数据训练：你的提示词和补全内容不会被用于训练模型。数据保留 30 天。仅在 Meta [地理使用政策](https://ai.developer.meta.com/legal/geographic-use-policy)允许的地区可用。
+- **Beam Contributor：** 免费，以换取使用你的提示词和补全内容来训练模型。数据依据 [Reflection 的服务条款](https://reflection.ai/legal/commercial-terms-of-service)保留 30 天。
 - **LongCat 2.5：** 托管在中国。需要在工作区隐私设置中选择 **Global** 区域。
 - **DeepSeek：** ZDR 协议每月续签。当前协议有效期至 2026 年 12 月 31 日。
 

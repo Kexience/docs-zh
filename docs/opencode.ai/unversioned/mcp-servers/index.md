@@ -180,7 +180,7 @@ opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_
 | `codemode` | 否 | 设为 `false` 可直接暴露工具，而不是通过 Code Mode。默认为 `true`。 |
 | `timeout` | 否 | 每个服务器的超时覆盖。 |
 | `protocol` | 否 | `auto`（默认）、`legacy` 或 `2026-07-28`。参见[协议版本](#协议版本)。 |
-| `pool` | 否 | 跨目录共享一条连接。默认为 `false`。参见[共享连接](#共享连接)。 |
+| `pool` | 否 | 跨目录共享一条连接。默认为 `true`。参见[共享连接](#共享连接)。 |
 
 只有当服务器完全使用 API key 或其他头凭证时才使用 `oauth: false`：
 
@@ -366,7 +366,7 @@ opencode mcp logout sentry
 
 ## 共享连接
 
-一个 OpenCode 服务器可以同时打开多个目录，每个目录都会独立连接每一个 MCP 服务器。把 `pool` 设为 `true`，可以让设置相同的目录共享一条连接和一个工具列表：
+一个 OpenCode 服务器可以同时打开多个目录。对同一个远程服务器使用相同设置的目录会共享一条连接和一个工具列表。把 `pool` 设为 `false`，可让每个目录各自使用一条：
 
 ```jsonc title="opencode.jsonc"
 {
@@ -376,12 +376,14 @@ opencode mcp logout sentry
       "cloudflare": {
         "type": "remote",
         "url": "https://mcp.cloudflare.com/mcp",
-        "pool": true,
+        "pool": false,
       },
     },
   },
 }
 ```
+
+本地服务器默认每个目录运行一次，除非把 `pool` 设为 `true`。
 
 - 只有 2026-07-28 修订版上的连接才会被共享。以更旧修订版应答的服务器，或设置为 `legacy` 的服务器，会保持每个目录一条连接。
 - 只有影响连接的一切因素都匹配时，目录之间才会共享连接：远程服务器的 URL、请求头、OAuth 设置和已登录账号，本地服务器的命令、工作目录和环境变量。超时和 `protocol` 也必须一致。服务器名称不必一致，但登录凭证按名称存储，因此 OAuth 服务器只有在同名下才会共享。

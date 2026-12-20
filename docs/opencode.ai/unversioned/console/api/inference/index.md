@@ -7,7 +7,9 @@ translation_version: 3
 
 # Inference API
 
-Console 推理服务从 `https://opencode.ai/inference` 提供兼容 OpenAI、Anthropic 和 Gemini 的 API。向与模型所属 API 系列匹配的端点发送 JSON `POST` 请求。
+Console 推理服务从 `https://opencode.ai/inference` 提供兼容 OpenAI、Anthropic 和 Gemini 的 API。向与模型所属 API 系列匹配的端点发送 JSON `POST` 请求，或使用 [AI SDK](ai-sdk/index.md) provider。
+
+要以折扣批量发送 Messages、Chat Completions、Responses 或 Embeddings 请求并稍后读取结果，请使用 [Batch API](batches/index.md)。
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \

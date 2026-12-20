@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/config/
-source_hash: sha256:6100670da87f1fc6d7024a1b06cf84249761657080443a622488af52485319d2
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 3
+source_hash: sha256:2469ec69d074137a6b768fd4992f6af045a78ecc67cdd7045a697a54635ae9d7
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 4
 ---
 
 # 配置
@@ -57,7 +57,13 @@ OpenCode 支持 JSON 和 JSONC。当你需要注释或尾随逗号时，请使�
 /Library/Managed Preferences/ai.opencode.managed.plist
 ```
 
-受管理设置具有最高优先级，因此用户和项目无法覆盖它们所设置的值，并且受管理偏好设置会覆盖系统目录。仅靠设置无法阻止用户添加 provider、MCP 服务器、agent 或插件；请在受管理配置中使用[策略](../policies/index.md#precedence)来强制执行限制。
+在 Windows 上，OpenCode 还会读取 `HKLM\SOFTWARE\Policies\opencode` 注册表项的 `Config` 字符串值，Intune 和组策略可以设置它，且只有管理员能修改。它的内容与 `opencode.json` 相同：
+
+```cmd
+reg add HKLM\SOFTWARE\Policies\opencode /v Config /t REG_SZ /d "{\"share\":\"disabled\"}" /f
+```
+
+受管理设置具有最高优先级，因此用户和项目无法覆盖它们所设置的值，并且受管理偏好设置和该注册表项会覆盖系统目录。仅靠设置无法阻止用户添加 provider、MCP 服务器、agent 或插件；请在受管理配置中使用[策略](../policies/index.md#precedence)来强制执行限制。
 
 将适用于所有项目的用户设置放在全局配置中：
 

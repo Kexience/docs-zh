@@ -21,6 +21,7 @@ translation_version: 1
 - [定制总览](./docs/customize.md) —— 定制 OpenSpec 的各种选项。
 - [配置档](./docs/profiles.md) —— 选择安装哪些工作流。
 - [项目配置](./docs/project-config.md) —— 用 config.yaml 里的几行配置，让工作流按你想要的方式规划变更。
+- [预设](./docs/presets.md) —— 把一套 OpenSpec 配置（模式、上下文、规则、生命周期动作）打包复用，在多个项目里链接同一份。
 - [模式](./docs/customize-schemas.md) —— 改变 OpenSpec 产出什么：产物、它们的顺序以及模板。
 
 ## 多仓库（beta）

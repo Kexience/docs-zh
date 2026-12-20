@@ -48,7 +48,7 @@ file:///home/me/project/src/server.ts?start=20&end=60
 }
 ```
 
-不支持 HTTP 和 HTTPS 附件 URL。关于以编程方式提交提示，参见生成的 [API 参考](../api/index.md)。
+不支持 HTTP 和 HTTPS 附件 URL。关于以编程方式提交提示，参见生成的 [API 参考](../build/api/index.md)。
 
 ## 格式
 

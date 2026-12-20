@@ -49,11 +49,13 @@ OpenCode 会从当前目录一直向上到文件系统根目录发现项目中�
 .opencode/agents/team/reviewer.md  →  team/reviewer
 ```
 
+要显式设置 agent ID 而不从文件路径派生，可在 Markdown frontmatter 中添加字符串字段 `name`。`opencode.jsonc` 中任何 `agents.<id>` 条目必须与该 ID 一致才能与文件合并；省略 `name` 则保留由路径派生的 ID。
+
 ## 格式
 
 ### Markdown
 
-frontmatter 接受与 `agents` 配置条目相同的字段。Markdown 正文会成为 agent 的 `system` 提示词：
+frontmatter 接受与 `agents` 配置条目相同的字段，外加一个可选的 `name` 字符串，用于覆盖由路径派生的 agent ID。Markdown 正文会成为 agent 的 `system` 提示词：
 
 ```md title=".opencode/agents/explainer.md"
 ---

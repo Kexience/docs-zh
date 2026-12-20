@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/config/
 source_hash: sha256:ca36b3918c6c5a3cc45d8dc7dbea69a6aa374c842dc140aa112a9a1b54851cf6
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 2
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # 设置
@@ -105,7 +105,8 @@ OpenCode 会将内联设置合并到全局 `cli.json` 之上。嵌套对象会�
   "prompt": {
     "editor": true,
     "paste": "compact",
-    "image_preview": false
+    "image_preview": false,
+    "hints": true
   }
 }
 ```
@@ -118,6 +119,7 @@ OpenCode 会将内联设置合并到全局 `cli.json` 之上。嵌套对象会�
 | `scroll.speed`             | 数字，至少为 `0.001`            | 设置每次滚动输入的固定滚动距离。                                            |
 | `scroll.acceleration`      | 布尔值                          | 加速连续滚动。启用后优先于速度设置。                                        |
 | `prompt.editor`            | 布尔值                          | 将当前编辑器中的文件或选区作为提示词上下文。                                |
+| `prompt.hints`             | 布尔值                          | 在提示词输入框下方显示 agent 和命令的快捷键提示。                            |
 | `prompt.paste`             | `compact` 或 `full`             | 大段粘贴内容显示为紧凑占位符或完整文本。                                    |
 | `prompt.image_preview`     | 布尔值                          | 在提示词输入框上方显示图片附件预览。                                        |
 
@@ -191,6 +193,12 @@ OpenCode 会将内联设置合并到全局 `cli.json` 之上。嵌套对象会�
 
 数字编号模式下仍会保留状态颜色和背景动画。无论哪种指示模式，都可以使用 Ctrl+数字 快捷键切换标签页。
 
+### 终端结果徽标
+
+要让支持 OSC 7501 的终端显示未读结果，请在“实验性功能”中开启 **终端结果徽标**，或在 `cli.json` 中设置 `"experimental": { "terminal-results": true }`。
+
+完整 TUI 对成功的会话报告 `done`，对失败的会话报告 `error`。在聚焦的终端中查看会话会清除其结果。需要输入或正在进行的工作优先。被中断的会话保持空闲。
+
 ## 差异对比
 
 配置 diff 的初始范围和呈现方式：
@@ -255,7 +263,7 @@ OpenCode 会将内联设置合并到全局 `cli.json` 之上。嵌套对象会�
 
 无效或无法读取的覆盖文件会回退到该事件的内置音效。
 
-更新之后，TUI 会在主屏幕上一次性展示新版本的更新亮点。运行 `/highlights` 可以再次查看，或关闭该对话框：
+部分稳定版内置了版本亮点，更新后 TUI 会在主屏幕上展示一次。不带亮点的版本、预览构建和默认的本地构建没有此命令。设置 `"highlights": false` 可关闭自动弹出；命令在可用时仍可手动运行：
 
 ```json title="cli.json"
 {

@@ -279,7 +279,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Agent.Info`](../../../api/index.md#schema-Agent.Info)。
+Schema：[`Agent.Info`](../../../build/api/index.md#schema-Agent.Info)。
 
 ```ts
 interface AgentEditor {
@@ -354,7 +354,7 @@ yield* ctx.provider.transform((editor) => {
 })
 ```
 
-Schemas：[`Provider.Info`](../../../api/index.md#schema-Provider.Info)、[`Model.Info`](../../../api/index.md#schema-Model.Info)。
+Schemas：[`Provider.Info`](../../../build/api/index.md#schema-Provider.Info)、[`Model.Info`](../../../build/api/index.md#schema-Model.Info)。
 
 ```ts
 interface ProviderRecord {
@@ -429,7 +429,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Model.Info`](../../../api/index.md#schema-Model.Info)。
+Schema：[`Model.Info`](../../../build/api/index.md#schema-Model.Info)。
 
 ```ts
 interface ModelEditor {
@@ -490,7 +490,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Command.Info`](../../../api/index.md#schema-Command.Info)、[`Session.Inbox.Delivery`](../../../api/index.md#schema-Session.Inbox.Delivery)。
+Schema：[`Command.Info`](../../../build/api/index.md#schema-Command.Info)、[`Session.Inbox.Delivery`](../../../build/api/index.md#schema-Session.Inbox.Delivery)。
 
 ```ts
 interface CommandInvocation {
@@ -586,7 +586,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Integration.Info`](../../../api/index.md#schema-Integration.Info)、[`Integration.Method`](../../../api/index.md#schema-Integration.Method)、[`Connection.Info`](../../../api/index.md#schema-Connection.Info)、[`Form.Answer`](../../../api/index.md#schema-Form.Answer)。
+Schema：[`Integration.Info`](../../../build/api/index.md#schema-Integration.Info)、[`Integration.Method`](../../../build/api/index.md#schema-Integration.Method)、[`Connection.Info`](../../../build/api/index.md#schema-Connection.Info)、[`Form.Answer`](../../../build/api/index.md#schema-Form.Answer)。
 
 ```ts
 type IntegrationOAuthAuthorization = {
@@ -669,7 +669,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Mcp.Server`](../../../api/index.md#schema-Mcp.Server)、[`Mcp.LocalConfigEncoded`](../../../api/index.md#schema-Mcp.LocalConfigEncoded)、[`Mcp.RemoteConfigEncoded`](../../../api/index.md#schema-Mcp.RemoteConfigEncoded)。
+Schema：[`Mcp.Server`](../../../build/api/index.md#schema-Mcp.Server)、[`Mcp.LocalConfigEncoded`](../../../build/api/index.md#schema-Mcp.LocalConfigEncoded)、[`Mcp.RemoteConfigEncoded`](../../../build/api/index.md#schema-Mcp.RemoteConfigEncoded)。
 
 ```ts
 interface MCPEditor {
@@ -713,7 +713,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Plugin.Info`](../../../api/index.md#schema-Plugin.Info)、[`Plugin.Source`](../../../api/index.md#schema-Plugin.Source)。
+Schema：[`Plugin.Info`](../../../build/api/index.md#schema-Plugin.Info)、[`Plugin.Source`](../../../build/api/index.md#schema-Plugin.Source)。
 
 ```ts
 interface PluginApi<E = never> {
@@ -754,7 +754,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Reference.Info`](../../../api/index.md#schema-Reference.Info)、[`Reference.LocalSource`](../../../api/index.md#schema-Reference.LocalSource)、[`Reference.GitSource`](../../../api/index.md#schema-Reference.GitSource)。
+Schema：[`Reference.Info`](../../../build/api/index.md#schema-Reference.Info)、[`Reference.LocalSource`](../../../build/api/index.md#schema-Reference.LocalSource)、[`Reference.GitSource`](../../../build/api/index.md#schema-Reference.GitSource)。
 
 ```ts
 interface ReferenceEditor {
@@ -853,10 +853,32 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Session.Info`](../../../api/index.md#schema-Session.Info)、[`Model.Ref`](../../../api/index.md#schema-Model.Ref)、
-[`Session.Inbox.User`](../../../api/index.md#schema-Session.Inbox.User)、
-[`Session.Inbox.Synthetic`](../../../api/index.md#schema-Session.Inbox.Synthetic)、
-[`InstructionEntry.Info`](../../../api/index.md#schema-InstructionEntry.Info)。
+用 `form` 请用户填写结构化输入。表单属于创建它的会话：`list` 返回待处理的表单，`get` 包含当前状态，`reply` 或 `cancel` 一次性了结它。答案会按表单字段校验，且 `get`、`reply`、`cancel` 只能找到属于 `sessionID` 的表单。
+
+```ts
+effect: (ctx) =>
+  Effect.gen(function* () {
+    const created = yield* ctx.session.create({ title: "Deploy" }).pipe(Effect.orDie)
+    const form = yield* ctx.session.form
+      .create({
+        sessionID: created.id,
+        title: "Deploy target",
+        fields: [{ key: "region", type: "string", required: true }],
+      })
+      .pipe(Effect.orDie)
+    const pending = yield* ctx.session.form.list({ sessionID: created.id }).pipe(Effect.orDie)
+    const detail = yield* ctx.session.form.get({ sessionID: created.id, formID: form.id }).pipe(Effect.orDie)
+    yield* ctx.session.form
+      .reply({ sessionID: created.id, formID: form.id, answer: { region: "us-east-1" } })
+      .pipe(Effect.orDie)
+  }),
+```
+
+Schema：[`Session.Info`](../../../build/api/index.md#schema-Session.Info)、[`Model.Ref`](../../../build/api/index.md#schema-Model.Ref)、
+[`Session.Inbox.User`](../../../build/api/index.md#schema-Session.Inbox.User)、
+[`Session.Inbox.Synthetic`](../../../build/api/index.md#schema-Session.Inbox.Synthetic)、
+[`InstructionEntry.Info`](../../../build/api/index.md#schema-InstructionEntry.Info)、[`Form.Info`](../../../build/api/index.md#schema-Form.Info)、
+[`Form.Detail`](../../../build/api/index.md#schema-Form.Detail)。
 
 ```ts
 type SessionDomain = Pick<
@@ -877,6 +899,7 @@ type SessionDomain = Pick<
   | "move"
   | "wait"
   | "context"
+  | "form"
   | "instructions"
 >
 ```
@@ -916,7 +939,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`Skill.Info`](../../../api/index.md#schema-Skill.Info)。
+Schema：[`Skill.Info`](../../../build/api/index.md#schema-Skill.Info)。
 
 ```ts
 interface SkillEditor {
@@ -1026,8 +1049,8 @@ yield* ctx.tool.transform((editor) => {
 
 每个模型请求都会捕获工具快照。重新加载和 dispose 会影响未来的快照，而不会影响现有请求已经捕获的定义或执行器。闭包捕获可变插件数据的执行器仍会观察到该数据；当某个值必须与该定义绑定时，请在 transform 内捕获该值。
 
-Schema：[`Tool.Content`](../../../api/index.md#schema-Tool.Content)、[`Tool.TextContent`](../../../api/index.md#schema-Tool.TextContent)、
-[`Tool.FileContent`](../../../api/index.md#schema-Tool.FileContent)。
+Schema：[`Tool.Content`](../../../build/api/index.md#schema-Tool.Content)、[`Tool.TextContent`](../../../build/api/index.md#schema-Tool.TextContent)、
+[`Tool.FileContent`](../../../build/api/index.md#schema-Tool.FileContent)。
 
 ```ts
 interface ToolEditor {
@@ -1087,7 +1110,7 @@ Provider 回调接收当前位置、工作副本根目录、规范项目根目�
 
 Provider 可以选择实现 `init(scope)`，以在 `scope.worktree` 中创建仓库。初始化按 ID（默认为 Git）选择 provider，而不是按检测到的仓库类型。即使该位置尚无仓库，也应注册带 `init` 的 provider；OpenCode 在调用之前会检查目录存在且没有仓库，然后重新发现项目。新的仓库格式仍然需要在此回调之外提供发现支持。
 
-Schemas：[`Vcs.Info`](../../../api/index.md#schema-Vcs.Info)、[`Vcs.FileStatus`](../../../api/index.md#schema-Vcs.FileStatus)、[`FileDiff.Info`](../../../api/index.md#schema-FileDiff.Info)。
+Schemas：[`Vcs.Info`](../../../build/api/index.md#schema-Vcs.Info)、[`Vcs.FileStatus`](../../../build/api/index.md#schema-Vcs.FileStatus)、[`FileDiff.Info`](../../../build/api/index.md#schema-FileDiff.Info)。
 
 ```ts
 interface VcsEditor {
@@ -1143,7 +1166,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schemas：[`WebSearch.Provider`](../../../api/index.md#schema-WebSearch.Provider)、[`WebSearch.Result`](../../../api/index.md#schema-WebSearch.Result)。
+Schemas：[`WebSearch.Provider`](../../../build/api/index.md#schema-WebSearch.Provider)、[`WebSearch.Result`](../../../build/api/index.md#schema-WebSearch.Result)。
 
 ```ts
 interface WebSearchDefinition {
@@ -1195,7 +1218,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema：[`V2EventEncoded`](../../../api/index.md#schema-V2EventEncoded)。
+Schema：[`V2EventEncoded`](../../../build/api/index.md#schema-V2EventEncoded)。
 
 ```ts
 type EventType = Exclude<OpenCodeEvent["type"], "server.connected">

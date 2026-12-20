@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/keybinds/
 source_hash: sha256:8970b19885570d7a9897de5eb0b09080802f5470f688330cc78c0d09929c0b77
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 2
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # 按键绑定
@@ -96,7 +96,7 @@ translation_version: 2
 | `app.toggle.file_context`  | `none`                    | 切换文件上下文             |
 | `app.toggle.diffwrap`      | `none`                    | 切换 diff 自动换行         |
 | `app.toggle.paste_summary` | `none`                    | 切换粘贴摘要               |
-| `command.palette.show`     | `ctrl+p`                  | 列出可用命令               |
+| `command.palette.show`     | `ctrl+p,ctrl+shift+p,super+k` | 列出可用命令               |
 | `help.show`                | `none`                    | 打开帮助对话框             |
 | `docs.open`                | `none`                    | 打开文档                   |
 | `opencode.settings`        | `none`                    | 打开设置                   |
@@ -257,8 +257,7 @@ translation_version: 2
 | `agent.cycle`                  | `shift+tab` | 下一个 agent                |
 | `agent.cycle.reverse`          | `none`      | 上一个 agent                |
 | `variant.cycle`                | `ctrl+t`    | 循环切换模型变体            |
-| `speed.cycle`                  | `none`      | 循环切换模型速度            |
-| `speed.list`                   | `none`      | 列出模型速度                |
+
 | `variant.list`                 | `none`      | 列出模型变体                |
 
 ## 会话导航
@@ -275,8 +274,8 @@ translation_version: 2
 | `session.last`                  | `ctrl+alt+g,end`       | 跳转到最后一条消息     |
 | `session.message.next`          | `none`                 | 跳转到下一条消息       |
 | `session.message.previous`      | `none`                 | 跳转到上一条消息       |
-| `session.message.user.next`     | `none`                 | 跳转到下一条用户消息   |
-| `session.message.user.previous` | `none`                 | 跳转到上一条用户消息   |
+| `session.message.user.next`     | `super+alt+]`          | 跳转到下一条用户消息   |
+| `session.message.user.previous` | `super+alt+[`          | 跳转到上一条用户消息   |
 | `session.messages_last_user`    | `alt+end`              | 跳转到最后的用户消息   |
 | `messages.copy`                 | `<leader>y`            | 复制消息               |
 | `session.undo`                  | `<leader>u`            | 撤销消息               |

@@ -357,6 +357,7 @@ Provider 的 `compatibility` 适用于该 provider 的所有模型。模型自�
 | `supportsPromptCacheKey` | 端点是否接受 `prompt_cache_key` 请求体字段。 | OpenAI Chat、OpenAI Responses、Mistral | `true` 或 `false`。OpenAI Chat 仅在为 `true` 时发送该键，某些 provider 包默认将其设为 `true`。其他 API 除非为 `false` 否则都会发送。 |
 | `streamUsage` | 通过 `stream_options.include_usage` 在流中请求 token 用量。 | OpenAI Chat | `true` 或 `false`。默认为 `true`。 |
 | `cacheFormat` | 端点接受的提示词缓存标记语法。覆盖 provider 的自动断点放置。`alibaba` 会跳过工具定义。 | 所有带提示词缓存标记的 API，包括 OpenAI Chat、Anthropic Messages 和 Bedrock Converse | `anthropic` 或 `alibaba`。未设置时使用 provider 默认值。参见 [提示词缓存](../README.md#prompt-caching)。 |
+| `requireSignature` | 丢弃没有签名的先前思考块。设为 `false` 时，会以空签名把它们发回去，适用于接受未签名思考块的兼容端点。空思考块无论如何都会被丢弃。 | Anthropic Messages | `true` 或 `false`。未设置时，对 Moonshot、MiniMax、Alibaba 和 Z.AI Coding Plan provider 包、`anthropic/` 之外的 Vercel AI Gateway 模型、Kimi 与 Xiaomi MiMo provider、端点及模型 ID，以及以 `qwen` 或 `minimax-` 开头的模型 ID 默认为 `false`，其余默认为 `true`。 |
 | `supportsThinkingBlockBinding` | 要求 API 丢弃先前上下文已发生变化的思考块，而不是拒绝请求。 | Anthropic Messages、Bedrock Converse | `true` 或 `false`。未设置时检测 Claude 5.1 及更高版本。 |
 | `supportsEffortUpdates` | 将推理力度变化作为逐消息更新发送，从而保留提示词缓存。否则，该力度变化会对整个请求生效。 | Anthropic Messages、OpenAI Responses | `true` 或 `false`。未设置时检测 Claude Opus 5、Claude 5.1 及更高版本，以及 GPT-6 及更高版本。 |
 | `supportsSystemUpdates` | 把对话中途添加的 system 消息作为原生 system 消息发送。否则它们会被包装成下一轮用户消息中的文本。 | Anthropic Messages | `true` 或 `false`。未设置时检测 Claude Opus 4.8 以及 Claude 5 及更高版本。 |

@@ -264,6 +264,12 @@ const unregister = context.markdown.registerCodeBlockRenderer("acme", (_token, r
 return unregister
 ```
 
+注册行内数学渲染器，可在渲染后的 Markdown 中绘制 `$…$` 和 `\(…\)`。它收到不含定界符的 TeX，返回一行文本，或返回 `undefined` 表示按原样显示 TeX。注册后，`$$…$$` 和 `\[…\]` 会交给 `math` 代码块渲染器处理。最后注册的插件生效。
+
+```ts
+context.markdown.registerInlineMathRenderer((tex) => (tex === "\\pi" ? "π" : undefined))
+```
+
 ## 命令和 keymap
 
 在响应式 keymap 层中注册 palette 命令、斜杠命令和键盘命令。

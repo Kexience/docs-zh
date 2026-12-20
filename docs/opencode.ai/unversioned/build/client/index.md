@@ -7,7 +7,7 @@ translation_version: 1
 
 # JavaScript
 
-`@opencode/client` 是 OpenCode HTTP API 的 TypeScript 客户端。当你的应用需要通过网络连接 OpenCode 服务器时使用它。它的原生类型和方法与 [API 参考](../../api/index.md)基于同一份契约生成。插件 RPC 类型来自导入的 RPC 定义。
+`@opencode/client` 是 OpenCode HTTP API 的 TypeScript 客户端。当你的应用需要通过网络连接 OpenCode 服务器时使用它。它的原生类型和方法与 [API 参考](../../build/api/index.md)基于同一份契约生成。插件 RPC 类型来自导入的 RPC 定义。
 
 ## 安装
 

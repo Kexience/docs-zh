@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/scim/
 source_hash: sha256:7896e3ab6ea9c3e08efea510866bf631660a234612b1c7c395e76c9a26321cd6
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 2
 ---
 
 # 目录同步
@@ -22,7 +22,7 @@ https://opencode.ai/console/scim/v2
 
 只有工作区所有者可以设置目录同步，或创建和吊销其 token。
 
-1. 打开 **Settings › Security**，在 **Directory sync** 下点击 **Set up**。
+1. 打开 **Settings › Identity**，点击 **Set up directory sync**。
 2. 复制 **SCIM base URL** 和 token。token 只显示一次，请存放在密钥管理器中。
 
 你的身份提供商会在每次请求时携带这个 token。
@@ -57,13 +57,13 @@ Authorization: Bearer <token>
 | ------------------ | -------------------------------------------------------------------------- |
 | 分配一个人         | 以 **Member** 身份加入。已有成员保持其角色。                               |
 | 更新姓名           | 更新个人资料。                                                             |
-| 取消分配或停用     | 暂停访问并显示为 **Deactivated**。其创建的 API key 会被吊销。              |
+| 取消分配或停用     | 显示为 **Deactivated**。访问被暂停，个人 API key 被吊销。              |
 | 重新分配           | 恢复访问。已吊销的 key 保持吊销。                                          |
 | 删除               | 从工作区移除。其账号和其他工作区不受影响。                                 |
 
-- 角色和邮箱地址不会因目录同步而改变。
-- 最后一位所有者不能被停用或删除。
-- 有 [Go](../go/index.md) 订阅的工作区无法通过目录同步添加成员。
+- 只有当工作区已验证当前域名和新域名时，目录同步才会更改成员的登录邮箱。更改后会结束其现有会话。仅修改 `userName` 不会改变登录邮箱。
+- 最后一位活跃的所有者不能被停用或删除。
+- Go 和 Go Plus 允许免费新增成员。在 [Go Teams](../go/index.md) 上，如果成员的席位尚未付费，添加或重新激活成员可能会产生费用。
 
 ## 组
 
@@ -73,7 +73,8 @@ Authorization: Bearer <token>
 Platform Admins  →  platform-admins
 ```
 
-每个组都会用一个以该组命名的标签来标记其成员。在 **Settings › Security › Group tags** 下，你可以重命名标签、让多个组指向同一个标签，或停止给某个组打标签。退出一个组会移除它的标签。
+拥有者和管理员可以打开 **Settings › Identity**，通过 **Directory groups** 选择每个目录组同步到哪个工作区组。
+多个目录组可以同步到同一个工作区组。打开 **Team › Groups** 可管理适用于其成员的规则。
 
 ## 轮换 token
 
@@ -85,4 +86,4 @@ Platform Admins  →  platform-admins
 
 ## SSO 与目录同步
 
-一旦工作区签发过 token，SSO 就不再[自动添加成员](../sso/index.md#automatic-membership)。由目录决定谁属于工作区，即使 token 后来被吊销也是如此。
+创建 SCIM token 会暂停[通过 SSO 自动添加成员](../sso/index.md#automatic-membership)。只有当所有 token 都被吊销且工作区中不再有 SCIM 用户时才会恢复。已停用的用户也计入其中。

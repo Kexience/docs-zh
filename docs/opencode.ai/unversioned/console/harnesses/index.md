@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/harnesses/
 source_hash: sha256:56af2f4a8dc31b0465156d8d7eb94cf2fe14347e5669ed71622e731fbc913654
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 3
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 4
 ---
 
 # 运行框架
@@ -51,12 +51,9 @@ npx @opencode/console setup codex --keep-provider
 
 ## 获取 API 密钥
 
-运行框架使用 Console API 密钥进行身份验证。最快的方式是使用[个人 API 密钥](../api/index.md#personal-api-keys)，它会以你的身份调用模型。
+运行框架使用 Console API 密钥进行身份验证。最快的方式是使用[个人 API 密钥](../build/api/index.md#personal-api-keys)，它会以你的身份调用模型。
 
-1. 在 [Console](../index.md) 的账户菜单中打开 **Account**。
-2. 在 **Personal API keys** 下，点击 **Add API key**。
-3. 选择工作区，为密钥命名，然后点击 **Create**。
-4. 复制密钥。它只显示一次。
+1. 在 [Console](../index.md) 中选择工作区，然后从账户菜单中打开 **API keys**。
 
 ```text
 oc_sk_1a2b3c4d5e6f_...
@@ -64,7 +61,7 @@ oc_sk_1a2b3c4d5e6f_...
 
 用量会计入你的[成员预算](../budgets/index.md#member-budgets)。按量付费请使用来自有额度工作区的密钥；使用 Go 时，请使用来自已订阅 [Go](../go/index.md) 的工作区的密钥。
 
-对于共享机器或 CI，所有者和管理员可以改为创建[服务账户](../api/index.md#service-accounts)密钥，这样用量就不会与某个人绑定。
+对于共享机器或 CI，所有者和管理员可以改为创建[服务账户](../build/api/index.md#service-accounts)密钥，这样用量就不会与某个人绑定。
 
 ## 基础 URL
 

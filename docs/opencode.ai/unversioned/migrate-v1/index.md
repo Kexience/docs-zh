@@ -468,9 +468,10 @@ V1 `mode/` 或 `modes/` 目录下的文件代表主 agent。将其移入 `agents
 - 将 `disable` 重命名为 `disabled`，将 `permission` 重命名为 `permissions`。
 - 将 `model` 和 `variant` 合并为 `provider/model#variant`。
 - 在模型变体上设置采样和 provider 选项，如[上文](../README.md#agents-and-modes)所示。
+- 如果文件在 frontmatter 中设置了字符串 `name`，该值会用作 agent ID 而非文件路径；省略 `name`，或让 `opencode.json` 中的 `agents.<id>` 键与其一致，使两者合并为同一个 agent。
 
-V1 agent frontmatter 已弃用，但仍会自动转换。每个文件按一种格式读取。使用了 `permissions`、`request`、`system` 或 `disabled` 中任一字段的文件会按 V2 读取，其中的 V1 字段（如 `name`、
-`tools`、`permission` 或 `temperature`）会被忽略，并在日志中发出警告。使用 V1 字段的其他文件按 V1 读取。请一次性转换文件的整个 frontmatter，不要混用两种格式。见 [Agents](../agents/index.md)。
+V1 agent frontmatter 已弃用，但仍会自动转换。每个文件按一种格式读取。使用了 `permissions`、`request`、`system` 或 `disabled` 中任一字段的文件会按 V2 读取，其中的 V1 字段（如 `tools`、
+`permission` 或 `temperature`）会被忽略，并在日志中发出警告。使用 V1 字段的其他文件按 V1 读取。请一次性转换文件的整个 frontmatter，不要混用两种格式。见 [Agents](../agents/index.md)。
 
 ### 命令文件
 
@@ -569,7 +570,7 @@ V2 会从 `.opencode/plugin/` 和 `.opencode/plugins/` 发现本地插件；V2 �
 OpenCode 2 具有修订后更符合人体工学的服务器 API 以及一组新客户端。调用 V1 服务器 API 的集成
 必须迁移到 V2 API。
 
-使用 `@opencode/client` 包访问已发布的 V2 API。其端点、请求类型和响应见生成的 [API 参考](../api/index.md)。
+使用 `@opencode/client` 包访问已发布的 V2 API。其端点、请求类型和响应见生成的 [API 参考](../build/api/index.md)。
 
 ### 服务器身份验证
 

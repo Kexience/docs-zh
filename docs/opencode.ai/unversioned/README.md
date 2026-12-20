@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/
-source_hash: sha256:a2c3d3fdd9a2e1fc572e2148aeac1d4398630603fc03cd67443b99c6cd7048aa
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 5
+source_hash: sha256:ccf1288823c11488409d47299bb2b3748a15e2b2e1ee2af56de0caa0b9bd6d2d
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 6
 ---
 
 ## 连接
@@ -26,6 +26,16 @@ OpenCode 内置了对众多 LLM provider 的支持。你可以在 [TUI 中](cli/
 ## 学习
 
 如果你有兴趣深入学习 OpenCode，Boot.dev 在我们团队的参与下打造了一门出色的 [AI Coding with OpenCode](https://www.boot.dev/courses/learn-ai-coding) 课程。课程中的所有内容都可以免费阅读和观看，不过部分交互功能可能需要付费。
+
+---
+
+## 系统要求
+
+OpenCode 可在 macOS、Linux 和 Windows 上运行，支持 ARM64 和 x64 CPU。
+
+在 x64 上，CPU 必须支持 SSE4.2 和 POPCNT：Intel Nehalem（第一代 Core i3、i5、i7）或 AMD Bulldozer 及更新型号。Intel Mac 还需要 AVX（Sandy Bridge 及更新型号）。OpenCode 无法在更旧的 CPU 上运行，例如 Intel Core 2 或 AMD Athlon II 和 Phenom II，也没有为它们提供的构建。安装脚本和 npm 包在这些 CPU 上会报错退出。
+
+`baseline` 下载包适用于不支持 AVX2 的 x64 CPU。安装脚本和 npm 包会自动选择它们。
 
 ---
 

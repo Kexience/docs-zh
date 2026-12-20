@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/websearch/
 source_hash: sha256:12d929658be8c78db225de0c353b78e71086f4fc264c686f859b99d9ced5270a
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 2
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # 网页搜索
@@ -50,6 +50,18 @@ Claude Agent 永远不会被自动选中。请在 `opencode.jsonc` 中选择它�
 
 WebSearch 返回的页面内容是加密的，因此每次搜索都必须由 Claude 模型执行。Haiku 会执行它，先给出它对结果的简短摘要，随后是链接。搜索使用 Claude Agent provider 的连接设置，以及你的对话上次使用的账号。
 
+### Perplexity
+
+连接 Perplexity API 密钥后，OpenCode 还会提供一个 ID 为 `perplexity` 的搜索 provider。[Perplexity Search API](https://docs.perplexity.ai/docs/search/quickstart) 需要 API 密钥，因此只有连接了密钥时才会列出该 provider。
+
+在 TUI 中用 `/connect` 连接 Perplexity，或在启动 OpenCode 之前设置 `PERPLEXITY_API_KEY`。仅保存在 Perplexity Agent 下的密钥不会用于搜索。
+
+```bash
+$ PERPLEXITY_API_KEY=your-key opencode
+```
+
+密钥连接期间，随机选择可能会选中 Perplexity。每次成功搜索都会由 Perplexity 向该密钥计费。
+
 ## 选择
 
 在 `opencode.jsonc` 中设置 provider 可以跳过选择提示。
@@ -63,7 +75,7 @@ WebSearch 返回的页面内容是加密的，因此每次搜索都必须由 Cla
 }
 ```
 
-使用 `"random"` 可以自动选择一个可用的 provider。每个会话会一直使用自己选中的 provider，直到该 provider 被限流。
+使用 `"random"` 可以自动选择一个可用的 provider。每个会话会一直使用自己选中的 provider，直到该 provider 故障转移。
 
 ```jsonc title="opencode.jsonc"
 {
@@ -76,11 +88,11 @@ WebSearch 返回的页面内容是加密的，因此每次搜索都必须由 Cla
 
 ## 限制
 
-当某个 provider 返回 HTTP 429 时，随机选择会改用另一个可用的 provider 重试搜索。被限流的 provider 会等待其 `Retry-After` 时间，如果响应中没有包含有效时间则等待 60 秒。
+使用随机选择时，命中限流、配额或用尽即套餐上限、或 provider 的搜索服务报错的搜索，会改用另一个可用的 provider 重试。被限流的 provider 会等待其 `Retry-After` 时间，响应中没有该时间时等待 60 秒；配额用尽或报错的 provider 等待 15 分钟。会话会继续使用新的 provider。如果所有 provider 都失败，搜索会报告最后一个 provider 的错误。直接指定某个 provider 时不会故障转移。
 
 ```text
-Exa returns HTTP 429
-→ Exa enters cooldown
+A provider returns HTTP 429
+→ that provider enters cooldown
 → OpenCode retries with another provider
 ```
 

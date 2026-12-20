@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/billing/
-source_hash: sha256:83a12e82756da7591adc21de84f79b05451f09b2db1215f366ead5eded14a74c
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+source_hash: sha256:329e826fc3b6ade9197dc62fbb98aef6dbc23fc66865416c342e6bff7ecf9fe5
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 2
 ---
 # 计费
 
@@ -67,7 +67,8 @@ Upstream request failed: Insufficient account funds
 | 余额充值 | 手动添加额度 |
 | 自动充值 | 自动充值 |
 | Go 订阅 | 订阅 Go、Go Plus 或 Go Teams |
-| Go 续订 | Go 的每月续订 |
+| Go 赠礼 | 赠送 Go |
+| Go 续订 | 续订 Go、Go Plus 或 Go Teams |
 | Go Plus 升级 | 从 Go 升级到 Go Plus |
 | Go Teams 升级 | 从 Go 或 Go Plus 升级到 Go Teams |
 | Go Teams 成员 | 有成员加入 Go Teams 工作区 |
@@ -88,4 +89,10 @@ Upstream request failed: Insufficient account funds
 
 ## Go
 
-[OpenCode Go](../go/index.md) 订阅使用相同的支付方式，并出现在同一张发票列表中。你也可以[用额度支付 Go](../go/index.md#pay-with-credit)。在 **Go** 页面开启 **Extra Usage**，即可在达到 Go 限额后用额度继续付费。
+[OpenCode Go](../go/index.md) 订阅使用相同的支付方式，并出现在同一张发票列表中。你也可以[用余额支付 Go](../go/index.md#pay-with-credit)。在 **Go** 页面开启 **使用余额**，即可在达到 Go 限额后用余额继续付费。
+
+### Go 赠礼
+
+你可以在 **Go** 页面或 **Billing › Gifts** 中，一次性赠送 1、3、6 或 12 个月的 Go。赠礼在 Checkout 中一次性支付，不从工作区余额扣除，并在发票列表中以 **Go gift** 显示。
+
+在 **Billing › Gifts** 中管理已送出的赠礼（重发邮件、取消未被领取的赠礼，或在部分司法辖区 14 天内撤回）。价格和领取方式见 [Go 赠礼](../go/index.md#gift-go)。

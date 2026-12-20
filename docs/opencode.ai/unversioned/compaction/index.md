@@ -45,7 +45,7 @@ after    [ system prompt ][ summary of older + recent ][ recent 15k ][ pending w
 opencode api post /api/session/ses_example/compact --data '{}'
 ```
 
-`api` 命令会发现后台服务并与其完成认证。其响应确认请求已被接受，但不会等待摘要完成。关注 `session.compaction.*` 事件以了解其何时完成。完整操作请参阅 [API reference](../api/index.md)。
+`api` 命令会发现后台服务并与其完成认证。其响应确认请求已被接受，但不会等待摘要完成。关注 `session.compaction.*` 事件以了解其何时完成。完整操作请参阅 [API reference](../build/api/index.md)。
 
 | 规则 | 行为 |
 | --- | --- |

@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/plugins/
 source_hash: sha256:e8244263e1f08b84f78a28f6729e9d87751d5b3e360c5027adf0c61b0bb8860a
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # 插件
@@ -127,7 +127,7 @@ opencode service restart
 
 ## 桌面端
 
-导出 `./gui-experimental` 的插件还会向 OpenCode Desktop 添加面板、命令或设置。该应用会从自身运行的服务端加载插件，因此请在全局 `opencode.json(c)` 中配置该插件，以便在每个窗口中使用它。
+导出指向 `plugin.toml` 的 `./gui-experimental` 的插件还会向 OpenCode Desktop 添加面板、命令或设置。该应用从全局 `opencode.json(c)`、经你批准后生效的本地项目 `opencode.json(c)` 文件，以及 `~/.config/opencode/plugins` 等本地文件夹加载 GUI 插件。
 
 ```jsonc title="~/.config/opencode/opencode.jsonc"
 {

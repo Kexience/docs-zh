@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/policies/
-source_hash: sha256:18f0dd8752b4fbb2f2b7ad0f8039a6b01f95c44030b28512282a00ae88501a31
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 3
+source_hash: sha256:d56bc1453ddd5e6d26d86efec6af16c273e5c4a29c1cbec11683d0331cb3196c
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 4
 ---
 
 # 策略
@@ -40,7 +40,7 @@ translation_version: 3
 
 | 字段       | 值                                                                                                                          | 含义                                    |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `action`   | `provider.use`, `tool.use`, `integration.connect`, `integration.use`, `mcp.use`, `skill.use`, `plugin.use`, `websearch.use` | 被控制的操作                            |
+| `action`   | `provider.use`, `tool.use`, `integration.connect`, `integration.use`, `mcp.use`, `skill.use`, `plugin.use`, `websearch.use`, `experimental.server.pair` | 被控制的操作                            |
 | `resource` | string or wildcard pattern                                                                                                  | 语句适用的对象；取决于 action           |
 | `effect`   | `allow`, `deny`                                                                                                             | 该语句匹配时的决定                      |
 
@@ -179,6 +179,8 @@ translation_version: 3
 
 被拒绝的 MCP 服务器或技能会被移除，被拒绝的插件不会被加载，无论它们是如何配置的。
 
+Git 插件或 URL 插件按其来源的精确写法放行，即 npm 记录的形式：`https://github.com/acme/plugin` 记录为 `git+https://github.com/acme/plugin.git`，`acme/plugin` 记录为 `github:acme/plugin`。通配符无法放行它们，因为覆盖 URL 的通配符不是安全的边界，只有单独的 `*` 可以。`file:` 或其他本地插件按绝对路径匹配，npm 别名按其安装的包匹配。`deny` 也会匹配配置中写下的插件写法。
+
 ### 从 `integration.use` 升级
 
 在 OpenCode 2.2.3 之前，`integration.use` 通过 `mcp:`、`skill:` 或 `plugin:` 前缀覆盖 MCP 服务器、技能和插件。带前缀的语句仍会加载，并会转换为 `mcp.use`、`skill.use` 或 `plugin.use`。
@@ -219,6 +221,18 @@ translation_version: 3
 ```
 
 被拒绝的 provider 会被移除，即使它们无需 API 密钥即可工作，例如 Exa 和 TinyFish。当所有 provider 都被拒绝时，将不再提供 `websearch` 工具。低于 2.2.6 的客户端会忽略 `websearch.use`。
+
+## 远程访问
+
+`experimental.server.pair` 搭配资源 `*` 和 `deny`，可关闭对后台服务的远程访问。OpenCode 会拒绝配对链接、已经配对的设备以及其他机器的连接，也不再启动 `opencode pair --remote` 的隧道。同一台机器上的 CLI、桌面应用和编辑器仍可正常工作。
+
+```jsonc
+{
+  "policies": [{ "action": "experimental.server.pair", "resource": "*", "effect": "deny" }],
+}
+```
+
+把它放进受管配置，可从服务启动那一刻起生效并阻止隧道启动。Console 工作区策略在启动后异步加载，因此加载后会拒绝配对、已配对会话和非回环连接，但不会阻止隧道启动。修改受管配置后运行 `opencode service restart`，以停掉正在运行的隧道并关闭已打开的连接。
 
 ## 优先级
 

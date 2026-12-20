@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/providers/
 source_hash: sha256:888648f0961bee37ef5f51339e377b965ebba1b6e13b79e2a356e3c274514a72
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # CLI provider
@@ -89,6 +89,7 @@ opencode service unset env ANTHROPIC_API_KEY
 - Amazon Bedrock 支持 AWS 默认凭据链，包括 profile、访问密钥环境变量、Web 身份与容器凭据。它还支持 `AWS_BEARER_TOKEN_BEDROCK`。
 - Google Vertex 使用应用默认凭据（Application Default Credentials）以及可解析的 project。例如，使用 `gcloud auth application-default login` 进行认证，并设置 `GOOGLE_CLOUD_PROJECT`。
 - 安装 `az` 后，Azure 会将 **Microsoft Entra ID (Azure CLI)** 作为连接方式提供。先运行 `az login`，然后在 `/connect` 或 `auth login azure` 中选择该方式。
+- [Claude Agent](../../providers/index.md#claude-agent) 使用你的 Claude Code 登录。先运行 `claude auth login`，然后在 `/connect` 中选择 Claude Agent，或运行 `auth login claude-agent`。
 
 ```bash
 gcloud auth application-default login
@@ -106,7 +107,7 @@ opencode auth list
 opencode auth switch anthropic work
 ```
 
-使用 `auth logout` 移除已保存的账户。这两个命令在省略参数时都会打开选择器。
+使用 `auth logout` 移除已保存的账户。这两个命令在省略参数时都会打开选择器。在没有交互式终端时，需同时传入集成和账户的标签或凭证 ID。
 
 ```bash
 opencode auth logout anthropic work

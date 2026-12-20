@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/skills/
-source_hash: sha256:b3d4b2743be3e469cc8ab55c38841b5350dd718dd32f346cb84955560692b34d
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 2
+source_hash: sha256:ff3608b2dd6aa964a9b05991e6e8b6e8773a52739689216684a19825f041f061
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 3
 ---
 
 ## Workflow
@@ -220,6 +220,30 @@ V2 目前不强制执行该模式、1–64 字符的建议、`name` 与目录名
 | `deny` | 对模型隐藏匹配的技能，并拒绝加载 |
 
 把相同的规则放在 `agents.<id>.permissions` 下，可以只对某个 agent 生效。
+
+## MCP 技能
+
+通过 `io.modelcontextprotocol/skills` 扩展提供技能的已连接 [MCP 服务器](mcp-servers/index.md)，会以 `<服务器>:<技能>` 的形式添加它们，例如 `team:deploy`。它们和其他技能一样被声明和加载，不会占用提示词。在用到某个技能或其某个文件之前，不会从服务器读取任何内容，并且每个文件都会按服务器列出的大小和摘要进行校验。
+
+要在每次 MCP 技能的新版本加载前先询问，请在任何更宽泛的 `skill` allow 规则之后加上这条规则：
+
+```jsonc title="opencode.jsonc"
+{
+  "permissions": [{ "action": "skill", "resource": "*@sha256:*", "effect": "ask" }],
+}
+```
+
+MCP 技能会同时以它的 ID 和 `<id>@sha256:<hash>` 进行校验，其中 hash 覆盖它的所有文件。选择 **Allow always** 会把该确切版本保存到项目中，因此当服务器改动该技能时 OpenCode 会再次询问。来自本地目录和 catalog 的技能没有版本，所以这条规则不会匹配它们。
+
+权限属于用户偏好。`agents.<id>.permissions` 下的规则会在所有顶层规则（包括受管理规则）之后执行，因此用户的配置可以放行受管理 `ask` 规则所询问的内容。要阻止 MCP 技能，请使用带 `skill.use` 的受管理[策略](policies/index.md)：
+
+```jsonc
+{
+  "policies": [{ "action": "skill.use", "resource": "*:*", "effect": "deny" }],
+}
+```
+
+`*:*` 匹配所有 `<服务器>:<技能>` ID；用 `team:*` 可以只阻止某个服务器的技能。被拒绝的技能会对所有 agent 移除，用户或项目配置无法再放行它。
 
 ## 故障排查
 

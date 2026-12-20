@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/tui/
 source_hash: sha256:9dc955d14370cd914dd3e6a112c28367e62a49e48f5134fdb0095629113dd521
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 2
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # TUI
@@ -66,7 +66,7 @@ Shell 命令在会话的工作目录中运行，其输出会保留在会话中�
 
 常用命令包括 `/new`、`/sessions`、`/models`、`/agents`、`/undo`、`/redo` 和 `/editor`。按 **Ctrl+P** 打开命令面板，可以查看当前视图下所有可用的操作。
 
-更新之后，OpenCode 会在主屏幕上一次性展示本次版本的更新内容。运行 `/highlights` 可以再次查看，或在 [`cli.json`](../config/index.md#alerts) 中设置 `"highlights": false` 来禁止它自动打开。
+部分稳定版包含版本亮点。更新到此类版本后，OpenCode 会在主屏幕上一次性展示这些亮点，`/highlights` 可重新打开该对话框。不含亮点的构建没有此命令。在 [`cli.json`](../config/index.md#alerts) 中设置 `"highlights": false` 可关闭自动弹出；命令在可用时仍可手动运行。
 
 ## 题外话提问
 

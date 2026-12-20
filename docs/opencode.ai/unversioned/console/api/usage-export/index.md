@@ -1,13 +1,13 @@
 ---
 source_url: https://opencode.ai/docs/console/api/usage-export
-source_hash: sha256:ded0d5beb4e5a4f2e0ad6a9675e380a3a55d6de7631f2bdeae989d3fe4201f7c
-translated_at: 2026-11-29T10:21:45+08:00
-translation_version: 1
+source_hash: sha256:4df2f5b8c95ea2a73924cfbc2860c6bf2fe0e4359d11c0c5900fe07b39957591
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # 用量导出 API
 
-`GET https://opencode.ai/console/api/v2/usage/export` 以 CSV 形式返回工作区的用量，每个 UTC 日期、成员或服务账号、provider 和模型的组合占一行。它与 **Activity › Usage** 中 **Export usage** 按钮下载的是同一个文件。
+`GET https://opencode.ai/console/api/v2/usage/export` 以 CSV 形式返回工作区的用量，每个 UTC 日期、成员或服务账号、provider 和模型的组合占一行。若要改为下载单个人的用量，请在 Console 打开其[成员页面](../../members/index.md#member-details)并点击 **Export usage**。
 
 ```bash
 curl --fail-with-body "https://opencode.ai/console/api/v2/usage/export?range=30d" \
@@ -23,10 +23,10 @@ curl --fail-with-body "https://opencode.ai/console/api/v2/usage/export?range=30d
 Authorization: Bearer ***
 ```
 
-该 key 需要 **Usage › Read** 权限。拥有 **All** 或 **Read only** 的 key 具备此权限。受限 key 需要：
+该 key 需要 **Usage › Read** 权限。拥有 **完全访问** 或 **只读** 的 key 具备此权限。**自定义** key 需要：
 
 ```text
-Permissions: Restricted
+Permissions: Custom
 Usage:       Read
 ```
 

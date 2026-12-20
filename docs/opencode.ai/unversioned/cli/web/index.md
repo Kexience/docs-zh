@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/cli/web/
 source_hash: sha256:0420564ccf7e9c38f9ae4817284d1a7eceb985a7a176bfe863365f126e0250f6
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 2
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # Web
@@ -21,7 +21,7 @@ $ opencode pair
   █▀▀▀▀▀█ ...
 ```
 
-在浏览器中打开链接即会以会话 cookie 登录并加载 Web UI。用 OpenCode 应用扫描二维码，或把链接粘贴到应用的服务器地址输入框，都会以同样的方式连接应用。会话有效期为 30 天；修改服务器密码会让所有会话登出。
+在浏览器中打开链接即会以会话 cookie 登录并加载 Web UI。用 OpenCode 应用扫描二维码，或把链接粘贴到应用的服务器地址输入框，都会以同样的方式连接应用。配对后的会话会一直保持登录，直到你修改服务器密码，届时所有会话都会登出（浏览器 cookie 在 400 天后过期）。
 
 ### 通过 SSH
 
@@ -38,7 +38,7 @@ $ ssh -L 49374:127.0.0.1:49374 my-server
 | macOS、Linux 和 WSL   | 49374        |
 | Windows               | 28894        |
 
-Windows 保留 49152 及以上的端口，WSL 镜像网络还会保留其下方的另一段端口。用 `opencode service status` 打印当前地址：
+Windows 保留 49152 及以上的端口，WSL 镜像网络还会保留其下方的另一段端口。Hyper-V 及其他软件可能预留更多端口范围；`netsh interface ipv4 show excludedportrange protocol=tcp` 会列出这些范围。用 `opencode service status` 打印当前地址：
 
 ```bash
 $ opencode service status
@@ -67,6 +67,19 @@ $ opencode pair --remote
 ```
 
 在没有交互式终端的情况下，除非传入 `--yes` 表示接受，否则命令会失败。接受之后，后续运行会跳过该提示，即使已经用 `opencode service set remote false` 关闭了远程访问也是如此。
+
+远程访问使用 `opentunnel.xyz` 上的公共中继。要改用你自己的 OpenTunnel 服务器，请把 `OPENTUNNEL_API` 设为它的 URL。`pair --remote` 会从你的 shell 创建隧道，由后台服务去连接它，因此两者都需要该变量：
+
+```bash
+$ opencode service set env OPENTUNNEL_API https://tunnel.example.com
+$ OPENTUNNEL_API=https://tunnel.example.com opencode pair --remote
+```
+
+一台设备只保留一条隧道，且位于创建它的那个中继上。要迁移到另一个中继，请先用 [OpenTunnel CLI](https://github.com/anomalyco/opentunnel) 删除该隧道（`OPENTUNNEL_API` 指向旧中继，对 `opentunnel.xyz` 则不设），再按上面的方式重新开启远程访问：
+
+```bash
+$ opentunnel delete --yes
+```
 
 ## 配置
 

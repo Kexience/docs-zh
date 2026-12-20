@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/members/
-source_hash: sha256:0b65d04f020231c2adf7fedd85498b2add408315f778f6ec7852838e2c066266
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+source_hash: sha256:54831f23f9f45452fdca3ec9e2bc49b5217662cede1750b8b296b3dd70be2185
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 3
 ---
 
 # 成员
@@ -20,7 +20,7 @@ translation_version: 2
 邀请在 7 天后过期。所有人加入时都是 **Member**；加入后可以[更改其角色](../../README.md#change-a-role)。
 
 <Callout>
-  在 [OpenCode Go](../go/index.md) 和 Go Plus 上，你邀请的人使用免费模型或工作区余额。若要让每个人都拥有自己的 Go 限额，请升级到 Go Teams（每位成员每月 $20，最少 2 位成员）。第二位之后的每位成员从加入当月起每月收取 $20。
+  在 [OpenCode Go](../go/index.md) 和 Go Plus 上，你邀请的人使用免费模型或工作区余额。若要让每个人都拥有自己的 Go 限额，请升级到 Go Teams（每位成员每月 $20，从一位成员起算）。每位加入的成员都从加入当月起每月收取 $20。
 </Callout>
 
 成员也可以通过以下方式自动加入：
@@ -60,7 +60,7 @@ translation_version: 2
 
 访问权限会立即撤销，之后你可以再次邀请他们。他们过去的用量仍会保留在工作区的报告中。
 
-移除成员还会撤销其在工作区中创建的 API 密钥，包括服务账户密钥。服务账户本身会保留，其他人创建的密钥仍可继续使用。请参阅[撤销](../api/index.md#revocation)。
+移除成员还会撤销其在工作区中创建的 API 密钥，包括服务账户密钥。服务账户本身会保留，其他人创建的密钥仍可继续使用。请参阅[撤销](../build/api/index.md#revocation)。
 
 ## 成员详情
 

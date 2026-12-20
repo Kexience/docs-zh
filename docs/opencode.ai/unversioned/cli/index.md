@@ -66,7 +66,7 @@ opencode
 
 这会停止正在运行的后台服务。`--server` 仍会连接到显式选择的服务器；`opencode service start` 仍可显式启动共享服务。要恢复为自动使用服务，请运行 `opencode service unset disabled`。配对需要共享服务，并且在共享服务禁用期间不可用。
 
-有关共享服务诊断，请参阅[故障排除](../troubleshooting/index.md)；有关服务器端点，请参阅 [API 参考](../api/index.md)。
+有关共享服务诊断，请参阅[故障排除](../troubleshooting/index.md)；有关服务器端点，请参阅 [API 参考](../build/api/index.md)。
 
 ## 路径
 

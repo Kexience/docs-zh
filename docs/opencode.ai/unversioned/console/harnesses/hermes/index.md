@@ -53,7 +53,7 @@ hermes mcp add opencode-console --url https://opencode.ai/console/mcp --auth oau
 hermes mcp login opencode-console
 ```
 
-或者将其添加到 `~/.hermes/config.yaml`，并在会话中运行 `/reload-mcp`。
+或者将其添加到 `~/.hermes/config.yaml`，并在会话中运行 `/reload mcp`。
 
 ```yaml title="~/.hermes/config.yaml"
 mcp_servers:

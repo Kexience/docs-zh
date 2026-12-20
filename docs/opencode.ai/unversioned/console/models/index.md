@@ -1,20 +1,20 @@
 ---
 source_url: https://opencode.ai/docs/console/models/
-source_hash: sha256:f638f613219e5a2e1a383919f9448f3b9617e021a39c595369d9e04c66ef763a
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 3
+source_hash: sha256:e9fdacfd56b6730a524b0d9096ce7c62dfc2d44f8987adb56cdc6b68f50c20d4
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 4
 ---
 
 # Console 模型
 
-OpenCode Console 提供了一系列由 OpenCode 团队测试并验证的模型。登录、添加额度并获取 API key，即可将它们与 OpenCode 或其他编码 agent 搭配使用。
+OpenCode Console 提供了一系列由 OpenCode 团队测试并验证的模型。登录并添加额度即可在 OpenCode 中使用；创建 API key 后也可用于其他编码 agent。
 
 Console 的用法与 OpenCode 中的其他 provider 相同。它**完全可选**，你也可以改用任何其他 provider。如需包含用量的订阅，请参阅 [OpenCode Go](../go/index.md)。
 
 ## 工作原理
 
-1. 登录 [console](../index.md)，添加账单信息和额度，然后复制你的 API key。
-2. 在 TUI 中运行 `/connect`，选择 OpenCode 按量付费 provider，然后粘贴你的 API key。
+1. 登录 [console](../index.md)，添加账单信息和额度。
+2. 在 TUI 中运行 `/connect`，选择 **OpenCode**，然后用你的 OpenCode 账户登录。
 
    ```text
    /connect
@@ -37,6 +37,7 @@ Console 的用法与 OpenCode 中的其他 provider 相同。它**完全可选**
 
 | 模型                        | 模型 ID                     | 端点                                                                                        | AI SDK 包                   |
 | --------------------------- | --------------------------- | ------------------------------------------------------------------------------------------- | --------------------------- |
+| GPT 6.3 Astra               | gpt-6.3-astra               | `https://opencode.ai/inference/openai/v1/responses`                                         | `@ai-sdk/openai`            |
 | GPT 6.2 Astra               | gpt-6.2-astra               | `https://opencode.ai/inference/openai/v1/responses`                                         | `@ai-sdk/openai`            |
 | GPT 6.2 Sol                 | gpt-6.2-sol                 | `https://opencode.ai/inference/openai/v1/responses`                                         | `@ai-sdk/openai`            |
 | GPT 6 Astra                 | gpt-6-astra                 | `https://opencode.ai/inference/openai/v1/responses`                                         | `@ai-sdk/openai`            |
@@ -75,7 +76,6 @@ Console 的用法与 OpenCode 中的其他 provider 相同。它**完全可选**
 | Claude Sonnet 5.5           | claude-sonnet-5-5           | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
 | Claude Sonnet 5             | claude-sonnet-5             | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
 | Claude Sonnet 4.6           | claude-sonnet-4-6           | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
-| Claude Sonnet 4.5           | claude-sonnet-4-5           | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
 | Claude Haiku 5.5            | claude-haiku-5-5            | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
 | Claude Haiku 4.5            | claude-haiku-4-5            | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
 | Gemini 4 Neon               | gemini-4-neon               | `https://opencode.ai/inference/google/v1beta/models/gemini-4-neon`                          | `@ai-sdk/google`            |
@@ -95,10 +95,12 @@ Console 的用法与 OpenCode 中的其他 provider 相同。它**完全可选**
 | Muse Wonder 1.0             | muse-wonder-1.0             | `https://opencode.ai/inference/openai/v1/responses`                                         | `@ai-sdk/openai`            |
 | Muse Spark 1.3              | muse-spark-1.3              | `https://opencode.ai/inference/openai/v1/responses`                                         | `@ai-sdk/openai`            |
 | Muse Spark 1.2              | muse-spark-1.2              | `https://opencode.ai/inference/openai/v1/responses`                                         | `@ai-sdk/openai`            |
+| Qwen3.8 Omni Flash          | qwen3.8-omni-flash          | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Qwen3.8 Max                 | qwen3.8-max                 | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Qwen3.8 Flash               | qwen3.8-flash               | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
 | Qwen3.6 Plus                | qwen3.6-plus                | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
 | Qwen3.5 Plus                | qwen3.5-plus                | `https://opencode.ai/inference/anthropic/v1/messages`                                       | `@ai-sdk/anthropic`         |
+| DeepSeek V4.1 Flash Ultra Fast | deepseek-v4.1-flash-ultra-fast | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | DeepSeek V4.1 Flash         | deepseek-v4.1-flash         | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | DeepSeek V4 Pro             | deepseek-v4-pro             | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | MiniMax M3                  | minimax-m3                  | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
@@ -108,18 +110,22 @@ Console 的用法与 OpenCode 中的其他 provider 相同。它**完全可选**
 | GLM 5.3                     | glm-5.3                     | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Kimi K2.5                   | kimi-k2.5                   | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Kimi K2.6                   | kimi-k2.6                   | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
-| Kimi K2.7 Code              | kimi-k2.7-code              | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Kimi K3                     | kimi-k3                     | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Kimi K3.1 Pro               | kimi-k3.1-pro               | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Mistral Large 4             | mistral-large-4             | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
+| Amazon Ergo 1.0             | amazon-ergo-1.0             | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | GPT 6 Luna Decision         | gpt-6-luna-decision         | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
 | Gemini Decision 1           | gemini-decision-1           | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
 | Jev 1.14                    | jev-1.14                    | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
 | Jev 1.13                    | jev-1.13                    | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
 | Jev 1.13 Free               | jev-1.13-free               | `https://opencode.ai/inference/systemone/v1/systemone`                                      | -                           |
 | GPT Image 2.5 Sunburst      | gpt-image-2.5-sunburst      | `https://opencode.ai/inference/openai/v1/images/generations`                                | `@ai-sdk/openai`            |
+| Nano Banana 3               | gemini-nano-banana-3        | `https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:generateContent`   | `@ai-sdk/google`            |
 | Nano Banana 2.1             | gemini-nano-banana-2.1      | `https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-2.1:generateContent` | `@ai-sdk/google`            |
 | Grok Imagine Image 2.0      | grok-imagine-image-2.0      | `https://opencode.ai/inference/xai/v1/images/generations`                                   | `@ai-sdk/xai`               |
+| Seedream 5.5                | seedream-5.5                | `https://opencode.ai/inference/openrouter/api/v1/images`                                    | `@openrouter/ai-sdk-provider` |
+| Grok Imagine Video 1.5      | grok-imagine-video-1.5      | `https://opencode.ai/inference/xai/v1/videos/generations`                                   | -                           |
+| Grok Imagine Video 1.5 Lite | grok-imagine-video-1.5-lite | `https://opencode.ai/inference/xai/v1/videos/generations`                                   | -                           |
 | text-embedding-3-small      | text-embedding-3-small      | `https://opencode.ai/inference/openai/v1/embeddings`                                        | `@ai-sdk/openai-compatible` |
 | text-embedding-3-large      | text-embedding-3-large      | `https://opencode.ai/inference/openai/v1/embeddings`                                        | `@ai-sdk/openai-compatible` |
 | Gemini Embedding 2          | gemini-embedding-2          | `https://opencode.ai/inference/openai/v1/embeddings`                                        | `@ai-sdk/openai-compatible` |
@@ -133,16 +139,17 @@ Console 的用法与 OpenCode 中的其他 provider 相同。它**完全可选**
 | Qwen3 Embedding 8B          | qwen3-embedding-8b          | `https://opencode.ai/inference/openai/v1/embeddings`                                        | `@ai-sdk/openai-compatible` |
 | BGE M3                      | bge-m3                      | `https://opencode.ai/inference/openai/v1/embeddings`                                        | `@ai-sdk/openai-compatible` |
 | Big Pickle                  | big-pickle                  | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
+| Muse Ember 1.1 Free         | muse-ember-1.1-free         | `https://opencode.ai/inference/openai/v1/responses`                                         | `@ai-sdk/openai`            |
 | Tidepool Alpha Free         | tidepool-alpha-free         | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Seaglass Alpha Free         | seaglass-alpha-free         | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Iceman Free                 | iceman-free                 | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | DeepSeek V4.1 Flash Free    | deepseek-v4.1-flash-free    | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
-| Beam Free                   | beam-free                   | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
-| Flint 40B Free              | flint-40b-free              | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
+| Flint 1.1 Free              | flint-v1.1-free             | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Hy4 flash Free              | hy4-flash-free              | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | MiMo-V2.6-Flash Free        | mimo-v2.6-flash-free        | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Nemotron 3.5 Lightning Free | nemotron-3.5-lightning-free | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 | Nemotron 3.5 Super VL Free  | nemotron-3.5-super-vl-free  | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
+| SubQ Savant 1.4 Free        | subq-savant-1.4-free        | `https://opencode.ai/inference/openai/v1/chat/completions`                                  | `@ai-sdk/openai-compatible` |
 
 </div>
 
@@ -274,25 +281,28 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 - 与任何推理请求一样，响应会报告 `usage.cost`。请参阅 [Cost](../api/inference/index.md#cost)。
 
 来自不同模型的向量不可比较，因此请使用同一个模型嵌入文档和查询。一个 [connected provider](../api/providers/index.md#端点) 会在 `/embeddings` 提供其自己的嵌入模型。
+Qwen3.8 Omni Flash 在 Chat Completions 上接受文本、图像、音频和视频。音频和视频请以 `data:` URL 或公开的 HTTPS URL 发送，原始 base64 会被拒绝。OpenCode 会话目前只发送文本和图像；音频和视频请直接使用 Chat Completions API。
+
 ## 定价
 
-Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 万 tokens** 的价格，图像模型在注明处按每张图片计价。
+Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 万 tokens** 的价格，图像模型在注明处按每张图片计价，视频模型在注明处按秒计价。
 
 <div class="docs-table-scroll" role="region" aria-label="Console model pricing" tabIndex={0}>
 
 | Model                               | Input           | Output            | Cached Read        | Cached Write |
 | ----------------------------------- | --------------- | ----------------- | ------------------ | ------------ |
 | Big Pickle                          | Free            | Free              | Free               | -            |
+| Muse Ember 1.1 Free                 | Free            | Free              | Free               | -            |
 | Tidepool Alpha Free                 | Free            | Free              | Free               | -            |
 | Seaglass Alpha Free                 | Free            | Free              | Free               | -            |
 | Iceman Free                         | Free            | Free              | Free               | -            |
 | DeepSeek V4.1 Flash Free            | Free            | Free              | Free               | -            |
-| Beam Free                           | Free            | Free              | Free               | -            |
-| Flint 40B Free                      | Free            | Free              | Free               | -            |
+| Flint 1.1 Free                      | Free            | Free              | Free               | -            |
 | Hy4 flash Free                      | Free            | Free              | Free               | -            |
 | MiMo-V2.6-Flash Free                | Free            | Free              | Free               | -            |
 | Nemotron 3.5 Lightning Free         | Free            | Free              | Free               | -            |
 | Nemotron 3.5 Super VL Free          | Free            | Free              | Free               | -            |
+| SubQ Savant 1.4 Free                | Free            | Free              | Free               | -            |
 | Jev 1.13 Free                       | Free            | Free              | -                  | -            |
 | Jev 1.14                            | $0.042          | Free              | -                  | -            |
 | Jev 1.13                            | $0.042          | Free              | -                  | -            |
@@ -304,16 +314,18 @@ Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 �
 | MiniMax M2.5                        | $0.30           | $1.20             | $0.06              | -            |
 | GLM 5.3 Flash                       | $0.15           | $0.50             | $0.03              | -            |
 | GLM 5.3 (60% off)                   | ~~$1.40~~ $0.56 | ~~$4.40~~ $1.76   | ~~$0.26~~ $0.104   | -            |
-| Kimi K2.7 Code                      | $0.95           | $4.00             | $0.19              | -            |
 | Kimi K3.1 Pro                       | $2.00           | $10.00            | $0.20              | $2.00        |
 | Kimi K3                             | $3.00           | $15.00            | $0.30              | $3.00        |
 | Kimi K2.6                           | $0.95           | $4.00             | $0.16              | -            |
 | Kimi K2.5                           | $0.60           | $3.00             | $0.10              | -            |
 | Mistral Large 4 (50% off)           | ~~$1.36~~ $0.68 | ~~$4.18~~ $2.09   | ~~$0.14~~ $0.07    | -            |
+| Amazon Ergo 1.0                     | $1.10           | $3.30             | $0.033             | $1.375       |
+| Qwen3.8 Omni Flash                  | $0.113          | $0.382            | $0.014             | $0.113       |
 | Qwen3.8 Max                         | $2.00           | $6.00             | $0.25              | $2.50        |
 | Qwen3.8 Flash                       | $0.15           | $0.47             | $0.016             | $0.20        |
 | Qwen3.6 Plus                        | $0.50           | $3.00             | $0.05              | $0.625       |
 | Qwen3.5 Plus                        | $0.20           | $1.20             | $0.02              | $0.25        |
+| DeepSeek V4.1 Flash Ultra Fast      | $1.20           | $4.80             | $0.024             | -            |
 | DeepSeek V4.1 Flash (60% off)       | ~~$0.30~~ $0.12 | ~~$1.20~~ $0.48   | ~~$0.006~~ $0.0024 | -            |
 | DeepSeek V4 Pro                     | $1.74           | $3.48             | $0.145             | -            |
 | Claude Fable 5.2                    | $8.00           | $40.00            | $0.20              | $10.00       |
@@ -328,14 +340,12 @@ Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 �
 | Claude Sonnet 5.5                   | $2.00           | $10.00            | $0.10              | $2.50        |
 | Claude Sonnet 5                     | $2.00           | $10.00            | $0.20              | $2.50        |
 | Claude Sonnet 4.6                   | $3.00           | $15.00            | $0.30              | $3.75        |
-| Claude Sonnet 4.5 (≤ 200K tokens)   | $3.00           | $15.00            | $0.30              | $3.75        |
-| Claude Sonnet 4.5 (> 200K tokens)   | $6.00           | $22.50            | $0.60              | $7.50        |
 | Claude Haiku 5.5 (≤ 100K tokens)    | $0.10           | $0.50             | $0.01              | $0.125       |
 | Claude Haiku 5.5 (> 100K tokens)    | $0.50           | $2.50             | $0.05              | $0.625       |
 | Claude Haiku 4.5                    | $1.00           | $5.00             | $0.10              | $1.25        |
 | Gemini 4 Neon                       | $3.00           | $15.00            | $0.15              | -            |
-| Gemini 4 Carbon (50% off)           | ~~$4.00~~ $2.00 | ~~$20.00~~ $10.00 | ~~$0.20~~ $0.10    | -            |
-| Gemini 4 Argon (50% off)            | ~~$4.00~~ $2.00 | ~~$20.00~~ $10.00 | ~~$0.20~~ $0.10    | -            |
+| Gemini 4 Carbon                     | $4.00           | $20.00            | $0.20              | -            |
+| Gemini 4 Argon                      | $4.00           | $20.00            | $0.20              | -            |
 | Gemini 4 Hydrogen                   | $1.50           | $7.50             | $0.075             | -            |
 | Gemini 3.8 Flash (50% off)          | ~~$1.50~~ $0.75 | ~~$7.50~~ $3.75   | ~~$0.15~~ $0.075   | -            |
 | Gemini 3.7 Flash (50% off)          | ~~$1.50~~ $0.75 | ~~$7.50~~ $3.75   | ~~$0.15~~ $0.075   | -            |
@@ -354,6 +364,8 @@ Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 �
 | Muse Wonder 1.0                     | $4.00           | $20.00            | $0.20              | -            |
 | Muse Spark 1.3                      | $1.25           | $4.25             | $0.15              | -            |
 | Muse Spark 1.2                      | $1.25           | $4.25             | $0.15              | -            |
+| GPT 6.3 Astra (≤ 272K tokens)       | $8.00           | $40.00            | $0.40              | $10.00       |
+| GPT 6.3 Astra (> 272K tokens)       | $16.00          | $60.00            | $0.80              | $20.00       |
 | GPT 6.2 Astra (≤ 272K tokens)       | $8.00           | $40.00            | $0.40              | $10.00       |
 | GPT 6.2 Astra (> 272K tokens)       | $16.00          | $60.00            | $0.80              | $20.00       |
 | GPT 6.2 Sol (≤ 272K tokens)         | $2.00           | $10.00            | $0.10              | $2.50        |
@@ -394,7 +406,7 @@ Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 �
 
 </div>
 
-**Gemini 4 Carbon 和 Gemini 4 Argon：** 50% 折扣有效期至 2026 年 11 月 30 日。
+**DeepSeek V4.1 Flash Ultra Fast：** 该超快版本为临时提供，仅在有限时间内可用。
 
 **Gemini 3.8 Flash、Gemini 3.7 Flash 和 Gemini 3.6 Flash：** 50% 折扣有效期至 2026 年 12 月 31 日。
 
@@ -403,13 +415,34 @@ Console 采用按量付费（pay-as-you-go）定价。以下价格为**每 100 �
 <Callout>
   每次购买额度会额外收取 4.6% + $0.31 的手续费，用于覆盖支付成本；除此之外我们不收取任何其他费用。
 </Callout>
+### 视频模型
+
+`grok-imagine-video-1.5` 和 `grok-imagine-video-1.5-lite` 通过 xAI 的 Grok Imagine API 生成视频。它们不是聊天模型。模型端点会以 `type` 为 `video` 列出它们，你需要用 Console key 在原生 API 上调用。`@opencode/ai/providers/xai/videos` 包可在应用中驱动创建与轮询。
+
+创建任务会向 `https://opencode.ai/inference/xai/v1/videos/generations` 发送请求，并返回 `request_id`。轮询 `https://opencode.ai/inference/xai/v1/videos/<request_id>` 可获取 `status` 和 `progress`，任务完成后还能拿到 `video.url` 和 `usage`。xAI 不支持取消正在运行的任务，任务会自行结束。如[隐私](#隐私)所述，xAI 会保留这些请求 30 天。
+
 ### 图片定价
 
 | Model                  | Price                                | Notes                                                                                        |
 | ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------- |
 | GPT Image 2.5 Sunburst | $1.00 / image                        | Plus $8 / $30 per 1M input / output tokens, and $2 per 1M cached input tokens.               |
+| Nano Banana 3          | $1.50 / $7.50 / $30.00 per 1M tokens | Input / text output / image output. About $0.034 per 1K image, $0.050 per 2K, $0.113 per 4K. |
 | Nano Banana 2.1        | $1.50 / $7.50 / $30.00 per 1M tokens | Input / text output / image output. About $0.034 per 1K image, $0.050 per 2K, $0.113 per 4K. |
 | Grok Imagine Image 2.0 | $0.04 / image                        | $0.01 per input image; quality and resolution can raise the output price to $0.05–$0.08.     |
+| Seedream 5.5           | $0.020–$0.035 / image                | $0.008 per input image. Output billed by returned pixels; each layer bills as an image.      |
+
+**Nano Banana 3：** 接受文本和图像，返回文本和图像，上下文 131,072 token，输出最多 65,536 token。批次请求按半价计费。请求会被保留最多 55 天用于滥用监控（如[隐私](#privacy)所述），且不用于训练模型。它在下列国家/地区不可用：阿富汗、白俄罗斯、布韦岛、中国（含香港和澳门）、古巴、法属波利尼西亚、法属南部领地、瓜德罗普、伊朗、马提尼克、马约特、缅甸、朝鲜、俄罗斯、圣马丁、荷属圣马丁，以及斯瓦尔巴和扬马延。
+
+**Seedream 5.5：** 决定输出价格的是返回的图像，而非请求的分辨率。1K 的 1024×1024 图像为 $0.020；默认的 2048×2048 图像为 $0.035；2K 16:9 的 2048×1152 图像为 $0.020。输出在 2.60 MP 以内为 $0.020，在 4.62 MP 以内为 $0.035。参考图另收 $0.008，图层分解会把每个返回的图层按一张输出图像计费。
+
+### 视频定价
+
+Grok Imagine Video 模型按交付的视频秒数计费，费率为创建任务时所选分辨率的每秒价格，另加每张输入图片 $0.01。失败的任务不收费。
+
+| Model                       | 480p           | 720p           | 1080p          | Input image   |
+| --------------------------- | -------------- | -------------- | -------------- | ------------- |
+| Grok Imagine Video 1.5      | $0.08 / second | $0.14 / second | $0.25 / second | $0.01 / image |
+| Grok Imagine Video 1.5 Lite | $0.02 / second | $0.03 / second | $0.14 / second | $0.01 / image |
 
 ### Embedding 定价
 
@@ -440,10 +473,11 @@ Embedding 模型仅对输入 token 计费。价格单位为**每 1M token**。
 - Tidepool Alpha Free 是一款隐身模型，在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
 - Seaglass Alpha Free 是一款隐身模型，在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
 - Iceman Free 是一款隐身模型，在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
-- Beam Free 在 OpenCode 上限时免费。其 provider 不会将你的数据用于模型训练，并出于安全原因保留 30 天。该模型在安哥拉、白俄罗斯、柬埔寨、中国（包括香港和澳门）、古巴、刚果民主共和国、赤道几内亚、伊朗、伊拉克、老挝、利比亚、尼日利亚、朝鲜、俄罗斯、叙利亚、土库曼斯坦、乌兹别克斯坦、委内瑞拉，以及乌克兰的克里米亚、顿涅茨克和卢甘斯克地区不可用。
-- Flint 40B Free 在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
+- Muse Ember 1.1 Free 在 OpenCode 上限时免费，仅在部分地区可用，并有自己的每日请求上限。
+- Flint 1.1 Free 在 OpenCode 上限时免费。团队正利用这段时间收集反馈并改进模型。
 - Hy4 flash Free 在 OpenCode 上限时免费。其 provider 遵循零保留政策，不会将你的数据用于模型训练。
 - Jev 1.13 Free 在 OpenCode 上限时可用。
+- SubQ Savant 1.4 Free 在 OpenCode 上限时免费，并有自己的每日请求上限。其 provider 不会将你的数据用于模型训练。
 
 如需在 OpenCode 中隐藏免费模型，请设置 `OPENCODE_DISABLE_FREE_MODELS=1`。参见[免费模型](../../models/index.md#free-models)。
 
@@ -457,6 +491,8 @@ Embedding 模型仅对输入 token 计费。价格单位为**每 1M token**。
 
 | Model                   | Deprecation date  |
 | ----------------------- | ----------------- |
+| Claude Sonnet 4.5       | December 7, 2026  |
+| Kimi K2.7 Code          | December 1, 2026  |
 | LongCat-2.0             | November 22, 2026 |
 | GLM 5.2                 | November 19, 2026 |
 | GLM 5.1                 | November 19, 2026 |
@@ -490,7 +526,7 @@ Embedding 模型仅对输入 token 计费。价格单位为**每 1M token**。
 - Tidepool Alpha Free：在免费期内，收集的数据会被保留并用于改进模型。
 - Seaglass Alpha Free：在免费期内，收集的数据会被保留并用于改进模型。
 - Iceman Free：在免费期内，收集的数据会被保留并用于改进模型。
-- Flint 40B Free：在免费期内，收集的数据可能用于改进模型。数据保留 30 天。
+- Muse Ember 1.1 Free：不用于模型训练。数据保留 30 天。
 - Nemotron 3.5 Lightning Free（NVIDIA 免费端点）：仅供试用，请勿提交个人或机密数据。你的使用情况会出于安全目的以及改进 NVIDIA 产品和服务的目的被记录。用于改进目的的会话日志数据不会与你的身份或任何持久标识符关联。有关我们数据处理实践的更多信息，请参阅我们的[隐私政策](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf)。与此端点交互，即表示你同意我们收集、记录和使用此类信息，并同意 [NVIDIA API 试用服务条款](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf)。
 - Nemotron 3.5 Super VL Free（NVIDIA 免费端点）：仅供试用，请勿提交个人或机密数据。你的使用情况会出于安全目的以及改进 NVIDIA 产品和服务的目的被记录。用于改进目的的会话日志数据不会与你的身份或任何持久标识符关联。有关我们数据处理实践的更多信息，请参阅我们的[隐私政策](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf)。与此端点交互，即表示你同意我们收集、记录和使用此类信息，并同意 [NVIDIA API 试用服务条款](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf)。
 - OpenAI API：请求会按照 [OpenAI 的数据政策](https://platform.openai.com/docs/guides/your-data)保留 30 天。
@@ -498,7 +534,10 @@ Embedding 模型仅对输入 token 计费。价格单位为**每 1M token**。
 - Mistral API：提示词及其他输入不会用于训练。数据会按照 [Mistral 的数据保留政策](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention)保留。
 - Google API：请求会按照 [Google 的 Gemini API 条款](https://ai.google.dev/gemini-api/terms)保留最多 55 天，用于滥用监控。
 - xAI API：请求会按照 [xAI 的隐私政策](https://x.ai/legal/privacy-policy)保留 30 天。
-- Beam Free：提示词及其他输入不会用于训练。出于安全原因，数据会保留 30 天。
+- Flint 1.1 Free：在免费期内，收集的数据可能用于改进模型。数据保留 30 天。
+- SubQ Savant 1.4 Free：不用于模型训练，但请求会被保留，provider 可能查看以发现滥用。
+- Batches：运行批处理的 provider 会保留其请求和结果最多约 30 天，即使该模型的常规请求采用零保留。参见 [Batch API 数据保留](../api/batches/index.md#数据保留)。
+- Beam Contributor：提示词及其他输入不会用于训练。出于安全原因，数据会保留 30 天。
 
 关于订阅模型，请参见 [Go 隐私](../go/index.md#privacy)。
 

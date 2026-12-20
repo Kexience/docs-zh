@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/api/providers/
 source_hash: sha256:bc3cb3e0f1072a21d9d5fbb5ae5df095d9bd2dae45a3bb5ef1c4aca810c4a28b
-translated_at: 2026-11-22T10:22:17+08:00
-translation_version: 2
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 3
 ---
 
 # Providers API
@@ -21,7 +21,7 @@ curl -X POST "https://opencode.ai/inference/custom/conn_.../chat/completions" \
 
 ## Provider URL
 
-在 **Providers** 下的 provider 页面中复制 **Console API URL**。
+打开 **API › BYOK**，选择该 provider，然后复制其 **API URL**。
 
 ```text
 https://opencode.ai/inference/custom/<connection_id>
@@ -35,11 +35,11 @@ https://opencode.ai/inference/custom/<connection_id>
 Authorization: Bearer <token>
 ```
 
-Console 还会从 `x-api-key`、`api-key` 或 `x-goog-api-key` 中读取密钥，因此将 provider SDK 指向 Console API URL 后即可工作。
+Console 还会从 `x-api-key`、`api-key` 或 `x-goog-api-key` 中读取密钥，因此将 provider SDK 指向连接 URL 后即可工作。
 
 ## 端点
 
-将 provider 的 API 路径追加到 Console API URL。Console 会将请求转发到该连接的 base URL，并原样返回 provider 的响应。
+将 provider 的 API 路径追加到连接 URL。Console 会把请求发到该连接的 base URL，并原样转发 provider 的响应。
 
 | 格式                 | 路径                                |
 | -------------------- | --------------------------------- |

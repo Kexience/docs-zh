@@ -2,15 +2,15 @@
  "host": "openspec.dev",
  "doc_version": "unversioned",
  "upstream_version": "2.0",
- "translation_version": 2,
- "updated_at": "2026-11-29T10:26:37+08:00",
+ "translation_version": 3,
+ "updated_at": "2026-12-13T10:35:42+08:00",
  "source": "https://openspec.dev/llms-full.txt",
  "counts": {
-  "total": 22,
-  "translated": 22,
+  "total": 23,
+  "translated": 23,
   "failed": 0
  },
- "updated_this_run": 9,
+ "updated_this_run": 1,
  "pages": [
   {
    "url": "https://openspec.dev/docs/cli",
@@ -164,6 +164,13 @@
    "local_path": "docs/worksets.md",
    "status": "translated",
    "source_hash": "sha256:12a13d53479153ce89e204f1b5cd7848ac1c9ec3f0319e8f68c29087c85facca",
+   "translation_version": 1
+  },
+  {
+   "url": "https://openspec.dev/docs/presets",
+   "local_path": "docs/presets.md",
+   "status": "ok",
+   "source_hash": "sha256:85d8b22d38cd9a3ad5cc1e208cfc7cc0b3a4ce391e54a9e740a378ce0da13dc7",
    "translation_version": 1
   }
  ]

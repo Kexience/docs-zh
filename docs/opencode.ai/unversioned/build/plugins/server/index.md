@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/build/plugins/server/
-source_hash: sha256:fda3a48e96d6f093fbbd833be9f52ba9633abde2ada953edc0d7e18e2c93b816
-translated_at: 2026-11-29T10:21:28+08:00
-translation_version: 2
+source_hash: sha256:8a3dbeafcfd86f3e6101366ffcff8560ec02f54bad1eb84aa251140048619f24
+translated_at: 2026-12-13T10:35:32+08:00
+translation_version: 3
 ---
 
 # 服务器端
@@ -212,7 +212,7 @@ await ctx.agent.reload()
 
 #### 参考
 
-Schema：[`Agent.Info`](../../../api/index.md#schema-Agent.Info)
+Schema：[`Agent.Info`](../../../build/api/index.md#schema-Agent.Info)
 
 ```ts
 interface AgentContext {
@@ -284,7 +284,7 @@ await ctx.provider.transform((editor) => {
 
 #### 参考
 
-Schema：[`Provider.Info`](../../../api/index.md#schema-Provider.Info)、[`Model.Info`](../../../api/index.md#schema-Model.Info)
+Schema：[`Provider.Info`](../../../build/api/index.md#schema-Provider.Info)、[`Model.Info`](../../../build/api/index.md#schema-Model.Info)
 
 ```ts
 interface ProviderDomain extends ProviderApi {
@@ -351,7 +351,7 @@ await ctx.model.reload()
 
 #### 参考
 
-Schema：[`Model.Info`](../../../api/index.md#schema-Model.Info)
+Schema：[`Model.Info`](../../../build/api/index.md#schema-Model.Info)
 
 ```ts
 interface ModelDomain extends ModelApi {
@@ -410,7 +410,7 @@ await ctx.command.reload()
 
 #### 参考
 
-Schema：[`Command.Info`](../../../api/index.md#schema-Command.Info)、[`Session.Inbox.Delivery`](../../../api/index.md#schema-Session.Inbox.Delivery)
+Schema：[`Command.Info`](../../../build/api/index.md#schema-Command.Info)、[`Session.Inbox.Delivery`](../../../build/api/index.md#schema-Session.Inbox.Delivery)
 
 ```ts
 interface CommandContext {
@@ -503,7 +503,7 @@ await ctx.integration.reload()
 
 #### 参考
 
-Schema：[`Integration.Info`](../../../api/index.md#schema-Integration.Info)、[`Integration.Method`](../../../api/index.md#schema-Integration.Method)、[`Connection.Info`](../../../api/index.md#schema-Connection.Info)、[`Form.Answer`](../../../api/index.md#schema-Form.Answer)
+Schema：[`Integration.Info`](../../../build/api/index.md#schema-Integration.Info)、[`Integration.Method`](../../../build/api/index.md#schema-Integration.Method)、[`Connection.Info`](../../../build/api/index.md#schema-Connection.Info)、[`Form.Answer`](../../../build/api/index.md#schema-Form.Answer)
 
 ```ts
 interface IntegrationContext {
@@ -601,7 +601,7 @@ await ctx.mcp.reload()
 
 #### 参考
 
-Schema：[`Mcp.Server`](../../../api/index.md#schema-Mcp.Server)、[`Mcp.LocalConfigEncoded`](../../../api/index.md#schema-Mcp.LocalConfigEncoded)、[`Mcp.RemoteConfigEncoded`](../../../api/index.md#schema-Mcp.RemoteConfigEncoded)
+Schema：[`Mcp.Server`](../../../build/api/index.md#schema-Mcp.Server)、[`Mcp.LocalConfigEncoded`](../../../build/api/index.md#schema-Mcp.LocalConfigEncoded)、[`Mcp.RemoteConfigEncoded`](../../../build/api/index.md#schema-Mcp.RemoteConfigEncoded)
 
 ```ts
 interface MCPContext {
@@ -629,7 +629,7 @@ const plugins = await ctx.plugin.list()
 
 #### 参考
 
-Schema：[`Plugin.Info`](../../../api/index.md#schema-Plugin.Info)、[`Plugin.Source`](../../../api/index.md#schema-Plugin.Source)
+Schema：[`Plugin.Info`](../../../build/api/index.md#schema-Plugin.Info)、[`Plugin.Source`](../../../build/api/index.md#schema-Plugin.Source)
 
 ```ts
 interface PluginContext {
@@ -665,7 +665,7 @@ await ctx.reference.reload()
 
 #### 参考
 
-Schema：[`Reference.Info`](../../../api/index.md#schema-Reference.Info)、[`Reference.LocalSource`](../../../api/index.md#schema-Reference.LocalSource)、[`Reference.GitSource`](../../../api/index.md#schema-Reference.GitSource)
+Schema：[`Reference.Info`](../../../build/api/index.md#schema-Reference.Info)、[`Reference.LocalSource`](../../../build/api/index.md#schema-Reference.LocalSource)、[`Reference.GitSource`](../../../build/api/index.md#schema-Reference.GitSource)
 
 ```ts
 interface ReferenceContext {
@@ -747,6 +747,79 @@ await ctx.session.update({
 })
 ```
 
+### 推送（实验性）
+
+发送你自己的手机通知，并在 OpenCode 发出前修改或丢弃任何通知。`send` 钩子对 OpenCode 发出的每条通知各运行一次，作用于顶层会话所在位置的插件，且仅当该位置正在运行时。插件自己发出的通知改而运行发送方插件所在位置的钩子。
+
+```ts
+await ctx.experimental.push.hook("send", (event) => {
+  if (event.type === "turn" && event.data.outcome === "succeeded") event.skip = true
+  if (event.type === "turn" && event.data.outcome === "failed") event.attention = true
+  event.title = `[work] ${event.title}`
+})
+```
+
+推送钩子遵循这些规则：
+
+- 只能修改 `title`、`body`、`attention`、`data` 和 `skip`，其他字段的修改会被忽略。把 `skip` 设为 `true` 即不发送该通知，设为 `attention` 为 `true` 则连只想接收需要人处理的通知的手机也会收到。
+- 对于已识别的 `type`，手机会根据 `data` 构建展示内容，并在缺失时回退到 `title` 和 `body`，因此修改已知类型的展示内容要改 `data`。请整体替换对象：`event.data = { ...event.data, text: summary }`。
+- 钩子在暂停与通知级别检查之前运行，因此它可能为最终没有任何手机会收到的通知运行。
+- 抛错的钩子会丢弃该通知。
+- 钩子仍在运行时被清除的通知不会发送：其请求已被应答、其已结束的回合已被查看或被新提示词接续，或其会话已被归档或删除。
+
+要发送通知，需指明一个会话；点击通知会打开它。再次发送相同的 `id`（无论哪个会话）会替换手机上的该通知。
+
+```ts
+await ctx.experimental.push.send({
+  id: "ci-failed-123",
+  sessionID: session.id,
+  body: "3 tests failed on main",
+  attention: true, // 也会送达级别为 "attention" 的手机；默认 false
+})
+
+await ctx.experimental.push.clear(["ci-failed-123"])
+```
+
+发送遵循这些规则：
+
+- OpenCode 会补全其余字段：`type` 为 `"plugin"`，`title` 默认为会话标题，`data` 为空。
+- 未知会话会使 `send` 失败。没有注册的手机时什么也不会发生。否则该通知会像 OpenCode 自己的通知一样经过暂停、通知级别与会话铃声。
+- `send` 会运行你插件所在位置的 `send` 钩子（包括你自己的），并等待它们完成。它们可以修改与 OpenCode 通知相同的字段，且在其运行期间的 `clear` 不会阻止该通知。抛错的钩子会使 `send` 失败。
+- 对每条通知都调用 `send` 的 `send` 钩子会无限循环。
+- OpenCode 只在会话被归档或删除，或因其自身原因清除该 id 时（例如在新提示词时清除会话的 id）才清除插件的通知。通知不再适用时请调用 `clear`。`clear` 接受任意 id，包括 OpenCode 自己的。
+
+#### 参考
+
+```ts
+interface ExperimentalPushContext {
+  hook(name: "send", callback: (event: PushSend) => Promise<void> | void): Promise<Registration>
+  send(notification: PushNotification): Promise<void>
+  clear(ids: ReadonlyArray<string>): Promise<void>
+}
+
+interface PushNotification {
+  readonly id: string
+  readonly sessionID: string
+  readonly title?: string
+  readonly body: string
+  readonly attention?: boolean
+}
+
+interface PushSend {
+  readonly id: string
+  readonly type: "turn" | "form" | "permission" | "plugin"
+  readonly sessionID: string
+  readonly directory: string
+  readonly time: number
+  attention: boolean
+  // 手机应用展示并应答该通知所需的内容。字段依 `type` 而定，见 `@opencode/schema/push` 中的 `Push.Data`。
+  data: Push.Data
+  title: string
+  body: string
+  skip: boolean
+}
+```
+
 ### 会话
 
 创建或读取会话。
@@ -810,9 +883,24 @@ const entries = await ctx.session.instructions.entry.list({ sessionID })
 await ctx.session.instructions.entry.remove({ sessionID, key: "deploy-target" })
 ```
 
+用 `form` 请用户填写结构化输入。表单属于创建它的会话：`list` 返回待处理的表单，`get` 包含当前状态，`reply` 或 `cancel` 一次性了结它。答案会按表单字段校验，且 `get`、`reply`、`cancel` 只能找到属于 `sessionID` 的表单。
+
+```ts
+const form = await ctx.session.form.create({
+  sessionID,
+  title: "Deploy target",
+  fields: [{ key: "region", type: "string", required: true }],
+})
+const pending = await ctx.session.form.list({ sessionID })
+const detail = await ctx.session.form.get({ sessionID, formID: form.id })
+await ctx.session.form.reply({ sessionID, formID: form.id, answer: { region: "us-east-1" } })
+// 或者不填答案直接了结：
+// await ctx.session.form.cancel({ sessionID, formID: form.id, message: "No longer needed" })
+```
+
 #### 参考
 
-Schema：[`Session.Info`](../../../api/index.md#schema-Session.Info)、[`Model.Ref`](../../../api/index.md#schema-Model.Ref)、[`Session.Inbox.User`](../../../api/index.md#schema-Session.Inbox.User)、[`Session.Inbox.Synthetic`](../../../api/index.md#schema-Session.Inbox.Synthetic)、[`InstructionEntry.Info`](../../../api/index.md#schema-InstructionEntry.Info)
+Schema：[`Session.Info`](../../../build/api/index.md#schema-Session.Info)、[`Model.Ref`](../../../build/api/index.md#schema-Model.Ref)、[`Session.Inbox.User`](../../../build/api/index.md#schema-Session.Inbox.User)、[`Session.Inbox.Synthetic`](../../../build/api/index.md#schema-Session.Inbox.Synthetic)、[`InstructionEntry.Info`](../../../build/api/index.md#schema-InstructionEntry.Info)、[`Form.Info`](../../../build/api/index.md#schema-Form.Info)、[`Form.Detail`](../../../build/api/index.md#schema-Form.Detail)
 
 ```ts
 interface SessionContext {
@@ -820,6 +908,13 @@ interface SessionContext {
   get(input: SessionGetInput, requestOptions?: RequestOptions): Promise<SessionInfo>
   remove(input: SessionRemoveInput, requestOptions?: RequestOptions): Promise<void>
   context(input: SessionContextInput, requestOptions?: RequestOptions): Promise<readonly SessionMessageInfo[]>
+  form: {
+    list(input: SessionFormListInput, requestOptions?: RequestOptions): Promise<readonly FormInfo[]>
+    create(input: SessionFormCreateInput, requestOptions?: RequestOptions): Promise<FormInfo>
+    get(input: SessionFormGetInput, requestOptions?: RequestOptions): Promise<FormDetail>
+    reply(input: SessionFormReplyInput, requestOptions?: RequestOptions): Promise<void>
+    cancel(input: SessionFormCancelInput, requestOptions?: RequestOptions): Promise<void>
+  }
   instructions: {
     entry: {
       list(
@@ -882,7 +977,7 @@ await ctx.skill.reload()
 
 #### 参考
 
-Schema：[`Skill.Info`](../../../api/index.md#schema-Skill.Info)
+Schema：[`Skill.Info`](../../../build/api/index.md#schema-Skill.Info)
 
 ```ts
 interface SkillContext {
@@ -1031,7 +1126,7 @@ await registration.dispose()
 
 #### 参考
 
-Schema：[`Tool.Content`](../../../api/index.md#schema-Tool.Content)、[`Tool.TextContent`](../../../api/index.md#schema-Tool.TextContent)、[`Tool.FileContent`](../../../api/index.md#schema-Tool.FileContent)
+Schema：[`Tool.Content`](../../../build/api/index.md#schema-Tool.Content)、[`Tool.TextContent`](../../../build/api/index.md#schema-Tool.TextContent)、[`Tool.FileContent`](../../../build/api/index.md#schema-Tool.FileContent)
 
 ```ts
 interface ToolContext {
@@ -1083,7 +1178,7 @@ provider 可以选择性地实现 `init(scope, { signal })`，在 `scope.worktre
 
 #### 参考
 
-Schema：[`Vcs.Info`](../../../api/index.md#schema-Vcs.Info)、[`Vcs.FileStatus`](../../../api/index.md#schema-Vcs.FileStatus)、[`FileDiff.Info`](../../../api/index.md#schema-FileDiff.Info)
+Schema：[`Vcs.Info`](../../../build/api/index.md#schema-Vcs.Info)、[`Vcs.FileStatus`](../../../build/api/index.md#schema-Vcs.FileStatus)、[`FileDiff.Info`](../../../build/api/index.md#schema-FileDiff.Info)
 
 ```ts
 interface VcsContext {
@@ -1246,7 +1341,7 @@ await ctx.websearch.reload()
 
 #### 参考
 
-Schema：[`WebSearch.Provider`](../../../api/index.md#schema-WebSearch.Provider)、[`WebSearch.Result`](../../../api/index.md#schema-WebSearch.Result)
+Schema：[`WebSearch.Provider`](../../../build/api/index.md#schema-WebSearch.Provider)、[`WebSearch.Result`](../../../build/api/index.md#schema-WebSearch.Result)
 
 ```ts
 interface WebSearchContext {
@@ -1281,7 +1376,7 @@ return () => controller.abort()
 
 #### 参考
 
-Schema：[`V2EventEncoded`](../../../api/index.md#schema-V2EventEncoded)
+Schema：[`V2EventEncoded`](../../../build/api/index.md#schema-V2EventEncoded)
 
 ```ts
 type EventType = Exclude<OpenCodeEvent["type"], "server.connected">

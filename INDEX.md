@@ -6,8 +6,8 @@
 |---|---|---|---|---|---|---|---|
 | github.com/awesome-opencode/awesome-opencode | unversioned | 1 | 2026-11-18T14:23+08:00 | 2026-11-18T14:23+08:00 | 3 | 已同步 | docs/github.com/awesome-opencode/awesome-opencode/unversioned/index.md |
 | java.testcontainers.org | unversioned | 2 | 2026-11-15T10:21+08:00 | 2026-11-15T10:21+08:00 | 102 | 已同步 | docs/java.testcontainers.org/unversioned/README.md |
-| openspec.dev | unversioned | 2 | 2026-11-29T10:30+08:00 | 2026-11-29T10:30+08:00 | 22 | 已同步 | docs/openspec.dev/unversioned/index.md |
-| opencode.ai | v2 | 4 | 2026-11-29T10:25+08:00 | 2026-11-29T10:25+08:00 | 74 | 已同步 | docs/opencode.ai/unversioned/README.md |
+| openspec.dev | unversioned | 2 | 2026-11-29T10:30+08:00 | 2026-12-20T10:23+08:00 | 23 | 待更新（2 页待译：community、lifecycle-actions） | docs/openspec.dev/unversioned/index.md |
+| opencode.ai | v2 | 5 | 2026-12-20T10:23+08:00 | 2026-12-20T10:23+08:00 | 79 | 待更新（17 页待译，本轮 19 页） | docs/opencode.ai/unversioned/README.md |
 | orca.dev | unversioned | 2 | 2026-12-03T09:35+08:00 | 2026-12-03T09:35+08:00 | 64 | 已同步 | docs/orca.dev/unversioned/index.md |
 | odoo.com | 19.0 | 1 | 2026-12-01T11:02+08:00 | 2026-12-01T11:02+08:00 | 148 | 已同步 | docs/odoo.com/19.0/index.md |
 | docs.pi.dev | latest | 1 | 2026-12-03T10:53+08:00 | 2026-12-03T10:53+08:00 | 43 | 已同步 | docs/docs.pi.dev/latest/index.md |

@@ -1,8 +1,8 @@
 ---
 source_url: https://opencode.ai/docs/console/workspaces/
 source_hash: sha256:e3b82b3416b1e64e2a33cdc630b9a3a140bb4202f0ab6560ead106fa23e41921
-translated_at: 2026-11-13T21:30:00+08:00
-translation_version: 1
+translated_at: 2026-12-20T10:22:50+08:00
+translation_version: 2
 ---
 
 # 基础
@@ -17,15 +17,15 @@ translation_version: 1
 
 ## 创建工作区
 
-1. 在顶栏打开工作区菜单。
-2. 点击 **Create Workspace**。
-3. 输入 **Workspace name**，然后点击 **Create**。
+1. 打开侧边栏顶部的工作区菜单。
+2. 点击 **Create a team…**。
+3. 输入 **Team name**，然后点击 **Create**。
 
 你会成为新工作区的所有者。
 
 ## 切换工作区
 
-从工作区菜单中选择另一个工作区。Console 会让你停留在同一个页面，例如从 `/acme/settings/members` 切换过去时，会打开另一个工作区的 Members 页面。
+从工作区菜单中选择另一个工作区。Console 会尽量停留在同一个页面。例如从 **Team › Members** 切换过去时，会打开另一个工作区的成员列表。
 
 待处理的邀请会显示在同一菜单的顶部。参见[成员](../members/index.md#accept-an-invitation)。
 
@@ -41,7 +41,7 @@ translation_version: 1
 
 ## 角色
 
-每个成员拥有一个角色。新成员始终以 **Member** 身份加入。
+每个人拥有一个角色。邀请默认使用 **Member**。
 
 | 角色   | 可以做的事                                                                                                           |
 | ------ | -------------------------------------------------------------------------------------------------------------------- |
@@ -49,8 +49,11 @@ translation_version: 1
 | Admin  | 拥有 Member 的全部能力，另外可以管理成员、计费、预算、provider、策略、服务账户和设置。                               |
 | Owner  | 拥有 Admin 的全部能力，另外可以管理 SSO 和目录同步、授予 Owner 角色，以及删除工作区。                                |
 
-成员可以在 **Activity** 上查看自己的用量和日志，并且当排行榜对成员可见时还能看到排行榜。当工作区拥有 [Go Teams](../go/index.md) 订阅时，他们还能看到 **Go** 以及自己的配额限制。
-他们从账户菜单打开 **Account**。
+- 在 **Usage › My usage** 中查看自己的消费。如果它是该分组里的唯一页面，直接选择 **Usage** 即可。
+- 在 **Logs › Requests** 中查看单条请求，或在 **Logs › Batches** 中查看[批处理任务](api/batches/index.md)。
+- 当工作区对成员开放 **Usage › Leaderboard** 时，成员可以看到它。
+- 在 [Go Teams](go/index.md) 上，成员可在 **Go subscription** 下查看自己的配额。
+- 拥有者和管理员可在 **Logs › Audit** 中查看工作区变更。
 
 ### 角色规则
 
@@ -60,15 +63,15 @@ translation_version: 1
 
 ### 转移所有权
 
-1. 以所有者身份打开 **Settings › Members**，将新所有者的角色设为 **Owner**。
+1. 以所有者身份打开 **Team › Members**，将新所有者的角色设为 **Owner**。
 2. 让新所有者把你的角色改为 **Admin** 或 **Member**。
 
 ## 删除工作区
 
 只有所有者才能删除工作区，且前提是他们至少还属于另一个工作区。
 
-1. 打开 **Settings › General**，点击 **Delete workspace**。
-2. 勾选所有确认项。
+1. 打开 **Settings › Workspace**，点击 **Delete workspace**。
+2. 查看将被删除的内容。如有提示，请点击 **Continue** 并输入工作区名称。
 3. 点击 **Delete workspace** 进行确认。
 
 删除立即生效且无法撤销：
@@ -83,7 +86,7 @@ translation_version: 1
 
 ## 退出工作区
 
-1. 从账户菜单打开 **Account**。
+1. 从侧边栏打开 **Account**。拥有者和管理员可在 **Settings › Account** 下找到它。
 2. 在 **Connected workspaces** 下，点击该工作区旁边的 **Leave**。
 3. 通过 **Leave workspace** 确认。
 
